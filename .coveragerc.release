@@ -1,0 +1,9 @@
+[run]
+source =
+    babybuddy.container
+    babybuddy.settings.container
+data_file = data/.coverage.release
+relative_files = True
+[report]
+fail_under = 95
+show_missing = True

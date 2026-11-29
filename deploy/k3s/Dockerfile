@@ -43,3 +43,22 @@ EXPOSE 3000 8001
 
 FROM frontend-build AS frontend-check
 RUN uv run --no-project npm run test:coverage && uv run --no-project npm run typecheck
+
+FROM backend AS release
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends nginx supervisor \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /data/media /data/static && chown -R 1000:1000 /data
+COPY --from=frontend-build /app/.output/public/ /app/frontend-dist/
+COPY deploy/release/ deploy/release/
+ENV DJANGO_SETTINGS_MODULE=babybuddy.settings.container DB_NAME=/data/babybuddy.sqlite3
+ARG VERSION=1.0.0
+ARG REVISION=unknown
+LABEL org.opencontainers.image.title="Baby Buddy" \
+    org.opencontainers.image.version=$VERSION \
+    org.opencontainers.image.revision=$REVISION \
+    org.opencontainers.image.source="https://github.com/jairomr/babybuddy"
+USER 1000:1000
+VOLUME ["/data"]
+EXPOSE 8080
+CMD ["uv", "run", "--no-project", "python", "-m", "babybuddy.container"]
