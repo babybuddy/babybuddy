@@ -63,3 +63,17 @@ de integração e E2E; não reutilizar métricas de outras features como comprov
 - [ ] Atualizar estado no índice somente após a entrega.
 
 Etapa atual exclusivamente documental; nenhum dado de produção foi alterado.
+
+## Calendar events — escopo ampliado
+
+- [x] Registrar consultas e outros compromissos no mesmo calendário.
+- [x] Atualizar escopo anterior e separar eventos próprios de doses.
+- [ ] Implementar modelo/migration, permissões e casos de uso de eventos.
+- [ ] Implementar API Ninja e projeção conjunta com filtros por tipo/criança.
+- [ ] Criar formulário Nuxt reutilizável e ações de editar/reagendar/cancelar.
+- [ ] Validar concorrência, fusos, meia-noite e ausência de impacto em doses.
+- [ ] Entregar testes >=95% e revisão visual conforme CA-11 a CA-14.
+
+Esta atualização registra requisitos e plano; eventos ainda não estão disponíveis
+no sistema. Validação documental por links locais e git diff --check; não houve
+alteração executável, migration ou deploy nesta atualização.

@@ -31,7 +31,7 @@ Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
 | 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | concluída | Não definida |
 | 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | em implementação | Agenda de domínio iniciada; integração e UI pendentes |
 | 003 | [Countdown Activities](003-countdown-activities/spec.md) | especificada | Planejada; cadastros reutilizáveis preservados |
-| 004 | [Medication Calendar](004-medication-calendar/spec.md) | especificada | Planejada; depende dos contratos da 002 |
+| 004 | [Medication Calendar and Events](004-medication-calendar/spec.md) | especificada | Inclui consultas e compromissos; doses dependem da 002 |
 | 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | concluída | Entrega atual: frontend e cópia local dos dados |
 | 006 | [K3s Test Environment](006-k3s-test-environment/spec.md) | concluída | Execução dos testes no Jatobá |
 | 007 | [Activity Timelines](007-activity-timelines/spec.md) | especificada — revisão pendente | Base implementada; referência visual e tradução integral pendentes |

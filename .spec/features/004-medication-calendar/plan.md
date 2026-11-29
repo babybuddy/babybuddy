@@ -5,8 +5,8 @@ Referência: [Medication Calendar](spec.md).
 ## Solução e responsabilidades
 
 O calendário é uma apresentação e consulta do domínio de medicação da
-[feature 002](../002-medication-treatment-tracking/plan.md). Não criar modelo
-`CalendarEvent` persistindo cópias de doses, horários ou status. Uma projeção de
+[feature 002](../002-medication-treatment-tracking/plan.md). Não persistir cópias de doses ou de seus estados em um modelo de calendário.
+Eventos próprios usam uma entidade separada conforme ampliação abaixo. Uma projeção de
 leitura monta eventos a partir de `MedicationDose` e administrações avulsas.
 
 | Camada | Responsabilidade proposta |
@@ -180,3 +180,32 @@ Histórico, com componentes Vue reutilizáveis e contratos Ninja. Essa direção
 substitui as propostas de templates Django/Bootstrap acima. Registro avulso é
 preservado como ação secundária; não será a única tela de medicação. O usuário
 autorizou iniciar a evolução da medicação durante a migração em 29/11/2026.
+
+## Calendar event integration
+
+Acrescentar `CalendarEvent` para compromissos próprios: criança, título, início,
+término opcional, fuso IANA, local, notas, cancelamento, criador, datas de auditoria
+e versão de edição. Migration aditiva, sem converter registros antigos. Constraint
+para término posterior ao início; validações de campos/fuso no caso de uso.
+
+Regras independentes de HTTP/ORM em domínio; casos de uso coordenam autorização,
+validação e escrita transacional. Usar versão para rejeitar edição concorrente
+com 409. Django ORM persiste eventos; routers Ninja tipados sob `/api/v2/calendar-events/`
+expõem listagem/criação, detalhe/edição e cancelamento com sessão/CSRF. Endpoints
+legados permanecem intactos. Permissões próprias e acesso não vencido são exigidos.
+
+A projeção conjunta do calendário combina três origens com IDs discriminados:
+`dose:<id>`, `administration:<id>` e `event:<id>`. Cada origem mantém seus próprios
+casos de uso e permissões. A consulta de eventos considera interseção de intervalos
+com a janela e trata início sem término como ponto. Aplicar filtros e paginação
+sem ocultar resultados; nunca expor doses por possuir somente permissão de eventos.
+
+Reutilizar navegação de período, cartões, detalhe e campos de data/hora no Nuxt;
+separar formulário de compromisso e confirmação de dose. Fontes de dados são
+adaptadas a uma união tipada de apresentação. Cancelar evento não chama serviço
+que encerra tratamentos. Não implementar drag-and-drop sem definição específica.
+
+Testar unidades de validação, interseção, filtros, discriminação, autorização e
+concorrência com fronteiras mockadas, além de integração ORM/constraints/CSRF e
+interface desktop/móvel claro/escuro. Exigir >=95% de linhas de todo código novo
+Python/TypeScript; registrar comandos via uv run e evidências quando implementado.

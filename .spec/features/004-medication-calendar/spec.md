@@ -1,4 +1,4 @@
-# 004 — Medication Calendar
+# 004 — Medication Calendar and Events
 
 - Estado: especificada; implementação não iniciada.
 - Criada em: 2026-11-29.
@@ -6,7 +6,7 @@
 - Prioridade: foco atual junto de Medication Treatment Tracking.
 - Dependências: [001](../001-ninja-api-foundation/spec.md) para API Ninja e
   [002](../002-medication-treatment-tracking/spec.md) para tratamentos, doses e confirmação.
-- Escopo desta etapa: especificação e planejamento, mantendo a decisão da conversa.
+- Implementação autorizada; eventos próprios acrescentados ao escopo em 29/11/2026.
 - Base consultada: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`,
   com alterações locais preexistentes.
 
@@ -92,7 +92,7 @@ a implementação, sem dependência comercial presumida.
 
 ## Fonte de verdade e horários
 
-Cada evento agendado corresponde a uma `MedicationDose`; confirmar cria/vincula
+Cada evento de dose corresponde a uma `MedicationDose`; confirmar cria/vincula
 um único `Medication`. `taken_at` na API/leitura vem de `Medication.time`,
 `scheduled_at` da ocorrência e `recorded_at` do evento de auditoria vigente.
 O calendário não persiste um booleano independente de “dada”.
@@ -185,7 +185,7 @@ em outra tela não pode deixar uma confirmação obsoleta sobrescrever o estado 
 
 ## Fora do escopo inicial
 
-Calendário genérico de compromissos, consultas/vacinas, sincronização com Google
+Sincronização com Google
 Calendar/Outlook, exportação iCalendar, drag-and-drop de prescrições, tomada em lote,
 confirmação automática offline, recomendações clínicas e criação de outra agenda
 de lembretes. Contagens regressivas da feature 003 permanecem em sua seção própria.
@@ -203,3 +203,50 @@ de lembretes. Contagens regressivas da feature 003 permanecem em sua seção pr�
 
 Feature especificada e plano de medicação atualizado. Nenhum calendário, modelo,
 migration, endpoint ou confirmação de dose foi implementado ou implantado.
+
+## Calendar events — ampliação solicitada em 29/11/2026
+
+O calendário também reúne eventos cadastrados pelo usuário: consulta médica,
+exame, retorno ou outro compromisso. O tipo de compromisso é livre; não restringir
+o cadastro a eventos médicos. Esta ampliação substitui a exclusão anterior de
+compromissos do escopo e mantém a implementação de medicação em andamento.
+
+### Cadastro e uso propostos
+
+- Botão **Novo evento** acessível no calendário, junto de Novo tratamento.
+- Criança, título obrigatório, início com data/hora e fuso; término opcional,
+  posterior ao início. Local e observações opcionais.
+- Exemplo: Consulta pediátrica, criança selecionada, 05/12 às 14h, local e notas.
+- Criar, consultar, editar, reagendar e cancelar eventos. Cancelamento não apaga
+  o histórico e fica identificado; eventos cancelados podem ser ocultados por filtro.
+- Visualizar eventos e doses nas mesmas visões de mês/semana/dia/agenda, com filtro
+  **Todos / Doses / Eventos**, além do filtro por criança.
+- Eventos simultâneos permanecem acessíveis; eventos que atravessam a meia-noite
+  aparecem nos dias correspondentes, mantendo uma única identidade.
+- Um evento sem término aparece como compromisso pontual, sem duração inventada.
+- Detalhe de compromisso mostra local, horário e notas e oferece Editar/Cancelar.
+  Ações de medicação (Dei agora/Não dada) aparecem somente em doses.
+- Cadastrar consulta não cria uma administração `Medication`, tratamento ou dose.
+  Reagendar/cancelar consulta não modifica a agenda de medicamentos.
+- Componentes Nuxt reutilizáveis, ícones semânticos e todos os textos traduzidos,
+  inclusive validação, filtros, rótulos acessíveis e estados vazios.
+
+Título, local e observações são dados do usuário e não são traduzidos automaticamente.
+A API exige permissões de visualizar/criar/alterar evento e consulta da criança;
+a visibilidade de doses continua usando as permissões de medicação. Não conceder
+novos privilégios automaticamente aos usuários existentes.
+
+### Critérios adicionais
+
+- [ ] CA-11: cadastrar consulta e evento de outro tipo mostra ambos no período e
+      na criança corretos, sem criar `Medication` ou `MedicationDose`.
+- [ ] CA-12: editar/reagendar/cancelar evento altera somente o compromisso;
+      preservar doses, histórico de medicação e eventos simultâneos.
+- [ ] CA-13: filtros por tipo/criança e navegação preservam contexto; término
+      opcional, meia-noite e fusos são tratados sem duplicação de eventos.
+- [ ] CA-14: permissões, conflito de edição, validações, traduções e layout móvel
+      são verificados, com cobertura unitária mínima de 95% no código alterado.
+
+Recorrência, eventos de dia inteiro e lembretes específicos de compromissos ainda
+não foram definidos. O Web Push já planejado para doses permanece no escopo de
+medicação; não presumir inscrição automática em notificações de consultas.
