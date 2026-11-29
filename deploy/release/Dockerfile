@@ -3,7 +3,7 @@ FROM ghcr.io/astral-sh/uv:0.9.11 AS uv
 FROM debian:trixie-slim AS runtime-dependencies
 WORKDIR /packages
 RUN apt-get update \
-    && apt-get install --download-only --no-install-recommends -y libpq5 \
+    && apt-get install --download-only --reinstall --no-install-recommends -y libpq5 nginx libpcre2-8-0 \
     && mkdir /runtime \
     && for package in /var/cache/apt/archives/*.deb; do \
          dpkg-deb --extract "$package" /runtime; \
@@ -32,6 +32,9 @@ ENV PATH=/opt/venv/bin:$PATH PYTHONPATH=/app/www/public PYTHONDONTWRITEBYTECODE=
     DJANGO_SETTINGS_MODULE=babybuddy.settings.container HOME=/config TZ=UTC
 COPY --from=dependencies /opt/venv /opt/venv
 COPY --from=runtime-dependencies /runtime/usr/lib/ /usr/lib/
+COPY --from=runtime-dependencies /runtime/usr/sbin/nginx /usr/sbin/nginx
+COPY --from=runtime-dependencies /runtime/etc/nginx/mime.types /app/nginx/mime.types
+COPY deploy/release/nginx/ /app/nginx/
 COPY api api/
 COPY api_v2 api_v2/
 COPY babybuddy babybuddy/
@@ -46,7 +49,7 @@ COPY locale locale/
 COPY static /app/static-source/
 COPY manage.py LICENSE ./
 COPY --from=frontend-build /build/.output/public/ /app/frontend-dist/
-ARG VERSION=1.0.3
+ARG VERSION=1.0.4
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="Baby Buddy" \
     org.opencontainers.image.version=$VERSION \

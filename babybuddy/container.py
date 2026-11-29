@@ -6,6 +6,7 @@ from pathlib import Path
 import secrets
 import subprocess
 import sys
+from babybuddy.container_nginx import configure_nginx
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,21 @@ def initialize_permissions(config=Path("/config")):
 def main():
     logging.basicConfig(level=logging.INFO)
     configure_environment()
+    configure_nginx()
     initialize_permissions()
+    try:
+        subprocess.run(
+            ["/usr/sbin/nginx", "-t", "-c", "/app/nginx/nginx.conf"],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+    except subprocess.CalledProcessError as error:
+        logger.error(
+            "nginx_configuration_failed: %s",
+            (error.stdout or b"").decode(errors="replace"),
+        )
+        raise
     for command, options in (
         ("migrate", ["--noinput"]),
         ("createcachetable", []),

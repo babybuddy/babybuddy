@@ -43,6 +43,10 @@ These instructions apply to the entire Baby Buddy repository.
   or build tools. Build stages may use `uv` and Node; never copy those tools into
   the final image. Run the installed Python/Gunicorn directly at runtime.
   Repository development and validation commands continue to use `uv run`.
+- Distroless must retain the internal Nginx. The user explicitly rejected its
+  removal. Nginx serves the compiled frontend/static files and proxies Django
+  to loopback Gunicorn. Trust forwarded HTTPS from direct peers in 10.0.0.0/8;
+  preserve CSRF and authentication. The user authorized restoring this runtime; see feature 011. Do not replace Nginx with a WSGI workaround.
 - Preserve the configured database: existing SQLite and PostgreSQL deployments
   must both remain supported without automatic conversion or an empty replacement.
   Compile `psycopg2` against the system

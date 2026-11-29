@@ -1,106 +1,69 @@
 # Container Release
 
-Imagem de produção: `ghcr.io/jairomr/babybuddy:1.0.3` (Linux amd64).
-O estágio final usa `gcr.io/distroless/python3-debian13`, fixado por digest no
-Dockerfile. LinuxServer é referência de compatibilidade, não a imagem base.
+Imagem: `ghcr.io/jairomr/babybuddy:1.0.4` (Linux amd64).
+Runtime distroless Python/Debian 13 com **Nginx interno**, Gunicorn/Django e worker
+de contagens. Sem shell, uv, Node/npm, pip, compilador ou gerenciador de pacotes.
 
-O runtime contém Python, dependências da aplicação, bibliotecas nativas e frontend
-compilado. Não contém shell, uv, Node, npm, pip, gerenciador de pacotes, compilador,
-Nginx ou Supervisor. Ferramentas de construção ficam nos estágios de build. Dependências são definidas
-em `pyproject.toml` e fixadas em `uv.lock`; o build usa `uv sync --frozen --no-dev`.
-`psycopg2` é compilado a partir do código-fonte e usa a libpq do sistema;
-`psycopg2-binary` não é utilizado.
+## Fluxo HTTP
 
-| Contrato | Valor |
+Proxy externo HTTPS → Nginx :8000 → Gunicorn 127.0.0.1:3000.
+Nginx entrega Nuxt em `/app/frontend-dist` e estáticos em `/config/static`.
+API, media e rotas clássicas são encaminhadas ao Django. Não há fallback global
+SPA sobre erros da API. O APK usa a mesma API e não precisa contornar CSRF.
+
+Nginx reconhece `X-Forwarded-Proto` apenas quando o peer TCP está em 10.0.0.0/8
+(incluindo IPv4 mapeado em IPv6). O proxy externo deve sobrescrever esse cabeçalho.
+X-Forwarded-For não define confiança. Origin, Referer e Host não são substituídos
+por valores fixos. Gunicorn confia no Nginx local. A mesma origem HTTPS funciona
+sem exigir CSRF_TRUSTED_ORIGINS adicional; outras origens requerem configuração.
+
+## Persistência e atualização
+
+| Item | Local |
 | --- | --- |
-| Aplicativo | `/app/www/public` |
-| Volume persistente | `/config` |
+| Código | `/app/www/public` |
+| Volume | `/config` |
 | Chave persistente | `/config/.secretkey` |
 | SQLite existente | `/config/data/db.sqlite3` |
-| Fotos/mídia | `/config/media` |
-| Estáticos gerados | `/config/static` |
-| Porta HTTP | `8000` |
-| Usuário/grupo da aplicação | `PUID` / `PGID`, padrão `911` |
-| Fuso horário | `TIME_ZONE`, ou `TZ`, ou `UTC` |
-| Banco | SQLite existente ou PostgreSQL configurado |
+| Fotos | `/config/media` |
+| Estáticos | `/config/static` |
+| Sites Nginx | `/config/nginx/site-confs/*.conf` |
+| Configuração global versionada | `/app/nginx/nginx.conf` |
+| Porta pública | `8000` |
 
-## Inicialização
+Preservar o volume, SECRET_KEY explícita caso exista, PUID/PGID e configuração
+PostgreSQL. Não criar banco vazio para substituir uma instalação existente.
+Faça backup antes da atualização. A versão 1.0.4 não introduz migrations de dados.
 
-`SECRET_KEY` explícita tem precedência. Sem ela, reutiliza `/config/.secretkey`;
-se o arquivo não existir, gera uma chave uma única vez, sem executar Django shell.
-Arquivo vazio ou com múltiplas linhas causa falha explícita, sem substituir a chave.
+O site padrão da LinuxServer 2.8.0 é reconhecido e migrado para a configuração
+Nuxt/Django, com backup em `default.conf.pre-1.0.4`. O listener público usado é
+8000, com TLS no proxy externo. Sites personalizados exigem adaptação explícita:
+a inicialização falha com diagnóstico e preserva o original em vez de sobrescrevê-lo.
+Arquivos antigos de configuração global, SSL e certificados permanecem no volume;
+o arquivo global ativo é o versionado em `/app/nginx/nginx.conf`, sem depender
+de usuários, módulos ou ferramentas da antiga distribuição Alpine.
 
-O entrypoint seleciona `babybuddy.settings.container`, inclusive quando a instalação
-antiga define `babybuddy.settings.base`. Prepara os diretórios e permissões de
-`/config`, depois abandona os privilégios de root para os IDs configurados.
-Migrations, cache e collectstatic executam como esse usuário. Falha na preparação
-impede iniciar os serviços. O processo Python inicial gerencia Gunicorn e o worker
-de timers; encerra ambos ao receber SIGTERM e falha se um serviço terminar.
-
-Gunicorn/WhiteNoise serve o frontend Nuxt compilado e estáticos. Django atende API,
-rotas existentes e mídia local, com verificação de contenção do caminho em
-`/config/media`. Para notificações push, use HTTPS e chaves persistentes
-`WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_PUBLIC_KEY` e `WEB_PUSH_SUBJECT`.
-
-## Atualização de uma instalação existente
-
-Faça backup do banco e do volume antes da atualização. Mantenha o mesmo volume
-montado em `/config`, a chave e os IDs de usuário/grupo. O código permanece em
-`/app/www/public`; não monte código antigo sobre esse diretório.
-
-- SQLite: mantenha `/config/data/db.sqlite3`, sem configurar conexão PostgreSQL.
-  Se o arquivo não existir, a inicialização falha em vez de criar um banco vazio.
-- PostgreSQL: mantenha `DATABASE_URL` ou as variáveis `DB_*` existentes. Não há
-  conversão para SQLite nem troca automática de banco.
-
-```sh
-docker run -d --name babybuddy --restart unless-stopped \
-  --env-file /secure/babybuddy.env \
-  -p 8000:8000 -v existing_babybuddy_config:/config \
-  ghcr.io/jairomr/babybuddy:1.0.3
-```
-
-Exemplo de ambiente (preserve os valores existentes):
-
-```dotenv
-PUID=911
-PGID=911
-TZ=America/Sao_Paulo
-ALLOWED_HOSTS=babybuddy.example.com
-CSRF_TRUSTED_ORIGINS=https://babybuddy.example.com
-SECURE_PROXY_SSL_HEADER=True
-SESSION_COOKIE_SECURE=True
-CSRF_COOKIE_SECURE=True
-```
-
-Para PostgreSQL, adicione a conexão existente, por exemplo
-`DATABASE_URL=postgres://user:password@postgres-host:5432/babybuddy`.
-
-Arquivos Nginx antigos no volume são preservados, mas não usados. TLS fica no proxy
-externo, que deve sobrescrever X-Forwarded-Proto. Portas extras e configurações
-Nginx personalizadas não são reproduzidas. Não existe `docker exec ... sh/bash`;
-comandos de diagnóstico devem chamar `/opt/venv/bin/python` diretamente.
-
-As versões 1.0.0–1.0.2 deste fork usavam `/data` e porta 8080. Nesse caso, monte o
-volume correspondente em `/config`, ajuste a porta para 8000 e preserve a mesma
-SECRET_KEY explícita. O banco PostgreSQL continua no mesmo servidor.
-Voltar apenas a imagem não reverte migrations. Não há deploy automático de produção.
+PUID/PGID têm padrão 911. Bootstrap Python prepara permissões, valida `nginx -t`,
+executa migrate/createcachetable/collectstatic e supervisiona os três processos.
+Falha em um deles encerra os demais. Logs vão para stdout/stderr. A prontidão deve
+ser verificada pela resposta da API através da porta 8000, não apenas pelo processo.
 
 ## Build e publicação
 
-```sh
-docker --context jatoba-docker build -f deploy/release/Dockerfile --target release \
-  --build-arg VERSION=1.0.3 --build-arg REVISION="$(git rev-parse HEAD)" \
-  -t ghcr.io/jairomr/babybuddy:1.0.3 .
-```
+`deploy/release/Dockerfile` tem estágios separados para uv/Python, Nuxt e pacotes
+Nginx/libpq de Debian compatível com o distroless. O runtime copia somente os
+executáveis/bibliotecas necessários. Usa `uv sync --frozen` e compila psycopg2
+contra libpq; não distribui psycopg2-binary. Dependências em pyproject.toml/uv.lock.
 
-A tag Git `v1.0.3` publica pelo GitHub Actions com token temporário. O Dockerfile
-`deploy/k3s/Dockerfile` é exclusivo do ambiente de desenvolvimento/testes e não é
-usado pela publicação. A validação do repositório usa `uv run`.
+Executar builds e testes no Docker do Jatobá. A workflow `Container Release`
+publica tags `vX.Y.Z` no GHCR usando token temporário do GitHub Actions. O deploy
+da instalação pública é uma etapa separada; não ocorre automaticamente ao publicar.
 
-## Referências
+## Recuperação
 
-- [Distroless](https://github.com/GoogleContainerTools/distroless)
-- [Baby Buddy deployment](https://docs.baby-buddy.net/setup/deployment/)
-- [LinuxServer Dockerfile](https://github.com/linuxserver/docker-babybuddy/blob/adab7a49346d44dc7c25536923e33cdc2004264f/Dockerfile)
-- [LinuxServer initialization](https://github.com/linuxserver/docker-babybuddy/blob/adab7a49346d44dc7c25536923e33cdc2004264f/root/etc/s6-overlay/s6-rc.d/init-babybuddy-config/run)
+Preservar uma cópia completa de /config e a versão anterior da imagem. Ao voltar
+à imagem LinuxServer, restaurar também o `default.conf` compatível a partir do
+backup; o arquivo novo encaminha Nuxt e não deve ser usado sem a imagem correspondente.
+Nenhuma reversão deve substituir a chave ou converter/trocar o banco configurado.
+A 1.0.3 sem Nginx é a versão com regressão de HTTPS; evitar usá-la como destino
+permanente de recuperação. Registrar e validar a versão de retorno antes do deploy.

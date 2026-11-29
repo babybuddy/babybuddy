@@ -11,6 +11,11 @@ from babybuddy import container
 
 
 class ContainerTests(unittest.TestCase):
+    def setUp(self):
+        fixture = patch.object(container, "configure_nginx")
+        fixture.start()
+        self.addCleanup(fixture.stop)
+
     def test_initializes_before_starting_services(self):
         with patch.object(container, "configure_environment"), patch.object(
             container, "initialize_permissions"
@@ -19,17 +24,17 @@ class ContainerTests(unittest.TestCase):
         ) as serve:
             container.main()
         self.assertEqual(
-            [c.args[0][2] for c in run.call_args_list],
+            [c.args[0][2] for c in run.call_args_list[1:]],
             ["migrate", "createcachetable", "collectstatic"],
         )
         self.assertEqual(
-            [c.args[0][3:] for c in run.call_args_list],
+            [c.args[0][3:] for c in run.call_args_list[1:]],
             [["--noinput"], [], ["--noinput"]],
         )
         self.assertTrue(
             all(
                 c.kwargs["check"] and c.args[0][0] == sys.executable
-                for c in run.call_args_list
+                for c in run.call_args_list[1:]
             )
         )
         serve.assert_called_once()
@@ -163,7 +168,9 @@ class ContainerTests(unittest.TestCase):
             "subprocess.run"
         ), patch(
             "babybuddy.container_processes.serve"
-        ) as serve:
+        ) as serve, patch(
+            "babybuddy.container_nginx.configure_nginx"
+        ):
             runpy.run_module("babybuddy.container", run_name="__main__")
             serve.assert_called_once()
 

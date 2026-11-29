@@ -6,8 +6,17 @@ import signal
 import subprocess
 import sys
 import time
+import threading
 
 logger = logging.getLogger(__name__)
+
+
+def forward_logs(stream):
+    """Drain child-owned pipes to the container's inherited output descriptor."""
+    with stream:
+        for line in stream:
+            sys.stdout.buffer.write(line)
+            sys.stdout.buffer.flush()
 
 
 def stop(processes):
@@ -36,9 +45,9 @@ def serve():
             sys.executable,
             "-m",
             "gunicorn",
-            "babybuddy.container_wsgi:application",
+            "babybuddy.wsgi:application",
             "--bind",
-            "0.0.0.0:8000",
+            "127.0.0.1:3000",
             "--workers",
             "2",
             "--threads",
@@ -49,14 +58,29 @@ def serve():
             "-",
         ],
         [sys.executable, "manage.py", "process_countdowns"],
+        ["/usr/sbin/nginx", "-c", "/app/nginx/nginx.conf", "-g", "daemon off;"],
     ]
     processes = []
+    readers = []
     try:
         for command in commands:
-            processes.append(subprocess.Popen(command, start_new_session=True))
+            process = subprocess.Popen(
+                command,
+                start_new_session=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+            processes.append(process)
+            reader = threading.Thread(
+                target=forward_logs, args=(process.stdout,), daemon=True
+            )
+            readers.append(reader)
+            reader.start()
         while not stopping:
             if any(process.poll() is not None for process in processes):
                 raise RuntimeError("A container service exited; restart the container.")
             time.sleep(0.5)
     finally:
         stop(processes)
+        for reader in readers:
+            reader.join(timeout=1)

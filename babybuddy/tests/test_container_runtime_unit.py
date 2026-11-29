@@ -11,8 +11,16 @@ from babybuddy import container_media as media
 
 
 class ProcessTests(unittest.TestCase):
-    def test_signal_stops_both_python_services(self):
-        children = [MagicMock(), MagicMock()]
+    def test_forwards_child_logs_without_reopening_root_owned_descriptors(self):
+        output = io.BytesIO()
+        with patch.object(
+            processes.sys, "stdout", types.SimpleNamespace(buffer=output)
+        ):
+            processes.forward_logs(io.BytesIO(b"nginx ready\n"))
+        self.assertEqual(output.getvalue(), b"nginx ready\n")
+
+    def test_signal_stops_all_services(self):
+        children = [MagicMock(), MagicMock(), MagicMock()]
         for child in children:
             child.poll.return_value = None
         handlers = {}
@@ -28,7 +36,7 @@ class ProcessTests(unittest.TestCase):
             side_effect=lambda delay: handlers[signal.SIGTERM](signal.SIGTERM, None),
         ):
             processes.serve()
-        self.assertEqual(popen.call_count, 2)
+        self.assertEqual(popen.call_count, 3)
         self.assertTrue(
             all(c.kwargs["start_new_session"] for c in popen.call_args_list)
         )
@@ -37,11 +45,12 @@ class ProcessTests(unittest.TestCase):
             child.wait.assert_called_once_with(timeout=5)
 
     def test_service_failure_stops_peer(self):
-        web, worker = MagicMock(), MagicMock()
+        web, worker, nginx = MagicMock(), MagicMock(), MagicMock()
         web.poll.return_value = None
         worker.poll.return_value = 1
+        nginx.poll.return_value = None
         with patch.object(processes.signal, "signal"), patch.object(
-            processes.subprocess, "Popen", side_effect=[web, worker]
+            processes.subprocess, "Popen", side_effect=[web, worker, nginx]
         ):
             with self.assertRaisesRegex(RuntimeError, "service exited"):
                 processes.serve()

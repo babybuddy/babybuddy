@@ -38,6 +38,7 @@ Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
 | 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md) | em implementação | Integrada à migração 009 |
 | 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md) | em implementação | Foco atual: fluxos no Nuxt, exceto relatórios (adiados) |
 | 010 | [Container Release](010-container-release/spec.md) | concluída | Release 1.0.3 distroless publicada no GHCR |
+| 011 | [Distroless Nginx Runtime](011-distroless-nginx-runtime/spec.md) | validada no Docker Jatobá | Nginx restaurado no distroless, HTTPS de proxies 10.0.0.0/8, 21 testes e HTTP real; publicação em andamento |
 
 Usar prioridades somente quando definidas no contexto do projeto. Ideias ainda
 sem escopo podem ser registradas como `rascunho`, com as dúvidas explícitas.
