@@ -1,6 +1,9 @@
 [run]
 source =
     babybuddy.container
+    babybuddy.container_wsgi
+    babybuddy.container_media
+    babybuddy.container_processes
     babybuddy.settings.container
 data_file = data/.coverage.release
 relative_files = True

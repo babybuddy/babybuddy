@@ -79,3 +79,39 @@ checks do not contribute to the 100% unit coverage reported above.
 [Publication workflow](https://github.com/jairomr/babybuddy/actions/runs/46317648118).
 Temporary PostgreSQL/app containers, network, volume and test credentials removed.
 No production database or deployment was changed.
+
+## Distroless and uv correction — 1.0.3
+
+- [x] Final image uses pinned distroless Python 3/Debian13; LinuxServer is reference only.
+- [x] Replace root requirements.txt/Pipfile with pyproject.toml and uv.lock.
+- [x] Build uses uv sync --frozen --no-dev; uv, Node and compilers remain in build stages.
+- [x] Resolve native libpq runtime dependencies with Debian packages, without ldd scraping.
+- [x] Preserve /config and /app/www/public, persistent key, PUID/PGID and configured database.
+- [x] Python initialization and process lifecycle, without shell/runuser/Supervisor/Nginx.
+- [x] Update Gulp, CI setup and k3s dependency build to use uv lock.
+- [x] Update devcontainer configuration to uv; full devcontainer build not executed.
+
+Unit verification: `uv run coverage run --rcfile=.coveragerc.release -m unittest
+babybuddy.tests.test_container_unit babybuddy.tests.test_container_runtime_unit`,
+then `uv run coverage report --rcfile=.coveragerc.release`.
+17 tests passed; 132/132 lines, 100% independently in container.py,
+container_processes.py, container_media.py, container_wsgi.py and settings/container.py.
+No integration checks counted toward this coverage. Black and git diff --check passed.
+`uv sync --frozen`, `uv lock --check` and `uv run node --check gulpfile.js` passed.
+Gulp task execution was not validated locally because root Node dependencies are absent.
+CI matrix now starts at Python3.11, the minimum supported by the existing pinned
+multidict7.2.1 dependency; production uses Python3.13.
+
+Real image checks on Jatobá: frontend, session API, service worker, dynamically
+created media and traversal rejection; psycopg2 import and DB SELECT on PostgreSQL
+and SQLite. uv, Node, npm, pip, shell, apt/dpkg, gcc, Nginx, runuser and Supervisor
+absent from runtime PATH; no pip or uv Python module. Services run with non-root IDs.
+Both containers stopped with exit0 before restart.
+
+Original stopped Swarm service/volume were not changed. Full volume backup stored
+with mode0600 under ignored data/k3s-test/jatoba-before-1.0.3/config.tar.gz.
+Migration tested on a separate cloned volume: all 7,828 original rows in33 tables
+preserved, plus identical secret key and all3 media files. Volatile cache excluded
+from row comparison because the running application updates it.
+PostgreSQL compatibility fixture retained the original secret, media, Nginx config
+bytes and user password hash. HTTP checks passed again on both engines after restart.

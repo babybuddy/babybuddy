@@ -11,16 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
         with:
           python-version: ${{ matrix.python-version }}
-      - run: npm install --location=global gulp-cli
-      - run: npm install
-      - run: gulp lint
-      - run: gulp coverage
+      - run: uv run npm install --location=global gulp-cli
+      - run: uv run npm install
+      - run: uv run gulp lint
+      - run: uv run gulp coverage
       - name: Submit results to Coveralls
         uses: AndreMiras/coveralls-python-action@develop
         with:

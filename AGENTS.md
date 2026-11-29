@@ -29,24 +29,31 @@ These instructions apply to the entire Baby Buddy repository.
   including Django management commands, tests, linters, and scripts.
 - Do not use standalone `pip`, `pipenv`, `poetry`, or direct Python execution
   for project work. Do not install project dependencies into the system Python.
-- Use `pyproject.toml` and `uv.lock` for the managed dependency workflow once
-  migrated, with `uv add`, `uv remove`, `uv lock`, and `uv sync` as appropriate.
-- This checkout still contains legacy Pipenv configuration and Gulp tasks that
-  invoke Pipenv. Migration is pending: do not assume `uv sync` is ready or that
-  wrapping an unchanged Gulp task with `uv run` replaces its nested Pipenv calls.
-  Update those integrations when implementing the tooling migration.
+- Use `pyproject.toml` and `uv.lock` as the dependency source of truth, with
+  `uv add`, `uv remove`, `uv lock`, and `uv sync` as appropriate. Builds and CI
+  must use `uv sync --frozen`; do not restore Pipenv or requirements.txt as a
+  parallel dependency source. Gulp tasks invoke `uv run` internally.
 - Node/npm remain responsible for JavaScript dependencies and assets. Invoke
   their project commands through `uv run` as well; uv does not replace the
   JavaScript package manager.
 - Keep documentation, scripts, and CI commands aligned with this convention
   when creating or modifying the relevant workflows.
 
-- The release Dockerfile and published runtime must not depend on `uv`. Install
-  dependencies at image build time and run the installed Python/Gunicorn directly.
-  The `uv` requirement above applies to development and repository validation.
-- Production containers require PostgreSQL. Compile `psycopg2` against the system
+- The published runtime must be distroless: no shell, package manager, `uv`, Node,
+  or build tools. Build stages may use `uv` and Node; never copy those tools into
+  the final image. Run the installed Python/Gunicorn directly at runtime.
+  Repository development and validation commands continue to use `uv run`.
+- Preserve the configured database: existing SQLite and PostgreSQL deployments
+  must both remain supported without automatic conversion or an empty replacement.
+  Compile `psycopg2` against the system
   libpq in a build stage; do not ship `psycopg2-binary` or compiler tools in the
   final release image. Keep Node confined to frontend build stages.
+
+- Before changing container deployment contracts, inspect upstream Dockerfile and
+  initialization scripts and record the source revision. Use them as a reference,
+  not as a requirement to inherit their ready-made image. Preserve `/config`,
+  `/app/www/public`, persistent secret keys and documented ports unless the user
+  explicitly authorizes changing them. Test upgrades with an existing volume.
 
 ## Django and clean architecture
 

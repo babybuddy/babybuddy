@@ -1,27 +1,38 @@
 # Container Release — Plan
 
-Infraestrutura em `deploy/release`, mantendo o target k3s existente. Novo target
-`release` reutiliza frontend-build e backend. Configuração Django mantém variáveis
-de banco existentes; SQLite padrão em /data. Entry point inicializa migrations,
-cache e estáticos, então transfere o processo Python ao supervisor dos três processos.
-Erros impedem o serviço de subir. Não há mudanças nas regras de negócio/API.
+## Arquitetura final — 1.0.3
 
-Publicação por tag Git via Actions e GITHUB_TOKEN temporário, sem PAT em arquivo.
-Testar unidade com subprocess/exec mocks, >=95% por módulo, configuração sem
-exclusões de settings. Smoke separado com volume vazio, persistência após restart,
-respostas HTTP e processo worker. Não usar dados reais no smoke.
+Imagem final `gcr.io/distroless/python3-debian13`, fixada por digest. Construção
+separada do runtime: `uv sync --frozen --no-dev` usa pyproject.toml/uv.lock e cria o virtualenv com o Python Debian 13 e compila
+psycopg2 contra libpq. Um estágio Debian limpo resolve e baixa libpq5 com suas
+dependências via APT; extrai os pacotes e transfere somente suas bibliotecas para
+o runtime. Não há descoberta por ldd, cópia do sistema inteiro ou ferramentas de
+build na imagem final. Node compila o frontend em estágio próprio.
 
-## 1.0.1 correction
+O entrypoint Python preserva /config/.secretkey, prepara permissões PUID/PGID
+(padrão 911), abandona root e executa migrations/cache/collectstatic. Falhas impedem
+iniciar os serviços. Um gerenciador Python executa Gunicorn e worker de timers,
+propaga encerramento e termina se um serviço falhar. Nenhuma chamada a shell,
+runuser, Nginx ou Supervisor. Módulos independentes para ambiente, processos,
+WSGI e mídia; regras de negócio e contratos API permanecem nos apps existentes.
 
-Release now uses the independent `deploy/release/Dockerfile`, with Python venv
-and Node build stages and no uv. Repository validation still uses uv. Runtime
-invokes installed Python/Gunicorn directly; migrations retain fail-fast behavior.
+Aplicativo em /app/www/public; SQLite existente em /config/data/db.sqlite3,
+mídia em /config/media e estáticos em /config/static. PostgreSQL configurado por
+DATABASE_URL ou DB_* é preservado; sem conversão automática e sem criar SQLite
+vazio na ausência do banco antigo. Frontend e estáticos servidos por WhiteNoise;
+mídia transmitida por Django com validação do caminho resolvido. HTTP na porta8000.
 
-## Production PostgreSQL — 1.0.2
+Compatibilidade baseada na implementação LinuxServer, revisão
+adab7a49346d44dc7c25536923e33cdc2004264f, sem herdar sua imagem. Arquivos Nginx
+persistentes são mantidos, mas não usados. TLS continua no proxy externo.
 
-Production settings require a PostgreSQL engine and never fall back to SQLite.
-`psycopg2` is compiled in the dependencies stage using gcc and libpq-dev. Only
-libpq5 is installed in the final release stage; no compiler, uv or Node runtime.
-Nginx is retained as explicitly confirmed by the user. DATABASE_URL configures
-the external database; /data remains for media/static files. Test migrations and
-restart against an isolated real PostgreSQL instance before publishing.
+## Validação e publicação
+
+Unidades com mocks em subprocess, filesystem, ambiente, sinais e respostas HTTP;
+cobertura medida separadamente por módulo, mínimo95%. Integração com PostgreSQL
+isolado e cópia do volume SQLite antigo; comparar registros, chave, mídia e hashes
+de senhas. Inspecionar ferramentas ausentes no runtime, HTTP/frontend/API/mídia,
+permissões e encerramento/reinício. Banco original não é alterado pelos testes.
+
+Publicação por tag Git via Actions/GITHUB_TOKEN temporário. Verificar resultado
+real do workflow e manifest GHCR. Não implantar automaticamente em produção.

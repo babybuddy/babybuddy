@@ -1,10 +1,23 @@
-FROM python:3.13-slim-bookworm AS dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev libpq-dev \
+FROM ghcr.io/astral-sh/uv:0.9.11 AS uv
+
+FROM debian:trixie-slim AS runtime-dependencies
+WORKDIR /packages
+RUN apt-get update \
+    && apt-get install --download-only --no-install-recommends -y libpq5 \
+    && mkdir /runtime \
+    && for package in /var/cache/apt/archives/*.deb; do \
+         dpkg-deb --extract "$package" /runtime; \
+       done
+
+FROM debian:trixie-slim AS dependencies
+COPY --from=uv /uv /usr/local/bin/uv
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-venv python3-dev gcc libc6-dev libpq-dev ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
-COPY requirements.txt ./
-RUN python -m venv /opt/venv \
-    && /opt/venv/bin/python -m pip install --no-cache-dir -r requirements.txt
+COPY pyproject.toml uv.lock ./
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_PYTHON_DOWNLOADS=never
+RUN uv sync --frozen --no-dev --no-install-project --python /usr/bin/python3
 
 FROM node:24-bookworm-slim AS frontend-build
 WORKDIR /build
@@ -13,15 +26,12 @@ RUN npm ci --ignore-scripts
 COPY frontend/ ./
 RUN npm exec -- nuxt generate
 
-FROM python:3.13-slim-bookworm AS release
-RUN apt-get update && apt-get install -y --no-install-recommends nginx supervisor libpq5 \
-    && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /data/media /data/static && chown -R 1000:1000 /data
-WORKDIR /app
+FROM gcr.io/distroless/python3-debian13@sha256:7fa0d47901299aa0017c9ef24b8306f72567889977242dce2316b5cb81a06a1f AS release
+WORKDIR /app/www/public
+ENV PATH=/opt/venv/bin:$PATH PYTHONPATH=/app/www/public PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    DJANGO_SETTINGS_MODULE=babybuddy.settings.container HOME=/config TZ=UTC
 COPY --from=dependencies /opt/venv /opt/venv
-ENV VIRTUAL_ENV=/opt/venv PATH="/opt/venv/bin:$PATH" \
-    PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-    DJANGO_SETTINGS_MODULE=babybuddy.settings.container
+COPY --from=runtime-dependencies /runtime/usr/lib/ /usr/lib/
 COPY api api/
 COPY api_v2 api_v2/
 COPY babybuddy babybuddy/
@@ -33,18 +43,15 @@ COPY dashboard dashboard/
 COPY reports reports/
 COPY webhooks webhooks/
 COPY locale locale/
-COPY static static/
+COPY static /app/static-source/
 COPY manage.py LICENSE ./
 COPY --from=frontend-build /build/.output/public/ /app/frontend-dist/
-COPY deploy/release/ deploy/release/
-ARG VERSION=1.0.2
+ARG VERSION=1.0.3
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="Baby Buddy" \
     org.opencontainers.image.version=$VERSION \
     org.opencontainers.image.revision=$REVISION \
     org.opencontainers.image.source="https://github.com/jairomr/babybuddy"
-RUN /opt/venv/bin/python -c "import psycopg2; import pywebpush"
-USER 1000:1000
-VOLUME ["/data"]
-EXPOSE 8080
-CMD ["/opt/venv/bin/python", "-m", "babybuddy.container"]
+VOLUME ["/config"]
+EXPOSE 8000
+ENTRYPOINT ["/opt/venv/bin/python", "-m", "babybuddy.container"]
