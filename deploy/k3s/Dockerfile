@@ -13,6 +13,7 @@ COPY api api/
 COPY api_v2 api_v2/
 COPY babybuddy babybuddy/
 COPY core core/
+COPY careplans careplans/
 COPY dashboard dashboard/
 COPY reports reports/
 COPY webhooks webhooks/
