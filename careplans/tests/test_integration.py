@@ -38,13 +38,19 @@ class CalendarTests(TestCase):
             dosage=1,
             dosage_unit="ml",
             instructions="Instructions",
-            start=now + timedelta(hours=1),
+            start=now,
             interval_minutes=1440,
             time_zone="UTC",
         )
         agenda = self.client.get("/api/v2/upcoming/").json()
         self.assertEqual([event["title"] for event in agenda["events"]], ["Visit"])
-        self.assertEqual(len(agenda["doses"]), 3)
+        self.assertEqual(len(agenda["doses"]), 1)
+        expanded = self.client.get("/api/v2/upcoming/", {"dose_days": "3"})
+        self.assertEqual(expanded.status_code, 200, expanded.content)
+        self.assertEqual(len(expanded.json()["doses"]), 3)
+        self.assertEqual(
+            self.client.get("/api/v2/upcoming/", {"dose_days": "4"}).status_code, 422
+        )
         response = self.client.post(
             url + f"{pk}/", {"values": json.dumps({**values, "cancelled": True})}
         )
@@ -151,3 +157,156 @@ class CalendarTests(TestCase):
             self.assertEqual(
                 MedicationTreatment.objects.get(pk=pk).instructions, "Saved directions"
             )
+
+    def test_calendar_confirmation_and_duplicate_protection(self):
+        from uuid import uuid4
+        from unittest.mock import patch
+        from careplans.administrations import signature
+        from careplans.models import DoseAdministration
+        from core.models import Medication
+
+        now = timezone.now().replace(microsecond=0)
+        treatment = MedicationTreatment.objects.create(
+            child=self.child,
+            name="Medicine",
+            dosage=1,
+            dosage_unit="ml",
+            instructions="",
+            start=now - timedelta(hours=2),
+            interval_minutes=60,
+            time_zone="UTC",
+        )
+        scheduled = treatment.start
+        payload = {
+            "scheduled_at": scheduled.isoformat(),
+            "expected_signature": signature(treatment),
+            "request_key": str(uuid4()),
+            "time_mode": "now",
+        }
+        url = f"/api/v2/treatments/{treatment.pk}/confirm/"
+        with patch("careplans.administrations.timezone.now", return_value=now):
+            response = self.client.post(
+                url, data=json.dumps(payload), content_type="application/json"
+            )
+        self.assertEqual(response.status_code, 200, response.content)
+        saved = response.json()
+        self.assertEqual(Medication.objects.get(pk=saved["medication_id"]).time, now)
+        retry = self.client.post(
+            url, data=json.dumps(payload), content_type="application/json"
+        )
+        self.assertEqual(retry.json(), saved)
+        self.assertEqual(Medication.objects.count(), 1)
+        self.assertEqual(DoseAdministration.objects.count(), 1)
+        conflict = self.client.post(
+            url,
+            data=json.dumps({**payload, "request_key": str(uuid4())}),
+            content_type="application/json",
+        )
+        self.assertEqual(conflict.status_code, 409)
+        month = self.client.get(
+            "/api/v2/calendar/",
+            {"year": now.year, "month": now.month, "child_id": self.child.pk},
+        )
+        self.assertEqual(month.status_code, 200, month.content)
+        all_doses = [dose for day in month.json()["days"] for dose in day["doses"]]
+        self.assertEqual(
+            sum(dose["medication_id"] == saved["medication_id"] for dose in all_doses),
+            1,
+        )
+        # Closing a treatment does not remove its recorded administrations.
+        treatment.cancelled = True
+        treatment.save()
+        month = self.client.get(
+            "/api/v2/calendar/", {"year": now.year, "month": now.month}
+        )
+        self.assertTrue(
+            any(
+                dose["taken_at"]
+                for day in month.json()["days"]
+                for dose in day["doses"]
+            )
+        )
+        delete = self.client.post(
+            f"/api/v2/workspace/resources/medication/{saved['medication_id']}/delete/",
+            data=json.dumps({"confirmation": ""}),
+            content_type="application/json",
+        )
+        self.assertEqual(delete.status_code, 422)
+        self.assertEqual(
+            self.client.get(
+                "/api/v2/calendar/", {"year": 2026, "month": 13}
+            ).status_code,
+            422,
+        )
+
+    def test_confirmation_rollback_explicit_time_and_permissions(self):
+        from uuid import uuid4
+        from unittest.mock import patch
+        from careplans.administrations import signature
+        from careplans.models import DoseAdministration
+        from core.models import Medication
+        from django.contrib.auth.models import Permission
+
+        now = timezone.now().replace(microsecond=0)
+        treatment = MedicationTreatment.objects.create(
+            child=self.child,
+            name="Medicine",
+            dosage=1,
+            dosage_unit="ml",
+            start=now - timedelta(hours=2),
+            interval_minutes=60,
+            time_zone="UTC",
+        )
+        payload = {
+            "scheduled_at": treatment.start.isoformat(),
+            "expected_signature": signature(treatment),
+            "request_key": str(uuid4()),
+            "time_mode": "explicit",
+            "taken_at": (now - timedelta(hours=1)).isoformat(),
+        }
+        url = f"/api/v2/treatments/{treatment.pk}/confirm/"
+        with patch.object(
+            DoseAdministration.objects,
+            "create",
+            side_effect=RuntimeError("storage unavailable"),
+        ):
+            with self.assertRaises(RuntimeError):
+                self.client.post(
+                    url, data=json.dumps(payload), content_type="application/json"
+                )
+        self.assertEqual(Medication.objects.count(), 0)
+        response = self.client.post(
+            url, data=json.dumps(payload), content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(
+            Medication.objects.get(pk=response.json()["medication_id"]).time,
+            now - timedelta(hours=1),
+        )
+        user = get_user_model().objects.create_user("restricted", password="test")
+        self.client.force_login(user)
+        self.assertEqual(
+            self.client.get(
+                "/api/v2/calendar/", {"year": now.year, "month": now.month}
+            ).status_code,
+            403,
+        )
+        self.assertEqual(
+            self.client.post(
+                url, data=json.dumps(payload), content_type="application/json"
+            ).status_code,
+            403,
+        )
+        user.user_permissions.add(
+            Permission.objects.get(
+                codename="view_child", content_type__app_label="core"
+            ),
+            Permission.objects.get(
+                codename="view_calendarevent", content_type__app_label="careplans"
+            ),
+        )
+        response = self.client.get(
+            "/api/v2/calendar/", {"year": now.year, "month": now.month}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(any(day["doses"] for day in response.json()["days"]))

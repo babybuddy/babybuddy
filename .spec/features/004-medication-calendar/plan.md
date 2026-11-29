@@ -226,3 +226,33 @@ Erros de agenda/fuso retornam validação traduzida, sem inventar horários.
 `UpcomingCare.vue` reutiliza AsyncState, useResource, useAutoRefresh e ActivityIcon;
 CareOverview integra o componente sem acoplar renderização às regras de agenda.
 Migrações novas são aditivas; implantação somente em babybuddy-test após backup.
+
+
+## Calendar and dose confirmation — implementação
+
+careplans.queries reutiliza a projeção autorizada para montar 42 dias no fuso
+Django ativo; GET /api/v2/calendar/ aceita ano/mês/criança. GET /upcoming/ mantém
+eventos em 72h e limita doses ao dia local; dose_days=3 serve à página Medicações.
+Confirmados são projetados a partir de Medication, independentemente da revisão
+atual ou encerramento do tratamento.
+
+DoseAdministration é uma tabela aditiva com ocorrência prevista única por
+tratamento/horário, chave UUID única, vínculo protegido com Medication, ator e
+instante de gravação. confirm_dose é transacional, bloqueia tratamento, valida
+permissões, assinatura da prescrição, pertencimento à agenda e horário efetivo,
+cria Medication e vínculo juntos. A assinatura normaliza quantidade; mudanças
+de criança, dose, instruções ou agenda invalidam a projeção antiga. Retentativa
+com mesma chave/ator/modo/horário retorna o registro original. Conflitos retornam
+409; validação retorna 422. POST /treatments/{id}/confirm/ usa Ninja, sessão e CSRF.
+
+Nuxt: CalendarWorkspace coordena a consulta; CalendarMonthGrid renderiza dias;
+AgendaEntry e DoseConfirmation são reutilizados nas três superfícies. Datas,
+permissões e estado vêm do backend. Mutation mantém UUID durante retry, não
+confirma offline; polling pausa durante o formulário. MedicationWorkspace separa
+agenda e histórico sem novo cadastro avulso. ChildSelector e ChildIdentity
+compartilham foto/nome/nascimento e usam controles nativos de disclosure/botões,
+Escape, clique externo e foco de retorno. Estilos usam tokens semânticos.
+
+SQLite valida integração local; a garantia transacional e constraints é exercitada
+com ORM, enquanto testes unitários isolam fronteiras. Não afirmar teste concorrente
+em PostgreSQL: essa plataforma não foi executada nesta rodada.

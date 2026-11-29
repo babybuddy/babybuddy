@@ -1,6 +1,6 @@
 # 004 — Medication Calendar and Events
 
-- Estado: em implementação; cadastro e resumo de próximos compromissos disponíveis.
+- Estado: em implementação; calendário mensal, agenda diária e confirmação disponíveis.
 - Criada em: 2026-11-29.
 - Atualizada em: 2026-11-29.
 - Prioridade: foco atual junto de Medication Treatment Tracking.
@@ -273,3 +273,33 @@ push e grade mensal/semanal/diária ainda pertencem às etapas pendentes de 002/
 O cadastro de eventos neste incremento usa o editor compartilhado e permissões
 próprias mais core.view_child; controle de versão concorrente ainda não foi entregue.
 Não marcar a feature completa com base no resumo de 72 horas.
+
+
+## Calendar and dose confirmation — decisões atuais de 29/11/2026
+
+- Calendário fica imediatamente após Visão geral na lateral, com grade mensal
+  de seis semanas, navegação anterior/próximo/Hoje e agenda completa do dia selecionado.
+  Exibe eventos e doses reais dos tratamentos; dias vizinhos ao mês também carregam.
+- Evento com duração aparece em todos os dias atravessados, com fim exclusivo.
+  Filtro de criança, datas no fuso ativo e permissões são aplicados no servidor.
+- Visão geral: eventos continuam nas próximas 72h; medicações passam a mostrar
+  somente o dia local atual, inclusive doses ainda não registradas mais cedo.
+- Medicações: próxima agenda de três dias locais, Novo tratamento, acesso aos
+  tratamentos e aba Histórico. Remover bloco/atalho de registro avulso antigo;
+  manter os registros antigos no histórico e preservar endpoints legados.
+- Cada dose mostra Dei agora / Já dei antes, tanto no calendário quanto nas
+  listas de medicação e na Visão geral. Confirmar salva o horário real em Medication,
+  vincula à ocorrência prevista, registra responsável/instante e mostra Dada.
+- Administração antecipada é identificada no formulário de confirmação e exige
+  intenção explícita no contrato; nunca aceitar horário real futuro. Confirmar uma
+  dose não reprograma as próximas. Após timeout, retry reutiliza a mesma chave.
+- Confirmação duplicada ou tratamento alterado gera conflito; não sobrescreve
+  o registro. Encerrar/editar o tratamento não remove confirmações existentes
+  da projeção do calendário. Exclusão de registros vinculados é protegida.
+- Foto, nome e nascimento passam ao seletor de criança compartilhado no topo;
+  remover o cartão duplicado da Visão geral. Manter acesso ao perfil no seletor.
+
+Esta entrega inclui mês e agenda diária, não grade semanal, desfecho Não dada,
+correções auditadas de desfechos, revisão completa de prescrições ou push.
+Esses itens continuam pendentes nas especificações; não são requisito implícito
+para considerar atendidas as alterações de interface pedidas nesta rodada.

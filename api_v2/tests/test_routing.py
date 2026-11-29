@@ -34,6 +34,8 @@ class APIRoutingTests(SimpleTestCase):
             {
                 "/api/v2/health/",
                 "/api/v2/upcoming/",
+                "/api/v2/calendar/",
+                "/api/v2/treatments/{treatment_id}/confirm/",
                 "/api/v2/session/",
                 "/api/v2/session/login/",
                 "/api/v2/session/logout/",

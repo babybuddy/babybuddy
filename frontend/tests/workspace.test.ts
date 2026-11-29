@@ -710,7 +710,7 @@ describe("workspace navigation and overview", () => {
       props: { data, childId: "1", language: "en", timeZone: "UTC", t },
     });
     expect(wrapper.text()).toContain("Daily overview");
-    expect(wrapper.get('a[href="#/entries/children/1"]').exists()).toBe(true);
+    expect(wrapper.find(".selected-child-summary").exists()).toBe(false);
     await wrapper.get("[data-chart-day]").trigger("click");
     await wrapper.get('input[type="date"]').setValue("2026-11-29");
     await wrapper.setProps({
@@ -727,7 +727,9 @@ describe("workspace navigation and overview", () => {
     const request = vi
       .fn()
       .mockImplementation(async (path: string) =>
-        path.startsWith("upcoming")
+        path.startsWith("calendar")
+          ? { server_now:dashboard.server_now, days:[] }
+          : path.startsWith("upcoming")
           ? { events: [], doses: [] }
           : path === "workspace"
           ? workspace
@@ -752,9 +754,12 @@ describe("workspace navigation and overview", () => {
       },
     });
     await flushPromises();
-    expect(wrapper.get('select[aria-label="Children"]').element.value).toBe(
-      "1",
-    );
+    expect(wrapper.getComponent({name:"ChildSelector"}).props("modelValue")).toBe("1");
+    wrapper.getComponent({name:"ChildSelector"}).vm.$emit("update:modelValue","");
+    await flushPromises();
+    expect(wrapper.getComponent({name:"ChildSelector"}).props("modelValue")).toBe("");
+    wrapper.getComponent({name:"ChildSelector"}).vm.$emit("update:modelValue","1");
+    await flushPromises();
     await wrapper.get(".mobile-menu").trigger("click");
     expect(wrapper.getComponent(WorkspaceSidebar).props("open")).toBe(true);
     wrapper.getComponent(WorkspaceSidebar).vm.$emit("close");
@@ -763,6 +768,10 @@ describe("workspace navigation and overview", () => {
     await wrapper.get('button[aria-label="Refresh"]').trigger("click");
     await flushPromises();
     expect(wrapper.emitted("refresh")).toBeTruthy();
+    await wrapper.setProps({ route: route("calendar") }); await flushPromises();
+    expect(wrapper.findComponent({name:"CalendarWorkspace"}).exists()).toBe(true);
+    await wrapper.setProps({ route: route("medication") }); await flushPromises();
+    expect(wrapper.findComponent({name:"MedicationWorkspace"}).exists()).toBe(true);
     await wrapper.setProps({ route: route("measurements") });
     expect(wrapper.text()).toContain("View records");
     await wrapper.setProps({ route: route("resources", "weight") });

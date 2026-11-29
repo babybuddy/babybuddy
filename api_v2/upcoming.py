@@ -1,8 +1,14 @@
 """Session-protected upcoming care projection."""
 
+from datetime import datetime
+from uuid import UUID
+from typing import Literal
 from ninja import Router, Schema
+from ninja.errors import HttpError
+from django.views.decorators.csrf import csrf_protect
+from careplans.administrations import confirm_dose, DoseConflict
 from api_v2.workspace import errors
-from careplans.queries import upcoming
+from careplans.queries import upcoming, calendar_month
 
 router = Router(tags=["Calendar"])
 
@@ -14,6 +20,13 @@ class AgendaItem(Schema):
     at: str
     detail: str
     href: str
+    end: str | None = None
+    treatment_id: int | None = None
+    signature: str = ""
+    taken_at: str | None = None
+    medication_id: int | None = None
+    can_confirm: bool = False
+    is_future: bool = False
 
 
 class UpcomingOutput(Schema):
@@ -25,5 +38,50 @@ class UpcomingOutput(Schema):
 
 @router.get("/upcoming/", response=UpcomingOutput)
 @errors
-def upcoming_view(request, child_id: int | None = None):
-    return upcoming(request.user, child_id)
+def upcoming_view(
+    request, child_id: int | None = None, dose_days: Literal["1", "3"] = "1"
+):
+    return upcoming(request.user, child_id, dose_days=int(dose_days))
+
+
+class CalendarDay(Schema):
+    date: str
+    in_month: bool
+    events: list[AgendaItem]
+    doses: list[AgendaItem]
+
+
+class CalendarOutput(Schema):
+    server_now: str
+    days: list[CalendarDay]
+
+
+class ConfirmationInput(Schema):
+    scheduled_at: datetime
+    expected_signature: str
+    request_key: UUID
+    time_mode: Literal["now", "explicit"]
+    taken_at: str | None = None
+    confirm_early: bool = False
+
+
+class ConfirmationOutput(Schema):
+    medication_id: int
+    taken_at: str
+    recorded_at: str
+
+
+@router.get("/calendar/", response=CalendarOutput)
+@errors
+def calendar_view(request, year: int, month: int, child_id: int | None = None):
+    return calendar_month(request.user, year, month, child_id)
+
+
+@router.post("/treatments/{treatment_id}/confirm/", response=ConfirmationOutput)
+@csrf_protect
+@errors
+def confirmation_view(request, treatment_id: int, payload: ConfirmationInput):
+    try:
+        return confirm_dose(request.user, treatment_id, **payload.model_dump())
+    except DoseConflict as error:
+        raise HttpError(409, str(error)) from error

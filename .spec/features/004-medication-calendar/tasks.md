@@ -141,3 +141,65 @@ Imagens finais, fixadas por digest em deploy/k3s/kustomization.yaml:
 - Frontend 20261129-calendar1: sha256:b8b19cee4e1ae1e4c4c39819c62a5c9b3d4b02ec157b4c8eb76c3e5e125431fd.
 
 Rollout concluído e acesso local HTTP 200. Não houve push Git.
+
+## Calendar and dose confirmation — 29/11/2026
+
+- [x] Calendário mensal de 42 dias após Visão geral, navegação entre meses,
+  agenda do dia, eventos que atravessam datas e doses previstas/confirmadas.
+- [x] Medicações abre próximas doses, Novo tratamento e aba Histórico; removidos
+  atalhos legados de criação avulsa. Histórico anterior continua acessível.
+- [x] Visão geral mostra eventos nas próximas 72 horas e medicações apenas hoje.
+- [x] Dei agora / Já dei antes reutilizados nas três telas; horário efetivo,
+  confirmação explícita de antecipação, retentativa idempotente e proteção contra
+  prescrição desatualizada, duplicação e exclusão de registros vinculados.
+- [x] Foto, nome e nascimento movidos para ChildSelector/ChildIdentity no cabeçalho,
+  com seleção, acesso ao perfil, Escape, clique externo e tradução.
+- [x] Migração aditiva 0004_doseadministration aplicada somente em babybuddy-test.
+
+### Verificação automatizada
+
+Unidades Python: 71 testes; 1121/1121 linhas (100%) no escopo de
+.coveragerc.unit, incluindo careplans.administrations e careplans.queries.
+Cada módulo medido alcançou 100%. Comandos:
+
+```sh
+uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit careplans.tests.test_calendar_unit --settings=babybuddy.settings.test --verbosity=0
+uv run --no-project --with coverage coverage report --rcfile=.coveragerc.unit
+uv run --no-project --with-requirements requirements.txt python manage.py test careplans api_v2 --settings=babybuddy.settings.test --verbosity=0
+docker --context jatoba-docker build --target frontend-check -f deploy/k3s/Dockerfile -t babybuddy-frontend-check:calendar-confirm .
+```
+
+Regressão/integração: 90 testes aprovados, sem usar sua cobertura para o gate
+unitário. Inclui rollback atômico, snapshot persistido, permissões e cancelamento.
+Frontend: 71 testes aprovados, 99,52% de linhas; todos os arquivos executáveis
+alterados >=95%. Componentes novos e calendar.ts: 100%; WorkspaceShell 96,55%,
+WorkspaceSidebar 95,45%, QuickAddMenu 96,55%. Build Nuxt e typecheck aprovados.
+Mudanças finais de CSS e catálogo gettext verificadas por build e msgfmt --check;
+sem alteração de lógica após essas suítes. Logs em data/k3s-test/calendar-confirm-*.
+
+### Verificação visual e preservação
+
+Comparação clássica de /medication/add/ registrada na entrega anterior;
+inspecionada também a tela Nuxt anterior com os dois cartões de atalhos antes
+substituí-la. No navegador: seletor com nome/nascimento, escolha de criança,
+agenda com evento e dose fictícios, navegação novembro/dezembro e Hoje,
+confirmação de dose fictícia com horário real visível e aba Histórico com o
+registro criado. Visão geral conferida com apenas doses de hoje e eventos futuros.
+Calendário, visão geral e seletor revisados em celular 390x844, claro/escuro;
+cabeçalho ajustado para acomodar nome completo e nascimento sem altura fixa.
+Não representa revisão de todas as telas antigas nem teste concorrente PostgreSQL.
+
+Fixture isolada QA criada para validação; removida ao terminar. Nenhuma dose da
+criança real foi confirmada. Backup anterior em calendar-confirm-backup; comparação
+posterior integral das 19 tabelas core e duas careplans existentes e hashes da
+mídia aprovada. DoseAdministration ficou vazia após limpeza de QA. Evidência:
+data/k3s-test/calendar-confirm-preservation.json. Produção não foi alterada.
+
+Push de imagens somente para registry de teste; digests finais fixados em
+ deploy/k3s/kustomization.yaml. Sem push Git. Push/notificações, revisão auditada de
+prescrições, correção de doses e demais visões continuam pendentes conforme spec.
+
+Revisão final: seletor aberto no desktop com foto/nome/nascimento e Ver perfil;
+no celular, cabeçalho acomoda identidade completa sem corte. Tema Claro e viewport
+original restaurados. Captura: data/k3s-test/child-selector-final.jpg.
+Rollout final concluído, dois containers prontos e acesso HTTP 200.

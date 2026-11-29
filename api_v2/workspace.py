@@ -4,6 +4,7 @@ from functools import wraps
 from typing import Any
 from django.contrib.auth import update_session_auth_hash
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, ValidationError
+from django.db.models.deletion import ProtectedError
 from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -182,6 +183,11 @@ def errors(handler):
             from django.http import JsonResponse
 
             return JsonResponse({"errors": error.errors}, status=422)
+        except ProtectedError:
+            raise HttpError(
+                422,
+                _("This record is linked to a confirmed dose and cannot be deleted."),
+            )
         except ValidationError as error:
             from django.http import JsonResponse
 

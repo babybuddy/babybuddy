@@ -337,10 +337,8 @@ msgstr "Total de alimentações"
 #: core/templates/core/medication_list.html:4
 #: core/templates/core/medication_list.html:7
 #: core/templates/core/medication_list.html:11
-#, fuzzy
-#| msgid "Add Feeding"
 msgid "Medication"
-msgstr "Adicionar Alimentação"
+msgstr "Medicação"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:72
 #: babybuddy/templates/babybuddy/nav-dropdown.html:290 core/models.py:523
@@ -3337,6 +3335,117 @@ msgstr "Escolha minutos ou horas."
 msgid "Enter an interval equivalent to a positive whole number of minutes."
 msgstr ""
 "Informe um intervalo equivalente a um número inteiro positivo de minutos."
+
+msgid "Upcoming care"
+msgstr "Próximos cuidados"
+
+msgid "Events in the next 3 days"
+msgstr "Eventos nos próximos 3 dias"
+
+msgid "Today’s medication doses"
+msgstr "Medicações de hoje"
+
+msgid "Nothing scheduled for today."
+msgstr "Nada agendado para hoje."
+
+msgid "Next doses"
+msgstr "Próximas doses"
+
+msgid "New event"
+msgstr "Novo evento"
+
+msgid "New treatment"
+msgstr "Novo tratamento"
+
+msgid "Treatments"
+msgstr "Tratamentos"
+
+msgid "History"
+msgstr "Histórico"
+
+msgid "Previous month"
+msgstr "Mês anterior"
+
+msgid "Next month"
+msgstr "Próximo mês"
+
+msgid "Daily agenda"
+msgstr "Agenda do dia"
+
+msgid "Nothing scheduled for this day."
+msgstr "Nada agendado para este dia."
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Medication doses"
+msgstr "Doses de medicação"
+
+msgid "Scheduled dose"
+msgstr "Dose prevista"
+
+msgid "Scheduled time"
+msgstr "Horário previsto"
+
+msgid "Given now"
+msgstr "Dei agora"
+
+msgid "Given earlier"
+msgstr "Já dei antes"
+
+msgid "Confirm administration"
+msgstr "Confirmar administração"
+
+msgid "Taken"
+msgstr "Dada"
+
+msgid "View record"
+msgstr "Ver registro"
+
+msgid "Record the administration time using the server clock."
+msgstr "Registrar o horário da administração como agora."
+
+msgid "Enter the actual administration time."
+msgstr "Informe quando o medicamento foi administrado."
+
+msgid "Refresh the list to check whether this dose was already recorded."
+msgstr "Atualize a lista para conferir se esta dose já foi registrada."
+
+msgid "Select child"
+msgstr "Selecionar criança"
+
+msgid "Enter a valid administration time."
+msgstr "Informe um horário de administração válido."
+
+msgid "This dose was already recorded. Refresh the calendar."
+msgstr "Esta dose já foi registrada. Atualize o calendário."
+
+msgid "This confirmation belongs to another dose."
+msgstr "Esta confirmação pertence a outra dose."
+
+msgid "The treatment changed. Refresh the calendar."
+msgstr "O tratamento foi alterado. Atualize o calendário."
+
+msgid "A future dose cannot be confirmed yet."
+msgstr "Uma dose futura ainda não pode ser confirmada."
+
+msgid "This time is not part of the treatment schedule."
+msgstr "Este horário não faz parte do tratamento."
+
+msgid "Choose a valid calendar month."
+msgstr "Escolha um mês válido."
+
+msgid "This record is linked to a confirmed dose and cannot be deleted."
+msgstr ""
+"Este registro está vinculado a uma dose confirmada e não pode ser excluído."
+
+msgid "This dose is scheduled for a future time."
+msgstr "Esta dose está prevista para um horário futuro."
+
+msgid "Check the actual time and explicitly confirm an early administration."
+msgstr ""
+"Confira o horário real e confirme explicitamente uma administração "
+"antecipada."
 
 #, python-format
 #~ msgid "Amount: %(amount).0f"

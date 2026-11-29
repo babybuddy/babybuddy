@@ -90,11 +90,11 @@ RESOURCES = (
 )
 GROUPS = (
     ("overview", _("Overview")),
+    ("calendar", _("Calendar")),
     ("measurements", _("Measurements")),
     ("activities", _("Activities")),
     ("timers", _("Timers")),
     ("medication", _("Medications")),
-    ("calendar", _("Calendar")),
     ("history", _("Activity history")),
     ("children", _("Children")),
 )

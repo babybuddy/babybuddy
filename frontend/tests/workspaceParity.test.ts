@@ -655,7 +655,6 @@ it("keeps frequent care shortcuts before measurements and bottle feeding beside 
     "changes",
     "feedings",
     "Bottle feeding",
-    "medication",
     "weight",
   ]);
 });

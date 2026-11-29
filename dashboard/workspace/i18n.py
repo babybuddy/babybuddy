@@ -5,6 +5,64 @@ from django.utils.translation import gettext as _
 
 def messages():
     return {
+        "This dose is scheduled for a future time.": _(
+            "This dose is scheduled for a future time."
+        ),
+        "Time Taken": _("Time Taken"),
+        "Medications": _("Medications"),
+        "Upcoming care": _("Upcoming care"),
+        "Events in the next 3 days": _("Events in the next 3 days"),
+        "Today’s medication doses": _("Today’s medication doses"),
+        "Nothing scheduled for today.": _("Nothing scheduled for today."),
+        "Next doses": _("Next doses"),
+        "New event": _("New event"),
+        "New treatment": _("New treatment"),
+        "Treatments": _("Treatments"),
+        "History": _("History"),
+        "Previous month": _("Previous month"),
+        "Next month": _("Next month"),
+        "Today": _("Today"),
+        "Daily agenda": _("Daily agenda"),
+        "Nothing scheduled for this day.": _("Nothing scheduled for this day."),
+        "Events": _("Events"),
+        "Medication doses": _("Medication doses"),
+        "Scheduled dose": _("Scheduled dose"),
+        "Scheduled time": _("Scheduled time"),
+        "Given now": _("Given now"),
+        "Given earlier": _("Given earlier"),
+        "Confirm administration": _("Confirm administration"),
+        "Taken": _("Taken"),
+        "View record": _("View record"),
+        "Record the administration time using the server clock.": _(
+            "Record the administration time using the server clock."
+        ),
+        "Enter the actual administration time.": _(
+            "Enter the actual administration time."
+        ),
+        "Refresh the list to check whether this dose was already recorded.": _(
+            "Refresh the list to check whether this dose was already recorded."
+        ),
+        "Select child": _("Select child"),
+        "Enter a valid administration time.": _("Enter a valid administration time."),
+        "This dose was already recorded. Refresh the calendar.": _(
+            "This dose was already recorded. Refresh the calendar."
+        ),
+        "This confirmation belongs to another dose.": _(
+            "This confirmation belongs to another dose."
+        ),
+        "The treatment changed. Refresh the calendar.": _(
+            "The treatment changed. Refresh the calendar."
+        ),
+        "A future dose cannot be confirmed yet.": _(
+            "A future dose cannot be confirmed yet."
+        ),
+        "This time is not part of the treatment schedule.": _(
+            "This time is not part of the treatment schedule."
+        ),
+        "Choose a valid calendar month.": _("Choose a valid calendar month."),
+        "This record is linked to a confirmed dose and cannot be deleted.": _(
+            "This record is linked to a confirmed dose and cannot be deleted."
+        ),
         "Upcoming events": _("Upcoming events"),
         "Upcoming medication doses": _("Upcoming medication doses"),
         "Next 3 days": _("Next 3 days"),

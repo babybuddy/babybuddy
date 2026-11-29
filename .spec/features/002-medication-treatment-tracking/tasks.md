@@ -157,3 +157,13 @@ Rollout concluído em babybuddy-test; migration 0003 aplicada com sucesso.
 Validação no container implantado confirmou required=false na projeção do formulário
 e aceitação de valor vazio. Sem escrita de tratamentos durante essa verificação.
 Produção não alterada; imagem fixada por digest no manifesto de teste.
+
+
+### Calendar confirmation — incremento
+
+Implementados ocorrência confirmada persistente, vínculo com Medication,
+horários previsto/real/registro, ator, retry por UUID, assinatura de agenda e
+confirmação compartilhada entre calendário/Visão geral/Medicações. A interface
+oferece Dei agora ou Já dei antes. Registro de dose não altera intervalos futuros.
+Evidências e limites desta entrega em [004/tasks.md](../004-medication-calendar/tasks.md).
+Push, Não dada, auditoria de correções e revisões completas seguem pendentes.

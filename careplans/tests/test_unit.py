@@ -13,6 +13,12 @@ NOW = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 
 
 class UpcomingTests(SimpleTestCase):
+    def setUp(self):
+        patcher = patch.object(queries.DoseAdministration.objects, "filter")
+        self.confirmed = patcher.start()
+        self.confirmed.return_value.select_related.return_value = []
+        self.addCleanup(patcher.stop)
+
     def test_models_names(self):
         self.assertEqual(str(CalendarEvent(title="Visit")), "Visit")
         self.assertEqual(str(MedicationTreatment(name="Medicine")), "Medicine")
@@ -64,7 +70,7 @@ class UpcomingTests(SimpleTestCase):
         treatments.return_value.select_related.return_value = [treatment]
         result = queries.upcoming(user, 1, NOW)
         self.assertEqual(len(result["events"]), 1)
-        self.assertEqual(len(result["doses"]), 3)
+        self.assertEqual(len(result["doses"]), 1)
         self.assertEqual(result["doses"][0]["detail"], "2 ML · Registered instructions")
         self.assertEqual(result["until"], (NOW + timedelta(days=3)).isoformat())
         events.assert_called_once_with(
@@ -88,7 +94,7 @@ class UpcomingTests(SimpleTestCase):
         request = RequestFactory().get("/")
         request.user = Mock()
         self.assertEqual(upcoming_view(request, 1), {"events": []})
-        service.assert_called_once_with(request.user, 1)
+        service.assert_called_once_with(request.user, 1, dose_days=1)
 
     @patch.object(queries, "require_active")
     @patch.object(MedicationTreatment.objects, "filter")

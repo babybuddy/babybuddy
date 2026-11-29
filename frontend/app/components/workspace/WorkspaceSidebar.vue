@@ -40,6 +40,10 @@ const groups = computed(() =>
   props.workspace.groups.filter(
     (group) =>
       ["overview", "history"].includes(group.id) ||
+      (group.id === "calendar" &&
+        props.workspace.resources.some(
+          (resource) => resource.kind === "treatments" && resource.can_view,
+        )) ||
       props.workspace.resources.some((resource) => resource.group === group.id),
   ),
 );

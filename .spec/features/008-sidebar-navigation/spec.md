@@ -18,14 +18,15 @@ histórico e crianças, como parte da evolução para o novo frontend.
 | Posição | Nome no código | Rótulo em português |
 | --- | --- | --- |
 | 1 | Overview | Visão geral |
-| 2 | Measurements | Medidas |
-| 3 | Activities | Atividades |
-| 4 | Timers | Timers |
-| 5 | Medications | Medicações |
-| 6 | Activity history | Histórico de atividades |
-| 7 | Children | Crianças |
+| 2 | Calendar | Calendário |
+| 3 | Measurements | Medidas |
+| 4 | Activities | Atividades |
+| 5 | Timers | Timers |
+| 6 | Medications | Medicações |
+| 7 | Activity history | Histórico de atividades |
+| 8 | Children | Crianças |
 
-Visão geral abre a lista. Medidas, Atividades, Timers e Medicações formam o bloco
+Visão geral abre a lista, seguida de Calendário. Medidas, Atividades, Timers e Medicações formam o bloco
 de cuidados. Histórico de atividades e Crianças encerram a lista, nessa ordem.
 “Por último” significa a ordem dos itens, sem exigir fixação no rodapé da tela.
 Medicações é um menu próprio, não apenas um item dentro de Atividades.

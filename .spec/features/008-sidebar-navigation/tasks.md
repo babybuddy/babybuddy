@@ -32,3 +32,8 @@ aprovada, filtragem de permissões e área auxiliar de conta/administração.
 Etiquetas ficam fora de Atividades. Destinos de cuidados, timers, histórico,
 crianças e conta usam rotas Nuxt. Relatórios permanecem adiados. Evidências de
 testes e revisão visual estão na [009](../009-nuxt-workspace-migration/tasks.md).
+
+### Calendar navigation — 29/11/2026
+
+Calendário movido para imediatamente após Visão geral. Ordem validada por teste
+unitário e navegador; evidências da entrega em ../004-medication-calendar/tasks.md.

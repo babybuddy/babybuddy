@@ -58,9 +58,6 @@ const stats = computed(() => [
   },
   { kind: "all", label: "Recorded activities", value: daily.value.length },
 ]);
-const child = computed(() =>
-  props.data.children.find((item) => String(item.id) === props.childId),
-);
 watch(
   () => props.timeZone,
   () => (day.value = dayKey(props.data.server_now, props.timeZone)),
@@ -111,19 +108,6 @@ watch(
       <strong>{{ new Intl.NumberFormat(language).format(stat.value) }}</strong>
       <p>{{ t("in the selected day") }}</p>
     </section>
-  </div>
-  <div v-if="child" class="selected-child-summary">
-    <img v-if="child.picture" :src="child.picture" alt="" />
-    <div>
-      <strong>{{ child.name }}</strong>
-      <p>
-        {{ t("Born on") }}:
-        {{ localDate(child.birth_date, language, timeZone) }}
-      </p>
-    </div>
-    <Button as="a" variant="outline" :href="entryPath('children', child.id)">{{
-      t("Profile")
-    }}</Button>
   </div>
   <ActivityCharts
     :child-id="childId"

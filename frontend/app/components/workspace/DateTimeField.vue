@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FormField } from "../../lib/workspace";
 defineProps<{
-  field: FormField;
+  field: Pick<FormField, "name" | "type" | "required" | "disabled" | "step">;
   modelValue: string | boolean | number | null;
   invalid?: boolean;
 }>();

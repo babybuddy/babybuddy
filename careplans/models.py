@@ -1,6 +1,7 @@
 """Persistent appointments; medication administrations remain in core."""
 
 from django.db import models
+from django.conf import settings
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -90,3 +91,23 @@ class MedicationTreatment(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class DoseAdministration(models.Model):
+    treatment = models.ForeignKey(MedicationTreatment, on_delete=models.PROTECT)
+    scheduled_at = models.DateTimeField()
+    medication = models.OneToOneField("core.Medication", on_delete=models.PROTECT)
+    recorded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
+    )
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    request_key = models.UUIDField(unique=True)
+    time_mode = models.CharField(max_length=8)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["treatment", "scheduled_at"],
+                name="unique_treatment_administration",
+            )
+        ]

@@ -3,6 +3,7 @@ source =
     api_v2
     careplans.models
     careplans.forms
+    careplans.administrations
     careplans.queries
     babybuddy.urls
     dashboard.workspace

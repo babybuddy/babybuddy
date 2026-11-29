@@ -6,6 +6,9 @@ import AsyncState from "./AsyncState.vue";
 import WorkspaceSidebar from "./WorkspaceSidebar.vue";
 import CareOverview from "./CareOverview.vue";
 import RecordList from "./RecordList.vue";
+import ChildSelector from "./ChildSelector.vue";
+import CalendarWorkspace from "./CalendarWorkspace.vue";
+import MedicationWorkspace from "./MedicationWorkspace.vue";
 import TimerWorkspace from "./TimerWorkspace.vue";
 import TimerDetail from "./TimerDetail.vue";
 import RecordEditor from "./RecordEditor.vue";
@@ -120,16 +123,14 @@ function refresh() {
             ><span>{{ title }}</span>
           </div>
           <div class="workspace-actions">
-            <select v-model="childId" :aria-label="t('Children')">
-              <option value="">{{ t("All children") }}</option>
-              <option
-                v-for="child in data?.children"
-                :key="child.id"
-                :value="String(child.id)"
-              >
-                {{ child.name }}
-              </option></select
-            ><Button
+            <ChildSelector
+              v-model="childId"
+              :children="data?.children ?? []"
+              :language="session.language"
+              :time-zone="session.time_zone"
+              :t="t"
+            />
+            <Button
               variant="ghost"
               size="icon"
               :aria-label="t('Refresh')"
@@ -158,8 +159,31 @@ function refresh() {
           />
           <template v-else
             ><h1>{{ title }}</h1>
+            <CalendarWorkspace
+              v-if="section === 'calendar'"
+              :key="route.query.get('date') ?? ''"
+              :initial-day="route.query.get('date') ?? undefined"
+              :server-now="data?.server_now ?? new Date().toISOString()"
+              :request="request"
+              :t="t"
+              :child-id="childId"
+              :resources="workspace.resources"
+              :language="session.language"
+              :time-zone="session.time_zone"
+              :refresh-key="refreshKey"
+            />
+            <MedicationWorkspace
+              v-else-if="section === 'medication'"
+              :request="request"
+              :t="t"
+              :child-id="childId"
+              :resources="workspace.resources"
+              :language="session.language"
+              :time-zone="session.time_zone"
+              :refresh-key="String(refreshKey)"
+            />
             <TimerDetail
-              v-if="
+              v-else-if="
                 section === 'entries' &&
                 resource?.kind === 'timers' &&
                 route.parts[2] !== 'new' &&

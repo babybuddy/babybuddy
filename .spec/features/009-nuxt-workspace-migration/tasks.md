@@ -118,3 +118,12 @@ horizontal. Verificado claro/escuro. Captura: `diaper-desktop-full-width.jpg`.
 Menu Adicionar final em 390 px: bordas x=16 e x=336, sem recorte, com fralda,
 alimentação e mamadeira no início. Captura: `quick-add-mobile-final.jpg`.
 Viewport temporário restaurado e servidor auxiliar de inspeção encerrado.
+
+
+### Calendar, medication workspace and child selector
+
+A página Medicações passa a abrir a agenda, com Novo tratamento e Histórico,
+preservando o histórico antigo sem oferecer o cadastro avulso como fluxo principal.
+Foto/nome/nascimento movidos da Visão geral ao seletor compartilhado; perfil
+continua acessível. A ordenação da lateral incorpora Calendário após Visão geral.
+Testes/inspeção desta rodada estão em [004/tasks.md](../004-medication-calendar/tasks.md).
