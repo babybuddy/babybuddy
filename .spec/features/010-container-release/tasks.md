@@ -73,3 +73,9 @@ Driver extension linked to `/lib/x86_64-linux-gnu/libpq.so.5` (verified using ld
 Metadata confirms psycopg2-binary absent; uv, node, gcc and pg_config absent from
 runtime PATH. Both release and k3s backend image builds passed. These integration
 checks do not contribute to the 100% unit coverage reported above.
+
+1.0.2 published from `423763f7`; branch/tag pushed. GHCR manifest verified:
+`sha256:a9ed0896656e08b6d46d8f4bf581b1be3cdd487d76892e5c35fe503b2d2671df`.
+[Publication workflow](https://github.com/jairomr/babybuddy/actions/runs/46317648118).
+Temporary PostgreSQL/app containers, network, volume and test credentials removed.
+No production database or deployment was changed.
