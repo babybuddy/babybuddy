@@ -3,6 +3,7 @@
 import logging
 import os
 import subprocess
+import sys
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +17,7 @@ def main():
     ):
         logger.info("container_initialization", extra={"command": command})
         subprocess.run(
-            ["uv", "run", "--no-project", "python", "manage.py", command, *options],
+            [sys.executable, "manage.py", command, *options],
             check=True,
         )
     os.execvp(

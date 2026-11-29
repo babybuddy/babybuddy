@@ -14,14 +14,17 @@ class ContainerTests(unittest.TestCase):
         ) as execute:
             container.main()
         self.assertEqual(
-            [c.args[0][5] for c in run.call_args_list],
+            [c.args[0][2] for c in run.call_args_list],
             ["migrate", "createcachetable", "collectstatic"],
         )
         self.assertEqual(
-            [c.args[0][6:] for c in run.call_args_list],
+            [c.args[0][3:] for c in run.call_args_list],
             [["--noinput"], [], ["--noinput"]],
         )
         self.assertTrue(all(c.kwargs["check"] for c in run.call_args_list))
+        self.assertTrue(
+            all(c.args[0][0] == container.sys.executable for c in run.call_args_list)
+        )
         execute.assert_called_once_with(
             "supervisord", ["supervisord", "-c", "/app/deploy/release/supervisord.conf"]
         )

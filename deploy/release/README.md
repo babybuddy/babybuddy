@@ -1,6 +1,6 @@
 # Container Release
 
-Imagem: `ghcr.io/jairomr/babybuddy:1.0.0`, Linux amd64. Porta interna `8080`.
+Imagem: `ghcr.io/jairomr/babybuddy:1.0.1`, Linux amd64. Porta interna `8080`.
 Inclui frontend Nuxt, Django, Nginx e worker de contagens regressivas.
 Ao iniciar, executa `migrate --noinput`, `createcachetable` e
 `collectstatic --noinput`; falha em qualquer etapa impede iniciar os serviços.
@@ -10,7 +10,7 @@ Não executa `makemigrations`, restaura snapshots nem cria senhas automaticament
 docker run -d --name babybuddy --restart unless-stopped \
   --env-file /secure/babybuddy.env \
   -p 8080:8080 -v babybuddy-data:/data \
-  ghcr.io/jairomr/babybuddy:1.0.0
+  ghcr.io/jairomr/babybuddy:1.0.1
 ```
 
 Arquivo de ambiente (valores devem ser definidos no servidor):
@@ -32,7 +32,7 @@ escrita por UID/GID 1000. Mantenha uma réplica na instalação SQLite.
 Crie a primeira conta com:
 
 ```sh
-docker exec -it babybuddy uv run --no-project python manage.py createsuperuser
+docker exec -it babybuddy python manage.py createsuperuser
 ```
 
 O proxy HTTPS deve sobrescrever X-Forwarded-Proto; não exponha a porta interna
@@ -48,11 +48,18 @@ Nenhum dado ou segredo do ambiente de testes é incluído na imagem.
 ## Build e publicação
 
 ```sh
-docker --context jatoba-docker build -f deploy/k3s/Dockerfile --target release \
-  --build-arg VERSION=1.0.0 --build-arg REVISION="$(git rev-parse HEAD)" \
-  -t ghcr.io/jairomr/babybuddy:1.0.0 .
+docker --context jatoba-docker build -f deploy/release/Dockerfile --target release \
+  --build-arg VERSION=1.0.1 --build-arg REVISION="$(git rev-parse HEAD)" \
+  -t ghcr.io/jairomr/babybuddy:1.0.1 .
 ```
 
-A tag Git `v1.0.0` aciona `.github/workflows/release.yml`, que publica no GHCR
+A tag Git `v1.0.1` aciona `.github/workflows/release.yml`, que publica no GHCR
 com o token temporário do GitHub Actions. O pacote pode começar privado;
 nesse caso o servidor precisa autenticar no GHCR para fazer pull.
+
+A imagem de release não contém nem executa uv. Python e dependências são
+instalados no build; runtime usa /opt/venv/bin/python e Gunicorn diretamente.
+Configure SECRET_KEY explicitamente e mantenha seu valor estável. Variáveis do
+container antigo, especialmente DJANGO_SETTINGS_MODULE, não devem sobrescrever
+babybuddy.settings.container sem intenção. A imagem não lê /config/.secretkey
+automaticamente e não gera uma chave diferente a cada inicialização.

@@ -41,6 +41,10 @@ These instructions apply to the entire Baby Buddy repository.
 - Keep documentation, scripts, and CI commands aligned with this convention
   when creating or modifying the relevant workflows.
 
+- The release Dockerfile and published runtime must not depend on `uv`. Install
+  dependencies at image build time and run the installed Python/Gunicorn directly.
+  The `uv` requirement above applies to development and repository validation.
+
 ## Django and clean architecture
 
 - Apply clean architecture principles to every new feature and improvement,

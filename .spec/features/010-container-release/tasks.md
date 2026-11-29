@@ -32,3 +32,20 @@ Imagem `ghcr.io/jairomr/babybuddy:1.0.0`, Linux amd64; manifesto acessível sem
 autenticação, conferido via `docker --context jatoba-docker buildx imagetools inspect`.
 Digest OCI: `sha256:6cff2b7ea759c77d975082a790ded3ec1d604301822812a7ad9fa8f6c53a4267`.
 Container e volume descartáveis do smoke removidos. Sem deploy de produção.
+
+## Release runtime correction — 1.0.1
+
+User clarified that development use of uv does not require uv in the release
+Dockerfile. Dedicated `deploy/release/Dockerfile` builds dependencies in a Python
+venv and Nuxt in a Node stage; final image contains no uv binary. Startup uses
+sys.executable, supervisor invokes installed Python/Gunicorn directly. Existing
+k3s test image targets are retained. Release workflow now uses the dedicated file.
+
+Unit tests: four passed; 25/25 lines (100%) in both measured modules, command
+scope unchanged above. Tests assert the current Python executable is used.
+The supplied incident log separately reports an empty SECRET_KEY; this change
+does not replace the requirement to configure a stable key on the deployment.
+
+1.0.1 smoke: built on Jatobá; `shutil.which('uv') is None` inside the image.
+Empty SQLite database migrated successfully; Nuxt root and session API returned
+HTTP 200. Explicit environment key supplied only to disposable test container.
