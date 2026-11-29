@@ -6,6 +6,7 @@ omit =
     babybuddy/wsgi.py
 source =
     api
+    api_v2
     babybuddy
     core
     dashboard

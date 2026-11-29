@@ -1,0 +1,69 @@
+from django.test import SimpleTestCase
+from django.urls import resolve, reverse
+
+from api.views import ChildViewSet
+
+
+class APIRoutingTests(SimpleTestCase):
+    def test_health_works_through_the_project_urlconf_and_middleware(self):
+        self.assertEqual(reverse("api-v2:health"), "/api/v2/health/")
+        response = self.client.get("/api/v2/health/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok"})
+
+    def test_legacy_children_route_is_unchanged(self):
+        self.assertEqual(reverse("api:child-list"), "/api/children/")
+        match = resolve("/api/children/")
+
+        self.assertEqual(match.namespace, "api")
+        self.assertIs(match.func.cls, ChildViewSet)
+
+    def test_legacy_api_root_is_unchanged(self):
+        self.assertEqual(reverse("api:api-root"), "/api/")
+        self.assertEqual(resolve("/api/").namespace, "api")
+
+    def test_openapi_is_separate_and_documents_the_health_contract(self):
+        response = self.client.get("/api/v2/openapi.json")
+
+        self.assertEqual(response.status_code, 200)
+        schema = response.json()
+        self.assertEqual(schema["info"]["version"], "2.0.0")
+        self.assertEqual(
+            set(schema["paths"]),
+            {
+                "/api/v2/health/",
+                "/api/v2/session/",
+                "/api/v2/session/login/",
+                "/api/v2/session/logout/",
+                "/api/v2/dashboard/",
+                "/api/v2/activity-charts/",
+                "/api/v2/workspace/",
+                "/api/v2/workspace/history/",
+                "/api/v2/workspace/resources/{kind}/",
+                "/api/v2/workspace/resources/{kind}/{pk}/",
+                "/api/v2/workspace/resources/{kind}/{pk}/delete/",
+                "/api/v2/workspace/forms/{kind}/",
+                "/api/v2/workspace/timers/{pk}/restart/",
+                "/api/v2/workspace/timers/{pk}/status/",
+                "/api/v2/workspace/timers/start/",
+                "/api/v2/workspace/users/{pk}/unlock/",
+                "/api/v2/workspace/account/{section}/",
+                "/api/v2/workspace/credentials/",
+                "/api/v2/workspace/password-reset/",
+                "/api/v2/workspace/password-reset/{uid}/{token}/",
+                "/api/v2/workspace/password-reset/confirm/",
+            },
+        )
+        self.assertIn("200", schema["paths"]["/api/v2/health/"]["get"]["responses"])
+        self.assertEqual(reverse("api:openapi-schema"), "/api/schema")
+
+    def test_documentation_is_available_under_the_new_prefix(self):
+        response = self.client.get("/api/v2/docs")
+
+        self.assertEqual(response.status_code, 200)
+
+    def test_unknown_new_endpoint_returns_not_found(self):
+        response = self.client.get("/api/v2/children/")
+
+        self.assertEqual(response.status_code, 404)

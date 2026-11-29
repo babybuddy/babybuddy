@@ -7,3 +7,5 @@
 !gitpod.py
 !production.example.py
 !test.py
+!sandbox.py
+!k3s_test.py

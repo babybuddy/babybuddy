@@ -1,0 +1,129 @@
+"""Translate Django form contracts into data, without rendering legacy HTML."""
+
+from datetime import date, datetime, time
+from django import forms
+from django.db.models import Model
+from django.utils import timezone
+from django.utils.html import strip_tags
+from django.utils.translation import gettext as _
+from taggit.forms import TagField
+from taggit.utils import edit_string_for_tags
+from core.widgets import TagsEditor, ChildRadioSelect
+from core import models
+
+
+def value_data(value):
+    if value is None:
+        return ""
+    if isinstance(value, datetime):
+        if timezone.is_aware(value):
+            value = timezone.localtime(value)
+        return value.isoformat(timespec="seconds")[:19]
+    if isinstance(value, (date, time)):
+        return value.isoformat()
+    if isinstance(value, Model):
+        return str(value.pk)
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (list, tuple)):
+        return ", ".join(str(item) for item in value)
+    return str(value)
+
+
+def field_type(field):
+    if isinstance(field.widget, forms.RadioSelect):
+        return "child-choice" if isinstance(field.widget, ChildRadioSelect) else "radio"
+    if isinstance(field, forms.FileField):
+        return "file"
+    if isinstance(field, forms.NullBooleanField):
+        return "nullable-boolean"
+    if isinstance(field, forms.BooleanField):
+        return "checkbox"
+    if isinstance(field, (forms.ModelChoiceField, forms.ChoiceField)):
+        return "select"
+    if isinstance(field, forms.DateTimeField):
+        return "datetime-local"
+    if isinstance(field, forms.DateField):
+        return "date"
+    if isinstance(field, forms.TimeField):
+        return "time"
+    if isinstance(field, (forms.DecimalField, forms.IntegerField, forms.FloatField)):
+        return "number"
+    if isinstance(field, TagField):
+        return "tags"
+    if isinstance(field.widget, forms.Textarea):
+        return "textarea"
+    return field.widget.attrs.get("type", getattr(field.widget, "input_type", "text"))
+
+
+def project_form(form):
+    result = []
+    advanced = {
+        name
+        for group in getattr(form, "fieldsets", [])
+        if group.get("layout") == "advanced"
+        for name in group["fields"]
+    }
+    for name, field in form.fields.items():
+        if field.widget.is_hidden and not isinstance(field.widget, TagsEditor):
+            continue
+        bound = form[name]
+        kind = field_type(field)
+        value = bound.value()
+        if kind == "tags" and isinstance(value, (list, tuple)):
+            value = edit_string_for_tags(value)
+        options = []
+        if kind == "nullable-boolean":
+            options = [
+                {"value": "", "label": str(_("Unknown"))},
+                {"value": "true", "label": str(_("Yes"))},
+                {"value": "false", "label": str(_("No"))},
+            ]
+            value = "" if value is None else str(value).lower()
+        elif kind in ("select", "radio", "child-choice"):
+            for key, label in field.choices:
+                if isinstance(label, (list, tuple)):
+                    options.extend(
+                        {"value": value_data(k), "label": str(v)} for k, v in label
+                    )
+                else:
+                    option = {"value": value_data(key), "label": str(label)}
+                    if kind == "child-choice":
+                        if not key:
+                            continue
+                        picture = key.instance.picture
+                        option["image"] = picture.url if picture else None
+                    options.append(option)
+        suggestions = []
+        if kind == "tags":
+            suggestions = list(
+                models.Tag.objects.order_by("-last_used", "name").values(
+                    "name", "color"
+                )[:256]
+            )
+        file_url = value.url if kind == "file" and value else None
+        result.append(
+            {
+                "name": name,
+                "label": str(_(str(bound.label))),
+                "type": kind,
+                "required": field.required,
+                "disabled": field.disabled,
+                "help": strip_tags(str(field.help_text or "")),
+                "advanced": name in advanced,
+                "suggestions": suggestions,
+                "value": "" if kind in ("file", "password") else value_data(value),
+                "options": options,
+                "file_url": file_url,
+                "max_length": getattr(field, "max_length", None),
+                "step": "1" if isinstance(field, forms.IntegerField) else "any",
+            }
+        )
+    return result
+
+
+def form_errors(form):
+    return {
+        name: [str(message) for message in errors]
+        for name, errors in form.errors.items()
+    }

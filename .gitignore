@@ -46,3 +46,9 @@ devenv.local.nix
 .pre-commit-config.yaml
 
 .vscode
+
+# Nuxt dashboard build outputs and local dependencies.
+/frontend/node_modules/
+/frontend/.nuxt/
+/frontend/.output/
+/frontend/coverage/

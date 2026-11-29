@@ -1,0 +1,19 @@
+[run]
+source =
+    api_v2
+    babybuddy.urls
+    dashboard.workspace
+    dashboard.read_model
+    dashboard.activity_charts
+    babybuddy.local_snapshot
+    babybuddy.settings.sandbox
+    babybuddy.settings.k3s_test
+    babybuddy.management.commands.restore_local_snapshot
+omit =
+    api_v2/tests/*
+data_file = data/.coverage.unit
+relative_files = True
+
+[report]
+fail_under = 95
+show_missing = True
