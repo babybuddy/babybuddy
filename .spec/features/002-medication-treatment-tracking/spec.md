@@ -296,3 +296,13 @@ a implementação e a entrega operacional concluídas.
 
 Especificação e plano registrados. Nenhum código funcional, migration, serviço de
 notificação ou alteração na interface foi implementado nesta etapa.
+
+## Interval units — 29/11/2026
+
+No cadastro e edição, informar o valor do intervalo e escolher **Minutes** ou
+**Hours** por botões de opção. Horas é a escolha inicial para novos tratamentos.
+Aceitar horas fracionárias quando equivalerem a minutos inteiros (1,5 h = 90 min).
+Intervalos existentes divisíveis por 60 são apresentados em horas; os demais
+permanecem em minutos. A troca de unidade aplica a nova unidade ao valor digitado.
+Persistência e gerador continuam usando interval_minutes; sem migration de dados.
+Horários diários continuam alternativos ao intervalo, sem permitir ambos.

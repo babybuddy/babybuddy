@@ -1,6 +1,7 @@
 """Shared appointment form contract for the Nuxt workspace."""
 
 from datetime import time
+from decimal import Decimal
 from zoneinfo import ZoneInfoNotFoundError
 from core.medications.domain.schedule import Schedule
 from django import forms
@@ -46,6 +47,30 @@ def treatment_schedule(values):
 
 
 class MedicationTreatmentForm(forms.ModelForm):
+    interval_value = forms.DecimalField(
+        label=_("Interval"),
+        required=False,
+        min_value=Decimal("0.0001"),
+        max_digits=14,
+        decimal_places=4,
+        help_text=_("Choose an interval OR daily times, not both."),
+    )
+    interval_unit = forms.ChoiceField(
+        label=_("Interval unit"),
+        required=False,
+        initial="hours",
+        choices=[("minutes", _("Minutes")), ("hours", _("Hours"))],
+        widget=forms.RadioSelect,
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        minutes = self.initial.get("interval_minutes")
+        if minutes:
+            whole_hours = minutes % 60 == 0
+            self.initial["interval_value"] = minutes // 60 if whole_hours else minutes
+            self.initial["interval_unit"] = "hours" if whole_hours else "minutes"
+
     class Meta:
         model = MedicationTreatment
         labels = {"dosage": _("Dose amount")}
@@ -62,6 +87,8 @@ class MedicationTreatmentForm(forms.ModelForm):
             "start",
             "end",
             "interval_minutes",
+            "interval_value",
+            "interval_unit",
             "daily_times",
             "time_zone",
             "cancelled",
@@ -71,10 +98,32 @@ class MedicationTreatmentForm(forms.ModelForm):
             "start": DateTimeInput,
             "end": DateTimeInput,
             "dosage_unit": forms.RadioSelect,
+            "interval_minutes": forms.HiddenInput,
         }
 
     def clean(self):
         values = super().clean()
+        if "interval_value" in self.data or "interval_unit" in self.data:
+            amount = values.get("interval_value")
+            unit = values.get("interval_unit")
+            values["interval_minutes"] = None
+            if amount is not None:
+                if unit not in ("minutes", "hours"):
+                    self.add_error("interval_unit", _("Choose minutes or hours."))
+                else:
+                    minutes = amount * (60 if unit == "hours" else 1)
+                    if (
+                        minutes != minutes.to_integral_value()
+                        or not 1 <= minutes <= 2147483647
+                    ):
+                        self.add_error(
+                            "interval_value",
+                            _(
+                                "Enter an interval equivalent to a positive whole number of minutes."
+                            ),
+                        )
+                    else:
+                        values["interval_minutes"] = int(minutes)
         if values.get("dosage") is not None and values["dosage"] <= 0:
             self.add_error("dosage", _("Enter a positive dose."))
         if all(values.get(key) for key in ("start", "time_zone")):

@@ -113,3 +113,67 @@ class UpcomingTests(SimpleTestCase):
             if resource.kind in ("events", "treatments"):
                 for action in ("view", "add", "change", "delete"):
                     self.assertFalse(allowed(user, resource, action))
+
+    def test_interval_unit_conversion_and_legacy_contract(self):
+        scenarios = [
+            ("8", "hours", 480, None),
+            ("30", "minutes", 30, None),
+            ("1.5", "hours", 90, None),
+            ("0.5", "minutes", None, "interval_value"),
+            ("0", "hours", None, "interval_value"),
+            ("-1", "minutes", None, "interval_value"),
+            ("999999999", "hours", None, "interval_value"),
+            ("1", "", None, "interval_unit"),
+            ("1", "days", None, "interval_unit"),
+            (None, "hours", None, None),
+        ]
+        for amount, unit, expected, field in scenarios:
+            with self.subTest(amount=amount, unit=unit):
+                values = {
+                    "interval_value": Decimal(amount) if amount is not None else None,
+                    "interval_unit": unit,
+                }
+                form = MedicationTreatmentForm(
+                    data={"interval_value": amount or "", "interval_unit": unit}
+                )
+                with patch.object(
+                    forms.ModelForm, "clean", return_value=values
+                ), patch.object(form, "add_error") as error:
+                    self.assertEqual(form.clean()["interval_minutes"], expected)
+                    if field:
+                        self.assertEqual(error.call_args.args[0], field)
+                    else:
+                        error.assert_not_called()
+        values = {"interval_minutes": 45}
+        with patch.object(forms.ModelForm, "clean", return_value=values):
+            self.assertEqual(
+                MedicationTreatmentForm(data=values).clean()["interval_minutes"], 45
+            )
+
+    def test_interval_initial_values_and_translated_projection(self):
+        from dashboard.workspace.form_projection import project_form
+        from django.utils.translation import override
+
+        for minutes, amount, unit in [
+            (480, 8, "hours"),
+            (90, 90, "minutes"),
+            (None, "", "hours"),
+        ]:
+            form = MedicationTreatmentForm(
+                instance=MedicationTreatment(interval_minutes=minutes)
+            )
+            self.assertEqual(form["interval_value"].value() or "", amount)
+            self.assertEqual(form["interval_unit"].value(), unit)
+        form.fields.pop("child")
+        with override("pt-br"):
+            fields = {field["name"]: field for field in project_form(form)}
+        self.assertNotIn("interval_minutes", fields)
+        self.assertEqual(fields["interval_value"]["label"], "Intervalo")
+        self.assertEqual(fields["interval_unit"]["type"], "radio")
+        self.assertEqual(
+            fields["interval_unit"]["options"],
+            [
+                {"value": "minutes", "label": "Minutos"},
+                {"value": "hours", "label": "Horas"},
+            ],
+        )

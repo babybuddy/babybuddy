@@ -101,3 +101,34 @@ fim opcional e encerramento. Validação e evidências da entrega em
 [004/tasks.md](../004-medication-calendar/tasks.md).
 Continuam pendentes ocorrência persistente, confirmação com horário real,
 auditoria, revisões, prévia e push; previsão não equivale a dose administrada.
+
+### Interval units — 29/11/2026
+
+- [x] Valor de intervalo e escolha Minutos/Horas com botões reutilizados.
+- [x] Conversão no servidor, compatibilidade com interval_minutes e edição existente.
+- [x] Validação de quantidade/unidade, frações de hora e exclusividade dos horários.
+- [x] Catálogos pt-BR e testes de projeção traduzida.
+- [x] Testes unitários: 63 testes; 981/981 linhas (100%) no escopo .coveragerc.unit.
+- [x] Regressão de careplans + api_v2: 79 testes passaram.
+- [x] Registrar resultado final da revisão visual e implantação.
+
+Comandos:
+
+    uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit --settings=babybuddy.settings.test --verbosity=0
+    uv run --no-project --with coverage coverage report --rcfile=.coveragerc.unit
+    uv run --no-project --with-requirements requirements.txt python manage.py test careplans api_v2 --settings=babybuddy.settings.test --verbosity=0
+    docker --context jatoba-docker build --target backend -f deploy/k3s/Dockerfile -t 192.168.10.1:5000/babybuddy-test/backend:20261129-interval-units .
+
+Todos os módulos novos/alterados de produção estão no escopo unitário, inclusive
+careplans.forms com 100%. Não houve mudança de código executável Vue/TypeScript:
+o formulário reutiliza os componentes existentes. Integração não compõe a medição
+unitária. Logs ignorados em data/k3s-test/interval-unit.log e interval-regression.log.
+
+
+Revisão no navegador: formulário anterior inspecionado; novo intervalo com 8 Horas
+e 30 Minutos conferido, incluindo seleção exclusiva dos botões, tradução e campo
+numérico. Desktop claro e celular 390x844 claro/escuro verificados. Rascunho de teste
+descartado sem salvar tratamento; tema e viewport restaurados.
+Rollout do backend 20261129-interval-units concluído no namespace babybuddy-test;
+frontend existente reutilizado. Nenhuma migration ou alteração de dados necessária.
+Manifesto fixado por digest. Produção e Git remoto não alterados.

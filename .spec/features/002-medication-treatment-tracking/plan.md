@@ -288,3 +288,14 @@ Histórico, com componentes Vue reutilizáveis e contratos Ninja. Essa direção
 substitui as propostas de templates Django/Bootstrap acima. Registro avulso é
 preservado como ação secundária; não será a única tela de medicação. O usuário
 autorizou iniciar a evolução da medicação durante a migração em 29/11/2026.
+
+## Interval units — implementação
+
+MedicationTreatmentForm expõe interval_value (decimal) e interval_unit (radio),
+reutilizando FormField e os controles de escolha do frontend. O formulário converte
+para interval_minutes antes da validação de agenda e persistência. Exige minutos
+inteiros positivos, dentro do limite do IntegerField. Campo legado permanece aceito
+para consumidores anteriores, mas oculto na projeção; campos novos têm precedência
+quando enviados. Nenhuma alteração no modelo, API de horários ou frontend executável.
+Catálogo gettext traduz rótulos, opções e erros. Testes isolam ORM; integração cobre
+criação/edição, leitura do formulário, validação e persistência de horas/minutos.

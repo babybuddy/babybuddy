@@ -3322,6 +3322,22 @@ msgstr "Preencha o intervalo OU os horários diários, não os dois."
 msgid "Leave empty for an ongoing treatment."
 msgstr "Deixe em branco para um tratamento contínuo."
 
+msgid "Interval unit"
+msgstr "Unidade do intervalo"
+
+msgid "Minutes"
+msgstr "Minutos"
+
+msgid "Hours"
+msgstr "Horas"
+
+msgid "Choose minutes or hours."
+msgstr "Escolha minutos ou horas."
+
+msgid "Enter an interval equivalent to a positive whole number of minutes."
+msgstr ""
+"Informe um intervalo equivalente a um número inteiro positivo de minutos."
+
 #, python-format
 #~ msgid "Amount: %(amount).0f"
 #~ msgstr "Quantidade: %(amount).0f"
