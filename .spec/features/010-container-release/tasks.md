@@ -7,8 +7,8 @@
 - [x] Unitários: quatro testes, 24/24 linhas (100%) em babybuddy.container e
       babybuddy.settings.container, sem excluir settings.
 - [x] Smoke de imagem e reinício com volume persistente.
-- [ ] Commit/push da branch e tag v1.0.0.
-- [ ] Publicação GHCR verificada.
+- [x] Commit/push da branch e tag v1.0.0.
+- [x] Publicação GHCR verificada.
 
 ```sh
 uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.release -m unittest babybuddy.tests.test_container_unit
@@ -23,3 +23,12 @@ careplans/countdowns/notifications; raiz Nuxt, service worker e API retornaram
 HTTP 200. Após restart, HTTP 200, migration countdowns única e arquivo de mídia
 preservado. Nginx, Gunicorn e worker supervisionados ativos. Dados sintéticos
 em volume exclusivo `babybuddy-release-smoke`; produção/teste existente intactos.
+
+## Publicação confirmada
+
+Commit de release `7c50ce7d`; branch `feature/nuxt-workspace-migration` e tag
+`v1.0.0` verificadas no origin. Workflow [46315253880](https://github.com/jairomr/babybuddy/actions/runs/46315253880) terminou com sucesso.
+Imagem `ghcr.io/jairomr/babybuddy:1.0.0`, Linux amd64; manifesto acessível sem
+autenticação, conferido via `docker --context jatoba-docker buildx imagetools inspect`.
+Digest OCI: `sha256:6cff2b7ea759c77d975082a790ded3ec1d604301822812a7ad9fa8f6c53a4267`.
+Container e volume descartáveis do smoke removidos. Sem deploy de produção.
