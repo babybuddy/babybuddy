@@ -145,6 +145,8 @@ it("creates presets and preserves explicit archive choices", async () => {
 });
 it("reuses presets, retains retry keys, pauses refresh during editing and filters history", async () => {
   vi.useFakeTimers();
+  // Chrome over a LAN HTTP address exposes getRandomValues but not randomUUID.
+  vi.stubGlobal("crypto", { getRandomValues: (bytes: Uint8Array) => bytes.fill(7) });
   const data = dataset();
   let fail = false;
   const starts: any[] = [];
@@ -177,6 +179,7 @@ it("reuses presets, retains retry keys, pauses refresh during editing and filter
   fail = false;
   await button(w, "Start").trigger("click");
   await flushPromises();
+  expect(starts[0].request_id).toBe("07070707-0707-4707-8707-070707070707");
   expect(starts[0].request_id).toBe(starts[1].request_id);
   w.findComponent(CountdownCard).vm.$emit("editing", true);
   calls = request.mock.calls.length;
@@ -378,4 +381,16 @@ it("service worker displays private notifications and opens only a same-origin d
   callbacks.notificationclick({
     notification: { close, data: { activity_id: "https://evil.test" } },
   });
+});
+
+it("shows an error if request key generation fails instead of silently ignoring Start", async () => {
+  vi.stubGlobal("crypto", { getRandomValues: () => { throw new Error("Unavailable"); } });
+  const request = vi.fn(async () => dataset());
+  const w = render(CountdownWorkspace, { ...base, request, childId: "1" }, { PushPreferences: true });
+  await flushPromises();
+  await button(w, "Start").trigger("click");
+  await flushPromises();
+  expect(w.text()).toContain("Unable to save. Please try again.");
+  expect(request.mock.calls.length).toBe(1);
+  expect(button(w, "Start").attributes("disabled")).toBeUndefined();
 });

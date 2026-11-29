@@ -10,4 +10,4 @@ images:
     digest: sha256:afd13467632b34ff2fb55281641cbb2b3ac61377e0ded79ba45ade46445da549
   - name: babybuddy-test-frontend
     newName: localhost:5000/babybuddy-test/frontend
-    digest: sha256:fbe4ebd1e5794e01150b8a76152b68fd8959d41484143290a2eccb390e68a97e
+    digest: sha256:ea95a6c4b7cfc9dd0cddfef2d88c2b5c72e74f64ef95a87a9f5daf7492c4e949

@@ -106,3 +106,21 @@ a entrega do push depende do dispositivo, permissões, rede e serviço push.
 O histórico Nuxt mostra contagens em seção própria; a timeline Django antiga não
 foi modificada. A infraestrutura compartilhada não envia lembretes de medicação
 automaticamente nesta entrega. Não houve implantação em produção.
+
+## LAN HTTP Start regression — 2026-11-29
+
+Ao acessar `http://192.168.10.1:18766`, Chrome não oferece `crypto.randomUUID`.
+O botão gerava o identificador fora do tratamento de erros e falhava antes do POST.
+Substituído por UUID v4 com `crypto.getRandomValues`, disponível nesse contexto,
+preservando a chave em retries. A geração agora fica dentro de `useMutation`,
+para exibir erro e liberar o botão se falhar.
+
+Teste reproduziu a falha anterior (`crypto.randomUUID is not a function`). Após
+correção, 80 testes passaram; cobertura frontend 99,28%, helper countdowns.ts
+100%, CountdownWorkspace acima de 95%; typecheck e geração Nuxt passaram.
+Comando: `docker --context jatoba-docker build -f deploy/k3s/Dockerfile --target frontend-check -t babybuddy-frontend-check:http-start .`, usando `uv run` dentro da imagem.
+Logs locais: `data/k3s-test/countdown-http-before.log` e `countdown-http-check.log`.
+A correção permite iniciar por HTTP; notificações push continuam exigindo HTTPS.
+Rollout concluído em `babybuddy-test`; HTTP 200 pelo gateway LAN e bundle servido
+contém o gerador corrigido. Não houve novo registro de atividade para validar a
+publicação, nem alteração de dados do usuário.

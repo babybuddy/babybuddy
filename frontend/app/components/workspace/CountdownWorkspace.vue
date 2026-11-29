@@ -7,6 +7,7 @@ import CountdownCard from "./CountdownCard.vue";
 import CountdownPresetEditor from "./CountdownPresetEditor.vue";
 import PushPreferences from "./PushPreferences.vue";
 import { useMutation } from "../../composables/useMutation";
+import { countdownRequestId } from "../../lib/countdowns";
 import type {
   CountdownData,
   CountdownPreset,
@@ -115,14 +116,15 @@ function editSession(id: number, active: boolean) {
   else editing.value.delete(id);
 }
 async function start(preset: CountdownPreset) {
-  if (!pending.has(preset.id)) pending.set(preset.id, crypto.randomUUID());
   await run(
-    () =>
-      props.request("countdowns/start", {
+    () => {
+      if (!pending.has(preset.id)) pending.set(preset.id, countdownRequestId());
+      return props.request("countdowns/start", {
         preset_id: preset.id,
         child_id: Number(props.childId),
         request_id: pending.get(preset.id),
-      }),
+      });
+    },
     () => {
       pending.delete(preset.id);
       tab.value = "running";
