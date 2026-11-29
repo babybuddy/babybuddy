@@ -47,7 +47,7 @@ class MedicationTreatment(models.Model):
             ("drops", _("Drops")),
         ],
     )
-    instructions = models.TextField(_("Instructions"))
+    instructions = models.TextField(_("Instructions"), blank=True)
     start = models.DateTimeField(_("Start time"))
     end = models.DateTimeField(_("End time"), null=True, blank=True)
     interval_minutes = models.PositiveIntegerField(

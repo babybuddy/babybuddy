@@ -68,7 +68,15 @@ def upcoming(user, child_id=None, now=None):
                         "title": treatment.name,
                         "child": str(treatment.child),
                         "at": at.isoformat(),
-                        "detail": f"{amount} {treatment.get_dosage_unit_display()} · {treatment.instructions}",
+                        "detail": " · ".join(
+                            filter(
+                                None,
+                                (
+                                    f"{amount} {treatment.get_dosage_unit_display()}",
+                                    treatment.instructions,
+                                ),
+                            )
+                        ),
                         "href": f"#/entries/treatments/{treatment.pk}",
                     }
                 )

@@ -111,3 +111,43 @@ class CalendarTests(TestCase):
         self.assertIsNone(
             MedicationTreatment.objects.get(pk=response.json()["id"]).interval_minutes
         )
+
+    def test_treatment_accepts_missing_or_empty_instructions(self):
+        values = {
+            "child": self.child.pk,
+            "name": "Medicine",
+            "dosage": "1",
+            "dosage_unit": "ml",
+            "start": "2026-11-29T12:00:00+00:00",
+            "time_zone": "UTC",
+            "interval_value": "8",
+            "interval_unit": "hours",
+        }
+        url = "/api/v2/workspace/resources/treatments/"
+        for extra in ({}, {"instructions": ""}):
+            response = self.client.post(
+                url, {"values": json.dumps({**values, **extra})}
+            )
+            self.assertEqual(response.status_code, 200, response.content)
+            pk = response.json()["id"]
+            self.assertEqual(MedicationTreatment.objects.get(pk=pk).instructions, "")
+            detail = self.client.get(url + str(pk) + "/").json()
+            field = next(
+                item for item in detail["fields"] if item["name"] == "instructions"
+            )
+            self.assertFalse(field["required"])
+            response = self.client.post(
+                url + str(pk) + "/",
+                {
+                    "values": json.dumps(
+                        {
+                            **values,
+                            "instructions": "Saved directions",
+                        }
+                    )
+                },
+            )
+            self.assertEqual(response.status_code, 200, response.content)
+            self.assertEqual(
+                MedicationTreatment.objects.get(pk=pk).instructions, "Saved directions"
+            )

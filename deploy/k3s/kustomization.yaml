@@ -7,7 +7,7 @@ resources:
 images:
   - name: babybuddy-test-backend
     newName: localhost:5000/babybuddy-test/backend
-    digest: sha256:2037b39be3f0132cb8be4013f6e25486fdf73a0e27ca7067d44affc7aabb1ff3
+    digest: sha256:15bb1bccd3f08c155983d67007827e195ab3db1435fd508feed317aa3ae1e90d
   - name: babybuddy-test-frontend
     newName: localhost:5000/babybuddy-test/frontend
     digest: sha256:b8b19cee4e1ae1e4c4c39819c62a5c9b3d4b02ec157b4c8eb76c3e5e125431fd

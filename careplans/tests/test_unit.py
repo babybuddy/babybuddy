@@ -73,6 +73,8 @@ class UpcomingTests(SimpleTestCase):
             start__lt=NOW + timedelta(days=3),
             child_id=1,
         )
+        treatment.instructions = ""
+        self.assertEqual(queries.upcoming(user, 1, NOW)["doses"][0]["detail"], "2 ML")
         user.has_perm.side_effect = lambda permission: permission == "core.view_child"
         with patch.object(queries.timezone, "now", return_value=NOW):
             self.assertEqual(queries.upcoming(user)["events"], [])
@@ -177,3 +179,11 @@ class UpcomingTests(SimpleTestCase):
                 {"value": "hours", "label": "Horas"},
             ],
         )
+
+    def test_instructions_are_optional_in_model_and_form(self):
+        field = MedicationTreatment._meta.get_field("instructions")
+        self.assertTrue(field.blank)
+        self.assertEqual(field.clean("", MedicationTreatment()), "")
+        form = MedicationTreatmentForm()
+        self.assertFalse(form.fields["instructions"].required)
+        self.assertEqual(form.fields["instructions"].clean(""), "")

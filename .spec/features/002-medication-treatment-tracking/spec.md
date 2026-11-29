@@ -306,3 +306,9 @@ Intervalos existentes divisíveis por 60 são apresentados em horas; os demais
 permanecem em minutos. A troca de unidade aplica a nova unidade ao valor digitado.
 Persistência e gerador continuam usando interval_minutes; sem migration de dados.
 Horários diários continuam alternativos ao intervalo, sem permitir ambos.
+
+## Optional treatment instructions — 29/11/2026
+
+Modo de uso e orientações é opcional no cadastro e edição. Ausência ou texto vazio
+não impede salvar um tratamento válido. Orientações existentes são preservadas.
+O resumo de doses não inclui separador vazio quando não houver orientações.

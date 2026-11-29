@@ -132,3 +132,28 @@ descartado sem salvar tratamento; tema e viewport restaurados.
 Rollout do backend 20261129-interval-units concluído no namespace babybuddy-test;
 frontend existente reutilizado. Nenhuma migration ou alteração de dados necessária.
 Manifesto fixado por digest. Produção e Git remoto não alterados.
+
+### Optional treatment instructions — 29/11/2026
+
+- [x] Modelo e formulário aceitam orientações vazias; projeção informa required=false.
+- [x] Migration 0003 registra blank=True sem SQL de alteração de dados/coluna.
+- [x] Testar criação sem campo, texto vazio e edição com orientações preenchidas.
+- [x] Testar resumo sem orientações e sem separador sobrando.
+- [x] 64 testes unitários; 981/981 linhas (100%) no escopo .coveragerc.unit.
+- [x] 81 testes de careplans + api_v2 passaram; integração separada da cobertura.
+
+Executados novamente os comandos de unidade/cobertura e integração registrados
+em Interval units acima, com as mesmas suítes e o escopo completo. Modelos,
+formulários e queries têm 100% cada. Logs em
+data/k3s-test/optional-instructions-unit.log e optional-instructions-regression.log.
+Sem mudança de código frontend: os componentes existentes consomem required=false.
+
+    uv run --no-project --with-requirements requirements.txt python manage.py sqlmigrate careplans 0003 --settings=babybuddy.settings.test
+    docker --context jatoba-docker build --target backend -f deploy/k3s/Dockerfile -t 192.168.10.1:5000/babybuddy-test/backend:20261129-optional-instructions .
+
+sqlmigrate retornou no-op. Nenhum conteúdo existente é apagado pela migration.
+
+Rollout concluído em babybuddy-test; migration 0003 aplicada com sucesso.
+Validação no container implantado confirmou required=false na projeção do formulário
+e aceitação de valor vazio. Sem escrita de tratamentos durante essa verificação.
+Produção não alterada; imagem fixada por digest no manifesto de teste.
