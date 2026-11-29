@@ -1,21 +1,20 @@
 # Container Release
 
-- Estado: correção 1.0.3 validada localmente; publicação pendente.
+- Estado: concluída; imagem 1.0.3 publicada e manifest verificado no GHCR.
 - Criada em: 2026-11-29.
 
-Publicar commits e imagem `ghcr.io/jairomr/babybuddy:1.0.0`, com migrations na
-inicialização. Imagem única reúne interface Nuxt, Django e worker dos timers.
-Banco e mídia persistem fora da imagem. Não implantar em produção nesta entrega.
+Imagem `ghcr.io/jairomr/babybuddy:1.0.3` com frontend Nuxt compilado, Django e
+worker de timers. Runtime distroless, sem uv, Node, shell, gerenciador de pacotes,
+Nginx, Supervisor ou compilador. uv é ferramenta de build: pyproject.toml e uv.lock
+são a fonte das dependências, instaladas com uv sync --frozen.
 
-Aceite: testes de inicialização/falha, smoke de imagem com banco vazio e reinício,
-push Git e tag v1.0.0, publicação GHCR confirmada. Sem credenciais embutidas.
+Preservar /config, /app/www/public, chave persistente, mídia e banco existente,
+seja SQLite ou PostgreSQL. Não converter nem substituir banco automaticamente.
+Migrations na inicialização, antes dos serviços, executadas sem root depois da
+preparação das permissões. Driver psycopg2 compilado contra libpq do sistema.
+LinuxServer é referência de compatibilidade, sem herdar sua imagem.
 
-Current release 1.0.2 requires PostgreSQL and uses source-built psycopg2 linked
-to system libpq. Nginx retained; no uv, Node or compiler in the runtime image.
-
-## Correção em implementação — 1.0.3
-
-Substitui os requisitos anteriores de Nginx e PostgreSQL obrigatório. Runtime
-obrigatoriamente distroless, com uv permitido somente no build. Preservar o banco
-existente, seja SQLite ou PostgreSQL, /config, /app/www/public, chave e mídia.
-Sem herdar a imagem LinuxServer. Inicialização e serviços executados em Python.
+Aceite validado: testes unitários, cobertura 100% nos cinco módulos de runtime,
+imagem com SQLite antigo clonado e PostgreSQL isolado, persistência e reinício,
+HTTP/frontend/API/mídia, push Git/tag e publicação GHCR. Produção não foi alterada.
+Histórico das versões anteriores e comandos de validação em tasks.md.

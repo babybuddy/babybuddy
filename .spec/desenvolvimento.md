@@ -101,3 +101,16 @@ Testes e cobertura reduzem o risco de regressão, mas não garantem ausência de
 
 Para a criação desta pasta, a verificação apropriada é revisar conteúdo, referências
 locais e diff. Isso não exige inicializar banco ou executar a suíte da aplicação.
+
+## Atualização do fluxo de dependências — 2026-11-29
+
+A fonte atual é `pyproject.toml` com resolução versionada em `uv.lock`.
+`Pipfile` e `requirements.txt` da raiz foram removidos. Use `uv sync --frozen`
+para preparar o ambiente, `uv run` para executar comandos e `uv add`/`uv remove`
+para alterar dependências. O lock suporta Python 3.11–3.14; a imagem de produção
+usa Python 3.13. O limite mínimo reflete as dependências já fixadas no projeto.
+
+No build de produção, `uv sync --frozen --no-dev --no-install-project` prepara
+`/opt/venv`. Somente o ambiente e as bibliotecas de execução seguem para o estágio
+distroless. Gulp e o setup do CI também usam uv; envolver um comando Pipenv não
+faz mais parte desse fluxo. O requirements de documentação é separado do runtime.
