@@ -245,3 +245,39 @@ entrega operacional concluída com base apenas em mocks ou aceitação pelo prov
 - Validar TTL de 15 minutos, cadência de 5 segundos e recuperação de indisponibilidade.
 - Biblioteca push e comandos exatos de cobertura JS serão selecionados na implementação.
 - Resolver diferenças legadas de migrations sem misturá-las à entrega desta feature.
+
+## Implementação Nuxt e k3s — 29/11/2026
+
+A autorização de implementação substitui a fase apenas documental. A lógica foi
+isolada nos apps countdowns (presets, sessões, domínio, serviços e consultas) e
+notifications (dispositivos, outbox e transporte). O Timer legado permanece intacto.
+As telas são Nuxt; não foram duplicadas em templates Django. A seção Timers mantém
+os cronômetros e acrescenta contagens reutilizáveis. Visão geral mostra andamento;
+Histórico de atividades inclui a seção de contagens e filtros por período/situação.
+
+APIs efetivas: GET /countdowns/, POST /countdowns/start/, GET /countdowns/{pk}/,
+POST /countdowns/{pk}/cancel/ e /notes/; POST /countdown-presets/ e /{pk}/.
+Atualizações usam POST para compartilhar o transporte CSRF existente do Nuxt.
+GET /push/, POST /push/subscriptions/ e /push/subscriptions/{pk}/disable/ gerenciam
+apenas dispositivos da conta autenticada. A única categoria é countdown_completed;
+ativar/revogar dispositivo é seu consentimento, sem preferências redundantes.
+
+O worker process_countdowns executa lotes de 100 a cada cinco segundos; recupera
+vencidas sem depender de GET. Conclusão e criação da outbox são transacionais;
+atualização condicional de status evita dupla finalização. Leases de 60 segundos,
+cinco tentativas, backoff limitado e TTL de 15 minutos limitam envios atrasados.
+404/410 revogam inscrição; permissões, expiração do usuário e sessão de login
+vigente são revalidadas no despacho. Logout invalida o canal dessa sessão; após
+novo login, o usuário pode ativar novamente no mesmo dispositivo.
+
+Web Push usa pywebpush 2.5.0, dependências resolvidas com uv pip compile e fixadas
+em requirements.txt, pois a imagem usa uv pip sync (não resolve transitivas).
+Chaves VAPID persistem no Secret django do namespace de teste e nunca no Git.
+Endpoints aceitos são HTTPS em FCM, Mozilla e Apple; sem redirecionamentos, timeout
+10s e payload sem nome da criança/notas. Service worker no escopo da aplicação,
+sem cache de respostas autenticadas, abre uma rota relativa autenticada.
+
+O alvo confirmado é Android com Chrome. A implantação desta rodada é restrita
+à cópia de testes no k3s, acessível pelo túnel local. Recebimento real no Android
+continua dependendo de dispositivo inscrito e endereço HTTPS acessível por ele;
+não confundir conclusão do servidor com aceitação pelo provedor ou exibição.

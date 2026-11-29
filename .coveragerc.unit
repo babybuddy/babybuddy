@@ -1,6 +1,8 @@
 [run]
 source =
     api_v2
+    countdowns
+    notifications
     careplans.models
     careplans.forms
     careplans.administrations
@@ -10,11 +12,16 @@ source =
     dashboard.read_model
     dashboard.activity_charts
     babybuddy.local_snapshot
+    babybuddy.settings.base
     babybuddy.settings.sandbox
     babybuddy.settings.k3s_test
     babybuddy.management.commands.restore_local_snapshot
 omit =
     api_v2/tests/*
+    countdowns/tests/*
+    notifications/tests/*
+    countdowns/migrations/*
+    notifications/migrations/*
 data_file = data/.coverage.unit
 relative_files = True
 

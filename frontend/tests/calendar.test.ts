@@ -1,3 +1,5 @@
+import { config } from "@vue/test-utils";
+config.global.stubs.CountdownWorkspace = true;
 import { afterEach, expect, it, vi } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
 import CalendarWorkspace from "../app/components/workspace/CalendarWorkspace.vue";

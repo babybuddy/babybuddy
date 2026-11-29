@@ -1,3 +1,5 @@
+import { config } from "@vue/test-utils";
+config.global.stubs.CountdownWorkspace = true;
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, ref } from "vue";

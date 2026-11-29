@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CountdownWorkspace from "./CountdownWorkspace.vue";
 import UpcomingCare from "./UpcomingCare.vue";
 import QuickAddMenu from "./QuickAddMenu.vue";
 import ActivityCharts from "../charts/ActivityCharts.vue";
@@ -18,6 +19,7 @@ import type { Dashboard } from "../../lib/types";
 const props = defineProps<{
   data: Dashboard;
   childId: string;
+  canCountdowns?: boolean;
   language: string;
   timeZone: string;
   t: Translate;
@@ -84,6 +86,7 @@ watch(
       />
     </div>
   </div>
+  <CountdownWorkspace v-if="request && canCountdowns" compact :child-id="childId" :request="request" :t="t" :language="language" :time-zone="timeZone"/>
   <UpcomingCare v-if="request" :request="request" :child-id="childId" :refresh-key="data.server_now" :language="language" :time-zone="timeZone" :t="t" />
   <div v-if="!data.children.length" class="workspace-panel workspace-empty">
     <p>{{ t("No children yet") }}</p>

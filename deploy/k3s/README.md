@@ -136,3 +136,23 @@ devem usar a API de backup online SQLite, ou parar o pod antes de copiar o arqui
 Referências: [feature e validações](../../.spec/features/006-k3s-test-environment/tasks.md),
 [port-forward do Kubernetes](https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/),
 [registry do k3s](https://docs.k3s.io/installation/private-registry).
+
+## Countdown worker and Web Push
+
+O deployment de testes inclui countdown-worker, executando:
+
+```bash
+uv run --no-project python manage.py process_countdowns
+```
+
+Para um ciclo administrativo controlado, use `--once`. O worker compartilha o
+SQLite persistente, finaliza prazos a cada cinco segundos e despacha a outbox.
+As tabelas countdowns_* e notifications_* fazem parte do backup completo do banco.
+Não reverta apagando essas tabelas; interrompa o worker e o início de novas sessões
+se precisar reverter operacionalmente.
+
+Configure WEB_PUSH_PRIVATE_KEY (DER PKCS8 em base64url), WEB_PUSH_PUBLIC_KEY
+(ponto P-256 não comprimido em base64url) e WEB_PUSH_SUBJECT (URL ou mailto de
+contato) no Secret django, nunca em arquivos versionados. Preserve essas chaves
+entre rollouts para manter inscrições válidas. Para Android fora do computador,
+use uma publicação HTTPS autorizada; o túnel 127.0.0.1 é somente local.

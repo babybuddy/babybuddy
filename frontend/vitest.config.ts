@@ -10,7 +10,7 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["app/**/*.ts", "app/**/*.vue", "nuxt.config.ts"],
+      include: ["app/**/*.ts", "app/**/*.vue", "nuxt.config.ts", "public/countdown-sw.js"],
       reporter: ["text", "json-summary", "html"],
       thresholds: { lines: 95 },
     },

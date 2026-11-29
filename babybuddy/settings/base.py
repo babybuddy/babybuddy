@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     "corsheaders",
     "dashboard",
     "careplans",
+    "countdowns",
+    "notifications",
     "reports",
     "webhooks.apps.WebhooksConfig",
     "axes",
@@ -417,3 +419,8 @@ BABY_BUDDY = {
 ENABLE_HOME_ASSISTANT_SUPPORT = bool(
     strtobool(os.environ.get("ENABLE_HOME_ASSISTANT_SUPPORT") or "False")
 )
+
+# Web Push is opt-in and remains disabled without persistent VAPID credentials.
+WEB_PUSH_PRIVATE_KEY = os.environ.get("WEB_PUSH_PRIVATE_KEY", "")
+WEB_PUSH_PUBLIC_KEY = os.environ.get("WEB_PUSH_PUBLIC_KEY", "")
+WEB_PUSH_SUBJECT = os.environ.get("WEB_PUSH_SUBJECT", "")

@@ -1,81 +1,108 @@
-# 003 — Tarefas
+# Countdown Activities — Tasks
 
-Referências: [especificação](spec.md) e [plano técnico](plan.md).
+Estado: implementada em `babybuddy-test`; aceite de push real no Android pendente.
+Validação em 2026-11-29. Referências: [spec](spec.md), [plan](plan.md).
 
-## Planejamento
+## Implementação entregue
 
-- [x] Confirmar planejamento sem implementação nesta etapa.
-- [x] Confirmar cadastros reutilizáveis, contagem, conclusão com histórico e notas.
-- [x] Confirmar Web Push sem página aberta.
-- [x] Conferir cronômetros existentes, integração Django/Ninja e plano de medicação.
-- [x] Separar decisões confirmadas de propostas e pendências operacionais.
-- [x] Especificar snapshots, permissões, concorrência, recuperação e validação.
-- [x] Registrar responsabilidades, direção de dependências e contratos propostos.
-- [x] Validar documentos, links locais e consistência do índice.
+- [x] Regras puras de duração, snapshots, prazo e transições.
+- [x] Presets reutilizáveis; editar/arquivar sem alterar execuções anteriores.
+- [x] Execuções por criança, início idempotente, conclusão e cancelamento atômicos.
+- [x] Histórico paginado, filtros e notas posteriores com controle de versão.
+- [x] Migrations aditivas, constraints e permissões readonly/caregiver/admin.
+- [x] API Ninja com sessão, CSRF e autorização explícita.
+- [x] Componentes Nuxt reutilizáveis, relógio sincronizado e polling sem interromper edição.
+- [x] Visão geral e histórico da nova interface; cronômetro clássico preservado.
+- [x] Inscrições Web Push, fila, leases, retries, TTL e revogação por sessão/acesso.
+- [x] Service worker sem cache autenticado; consentimento explícito por dispositivo.
+- [x] Traduções gettext/pt-BR, ícones semânticos, temas e layout móvel.
+- [x] Worker k3s com VAPID persistente em Secret; dependências completas na imagem.
+- [x] Documentação de uso, configuração, backup e reversão.
+- [x] Commit local; sem publicação Git ou alteração da produção.
 
-## Implementação futura
+## Evidências automatizadas
 
-- [ ] Validar propostas de limites, cancelamento e destinatários das notificações.
-- [ ] Implementar regras puras e testes de duração, snapshots e transições.
-- [ ] Adicionar presets/execuções e migrations aditivas, com constraints e índices.
-- [ ] Implementar gerenciamento de preset e início idempotente por criança.
-- [ ] Implementar conclusão, cancelamento e notas com controle de concorrência.
-- [ ] Implementar inscrições, preferências e fila push compartilhada.
-- [ ] Implementar worker, leases, retries, expiração e observabilidade.
-- [ ] Expor API Ninja tipada com sessão, CSRF, permissões e contratos documentados.
-- [ ] Implementar cartões reutilizáveis, contagem, histórico, dashboard e timeline.
-- [ ] Implementar service worker, consentimento, aviso e abertura da sessão.
-- [ ] Localizar interface em pt-BR e verificar acessibilidade/celular.
-- [ ] Testar cada comportamento executável, inclusive scripts, comandos e JS.
-- [ ] Ampliar cobertura unitária e alcançar 95% de Python e JS separadamente.
-- [ ] Rodar integrações SQLite/PostgreSQL e regressões do código existente.
-- [ ] Reconstruir e conferir estáticos com comandos compatíveis com uv.
-- [ ] Documentar uso, backup, configuração, worker e reversão operacional.
+### Unitários Python
 
-## Implantação futura
+Escopo integral em `.coveragerc.unit`: `countdowns`, `notifications`, `api_v2`,
+`dashboard.workspace` e demais módulos existentes listados na configuração,
+incluindo `babybuddy.settings.base`. Migrations são verificadas por integração;
+testes não compõem o denominador. Não foram excluídos módulos executáveis novos.
+Mocks de ORM, relógio, provedor push e rede nos testes unitários.
 
-- [ ] Confirmar dispositivos e infraestrutura da VM.
-- [ ] Preparar HTTPS, VAPID persistente, supervisor e variáveis Django/banco.
-- [ ] Validar migrations em cópia de banco e definir janela de implantação.
-- [ ] Verificar push real com todas as páginas fechadas e sessão expirada.
-- [ ] Validar recuperação após reinício e descarte de notificações antigas.
-- [ ] Confirmar histórico, notas e preservação dos cronômetros legados.
+```sh
+uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test countdowns.tests.test_unit countdowns.tests.test_api_unit notifications.tests.test_unit api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit careplans.tests.test_calendar_unit --settings=babybuddy.settings.test --verbosity=0
+uv run --no-project --with coverage coverage report --rcfile=.coveragerc.unit
+```
 
-## Evidências desta etapa
+Resultado: **89 testes passaram; 1.647/1.648 linhas, 99,94%**. Todos os módulos
+alterados atingem 95%; notifications.services tem 100/101 linhas (99,01%).
+Log local: `data/k3s-test/countdown-unit.log`.
 
-| Verificação | Resultado |
-| --- | --- |
-| Leitura de `.spec/README.md`, base e template | Realizada |
-| Inspeção de Timer, UI, permissões, timeline e API Ninja | Realizada, somente leitura |
-| Consulta de documentação MDN e WebKit sobre push | Realizada em 2026-11-29; links no plano |
-| Revisão documental e links locais | 18 documentos Markdown e 117 links locais validados; sem links ausentes, espaços finais ou blocos de código desbalanceados |
-| Consistência de escopo e estado | Índice e projeto apontam para 003; critérios de implementação permanecem pendentes |
-| `git diff --check` | Passou; arquivos novos também conferidos pelo validador documental |
-| Código funcional, migrations e deploy | Não realizados; fora do escopo autorizado |
-| Testes unitários, integração e cobertura | Não executados; etapa exclusivamente documental |
+### Unitários frontend
 
-Validação documental executada em 2026-11-29 com `uv run --no-project python -`
-(script temporário via stdin): percorreu `.spec/**/*.md`, verificou existência dos
-destinos de links relativos, newline final, espaços finais, pares de fences,
-presença dos três documentos da feature, título/estado e referências do índice.
-Em seguida, `git diff --check`. Nenhum script de produção foi acrescentado.
+`frontend/vitest.config.ts` mede componentes/composables/libs e o novo service
+worker, incluindo arquivos não executados. Integração de tela legada usa stub do
+novo componente; a suíte própria testa a implementação real separadamente.
 
-### Cobertura exigida para a implementação
+```sh
+docker --context jatoba-docker build -f deploy/k3s/Dockerfile --target frontend-check -t babybuddy-frontend-check:countdowns .
+# O target executa:
+uv run --no-project npm run test:coverage
+uv run --no-project npm run typecheck
+```
 
-Ainda não há código novo de produção nem percentual a declarar. Na implementação,
-preencher antes de marcar a feature concluída:
+Resultado: **79 testes, 10 arquivos; 99,28% de linhas**. Cada módulo executável
+novo/alterado atinge pelo menos 95%; o menor novo é CountdownPresetEditor (95%).
+Clock, push e service worker atingem 100%. Typecheck e geração Nuxt passaram.
+Log: `data/k3s-test/countdown-frontend.log`. Configurações/reexports sem linhas
+executáveis aparecem com zero no relatório; não são apresentados como código coberto.
 
-- Inventário do Python/JS de produção novo e das linhas alteradas em módulos legados.
-- Suítes unitárias e mocks/fakes nas fronteiras de relógio, persistência e rede.
-- Comandos exatos via `uv run`, incluindo o escopo de arquivos não executados.
-- Resultado e percentual mínimo de 95% por linguagem, separados de integração/E2E.
-- Resultado das integrações, regressões e verificação real de push em dispositivo.
+### Integração e regressão (separadas da cobertura)
 
-## Encerramento
+```sh
+uv run --no-project --with-requirements requirements.txt python manage.py test countdowns notifications careplans api_v2 --settings=babybuddy.settings.test --verbosity=0
+```
 
-- [ ] Concluir e validar a implementação com todas as evidências acima.
-- [ ] Registrar limitações e resultado efetivamente entregue em `spec.md`.
-- [ ] Atualizar índice e estado para concluída somente após os critérios de aceite.
+**113 testes passaram** em SQLite, incluindo constraints, rotas, autorização,
+outbox única e logout impedindo envio. Log: `data/k3s-test/countdown-regression.log`.
 
-O planejamento pode estar concluído enquanto a feature permanece **especificada**.
-Não interpretar as tarefas de planejamento marcadas como funcionalidades disponíveis.
+PostgreSQL 17 descartável no Docker remoto: migrations passaram; quatro inícios
+concorrentes com mesmo UUID produziram uma execução; quatro finalizadores
+produziram uma conclusão; notas persistiram. Container/rede de teste removidos.
+Isso não representa execução de toda a suíte PostgreSQL nem validação de todas
+as corridas possíveis. Log: `data/k3s-test/countdown-postgres.log`.
+
+## Verificação no ambiente de testes
+
+- [x] Backup anterior de SQLite e mídia em `data/k3s-test/countdown-backup/`.
+- [x] Rollout de backend, frontend e countdown-worker; imagens fixadas por digest.
+- [x] Comparação das linhas preexistentes de core/careplans e hashes de mídia sem
+      alterações; evidência `data/k3s-test/countdown-preservation.json`.
+- [x] Execução descartável de um minuto pela UI, aba fechada antes do prazo.
+      Worker concluiu 1,868681 s depois do vencimento, gravando exatamente 60 s.
+      Reabertura exibiu histórico; notas salvas sem alterar duração/horários.
+- [x] Criança, preset e execução QA removidos; modelo real **Arroto / 20 minutos**
+      mantido, sem iniciar uma execução para a criança real.
+- [x] Comparação visual do cronômetro clássico; fluxo legado preservado.
+- [x] Layout 390 × 844 claro/escuro e desktop; seleção da criança e consentimento
+      legíveis. Captura: `data/k3s-test/countdown-final.jpg`.
+- [x] Chave VAPID carregável na imagem; dispatch sem fila retorna zero.
+
+## Aceite pendente e limites
+
+- [ ] Receber push real no **Android com Chrome**, todas as páginas fechadas,
+      e tocar para abrir a execução correta.
+- [ ] Validar esse mesmo fluxo com sessão expirada no dispositivo real.
+- [ ] Ensaio operacional de parada/reinício do worker durante uma execução.
+
+A validação móvel acima é de viewport, não de aparelho Android físico. O endereço
+loopback do teste não é acessível no celular; o ensaio real exige HTTPS acessível
+ao aparelho. Não houve inscrição real nem entrega a provedor push neste teste.
+Retry, TTL, revogação e recuperação são cobertos por testes determinísticos, sem
+alegar entrega exatamente uma vez pelo provedor. O backend conclui sem navegador;
+a entrega do push depende do dispositivo, permissões, rede e serviço push.
+
+O histórico Nuxt mostra contagens em seção própria; a timeline Django antiga não
+foi modificada. A infraestrutura compartilhada não envia lembretes de medicação
+automaticamente nesta entrega. Não houve implantação em produção.

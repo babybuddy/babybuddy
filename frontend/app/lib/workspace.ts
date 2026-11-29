@@ -42,6 +42,7 @@ export interface Workspace {
   resources: Resource[];
   groups: { id: string; label: string }[];
   can_administer: boolean;
+  can_countdowns?: boolean;
   preferences?: {
     refresh_seconds: number;
     hide_empty: boolean;

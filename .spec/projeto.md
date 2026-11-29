@@ -62,10 +62,10 @@ e confirmar quando foram dadas. Horário previsto, horário real e instante do
 registro permanecem distintos. Para essas features, a etapa autorizada continua
 sendo especificação e planejamento, sem implementação.
 
-[Countdown Activities](features/003-countdown-activities/spec.md) permanece planejada:
-cadastros reutilizáveis com motivo e duração, contagem regressiva, Web Push e
-histórico com notas. A infraestrutura de notificações será compartilhada com
-tratamentos quando implementada; o calendário usa a mesma agenda da medicação.
+[Countdown Activities](features/003-countdown-activities/spec.md) está implementada
+em `babybuddy-test`: cadastros reutilizáveis, contagem regressiva e histórico com
+notas. A infraestrutura Web Push está configurada; recebimento real no Android
+com Chrome ainda exige validação no dispositivo. Não houve implantação em produção.
 
 - Dispositivos e infraestrutura para os lembretes Web Push.
 - Quem utilizará a instalação e quais restrições de acesso serão necessárias.

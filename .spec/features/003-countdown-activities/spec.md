@@ -1,10 +1,10 @@
 # 003 — Countdown Activities
 
-- Estado: especificada; implementação não iniciada.
+- Estado: implementada no ambiente de testes; aceite de push Android pendente.
 - Criada em: 2026-11-29.
 - Atualizada em: 2026-11-29.
-- Prioridade: planejada; o foco atual voltou para tratamentos e calendário de medicação, sem cancelar esta feature.
-- Escopo autorizado nesta etapa: somente especificação e planejamento.
+- Prioridade: implementação autorizada pelo usuário.
+- Escopo atual: implementação autorizada em 29/11/2026; frontend Nuxt e teste k3s.
 - Base consultada: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`,
   com alterações locais preexistentes, incluindo a base Ninja.
 
@@ -233,6 +233,16 @@ automática de resultados. Não alterar as APIs DRF nem implementar tratamentos 
 
 ## Resultado desta etapa
 
-Especificação e plano registrados. Nenhum modelo, migration, endpoint, interface,
-service worker ou processo de envio foi implementado ou implantado nesta etapa.
-Os critérios de aceite acima permanecem pendentes de implementação e verificação.
+Implementados presets reutilizáveis, execuções com snapshots e conclusão no servidor,
+histórico com notas, API Ninja, componentes Nuxt e infraestrutura Web Push.
+Implantados somente em `babybuddy-test`. Os critérios acima são o aceite integral,
+ainda aberto: recebimento real de push no Android não foi verificado.
+O histórico da nova interface apresenta as contagens em seção própria; a timeline
+Django clássica permanece inalterada. Evidências e limitações em [tarefas](tasks.md).
+
+## Implementação autorizada
+
+Em 29/11/2026, usuário autorizou implementar e confirmou Android com Chrome
+como alvo de push. Adotadas as propostas de 1–1440 minutos, cancelamento explícito,
+notificação apenas ao iniciador e TTL de 15 minutos. UI nova em Nuxt; cronômetros
+clássicos preservados. Apps countdowns e notifications isolam o novo domínio.

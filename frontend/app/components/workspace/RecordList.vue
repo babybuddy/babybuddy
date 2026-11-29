@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CountdownWorkspace from "./CountdownWorkspace.vue";
 import AsyncState from "./AsyncState.vue";
 import RecordFacts from "./RecordFacts.vue";
 import Pagination from "./Pagination.vue";
@@ -20,6 +21,7 @@ const props = defineProps<{
   resource?: Resource;
   history?: boolean;
   childId: string;
+  canCountdowns?: boolean;
   request: Request;
   t: Translate;
   language: string;
@@ -81,6 +83,7 @@ watch(
 );
 </script>
 <template>
+  <CountdownWorkspace v-if="history && canCountdowns" history :child-id="childId" :request="request" :t="t" :language="language" :time-zone="timeZone"/>
   <section class="workspace-panel">
     <div class="workspace-toolbar">
       <label class="grow"

@@ -8,12 +8,15 @@ ENV VIRTUAL_ENV=/opt/venv PATH="/opt/venv/bin:$PATH" \
     DJANGO_SETTINGS_MODULE=babybuddy.settings.k3s_test
 COPY requirements.txt ./
 RUN uv venv /opt/venv && uv pip sync --python /opt/venv/bin/python requirements.txt
+RUN uv run --no-project python -c "import pywebpush, py_vapid"
 ENV UV_NO_CACHE=1
 COPY api api/
 COPY api_v2 api_v2/
 COPY babybuddy babybuddy/
 COPY core core/
 COPY careplans careplans/
+COPY countdowns countdowns/
+COPY notifications notifications/
 COPY dashboard dashboard/
 COPY reports reports/
 COPY webhooks webhooks/

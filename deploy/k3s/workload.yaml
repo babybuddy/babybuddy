@@ -69,6 +69,21 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: {drop: [ALL]}
+        - name: countdown-worker
+          image: babybuddy-test-backend
+          command: [uv, run, --no-project, python, manage.py, process_countdowns]
+          envFrom:
+            - secretRef:
+                name: django
+          volumeMounts:
+            - name: data
+              mountPath: /app/data/local-sandbox
+          resources:
+            requests: {cpu: 10m, memory: 96Mi}
+            limits: {cpu: 200m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
         - name: frontend
           image: babybuddy-test-frontend
           ports:

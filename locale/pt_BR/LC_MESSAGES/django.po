@@ -1769,7 +1769,7 @@ msgstr "Adicionar Sono"
 #: core/templates/core/timer_list.html:23
 #: core/templates/core/tummytime_list.html:23
 msgid "Start"
-msgstr "Início"
+msgstr "Iniciar"
 
 #: core/templates/core/sleep_list.html:25
 #: core/templates/core/tummytime_list.html:24
@@ -3446,6 +3446,160 @@ msgid "Check the actual time and explicitly confirm an early administration."
 msgstr ""
 "Confira o horário real e confirme explicitamente uma administração "
 "antecipada."
+
+msgid "Countdowns"
+msgstr "Contagens regressivas"
+
+msgid "Stopwatches"
+msgstr "Cronômetros"
+
+msgid "Running"
+msgstr "Em andamento"
+
+msgid "Completed"
+msgstr "Concluído"
+
+msgid "Time remaining"
+msgstr "Tempo restante"
+
+msgid "Countdown progress"
+msgstr "Progresso da contagem"
+
+msgid "Ends at"
+msgstr "Termina em"
+
+msgid "Time ended — waiting for server confirmation."
+msgstr "Tempo encerrado — aguardando confirmação do servidor."
+
+msgid "Cancel countdown"
+msgstr "Cancelar contagem"
+
+msgid "Edit notes"
+msgstr "Editar notas"
+
+msgid "Add notes"
+msgstr "Adicionar notas"
+
+msgid "New countdown preset"
+msgstr "Nova contagem reutilizável"
+
+msgid "Edit countdown preset"
+msgstr "Editar contagem reutilizável"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "For example, burping"
+msgstr "Por exemplo, arroto"
+
+msgid "Duration in minutes"
+msgstr "Duração em minutos"
+
+msgid "Active preset"
+msgstr "Cadastro ativo"
+
+msgid "Saved countdowns"
+msgstr "Contagens salvas"
+
+msgid "Select a child above to start a countdown."
+msgstr "Selecione uma criança acima para iniciar uma contagem."
+
+msgid "Archived"
+msgstr "Arquivado"
+
+msgid "Save a countdown once and reuse it whenever you need."
+msgstr "Cadastre uma contagem uma vez e reutilize quando precisar."
+
+msgid "From"
+msgstr "De"
+
+msgid "Until"
+msgstr "Até"
+
+msgid "No countdown records yet."
+msgstr "Nenhuma contagem registrada ainda."
+
+msgid "No countdowns running."
+msgstr "Nenhuma contagem em andamento."
+
+msgid "View all"
+msgstr "Ver todas"
+
+msgid "Countdown finished. The record is available in history."
+msgstr "Contagem concluída. O registro está disponível no histórico."
+
+msgid "Unable to sync. The countdown continues on the server."
+msgstr "Não foi possível sincronizar. A contagem continua no servidor."
+
+msgid "Countdown notifications"
+msgstr "Notificações das contagens"
+
+msgid ""
+"Enable notifications on this device to receive the end alert with the page "
+"closed."
+msgstr ""
+"Ative as notificações neste dispositivo para receber o aviso de término com "
+"a página fechada."
+
+msgid "Notifications are not configured on this server."
+msgstr "As notificações não estão configuradas neste servidor."
+
+msgid "This browser does not support push notifications here."
+msgstr ""
+"Este navegador não oferece suporte a notificações push neste endereço."
+
+msgid "Notifications enabled on this device"
+msgstr "Notificações ativadas neste dispositivo"
+
+msgid "Enable on this device"
+msgstr "Ativar neste dispositivo"
+
+msgid "Registered device"
+msgstr "Dispositivo cadastrado"
+
+msgid "Disable"
+msgstr "Desativar"
+
+msgid "Countdown finished"
+msgstr "Contagem concluída"
+
+msgid "Your countdown has ended. Open it to add notes."
+msgstr "Sua contagem terminou. Abra para adicionar notas."
+
+msgid "Enter a reason and a duration from 1 to 1440 minutes."
+msgstr "Informe um motivo e uma duração de 1 a 1440 minutos."
+
+msgid "This item changed. Refresh and try again."
+msgstr "Este item foi alterado. Atualize e tente novamente."
+
+msgid "This request belongs to another countdown."
+msgstr "Esta solicitação pertence a outra contagem."
+
+msgid "This preset is archived."
+msgstr "Este cadastro está arquivado."
+
+msgid "This countdown already ended. Refresh to view its record."
+msgstr "Esta contagem já terminou. Atualize para ver o registro."
+
+msgid "Notes must contain at most 10000 characters."
+msgstr "As notas devem conter no máximo 10000 caracteres."
+
+msgid "This item changed or is still running. Refresh and try again."
+msgstr ""
+"Este item foi alterado ou ainda está em andamento. Atualize e tente "
+"novamente."
+
+msgid "Unsupported push service."
+msgstr "Serviço de notificações não suportado."
+
+msgid "Invalid notification subscription."
+msgstr "Inscrição de notificações inválida."
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Status"
+msgstr "Situação"
 
 #, python-format
 #~ msgid "Amount: %(amount).0f"

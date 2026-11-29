@@ -11,6 +11,10 @@
 !core/**
 !careplans/
 !careplans/**
+!countdowns/
+!countdowns/**
+!notifications/
+!notifications/**
 !dashboard/
 !dashboard/**
 !reports/

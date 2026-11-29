@@ -20,3 +20,6 @@ api.add_router("", charts_router)
 api.add_router("", workspace_router)
 
 api.add_router("", upcoming_router)
+
+from .countdowns import router as countdown_router
+api.add_router("", countdown_router)

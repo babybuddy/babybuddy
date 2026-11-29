@@ -30,7 +30,7 @@ Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
 | --- | --- | --- | --- |
 | 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | concluída | Não definida |
 | 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | em implementação | Tratamentos, agenda e confirmação; push pendente |
-| 003 | [Countdown Activities](003-countdown-activities/spec.md) | especificada | Planejada; cadastros reutilizáveis preservados |
+| 003 | [Countdown Activities](003-countdown-activities/spec.md) | em validação | Implementada em babybuddy-test; push real no Android pendente |
 | 004 | [Medication Calendar and Events](004-medication-calendar/spec.md) | em implementação | Calendário mensal e confirmação; demais visões pendentes |
 | 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | concluída | Entrega atual: frontend e cópia local dos dados |
 | 006 | [K3s Test Environment](006-k3s-test-environment/spec.md) | concluída | Execução dos testes no Jatobá |

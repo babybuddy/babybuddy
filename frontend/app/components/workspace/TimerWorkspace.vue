@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CountdownWorkspace from "./CountdownWorkspace.vue";
 import { Button } from "../ui/button";
 import RecordList from "./RecordList.vue";
 import { useQuickTimer } from "../../composables/useQuickTimer";
@@ -14,6 +15,7 @@ const props = defineProps<{
   resources: Resource[];
   children: Child[];
   childId: string;
+  canCountdowns?: boolean;
   request: Request;
   t: Translate;
   language: string;
@@ -23,6 +25,8 @@ const { saving, errors, start } = useQuickTimer(props.request, props.t);
 </script>
 <template>
   <div>
+    <CountdownWorkspace v-if="canCountdowns" :child-id="childId" :request="request" :t="t" :language="language" :time-zone="timeZone"/>
+    <h2 class="countdown-legacy-heading">{{ t("Stopwatches") }}</h2>
     <section v-if="resource.can_add" class="workspace-panel timer-start">
       <div class="workspace-toolbar">
         <h2>{{ t("Start Timer") }}</h2>

@@ -109,6 +109,7 @@ class WorkspaceOutput(Schema):
     resources: list[ResourceOutput]
     groups: list[dict[str, str]]
     can_administer: bool
+    can_countdowns: bool
     preferences: PreferencesOutput
 
 
@@ -206,6 +207,7 @@ def workspace(request):
         "resources": catalog.catalog(request.user),
         "groups": [{"id": key, "label": str(label)} for key, label in catalog.GROUPS],
         "can_administer": request.user.is_staff,
+        "can_countdowns": request.user.has_perm("core.view_child") and request.user.has_perm("countdowns.view_countdownactivity"),
         "preferences": accounts.preferences(request.user),
     }
 

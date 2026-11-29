@@ -33,6 +33,17 @@ class APIRoutingTests(SimpleTestCase):
             set(schema["paths"]),
             {
                 "/api/v2/health/",
+                "/api/v2/countdowns/",
+                "/api/v2/countdown-presets/",
+                "/api/v2/countdown-presets/{pk}/",
+                "/api/v2/countdowns/start/",
+                "/api/v2/countdowns/{pk}/",
+                "/api/v2/countdowns/{pk}/cancel/",
+                "/api/v2/countdowns/{pk}/notes/",
+                "/api/v2/push/",
+                "/api/v2/push/subscriptions/",
+                "/api/v2/push/subscriptions/{pk}/disable/",
+
                 "/api/v2/upcoming/",
                 "/api/v2/calendar/",
                 "/api/v2/treatments/{treatment_id}/confirm/",

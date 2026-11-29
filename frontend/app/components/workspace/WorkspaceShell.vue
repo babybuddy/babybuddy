@@ -9,6 +9,7 @@ import RecordList from "./RecordList.vue";
 import ChildSelector from "./ChildSelector.vue";
 import CalendarWorkspace from "./CalendarWorkspace.vue";
 import MedicationWorkspace from "./MedicationWorkspace.vue";
+import CountdownWorkspace from "./CountdownWorkspace.vue";
 import TimerWorkspace from "./TimerWorkspace.vue";
 import TimerDetail from "./TimerDetail.vue";
 import RecordEditor from "./RecordEditor.vue";
@@ -53,7 +54,7 @@ const resource = computed(() =>
 const group = computed(() =>
   section.value === "resources" || section.value === "entries"
     ? (resource.value?.group ?? "")
-    : section.value,
+    : section.value === "countdowns" ? "timers" : section.value,
 );
 const title = computed(
   () =>
@@ -141,8 +142,10 @@ function refresh() {
           </div>
         </header>
         <main class="care-content">
+          <CountdownWorkspace v-if="section === 'countdowns'" :child-id="childId" :activity-id="route.query.get('activity') ?? undefined" :request="request" :t="t" :language="session.language" :time-zone="session.time_zone"/>
           <CareOverview
-            v-if="section === 'overview' && data"
+            :can-countdowns="workspace.can_countdowns"
+            v-else-if="section === 'overview' && data"
             :data="data"
             :child-id="childId"
             :language="session.language"
@@ -235,6 +238,7 @@ function refresh() {
                 @changed="$emit('refresh')"
             /></template>
             <TimerWorkspace
+              :can-countdowns="workspace.can_countdowns"
               v-else-if="(direct ?? resource)?.kind === 'timers'"
               :resource="(direct ?? resource)!"
               :resources="workspace.resources"
@@ -246,6 +250,7 @@ function refresh() {
               :time-zone="session.time_zone"
             />
             <RecordList
+              :can-countdowns="workspace.can_countdowns"
               v-else-if="
                 section === 'history' ||
                 (section === 'resources' && resource?.can_view) ||
