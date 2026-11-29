@@ -1,0 +1,120 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import {
+  Activity,
+  Baby,
+  ClipboardList,
+  Heart,
+  LayoutDashboard,
+  LogOut,
+  Pill,
+  Ruler,
+  Timer,
+  Settings,
+  Users,
+} from "lucide-vue-next";
+import { Button } from "../ui/button";
+import type { Workspace, Translate } from "../../lib/workspace";
+const props = defineProps<{
+  workspace: Workspace;
+  active: string;
+  username: string;
+  sandbox: boolean;
+  open: boolean;
+  busy: boolean;
+  t: Translate;
+}>();
+defineEmits<{ close: []; signOut: [] }>();
+const icons = {
+  overview: LayoutDashboard,
+  measurements: Ruler,
+  activities: Activity,
+  timers: Timer,
+  medication: Pill,
+  history: ClipboardList,
+  children: Baby,
+};
+const groups = computed(() =>
+  props.workspace.groups.filter(
+    (group) =>
+      ["overview", "history"].includes(group.id) ||
+      props.workspace.resources.some((resource) => resource.group === group.id),
+  ),
+);
+</script>
+<template>
+  <button
+    v-if="open"
+    class="menu-backdrop"
+    :aria-label="t('Close')"
+    @click="$emit('close')"
+  />
+  <aside class="care-sidebar" :class="{ open }">
+    <a class="brand" href="#/overview" @click="$emit('close')"
+      ><Heart :size="23" />babybuddy.</a
+    >
+    <p class="eyebrow">{{ t("Care journal") }}</p>
+    <nav :aria-label="t('Menu')">
+      <a
+        v-for="group in groups"
+        :key="group.id"
+        :href="'#/' + group.id"
+        :data-nav="group.id"
+        class="nav-item"
+        :class="{ active: active === group.id }"
+        :aria-current="active === group.id ? 'page' : undefined"
+        @click="$emit('close')"
+        ><component :is="icons[group.id as keyof typeof icons]" :size="19" />{{
+          group.label
+        }}</a
+      >
+    </nav>
+    <div class="sidebar-footer">
+      <nav :aria-label="t('Account and settings')">
+        <a
+          v-for="item in workspace.resources.filter(
+            (item) => item.kind === 'tags',
+          )"
+          :key="item.kind"
+          :href="item.can_view ? '#/resources/tags' : '#/entries/tags/new'"
+          class="nav-item"
+          :class="{ active: active === 'tags' }"
+          @click="$emit('close')"
+          >{{ item.label }}</a
+        >
+        <a
+          href="#/account/profile"
+          class="nav-item"
+          :class="{ active: active === 'account' }"
+          @click="$emit('close')"
+          ><Settings :size="19" />{{ t("Account and settings") }}</a
+        ><a
+          v-if="workspace.can_administer"
+          href="#/account/site"
+          class="nav-item"
+          @click="$emit('close')"
+          >{{ t("Site settings") }}</a
+        ><a
+          v-if="workspace.resources.some((item) => item.kind === 'users')"
+          href="#/resources/users"
+          class="nav-item"
+          @click="$emit('close')"
+          ><Users :size="19" />{{ t("Users") }}</a
+        >
+      </nav>
+      <p v-if="sandbox" class="sandbox-badge">
+        {{ t("Local workspace") }} · {{ t("Independent test data") }}
+      </p>
+      <div class="user-menu">
+        <span>{{ username }}</span><Button
+          variant="ghost"
+          size="icon"
+          :aria-label="t('Sign out')"
+          :disabled="busy"
+          @click="$emit('signOut')"
+          ><LogOut :size="18"
+        /></Button>
+      </div>
+    </div>
+  </aside>
+</template>
