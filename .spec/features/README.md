@@ -29,7 +29,7 @@ Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
 | ID | Feature / especificação | Estado | Prioridade |
 | --- | --- | --- | --- |
 | 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | concluída | Não definida |
-| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | especificada | Planejada junto do calendário |
+| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | em implementação | Agenda de domínio iniciada; integração e UI pendentes |
 | 003 | [Countdown Activities](003-countdown-activities/spec.md) | especificada | Planejada; cadastros reutilizáveis preservados |
 | 004 | [Medication Calendar](004-medication-calendar/spec.md) | especificada | Planejada; depende dos contratos da 002 |
 | 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | concluída | Entrega atual: frontend e cópia local dos dados |

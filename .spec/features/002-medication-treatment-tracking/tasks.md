@@ -72,3 +72,21 @@ A cobertura de tratamentos e lembretes só poderá ser informada após a impleme
 - [ ] Cobertura unitária mínima comprovada, testes passando e limitações registradas.
 - [ ] Documentação operacional e de uso atualizadas.
 - [ ] Atualizar o índice e o estado para concluída somente após a entrega.
+
+## Implementation update — 2026-11-29
+
+Implementação iniciada mediante autorização do usuário. Entregue o gerador puro
+de agenda em `core/medications/domain/schedule.py`: intervalos decorridos em UTC,
+horários diários locais, limite final exclusivo, janela máxima de 62 dias,
+validação de frequência e rejeição explícita de horários ambíguos/inexistentes.
+Nenhum modelo, endpoint, tela ou serviço push foi implantado nesta etapa.
+Persistência, confirmação auditada/idempotente, calendário Nuxt e push continuam
+pendentes; esta base não representa um sistema de medicação utilizável.
+
+Validação: 6 testes unitários sem banco/rede/relógio real, 70/70 linhas (100%)
+incluindo todos os módulos de `core.medications`. Comandos:
+
+```bash
+uv run --no-project --with coverage coverage run --source=core.medications --data-file=data/.coverage.medication -m unittest core.tests.test_medication_schedule
+uv run --no-project --with coverage coverage report --data-file=data/.coverage.medication --fail-under=95
+```

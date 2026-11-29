@@ -1,11 +1,11 @@
 # 002 — Medication Treatment Tracking
 
-- Estado: especificada; implementação não iniciada.
+- Estado: em implementação.
 - Criada em: 2026-11-29.
 - Atualizada em: 2026-11-29.
 - Prioridade: foco atual junto de [Medication Calendar](../004-medication-calendar/spec.md); Countdown Activities permanece planejada.
 - Dependência: `001-ninja-api-foundation`, base técnica já criada.
-- Escopo autorizado nesta etapa: somente especificação e planejamento.
+- Implementação autorizada em 29/11/2026; planejamento anterior preservado como histórico.
 
 Documentos: [plano técnico](plan.md) e [tarefas](tasks.md).
 
