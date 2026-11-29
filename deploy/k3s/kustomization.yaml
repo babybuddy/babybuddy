@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - storage.yaml
+  - workload.yaml
+images:
+  - name: babybuddy-test-backend
+    newName: localhost:5000/babybuddy-test/backend
+    digest: sha256:e52d886c0bc32b8c173bc5385b5309d13e895bc38b236a06a400460c0d0b4ef6
+  - name: babybuddy-test-frontend
+    newName: localhost:5000/babybuddy-test/frontend
+    digest: sha256:9897438d25a050ae85c117e5e793a3bd2a736ccb32c7cd149abb6312dac36206

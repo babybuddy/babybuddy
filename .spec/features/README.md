@@ -1,0 +1,42 @@
+# Features
+
+As features abaixo registram o planejamento, a execução e a validação das melhorias.
+
+Cada feature terá uma subpasta própria, com nome no formato `NNN-english-feature-name`.
+Começar por `001` e usar nomes em inglês, em minúsculas e separados por hífens,
+por exemplo `001-feeding-reminders`. Esse exemplo não é uma feature já planejada.
+O título da feature também deve estar em inglês; a descrição pode ser em português
+brasileiro. O código-fonte deve seguir as convenções do [AGENTS.md](../../AGENTS.md).
+
+Copiar a pasta `_template` ao iniciar um planejamento:
+
+```text
+.spec/features/
+├── README.md
+└── _template/
+    ├── spec.md
+    ├── plan.md
+    └── tasks.md
+```
+
+- [spec.md](_template/spec.md): problema, requisitos, critérios de aceite e decisões.
+- [plan.md](_template/plan.md): solução técnica, impactos e estratégia de validação.
+- [tasks.md](_template/tasks.md): etapas de execução e evidências de conclusão.
+
+`_template` é apenas a estrutura reutilizável; não representa uma feature planejada.
+Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
+
+| ID | Feature / especificação | Estado | Prioridade |
+| --- | --- | --- | --- |
+| 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | concluída | Não definida |
+| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | especificada | Planejada junto do calendário |
+| 003 | [Countdown Activities](003-countdown-activities/spec.md) | especificada | Planejada; cadastros reutilizáveis preservados |
+| 004 | [Medication Calendar](004-medication-calendar/spec.md) | especificada | Planejada; depende dos contratos da 002 |
+| 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | concluída | Entrega atual: frontend e cópia local dos dados |
+| 006 | [K3s Test Environment](006-k3s-test-environment/spec.md) | concluída | Execução dos testes no Jatobá |
+| 007 | [Activity Timelines](007-activity-timelines/spec.md) | especificada — revisão pendente | Base implementada; referência visual e tradução integral pendentes |
+| 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md) | em implementação | Integrada à migração 009 |
+| 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md) | em implementação | Foco atual: fluxos no Nuxt, exceto relatórios (adiados) |
+
+Usar prioridades somente quando definidas no contexto do projeto. Ideias ainda
+sem escopo podem ser registradas como `rascunho`, com as dúvidas explícitas.

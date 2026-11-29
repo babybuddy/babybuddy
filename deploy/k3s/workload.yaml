@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: babybuddy
+  namespace: babybuddy-test
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: babybuddy
+  template:
+    metadata:
+      labels:
+        app: babybuddy
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: registry
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: migrate
+          image: babybuddy-test-backend
+          command: [uv, run, --no-project, python, manage.py, migrate, --noinput]
+          envFrom:
+            - secretRef:
+                name: django
+          volumeMounts:
+            - name: data
+              mountPath: /app/data/local-sandbox
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: "1", memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+      containers:
+        - name: backend
+          image: babybuddy-test-backend
+          envFrom:
+            - secretRef:
+                name: django
+          volumeMounts:
+            - name: data
+              mountPath: /app/data/local-sandbox
+          ports:
+            - {name: django, containerPort: 8000}
+          readinessProbe:
+            httpGet:
+              path: /api/v2/session/
+              port: django
+              httpHeaders: [{name: Host, value: localhost}]
+          livenessProbe:
+            httpGet:
+              path: /api/v2/health/
+              port: django
+              httpHeaders: [{name: Host, value: localhost}]
+            initialDelaySeconds: 20
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: "1", memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+        - name: frontend
+          image: babybuddy-test-frontend
+          ports:
+            - {name: dashboard, containerPort: 3000}
+            - {name: classic, containerPort: 8001}
+          volumeMounts:
+            - name: data
+              mountPath: /app/data/local-sandbox
+              readOnly: true
+          readinessProbe:
+            httpGet: {path: /, port: dashboard}
+          livenessProbe:
+            httpGet: {path: /, port: dashboard}
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: babybuddy-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: babybuddy
+  namespace: babybuddy-test
+spec:
+  type: ClusterIP
+  selector:
+    app: babybuddy
+  ports:
+    - {name: dashboard, port: 3000, targetPort: dashboard}
+    - {name: classic, port: 8001, targetPort: classic}

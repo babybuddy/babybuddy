@@ -31,6 +31,7 @@ Visit [https://docs.baby-buddy.net](https://docs.baby-buddy.net) for full docume
 
 ### Additional documentation
 
+- [Project specifications and improvement planning (Português)](.spec/README.md)
 - [Security](/SECURITY.md)
 - [License](/LICENSE) (BSD-2 Clause)
 
@@ -92,6 +93,15 @@ adding it here or reach out via GitHub Issues or Discussions or on Gitter!
   - [part 2](https://lutzky.net/2021/10/05/software-parenting-2/)
   - [part 3](https://lutzky.net/2021/10/10/software-parenting-3/)
 - [Example custom TypeScript frontend](https://github.com/jkjustjoshing/maddie-buddy) (based on [Remix](https://remix.run/))
+
+## Nuxt Dashboard and Local Sandbox
+
+The [local Nuxt dashboard](frontend/README.md) provides a modern shadcn-vue
+interface backed by an isolated SQLite copy. It includes daily summaries,
+searchable history, profiles, and medication records, with local classic forms
+for editing. See the guide for startup, backup locations, and verification commands.
+The [k3s test environment](deploy/k3s/README.md) runs builds and services on Jatobá,
+with only a loopback port-forward running on the development computer.
 
 ## 🔐 Reporting Vulnerabilities
 

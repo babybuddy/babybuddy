@@ -5,9 +5,13 @@ O ambiente de testes agora também está disponível no
 Esse é o caminho recomendado neste computador; os comandos abaixo continuam
 disponíveis para execução inteiramente local quando necessário.
 
-Interface local em Nuxt 4, Tailwind 4 e shadcn-vue: resumo diário, quatro gráficos de rotina, histórico com busca/filtros/paginação, perfis e consulta de medicações.
-Cadastros e edições abrem os formulários Django locais. Tratamentos, calendário
-de doses e contagens regressivas continuam planejados nas features 002/003/004.
+Interface local em Nuxt 4, Tailwind 4 e shadcn-vue: resumo diário, gráficos de rotina,
+histórico paginado, cuidados, medidas, medicação existente, timers, crianças,
+etiquetas, conta e administração de usuários. Cadastros e edições usam componentes
+Nuxt reutilizáveis e APIs Ninja de sessão; preservam validações dos ModelForms Django.
+Tratamentos, calendário de doses e contagens regressivas continuam planejados nas
+features 002/003/004; relatórios permanecem na interface clássica para etapa posterior.
+A auditoria completa de paridade segue em andamento na feature 009.
 
 ## Ambiente preparado
 
@@ -53,7 +57,8 @@ uv run --no-project --with-requirements requirements.txt python manage.py change
 
 Não usar `sandbox` em produção. Essa configuração fixa SQLite, armazenamento em
 disco, cache em memória e email local, independentemente de `DATABASE_URL`/S3.
-O proxy Nuxt e os links dos formulários apontam exclusivamente para loopback.
+O proxy de desenvolvimento aponta para o backend local; no k3s, Nginx encaminha
+a API para o backend do mesmo pod. Os formulários migrados usam rotas internas Nuxt.
 Autenticação usa sessão Django e CSRF; nenhum token da VM é necessário para executar.
 
 ## Restaurar em um sandbox vazio
@@ -143,3 +148,5 @@ O seletor de tema suporta claro, escuro e preferência do sistema.
 As próximas telas devem aproveitar essa base para a migração completa ao Nuxt.
 Formulários ainda não migrados continuam abrindo a interface Django de testes.
 Especificação e evidências: [Activity Timelines](../.spec/features/007-activity-timelines/spec.md).
+
+A validação atual e seus limites estão em [Nuxt Workspace Migration](../.spec/features/009-nuxt-workspace-migration/tasks.md).
