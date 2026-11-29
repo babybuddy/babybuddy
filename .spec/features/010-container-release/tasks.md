@@ -49,3 +49,9 @@ does not replace the requirement to configure a stable key on the deployment.
 1.0.1 smoke: built on Jatobá; `shutil.which('uv') is None` inside the image.
 Empty SQLite database migrated successfully; Nuxt root and session API returned
 HTTP 200. Explicit environment key supplied only to disposable test container.
+
+1.0.1 published from commit `25298bad`, tag `v1.0.1`; branch and tag pushed.
+GHCR manifest verified with imagetools inspect, digest
+`sha256:f0369d34479b0084b18826e4477c3364ef7878c70ea18703969a8e6a18a5fa30`.
+[Publication workflow](https://github.com/jairomr/babybuddy/actions/runs/46316916065).
+Disposable smoke container/volume removed. No production deployment performed.

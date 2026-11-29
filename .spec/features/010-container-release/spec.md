@@ -1,6 +1,6 @@
 # Container Release
 
-- Estado: concluída; imagem 1.0.0 publicada e verificada no GHCR.
+- Estado: concluída; imagem 1.0.1 publicada e verificada no GHCR.
 - Criada em: 2026-11-29.
 
 Publicar commits e imagem `ghcr.io/jairomr/babybuddy:1.0.0`, com migrations na

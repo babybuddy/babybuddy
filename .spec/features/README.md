@@ -37,7 +37,7 @@ Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
 | 007 | [Activity Timelines](007-activity-timelines/spec.md) | especificada — revisão pendente | Base implementada; referência visual e tradução integral pendentes |
 | 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md) | em implementação | Integrada à migração 009 |
 | 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md) | em implementação | Foco atual: fluxos no Nuxt, exceto relatórios (adiados) |
-| 010 | [Container Release](010-container-release/spec.md) | concluída | Release 1.0.0 publicada no GHCR |
+| 010 | [Container Release](010-container-release/spec.md) | concluída | Release 1.0.1 publicada no GHCR |
 
 Usar prioridades somente quando definidas no contexto do projeto. Ideias ainda
 sem escopo podem ser registradas como `rascunho`, com as dúvidas explícitas.
