@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "core.apps.CoreConfig",
     "corsheaders",
     "dashboard",
+    "careplans",
     "reports",
     "webhooks.apps.WebhooksConfig",
     "axes",

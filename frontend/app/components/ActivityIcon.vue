@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  CalendarDays,
   Activity,
   Milk,
   Moon,
@@ -20,6 +21,8 @@ import {
 } from "lucide-vue-next";
 withDefaults(defineProps<{ kind: string; size?: number }>(), { size: 18 });
 const icons = {
+  events: CalendarDays,
+  treatments: Pill,
   feedings: Milk,
   sleep: Moon,
   medication: Pill,

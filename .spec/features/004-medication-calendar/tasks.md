@@ -62,7 +62,7 @@ de integração e E2E; não reutilizar métricas de outras features como comprov
 - [ ] Confirmar critérios de aceite, testes passando e cobertura comprovada.
 - [ ] Atualizar estado no índice somente após a entrega.
 
-Etapa atual exclusivamente documental; nenhum dado de produção foi alterado.
+A etapa inicial foi exclusivamente documental; nenhum dado de produção foi alterado.
 
 ## Calendar events — escopo ampliado
 
@@ -74,6 +74,70 @@ Etapa atual exclusivamente documental; nenhum dado de produção foi alterado.
 - [ ] Validar concorrência, fusos, meia-noite e ausência de impacto em doses.
 - [ ] Entregar testes >=95% e revisão visual conforme CA-11 a CA-14.
 
-Esta atualização registra requisitos e plano; eventos ainda não estão disponíveis
+A atualização inicial registrou requisitos e plano; eventos ainda não estavam disponíveis
 no sistema. Validação documental por links locais e git diff --check; não houve
 alteração executável, migration ou deploy nesta atualização.
+
+## Upcoming care — implementação e validação em 29/11/2026
+
+- [x] Eventos persistentes com cadastro, edição, cancelamento e campos traduzidos.
+- [x] Tratamentos persistentes com início/fim, frequência exclusiva e instruções.
+- [x] Resumo dos próximos 3 dias na Visão geral: janela móvel de 72h no servidor.
+- [x] Filtro por criança, ordenação, permissões distintas, estados vazio/erro/retry.
+- [x] Componentes reutilizados, inclusão rápida, ícones e traduções novas.
+- [x] Testes, cobertura, build, typecheck e implantação no k3s de teste.
+- [ ] Completar grade de calendário, confirmação de doses e demais critérios acima.
+
+### Evidência automatizada
+
+Python: 61 testes unitários sem banco, rede ou relógio real; **960/960 linhas,
+100%** no escopo ampliado de .coveragerc.unit. Inclui todos os módulos novos de
+produção (careplans.models, careplans.forms, careplans.queries, api_v2.upcoming)
+e módulos alterados do catálogo, i18n e composição da API.
+Migrations são verificadas pela integração ORM e aplicação no SQLite de teste,
+não usadas para elevar a cobertura unitária.
+
+    uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit --settings=babybuddy.settings.test --verbosity=0
+    uv run --no-project --with coverage coverage report --rcfile=.coveragerc.unit
+    uv run --no-project --with-requirements requirements.txt python manage.py test careplans api_v2 --settings=babybuddy.settings.test --verbosity=0
+
+Último comando: 76 testes de regressão, unidades e integração; sem medição de
+cobertura combinada. Exercita criação/edição/cancelamento, janela futura, criança,
+sessão, contratos e a suíte preexistente da API. PostgreSQL não testado nesta etapa.
+
+Frontend: **65 testes**, **926/931 linhas (99,46%)**. UpcomingCare tem 100%;
+todos os arquivos executáveis medidos atingem >=95%. Inclui arquivos de app não
+importados nos testes. Testes de troca de criança, refresh, erro/retry, datas,
+conteúdo e estados vazios; regressão do shell com a nova chamada de agenda.
+
+    docker --context jatoba-docker build --target frontend-check -f deploy/k3s/Dockerfile -t babybuddy-frontend-check:calendar1 .
+
+O target executou uv run --no-project npm exec -- nuxt generate,
+uv run --no-project npm run test:coverage e uv run --no-project npm run typecheck.
+Build e typecheck passaram. Relatórios ignorados pelo Git em
+data/k3s-test/calendar-unit.log, calendar-final-regression.log,
+calendar-frontend-check.log e calendar-frontend-coverage.json.
+
+### Revisão visual e dados
+
+Inspecionado o formulário clássico /medication/add/ no navegador: criança,
+data/hora, nome, quantidade, unidade por botões e campos avançados. Mantido o
+registro avulso; o tratamento novo usa o editor compartilhado e escolhas visíveis.
+
+Verificados: Visão geral com um evento e três doses fictícias (datas 29/11,
+30/11 e 01/12), links de detalhe, formulário de evento, tratamento e rótulos;
+desktop claro/escuro e viewport de 390x844. No celular, cartões empilhados,
+botões de salvar acessíveis e unidades por botões. Estado vazio conferido após
+remover exclusivamente as fixtures de QA. Tema anterior e viewport restaurados.
+Não equivale a revisão de todos os fluxos/estados de medicação.
+
+Implantação restrita ao namespace babybuddy-test; nenhuma alteração de produção.
+Backup SQLite online e mídia em data/k3s-test/calendar-backup antes das migrations.
+Comparação posterior preservou integralmente as 19 tabelas core e hashes de mídia;
+evidência data/k3s-test/calendar-preservation.json. Nenhuma fixture ficou cadastrada.
+
+Imagens finais, fixadas por digest em deploy/k3s/kustomization.yaml:
+- Backend 20261129-calendar2: sha256:c50cf76b895d2a18cf9daf84c349a00d422409ad433cef22a15cbf4d11e10f96.
+- Frontend 20261129-calendar1: sha256:b8b19cee4e1ae1e4c4c39819c62a5c9b3d4b02ec157b4c8eb76c3e5e125431fd.
+
+Rollout concluído e acesso local HTTP 200. Não houve push Git.

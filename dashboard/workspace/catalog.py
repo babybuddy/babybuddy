@@ -7,6 +7,8 @@ from django.utils.translation import gettext_lazy as _
 from babybuddy import forms as account_forms
 from babybuddy.models import access_expired
 from core import forms, models
+from careplans.models import CalendarEvent, MedicationTreatment
+from careplans.forms import CalendarEventForm, MedicationTreatmentForm
 
 
 @dataclass(frozen=True)
@@ -20,6 +22,22 @@ class Resource:
 
 
 RESOURCES = (
+    Resource(
+        "treatments",
+        MedicationTreatment,
+        MedicationTreatmentForm,
+        "medication",
+        "start",
+        ("name", "instructions"),
+    ),
+    Resource(
+        "events",
+        CalendarEvent,
+        CalendarEventForm,
+        "calendar",
+        "start",
+        ("title", "location", "notes"),
+    ),
     Resource("bmi", models.BMI, forms.BMIForm, "measurements", "date"),
     Resource(
         "head-circumference",
@@ -76,6 +94,7 @@ GROUPS = (
     ("activities", _("Activities")),
     ("timers", _("Timers")),
     ("medication", _("Medications")),
+    ("calendar", _("Calendar")),
     ("history", _("Activity history")),
     ("children", _("Children")),
 )
@@ -92,7 +111,13 @@ def allowed(user, resource, action):
             user.is_staff
             and (action == "view" or user.has_perm(f"admin.{action}_user"))
         )
-    return user.has_perm(f"core.{action}_{resource.model._meta.model_name}")
+    if resource.model._meta.app_label == "careplans" and not user.has_perm(
+        "core.view_child"
+    ):
+        return False
+    return user.has_perm(
+        f"{resource.model._meta.app_label}.{action}_{resource.model._meta.model_name}"
+    )
 
 
 def resolve(user, kind, action):

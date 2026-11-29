@@ -90,3 +90,14 @@ incluindo todos os módulos de `core.medications`. Comandos:
 uv run --no-project --with coverage coverage run --source=core.medications --data-file=data/.coverage.medication -m unittest core.tests.test_medication_schedule
 uv run --no-project --with coverage coverage report --data-file=data/.coverage.medication --fail-under=95
 ```
+
+
+### Upcoming care — incremento de persistência
+
+Adicionados MedicationTreatment, formulário compartilhado e projeção de horários
+futuros na Visão geral. A migração não converte administrações avulsas antigas.
+Frequência exclusiva por intervalo em minutos ou horários diários; fuso IANA,
+fim opcional e encerramento. Validação e evidências da entrega em
+[004/tasks.md](../004-medication-calendar/tasks.md).
+Continuam pendentes ocorrência persistente, confirmação com horário real,
+auditoria, revisões, prévia e push; previsão não equivale a dose administrada.

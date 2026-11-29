@@ -1,6 +1,7 @@
 from ninja import NinjaAPI
 from ninja.security import django_auth
 
+from .upcoming import router as upcoming_router
 from .workspace import router as workspace_router
 from .health import router as health_router
 from .dashboard import router as dashboard_router
@@ -17,3 +18,5 @@ api.add_router("", dashboard_router)
 api.add_router("", charts_router)
 
 api.add_router("", workspace_router)
+
+api.add_router("", upcoming_router)

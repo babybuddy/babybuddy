@@ -31,7 +31,7 @@ const entries = computed(() => {
   const permitted = props.resources.filter(
     (item) =>
       item.can_add &&
-      ["activities", "measurements", "medication"].includes(item.group),
+      ["activities", "measurements", "medication", "calendar"].includes(item.group),
   );
   return [
     ...activityOrder.flatMap((kind) =>

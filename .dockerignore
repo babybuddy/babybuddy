@@ -9,6 +9,8 @@
 !babybuddy/**
 !core/
 !core/**
+!careplans/
+!careplans/**
 !dashboard/
 !dashboard/**
 !reports/

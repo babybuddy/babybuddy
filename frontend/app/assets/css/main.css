@@ -501,3 +501,10 @@ input[type="date"] {
   .quick-add { position: static; }
   .quick-add-panel { left: 0; right: auto; top: calc(100% + 8px); width: min(320px,100%); }
 }
+.upcoming-care { margin: 24px 0; }
+.upcoming-care > p { margin: 8px 0 16px; }
+.upcoming-care h3 { display: flex; gap: 10px; align-items: center; font-weight: 600; margin-bottom: 16px; }
+.upcoming-list { display: grid; gap: 12px; list-style: none; padding: 0; }
+.upcoming-list a { display: grid; gap: 5px; padding: 12px; border: 1px solid var(--border); border-radius: 9px; overflow-wrap: anywhere; }
+.upcoming-list a:hover { background: var(--muted); }
+.upcoming-list span, .upcoming-list time { color: var(--muted-foreground); font-size: 14px; }

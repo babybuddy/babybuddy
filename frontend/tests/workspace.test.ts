@@ -727,7 +727,9 @@ describe("workspace navigation and overview", () => {
     const request = vi
       .fn()
       .mockImplementation(async (path: string) =>
-        path === "workspace"
+        path.startsWith("upcoming")
+          ? { events: [], doses: [] }
+          : path === "workspace"
           ? workspace
           : path.includes("/forms/") || /resources\/\w+\/\d+/.test(path)
             ? entry()

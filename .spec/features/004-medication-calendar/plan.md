@@ -209,3 +209,20 @@ Testar unidades de validação, interseção, filtros, discriminação, autoriza
 concorrência com fronteiras mockadas, além de integração ORM/constraints/CSRF e
 interface desktop/móvel claro/escuro. Exigir >=95% de linhas de todo código novo
 Python/TypeScript; registrar comandos via uv run e evidências quando implementado.
+
+
+## Implementação incremental de Upcoming care
+
+Aplicativo Django aditivo `careplans` guarda CalendarEvent e MedicationTreatment.
+O catálogo compartilhado fornece os formulários e CRUD autenticado Ninja em
+`/api/v2/workspace/resources/events/` e `treatments/`. Exige permissões próprias
+de cada ação e leitura de criança. Não modifica endpoints DRF nem tabelas antigas.
+
+`careplans.queries.upcoming` aplica janela de 72 horas, autorização e filtros;
+reutiliza o gerador puro de horários de `core.medications.domain.schedule`.
+Leitura de doses também exige core.view_medication. Cancelamentos são filtrados.
+Erros de agenda/fuso retornam validação traduzida, sem inventar horários.
+`GET /api/v2/upcoming/` possui schema Ninja tipado e sessão Django.
+`UpcomingCare.vue` reutiliza AsyncState, useResource, useAutoRefresh e ActivityIcon;
+CareOverview integra o componente sem acoplar renderização às regras de agenda.
+Migrações novas são aditivas; implantação somente em babybuddy-test após backup.

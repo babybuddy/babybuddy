@@ -1,0 +1,54 @@
+import json
+from datetime import date, timedelta
+from django.test import TestCase
+from django.contrib.auth import get_user_model
+from django.utils import timezone
+from core.models import Child
+from careplans.models import CalendarEvent, MedicationTreatment
+
+
+class CalendarTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_superuser(
+            "calendar-admin", password="test"
+        )
+        self.child = Child.objects.create(
+            first_name="Baby", birth_date=date(2026, 1, 1)
+        )
+        self.client.force_login(self.user)
+
+    def test_create_edit_cancel_and_three_day_limits(self):
+        now = timezone.now()
+        values = {
+            "child": self.child.pk,
+            "title": "Visit",
+            "start": (now + timedelta(days=1)).isoformat(),
+            "location": "Clinic",
+        }
+        url = "/api/v2/workspace/resources/events/"
+        result = self.client.post(url, {"values": json.dumps(values)})
+        self.assertEqual(result.status_code, 200, result.content)
+        pk = result.json()["id"]
+        CalendarEvent.objects.create(
+            child=self.child, title="Outside", start=now + timedelta(days=4)
+        )
+        MedicationTreatment.objects.create(
+            child=self.child,
+            name="Medicine",
+            dosage=1,
+            dosage_unit="ml",
+            instructions="Instructions",
+            start=now + timedelta(hours=1),
+            interval_minutes=1440,
+            time_zone="UTC",
+        )
+        agenda = self.client.get("/api/v2/upcoming/").json()
+        self.assertEqual([event["title"] for event in agenda["events"]], ["Visit"])
+        self.assertEqual(len(agenda["doses"]), 3)
+        response = self.client.post(
+            url + f"{pk}/", {"values": json.dumps({**values, "cancelled": True})}
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(self.client.get("/api/v2/upcoming/").json()["events"], [])
+        self.client.logout()
+        self.assertEqual(self.client.get("/api/v2/upcoming/").status_code, 401)

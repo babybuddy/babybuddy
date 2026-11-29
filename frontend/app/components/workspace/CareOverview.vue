@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import UpcomingCare from "./UpcomingCare.vue";
 import QuickAddMenu from "./QuickAddMenu.vue";
 import ActivityCharts from "../charts/ActivityCharts.vue";
 import ActivityIcon from "../ActivityIcon.vue";
@@ -86,6 +87,7 @@ watch(
       />
     </div>
   </div>
+  <UpcomingCare v-if="request" :request="request" :child-id="childId" :refresh-key="data.server_now" :language="language" :time-zone="timeZone" :t="t" />
   <div v-if="!data.children.length" class="workspace-panel workspace-empty">
     <p>{{ t("No children yet") }}</p>
     <a v-if="canAddChild" :href="entryPath('children')">{{

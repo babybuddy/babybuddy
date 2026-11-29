@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import {
+  CalendarDays,
   Activity,
   Baby,
   ClipboardList,
@@ -27,6 +28,7 @@ const props = defineProps<{
 defineEmits<{ close: []; signOut: [] }>();
 const icons = {
   overview: LayoutDashboard,
+  calendar: CalendarDays,
   measurements: Ruler,
   activities: Activity,
   timers: Timer,

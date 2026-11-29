@@ -3243,6 +3243,85 @@ msgstr "Remover etiqueta"
 msgid "Delete this entry?"
 msgstr "Excluir este registro?"
 
+msgid "Upcoming events"
+msgstr "Próximos eventos"
+
+msgid "Upcoming medication doses"
+msgstr "Próximas doses de medicação"
+
+msgid "Next 3 days"
+msgstr "Próximos 3 dias"
+
+msgid "From now through the next 72 hours."
+msgstr "A partir de agora, pelas próximas 72 horas."
+
+msgid "Nothing scheduled in the next 3 days."
+msgstr "Nada agendado para os próximos 3 dias."
+
+msgid "Calendar"
+msgstr "Calendário"
+
+msgid "Calendar event"
+msgstr "Evento"
+
+msgid "Calendar events"
+msgstr "Eventos"
+
+msgid "Medication treatment"
+msgstr "Tratamento de medicação"
+
+msgid "Medication treatments"
+msgstr "Tratamentos de medicação"
+
+msgid "Instructions"
+msgstr "Modo de uso e orientações"
+
+msgid "Interval in minutes"
+msgstr "Intervalo em minutos"
+
+msgid "Daily times"
+msgstr "Horários diários"
+
+msgid "Comma-separated times, for example 08:00, 20:00."
+msgstr "Horários separados por vírgula, por exemplo 08:00, 20:00."
+
+msgid "Time zone"
+msgstr "Fuso horário"
+
+msgid "Ended"
+msgstr "Encerrado"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Location"
+msgstr "Local"
+
+msgid "End must follow start."
+msgstr "O término deve ser posterior ao início."
+
+msgid "Enter a positive dose."
+msgstr "Informe uma dose positiva."
+
+msgid "Check the interval or daily times, time zone and end date."
+msgstr ""
+"Confira o intervalo ou os horários diários, o fuso e a data de término."
+
+msgid "Review the treatment schedule and time zone."
+msgstr "Revise os horários do tratamento e o fuso horário."
+
+msgid "Dose amount"
+msgstr "Quantidade por dose"
+
+msgid "Choose an interval OR daily times, not both."
+msgstr "Preencha o intervalo OU os horários diários, não os dois."
+
+msgid "Leave empty for an ongoing treatment."
+msgstr "Deixe em branco para um tratamento contínuo."
+
 #, python-format
 #~ msgid "Amount: %(amount).0f"
 #~ msgstr "Quantidade: %(amount).0f"

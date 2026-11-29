@@ -62,7 +62,7 @@ const direct = computed(() =>
   workspace.value?.resources.find(
     (item) =>
       item.group === section.value &&
-      ["timers", "children", "medication"].includes(section.value),
+      ["timers", "children"].includes(section.value),
   ),
 );
 const accountSection = computed(() => props.route.parts[1] ?? "profile");

@@ -1,6 +1,6 @@
 # 004 — Medication Calendar and Events
 
-- Estado: especificada; implementação não iniciada.
+- Estado: em implementação; cadastro e resumo de próximos compromissos disponíveis.
 - Criada em: 2026-11-29.
 - Atualizada em: 2026-11-29.
 - Prioridade: foco atual junto de Medication Treatment Tracking.
@@ -250,3 +250,26 @@ novos privilégios automaticamente aos usuários existentes.
 Recorrência, eventos de dia inteiro e lembretes específicos de compromissos ainda
 não foram definidos. O Web Push já planejado para doses permanece no escopo de
 medicação; não presumir inscrição automática em notificações de consultas.
+
+
+## Upcoming care — entrega incremental
+
+Pedido de 29/11/2026: a Visão geral mostra eventos e doses dos próximos três
+dias. Janela adotada: [agora, agora + 72 horas), calculada no servidor. O seletor
+de criança filtra ambas as listas; sem seleção, reúne as crianças acessíveis.
+Itens ordenados por horário, com nome, criança, data/hora localizada e detalhes.
+Atualização ao trocar criança, atualizar painel, retomar foco e a cada minuto.
+O histórico continua separado: registros avulsos não viram tratamentos.
+
+Implementado: cadastro/edição/cancelamento de eventos (título, criança, início,
+fim opcional, local e notas), cadastro/edição/encerramento de tratamentos
+(nome, quantidade/unidade, instruções, início/fim, intervalo OU horários diários
+e fuso), menus e inclusão rápida na interface Nuxt. Formulários reutilizam
+controles de criança, data/hora e botões de escolha existentes.
+
+A listagem mostra previsões calculadas, não confirma administrações. Confirmação
+de tomada, persistência/auditoria de desfechos, prévia antes de salvar, notificações
+push e grade mensal/semanal/diária ainda pertencem às etapas pendentes de 002/004.
+O cadastro de eventos neste incremento usa o editor compartilhado e permissões
+próprias mais core.view_child; controle de versão concorrente ainda não foi entregue.
+Não marcar a feature completa com base no resumo de 72 horas.

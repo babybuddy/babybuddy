@@ -5,6 +5,34 @@ from django.utils.translation import gettext as _
 
 def messages():
     return {
+        "Upcoming events": _("Upcoming events"),
+        "Upcoming medication doses": _("Upcoming medication doses"),
+        "Next 3 days": _("Next 3 days"),
+        "From now through the next 72 hours.": _("From now through the next 72 hours."),
+        "Nothing scheduled in the next 3 days.": _(
+            "Nothing scheduled in the next 3 days."
+        ),
+        "Calendar": _("Calendar"),
+        "Calendar event": _("Calendar event"),
+        "Calendar events": _("Calendar events"),
+        "Medication treatment": _("Medication treatment"),
+        "Medication treatments": _("Medication treatments"),
+        "Instructions": _("Instructions"),
+        "Interval in minutes": _("Interval in minutes"),
+        "Daily times": _("Daily times"),
+        "Comma-separated times, for example 08:00, 20:00.": _(
+            "Comma-separated times, for example 08:00, 20:00."
+        ),
+        "Time zone": _("Time zone"),
+        "Ended": _("Ended"),
+        "Cancelled": _("Cancelled"),
+        "Title": _("Title"),
+        "Location": _("Location"),
+        "End must follow start.": _("End must follow start."),
+        "Enter a positive dose.": _("Enter a positive dose."),
+        "Check the interval or daily times, time zone and end date.": _(
+            "Check the interval or daily times, time zone and end date."
+        ),
         "Delete this entry?": _("Delete this entry?"),
         "To confirm this action. Type the full name of the child below.": _(
             "To confirm this action. Type the full name of the child below."
