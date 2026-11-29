@@ -1295,25 +1295,24 @@ msgstr "Marrom"
 
 #: core/models.py:267
 msgid "Gray"
-msgstr ""
+msgstr "Cinza"
 
 #: core/models.py:268
 msgid "Green"
 msgstr "Verde"
 
 #: core/models.py:269
-#, fuzzy
 #| msgid "Change"
 msgid "Orange"
-msgstr "Troca"
+msgstr "Laranja"
 
 #: core/models.py:270
 msgid "Red"
-msgstr ""
+msgstr "Vermelho"
 
 #: core/models.py:271
 msgid "White"
-msgstr ""
+msgstr "Branco"
 
 #: core/models.py:272
 msgid "Yellow"

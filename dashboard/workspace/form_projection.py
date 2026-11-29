@@ -64,7 +64,24 @@ def project_form(form):
         if group.get("layout") == "advanced"
         for name in group["fields"]
     }
-    for name, field in form.fields.items():
+    groups = {
+        name: str(_(group.get("layout_attrs", {}).get("label", "")))
+        for group in getattr(form, "fieldsets", [])
+        if group.get("layout") == "choices"
+        for name in group["fields"]
+    }
+    ordered_names = list(
+        dict.fromkeys(
+            [
+                name
+                for group in getattr(form, "fieldsets", [])
+                for name in group["fields"]
+            ]
+            + list(form.fields)
+        )
+    )
+    for name in ordered_names:
+        field = form.fields[name]
         if field.widget.is_hidden and not isinstance(field.widget, TagsEditor):
             continue
         bound = form[name]
@@ -111,12 +128,25 @@ def project_form(form):
                 "disabled": field.disabled,
                 "help": strip_tags(str(field.help_text or "")),
                 "advanced": name in advanced,
+                "group": groups.get(name),
+                "min": value_data(
+                    field.widget.attrs.get("min", getattr(field, "min_value", None))
+                )
+                or None,
+                "max": value_data(
+                    field.widget.attrs.get("max", getattr(field, "max_value", None))
+                )
+                or None,
                 "suggestions": suggestions,
                 "value": "" if kind in ("file", "password") else value_data(value),
                 "options": options,
                 "file_url": file_url,
                 "max_length": getattr(field, "max_length", None),
-                "step": "1" if isinstance(field, forms.IntegerField) else "any",
+                "step": str(
+                    field.widget.attrs.get(
+                        "step", "1" if isinstance(field, forms.IntegerField) else "any"
+                    )
+                ),
             }
         )
     return result

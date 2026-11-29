@@ -96,6 +96,11 @@ These instructions apply to the entire Baby Buddy repository.
   its direct actions, visible choices, quick-add shortcuts and confirmation rules.
   Do not replace one-tap choices with selects, remove shortcuts, or add typed
   confirmations unless the user explicitly requests that behavior change.
+- Open and inspect the classic screen in the browser before changing its Nuxt
+  counterpart; reading models or form fields alone is not a visual comparison.
+  Check field order, grouping, selected defaults, toggle/radio controls, recent
+  tags, advanced fields, mobile save actions and activity icons. Record the
+  comparison and the new screen's verification in the feature's tasks.md.
 - Give every known activity and resource an explicit, meaningful icon in the
   shared icon component. Do not reuse an unrelated generic activity/heartbeat
   icon for pumping, tummy time, measurements or other distinct concepts.

@@ -89,6 +89,36 @@ class WorkspaceIntegrationTests(TestCase):
         )
         self.assertFalse(models.Weight.objects.filter(pk=pk).exists())
 
+    def test_diaper_groups_translations_and_bottle_field_order(self):
+        self.user.settings.language = "pt-BR"
+        self.user.settings.save()
+        response = self.client.get(self.base + "forms/changes/")
+        fields = {field["name"]: field for field in response.json()["fields"]}
+        self.assertEqual(fields["wet"]["group"], "Conteúdo")
+        self.assertEqual(fields["solid"]["group"], "Conteúdo")
+        colors = {option["label"] for option in fields["color"]["options"]}
+        self.assertTrue({"Cinza", "Laranja", "Vermelho", "Branco"}.issubset(colors))
+        response = self.save(
+            "changes",
+            {
+                "child": self.child.pk,
+                "time": timezone.now().isoformat(),
+                "wet": True,
+                "solid": True,
+            },
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        change = models.DiaperChange.objects.get(pk=response.json()["id"])
+        self.assertTrue(change.wet)
+        self.assertTrue(change.solid)
+        fields = self.client.get(self.base + "forms/feedings/?bottle=true").json()[
+            "fields"
+        ]
+        self.assertEqual(
+            [field["name"] for field in fields[:4]],
+            ["child", "type", "start", "amount"],
+        )
+
     def test_timer_conversion_is_atomic_and_checks_owner(self):
         timer = models.Timer.objects.create(
             user=self.user,

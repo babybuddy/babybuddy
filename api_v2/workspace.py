@@ -77,6 +77,9 @@ class FieldOutput(Schema):
     file_url: str | None
     max_length: int | None
     step: str
+    group: str | None = None
+    min: str | None = None
+    max: str | None = None
     advanced: bool = False
     suggestions: list[TagSuggestionOutput] = []
 

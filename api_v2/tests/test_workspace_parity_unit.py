@@ -52,6 +52,34 @@ class InteractionProjectionTests(SimpleTestCase):
         self.assertEqual(fields["tags"]["suggestions"][0]["name"], "Recent")
         tags.assert_called_once_with("-last_used", "name")
 
+    def test_preserves_fieldset_order_checkbox_groups_and_numeric_bounds(self):
+        class Example(forms.Form):
+            fieldsets = [
+                {"fields": ["amount"]},
+                {
+                    "fields": ["wet", "solid"],
+                    "layout": "choices",
+                    "layout_attrs": {"label": "Contents"},
+                },
+            ]
+            wet = forms.BooleanField(required=False)
+            solid = forms.BooleanField(required=False)
+            amount = forms.IntegerField(
+                min_value=0, max_value=10, widget=forms.NumberInput(attrs={"step": 2})
+            )
+            notes = forms.CharField(required=False)
+
+        fields = projection.project_form(Example())
+        self.assertEqual(
+            [field["name"] for field in fields], ["amount", "wet", "solid", "notes"]
+        )
+        self.assertEqual(fields[0]["min"], "0")
+        self.assertEqual(fields[0]["max"], "10")
+        self.assertEqual(fields[0]["step"], "2")
+        self.assertEqual(fields[1]["group"], "Contents")
+        self.assertEqual(fields[2]["group"], "Contents")
+        self.assertIsNone(fields[3]["group"])
+
     def test_preferences_keep_disabled_and_duration_values(self):
         settings = SimpleNamespace(
             dashboard_refresh_rate=timedelta(minutes=1),
