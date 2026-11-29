@@ -55,3 +55,21 @@ GHCR manifest verified with imagetools inspect, digest
 `sha256:f0369d34479b0084b18826e4477c3364ef7878c70ea18703969a8e6a18a5fa30`.
 [Publication workflow](https://github.com/jairomr/babybuddy/actions/runs/46316916065).
 Disposable smoke container/volume removed. No production deployment performed.
+
+## Production PostgreSQL correction — 1.0.2
+
+- Production settings now reject a non-PostgreSQL engine instead of using SQLite.
+- Replaced psycopg2-binary with psycopg2 compiled using gcc, libc6-dev and libpq-dev
+  in the dependency builder; final image installs system libpq5 only.
+- Nginx retained with explicit user confirmation; no uv or Node in release runtime.
+- Five unit tests passed, 27/27 lines (100%) in release startup/settings; includes
+  missing secret and SQLite rejection, PostgreSQL acceptance and migration failure.
+- Existing k3s backend build adapted to the source driver without changing its
+  deployed configuration or data.
+
+1.0.2 integration passed against isolated PostgreSQL 17.12: fresh migrations,
+ORM write, Nuxt/API HTTP 200; restart retained the row with no duplicate migration.
+Driver extension linked to `/lib/x86_64-linux-gnu/libpq.so.5` (verified using ldd).
+Metadata confirms psycopg2-binary absent; uv, node, gcc and pg_config absent from
+runtime PATH. Both release and k3s backend image builds passed. These integration
+checks do not contribute to the 100% unit coverage reported above.

@@ -7,7 +7,10 @@ ENV VIRTUAL_ENV=/opt/venv PATH="/opt/venv/bin:$PATH" \
     UV_CACHE_DIR=/tmp/uv-cache PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     DJANGO_SETTINGS_MODULE=babybuddy.settings.k3s_test
 COPY requirements.txt ./
-RUN uv venv /opt/venv && uv pip sync --python /opt/venv/bin/python requirements.txt
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev libpq-dev libpq5 \
+    && uv venv /opt/venv && uv pip sync --python /opt/venv/bin/python requirements.txt \
+    && apt-get purge -y gcc libc6-dev libpq-dev && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
 RUN uv run --no-project python -c "import pywebpush, py_vapid"
 ENV UV_NO_CACHE=1
 COPY api api/

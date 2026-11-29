@@ -44,6 +44,9 @@ These instructions apply to the entire Baby Buddy repository.
 - The release Dockerfile and published runtime must not depend on `uv`. Install
   dependencies at image build time and run the installed Python/Gunicorn directly.
   The `uv` requirement above applies to development and repository validation.
+- Production containers require PostgreSQL. Compile `psycopg2` against the system
+  libpq in a build stage; do not ship `psycopg2-binary` or compiler tools in the
+  final release image. Keep Node confined to frontend build stages.
 
 ## Django and clean architecture
 

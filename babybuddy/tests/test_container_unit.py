@@ -49,9 +49,24 @@ class ContainerTests(unittest.TestCase):
         with patch.object(base, "SECRET_KEY", ""):
             with self.assertRaises(ImproperlyConfigured):
                 runpy.run_module("babybuddy.settings.container")
-        with patch.object(base, "SECRET_KEY", "test-secret"):
+        database = {
+            "default": {"ENGINE": "django.db.backends.postgresql", "NAME": "test"}
+        }
+        with patch.object(base, "SECRET_KEY", "test-secret"), patch.object(
+            base, "DATABASES", database
+        ):
             result = runpy.run_module("babybuddy.settings.container")
         self.assertFalse(result["DEBUG"])
         self.assertFalse(result["LOCAL_SANDBOX"])
         self.assertEqual(result["MEDIA_ROOT"], "/data/media")
-        self.assertIs(result["DATABASES"], base.DATABASES)
+        self.assertIs(result["DATABASES"], database)
+
+    def test_production_rejects_sqlite_fallback(self):
+        from babybuddy.settings import base
+        from django.core.exceptions import ImproperlyConfigured
+
+        with patch.object(base, "SECRET_KEY", "test-secret"), patch.object(
+            base, "DATABASES", {"default": {"ENGINE": "django.db.backends.sqlite3"}}
+        ):
+            with self.assertRaisesRegex(ImproperlyConfigured, "requires PostgreSQL"):
+                runpy.run_module("babybuddy.settings.container")
