@@ -13,7 +13,7 @@
 5. **Compatibilidade:** validar migração numa cópia do volume existente e numa
    instalação PostgreSQL sintética. Preservar chave, fotos, registros e hashes
    de senha. Não escrever na instalação em uso pela família.
-6. **Entrega futura:** imagem versionada, evidências, backup e procedimento de
+6. **Entrega:** imagem versionada, evidências, backup e procedimento de
    atualização/rollback. Identificar a implantação pública antes de aplicar.
 
 ## Evidência já coletada
@@ -24,8 +24,8 @@ Imagem antiga baixada e inspecionada no Docker do Jatobá:
 Seu Nginx encaminha para `127.0.0.1:3000`; Gunicorn confia em 127.0.0.1/::1.
 A inicialização mantém chave/banco/media em /config. A imagem publicada 1.0.3
 removeu Nginx e recebe diretamente do proxy externo. Esta decisão foi rejeitada
-pelo usuário e será corrigida pelo desenho da feature 011.
+pelo usuário e foi corrigida pela feature 011, com validação no Docker do Jatobá.
 
 O ensaio de correção WSGI não representa a arquitetura aceita. Seus arquivos
 foram retirados dos fontes e arquivados fora do build, em
-`babybuddy-for-android/artifacts/rejected-wsgi-proxy/`. Nada foi publicado.
+`babybuddy-for-android/artifacts/rejected-wsgi-proxy/`. Esse ensaio não foi publicado.

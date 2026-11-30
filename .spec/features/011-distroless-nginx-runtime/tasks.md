@@ -16,7 +16,7 @@
 - [x] Upgrade de fixture SQLite da 1.0.3: usuário, criança, chave, mídia e backup Nginx preservados.
 - [x] PostgreSQL 17 isolado: migrations e sessão via Nginx aprovadas.
 - [x] SIGTERM encerra com código 0; reinício preserva dados e login; término do Nginx encerra container com código 1.
-- [ ] Publicação GHCR 1.0.4 e verificação da imagem publicada.
+- [x] Publicação GHCR 1.0.4 e teste HTTP da imagem baixada por digest.
 - [ ] Implantação no servidor público e login no Android/navegador reais.
 
 ## Reprodução e evidências
@@ -43,3 +43,14 @@ banco novo, não dump de produção. Leitura de mídia validada; upload de foto 
 aparelho e peer IPv4 mapeado em IPv6 não exercitados. Falha real de Nginx e
 supervisão unitária verificadas; não foi induzida falha de cada serviço em produção.
 O destino de produção não foi identificado e não foi alterado.
+
+## Publicação
+
+Fonte: commit `928108c59c6ae0255abcdd5718941f1fe8f9b721`, tag `v1.0.4`.
+[Container Release](https://github.com/jairomr/babybuddy/actions/runs/46326202676)
+concluída com sucesso. Imagem `ghcr.io/jairomr/babybuddy:1.0.4`, digest OCI
+`sha256:2a3615741a86a6ffd99315ccc26ed245913ae4cf3db9e3f31639b6eea4a952d8`.
+Plataforma Linux amd64. Imagem baixada no Jatobá, revisão/versão OCI conferidas,
+container recriado por digest com o mesmo volume sintético. Regressão HTTP de
+login HTTPS, CSRF, API v1/v2, Nuxt, estáticos e mídia aprovada novamente.
+Evidências: `nginx-published-pull.log`, `nginx-published-http.log` nos artefatos.

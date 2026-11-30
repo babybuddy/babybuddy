@@ -1,6 +1,6 @@
 # Distroless Nginx Runtime
 
-Estado: implementação autorizada; em validação no Docker do Jatobá.
+Estado: implementada, validada no Docker do Jatobá e publicada como 1.0.4; implantação pública pendente.
 
 ## Objetivo e limites
 
