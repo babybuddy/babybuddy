@@ -394,3 +394,22 @@ it("shows an error if request key generation fails instead of silently ignoring 
   expect(request.mock.calls.length).toBe(1);
   expect(button(w, "Start").attributes("disabled")).toBeUndefined();
 });
+
+it("keeps the live card and controls during a slow refresh without overlapping polls", async () => {
+  vi.useFakeTimers();
+  const request = vi.fn().mockResolvedValue(dataset());
+  const w = render(CountdownWorkspace, { ...base, childId: "1", request }, { PushPreferences: true });
+  await flushPromises();
+  const card = w.getComponent(CountdownCard).element;
+  let resolve!: (value: unknown) => void;
+  request.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+  await vi.advanceTimersByTimeAsync(5000);
+  const calls = request.mock.calls.length;
+  await vi.advanceTimersByTimeAsync(10000);
+  expect(request.mock.calls.length).toBe(calls);
+  expect(w.getComponent(CountdownCard).element).toBe(card);
+  expect(button(w, "Cancel countdown").attributes("disabled")).toBeUndefined();
+  resolve(dataset());
+  await flushPromises();
+  expect(w.getComponent(CountdownCard).element).toBe(card);
+});

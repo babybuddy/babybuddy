@@ -83,7 +83,7 @@ async function reload(reset = false) {
   }
 }
 function refresh() {
-  if (editor.value === undefined && editing.value.size === 0 && !saving.value)
+  if (!document.hidden && !loading.value && editor.value === undefined && editing.value.size === 0 && !saving.value)
     reload();
 }
 watch(

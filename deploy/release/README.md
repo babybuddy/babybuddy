@@ -1,6 +1,6 @@
 # Container Release
 
-Imagem: `ghcr.io/jairomr/babybuddy:1.0.4` (Linux amd64).
+Imagem: `ghcr.io/jairomr/babybuddy:1.0.5` (Linux amd64).
 Runtime distroless Python/Debian 13 com **Nginx interno**, Gunicorn/Django e worker
 de contagens. Sem shell, uv, Node/npm, pip, compilador ou gerenciador de pacotes.
 

@@ -37,8 +37,9 @@ const {
   error,
   reload,
 } = useResource(
-  () => props.session.language + refreshKey.value,
+  () => props.session.language,
   () => props.request<Workspace>("workspace"),
+  true,
 );
 const section = computed(() => props.route.parts[0] ?? "overview");
 useAutoRefresh(
@@ -94,12 +95,14 @@ watch(
 );
 function refresh() {
   refreshKey.value++;
+  void reload();
   emit("refresh");
 }
 </script>
 <template>
-  <AsyncState :busy="loading" :error="error" :t="t" @retry="reload"
+  <AsyncState :busy="loading && !workspace" :error="error && !workspace" :t="t" @retry="reload"
     ><div v-if="workspace" class="care-layout">
+      <p v-if="error" role="alert" class="workspace-alert">{{ t("Unable to load data. Please try again.") }} <Button @click="reload">{{ t("Retry") }}</Button></p>
       <WorkspaceSidebar
         :workspace="workspace"
         :active="group"

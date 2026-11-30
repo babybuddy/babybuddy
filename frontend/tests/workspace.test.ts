@@ -281,6 +281,34 @@ describe("workspace form components", () => {
 });
 
 describe("workspace requests and routing", () => {
+  it("preserves opted-in data on refresh and failure but clears it on identity changes", async () => {
+    let state: any;
+    const key = ref("first");
+    let resolve!: (value: string) => void;
+    const loader = vi.fn().mockResolvedValue("loaded");
+    render(defineComponent({ setup() {
+      state = useResource(() => key.value, loader, true);
+      return () => null;
+    }}));
+    await flushPromises();
+    loader.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    const refresh = state.reload();
+    expect(state.data.value).toBe("loaded");
+    expect(state.busy.value).toBe(true);
+    resolve("updated");
+    await refresh;
+    loader.mockRejectedValueOnce(new Error("offline"));
+    await state.reload();
+    expect(state.data.value).toBe("updated");
+    expect(state.error.value).toBe(true);
+    loader.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    key.value = "second";
+    await flushPromises();
+    expect(state.data.value).toBeNull();
+    resolve("second");
+    await flushPromises();
+  });
+
   it("ignores stale requests and unmounted completions and exposes retry failures", async () => {
     let state: any;
     const key = ref("a");

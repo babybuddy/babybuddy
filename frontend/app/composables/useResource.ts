@@ -1,12 +1,12 @@
 import { onUnmounted, ref, watch } from "vue";
-export function useResource<T>(key: () => string, load: () => Promise<T>) {
+export function useResource<T>(key: () => string, load: () => Promise<T>, preserveOnReload = false) {
   const data = ref<T | null>(null),
     busy = ref(false),
     error = ref(false);
   let version = 0;
-  async function reload() {
+  async function fetchResource(reset: boolean) {
     const current = ++version;
-    data.value = null;
+    if (reset) data.value = null;
     error.value = false;
     busy.value = true;
     try {
@@ -18,7 +18,8 @@ export function useResource<T>(key: () => string, load: () => Promise<T>) {
       if (current === version) busy.value = false;
     }
   }
-  watch(key, reload, { immediate: true });
+  const reload = () => fetchResource(!preserveOnReload);
+  watch(key, () => fetchResource(true), { immediate: true });
   onUnmounted(() => {
     version++;
   });
