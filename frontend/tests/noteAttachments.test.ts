@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
 import NoteAttachments from "../app/components/workspace/NoteAttachments.vue";
 import RecordEditor from "../app/components/workspace/RecordEditor.vue";
+import { validateNoteUpload, MAX_NOTE_UPLOAD_BYTES } from "../app/lib/noteUploads";
 import DataForm from "../app/components/workspace/DataForm.vue";
 const t = (s: string) => s;
 const pdf = new File(["document"], "report.pdf", {type:"application/pdf"});
@@ -9,6 +10,33 @@ const photo = new File(["photo"], "photo.png", {type:"image/png"});
 const existing = [{id:1,name:"Stored photo",size:2048,is_image:true,url:"/api/v2/notes/1/attachments/1/"},{id:2,name:"Stored file",size:1,is_image:false,url:"/api/v2/notes/1/attachments/2/"}];
 afterEach(() => vi.restoreAllMocks());
 describe("note attachments", () => {
+  it("bounds multipart uploads including fields and existing photo replacements", () => {
+    const body = new FormData();
+    const file = new File(["small fixture"], "large.pdf");
+    Object.defineProperty(file, "size", { value: MAX_NOTE_UPLOAD_BYTES - 1025 });
+    body.append("a", file);
+    expect(() => validateNoteUpload(body, t)).not.toThrow();
+    body.append("values", "é");
+    expect(() => validateNoteUpload(body, t)).toThrow();
+    body.delete("a");
+    expect(() => validateNoteUpload(body, t)).not.toThrow();
+    body.append("image", file);
+    expect(() => validateNoteUpload(body, t)).toThrow();
+  });
+  it("blocks oversized notes before network submission and retains pending files", async () => {
+    const request = vi.fn().mockResolvedValue({id:1,kind:'notes',label:'Note',fields:[],can_change:true,attachments:[]});
+    const wrapper = mount(RecordEditor,{props:{kind:'notes',id:'1',query:new URLSearchParams('edit=true'),request,t,resources:[],language:'en'}});
+    await flushPromises();
+    const file = new File(['fixture'], 'large.pdf');
+    Object.defineProperty(file, 'size', {value: MAX_NOTE_UPLOAD_BYTES});
+    wrapper.getComponent(NoteAttachments).vm.$emit('update:files',[file]);
+    wrapper.getComponent(DataForm).vm.$emit('submit',{note:'Saved text'},{});
+    await flushPromises();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(wrapper.text()).toContain('The total upload exceeds 90 MB');
+    expect(wrapper.getComponent(NoteAttachments).props('files')).toEqual([file]);
+    wrapper.unmount();
+  });
   it("selects multiple files, previews photos and releases object URLs", async () => {
     const create = vi.spyOn(URL,"createObjectURL").mockReturnValue("blob:preview");
     const revoke = vi.spyOn(URL,"revokeObjectURL").mockImplementation(() => {});

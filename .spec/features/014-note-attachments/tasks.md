@@ -35,3 +35,18 @@ no site público nem alteração de dados reais.
 Implantação pendente: nenhuma migration executada em produção, imagem não
 publicada nesta tarefa. Backup deve incluir banco, mídia legada e novo diretório
 privado. A migration apenas adiciona tabela; não converte SQLite/PostgreSQL.
+
+## Cloudflare follow-up — 2026-11-30
+
+- [x] Orçamento agregado de 90 MB decimais, com validação pré-envio no editor.
+- [x] Somar imagem legada no backend; erro traduzido mantém arquivos pendentes.
+- [x] Testes de limite exato, excesso, campos UTF-8, imagem legada e bloqueio de rede.
+
+Mesmos comandos unitários/integrados acima: 37 unidades backend passaram,
+401/402 linhas (99,75%); novos módulos de anexos continuam 100%. Integração:
+14 testes passaram. `uv run npm --prefix frontend run test:coverage`: 90 testes
+passaram, linhas totais 99,32%; noteUploads 100%, NoteAttachments 100%, editor
+98,50%. Typecheck e compilação pt_BR passaram (mesmo aviso de Node local).
+A alteração visual limita-se ao texto de ajuda; não modifica layout nem tokens.
+Não inspecionamos o plano/limite configurado na zona Cloudflare. Sem implantação
+nem publicação de imagem. Fonte oficial registrada na spec.

@@ -34,7 +34,7 @@ function size(bytes: number) { return new Intl.NumberFormat(props.language).form
     <label v-if="editing && uploadsEnabled" class="workspace-field">
       <span>{{ t('Add files or photos') }}</span>
       <input type="file" multiple :disabled="disabled" @change="select" />
-      <span class="field-help">{{ t('Up to 20 files per upload, 25 MB each.') }}</span>
+      <span class="field-help">{{ t('Up to 20 files per upload, 25 MB each, 90 MB total.') }}</span>
     </label>
     <ul class="attachment-list">
       <li v-for="item in attachments.filter(item => !removed.includes(item.id))" :key="item.id" class="attachment-item">

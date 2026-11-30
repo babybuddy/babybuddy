@@ -10,6 +10,7 @@ from core.note_attachments import NoteAttachment, delete_stored_file
 
 MAX_FILE_SIZE = 25 * 1024 * 1024
 MAX_UPLOADS = 20
+MAX_TOTAL_SIZE = 90_000_000
 IMAGE_TYPES = {
     "JPEG": "image/jpeg",
     "PNG": "image/png",
@@ -18,12 +19,20 @@ IMAGE_TYPES = {
 }
 
 
-def validate_uploads(uploads):
+def validate_uploads(uploads, other_files=()):
     if uploads and not settings.BABY_BUDDY["ALLOW_UPLOADS"]:
         raise PermissionDenied
     if len(uploads) > MAX_UPLOADS:
         raise ValidationError(
             {"attachments": [_("Upload at most 20 files at a time.")]}
+        )
+    if sum(upload.size for upload in [*uploads, *other_files]) > MAX_TOTAL_SIZE:
+        raise ValidationError(
+            {
+                "attachments": [
+                    _("The total upload exceeds 90 MB. Send fewer files at a time.")
+                ]
+            }
         )
     for upload in uploads:
         if not upload.size or upload.size > MAX_FILE_SIZE:

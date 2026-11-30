@@ -107,7 +107,9 @@ def save_entry(
     uploads, remove_attachments = uploads or [], remove_attachments or []
     if kind != "notes" and (uploads or remove_attachments):
         raise ValidationError(_("Attachments are only supported for notes."))
-    attachments.validate_uploads(uploads)
+    attachments.validate_uploads(
+        uploads, (files or {}).values() if kind == "notes" else ()
+    )
     attachments.validate_removals(instance, remove_attachments)
     form = build_form(
         user, resource, instance, values, files, timer_id=timer_id, bottle=bottle

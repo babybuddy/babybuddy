@@ -11,3 +11,8 @@ Componente Vue reutilizável recebe anexos existentes, arquivos pendentes e IDs
 removidos, mantendo alterações até Salvar. Integração no RecordEditor para notas.
 Unidades isolam ORM/storage; integração cobre persistência/permissões/download;
 frontend cobre seleção, remoção, prévia, envio e validação.
+
+O orçamento agregado é validado por `noteUploads.ts` antes do envio de FormData,
+sem ler/copiar o conteúdo dos arquivos para memória; usa File.size, UTF-8 dos
+campos e reserva de cabeçalhos multipart. A validação de domínio inclui anexos e
+substituição da imagem legada. Nenhum contrato de Nginx ou Cloudflare é alterado.

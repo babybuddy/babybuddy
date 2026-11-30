@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { validateNoteUpload } from "../../lib/noteUploads";
 import NoteAttachments from "./NoteAttachments.vue";
 import AsyncState from "./AsyncState.vue";
 import DataForm from "./DataForm.vue";
@@ -68,6 +69,7 @@ async function save(values: Values, files: Record<string, File>) {
       if (value) body.append(name, value);
     });
   await run(async () => {
+    if (props.kind === "notes") validateNoteUpload(body, props.t);
     const saved = await props.request<{ id: number }>(
       `workspace/resources/${props.kind}${props.id === "new" ? "" : "/" + props.id}`,
       body,
