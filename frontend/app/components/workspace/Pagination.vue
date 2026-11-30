@@ -10,7 +10,8 @@ defineEmits<{ change: [page: number] }>();
       variant="outline"
       :disabled="page <= 1"
       @click="$emit('change', page - 1)"
-      >{{ t("Previous") }}</Button><span>{{
+      >{{ t("Previous") }}</Button
+    ><span>{{
       interpolate(t("Page {page} of {pages}"), {
         page,
         pages: Math.max(1, Math.ceil(count / pageSize)),

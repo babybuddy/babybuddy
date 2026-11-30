@@ -146,7 +146,9 @@ it("creates presets and preserves explicit archive choices", async () => {
 it("reuses presets, retains retry keys, pauses refresh during editing and filters history", async () => {
   vi.useFakeTimers();
   // Chrome over a LAN HTTP address exposes getRandomValues but not randomUUID.
-  vi.stubGlobal("crypto", { getRandomValues: (bytes: Uint8Array) => bytes.fill(7) });
+  vi.stubGlobal("crypto", {
+    getRandomValues: (bytes: Uint8Array) => bytes.fill(7),
+  });
   const data = dataset();
   let fail = false;
   const starts: any[] = [];
@@ -384,9 +386,17 @@ it("service worker displays private notifications and opens only a same-origin d
 });
 
 it("shows an error if request key generation fails instead of silently ignoring Start", async () => {
-  vi.stubGlobal("crypto", { getRandomValues: () => { throw new Error("Unavailable"); } });
+  vi.stubGlobal("crypto", {
+    getRandomValues: () => {
+      throw new Error("Unavailable");
+    },
+  });
   const request = vi.fn(async () => dataset());
-  const w = render(CountdownWorkspace, { ...base, request, childId: "1" }, { PushPreferences: true });
+  const w = render(
+    CountdownWorkspace,
+    { ...base, request, childId: "1" },
+    { PushPreferences: true },
+  );
   await flushPromises();
   await button(w, "Start").trigger("click");
   await flushPromises();
@@ -398,11 +408,20 @@ it("shows an error if request key generation fails instead of silently ignoring 
 it("keeps the live card and controls during a slow refresh without overlapping polls", async () => {
   vi.useFakeTimers();
   const request = vi.fn().mockResolvedValue(dataset());
-  const w = render(CountdownWorkspace, { ...base, childId: "1", request }, { PushPreferences: true });
+  const w = render(
+    CountdownWorkspace,
+    { ...base, childId: "1", request },
+    { PushPreferences: true },
+  );
   await flushPromises();
   const card = w.getComponent(CountdownCard).element;
   let resolve!: (value: unknown) => void;
-  request.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+  request.mockImplementationOnce(
+    () =>
+      new Promise((done) => {
+        resolve = done;
+      }),
+  );
   await vi.advanceTimersByTimeAsync(5000);
   const calls = request.mock.calls.length;
   await vi.advanceTimersByTimeAsync(10000);

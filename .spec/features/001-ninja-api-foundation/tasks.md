@@ -15,14 +15,14 @@ All commands ran with uv and dependencies from `requirements.txt`, without
 Pipenv. Setup uses `--no-project --with-requirements requirements.txt` while the
 checkout does not yet have `pyproject.toml`.
 
-| Check | Result |
-| --- | --- |
-| New tests (`api_v2.tests`) | 13 tests passed: 7 unit tests and 6 routing tests |
-| Unit-only coverage | 100%, 22 statements and none missing |
-| Black on new Python files and URLconf | 7 compliant files |
-| Isolated legacy password recovery test | 1 test passed |
-| Existing regression suite | 571 tests passed |
-| Local references and whitespace | 13 documents validated; `git diff --check` passed |
+| Check                                  | Result                                            |
+| -------------------------------------- | ------------------------------------------------- |
+| New tests (`api_v2.tests`)             | 13 tests passed: 7 unit tests and 6 routing tests |
+| Unit-only coverage                     | 100%, 22 statements and none missing              |
+| Black on new Python files and URLconf  | 7 compliant files                                 |
+| Isolated legacy password recovery test | 1 test passed                                     |
+| Existing regression suite              | 571 tests passed                                  |
+| Local references and whitespace        | 13 documents validated; `git diff --check` passed |
 
 ## Commands
 

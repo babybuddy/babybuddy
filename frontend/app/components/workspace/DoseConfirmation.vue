@@ -62,7 +62,9 @@ async function confirm() {
         }}</Button>
       </div>
       <form v-else class="dose-confirm-form" @submit.prevent="confirm">
-        <p v-if="item.is_future">{{ t("This dose is scheduled for a future time.") }}</p>
+        <p v-if="item.is_future">
+          {{ t("This dose is scheduled for a future time.") }}
+        </p>
         <p>
           {{
             t(

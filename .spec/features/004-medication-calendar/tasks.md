@@ -31,16 +31,16 @@ References: [specification](spec.md) and [technical plan](plan.md).
 
 ## Validation evidence
 
-| Criterion | Planned verification | Result |
-| --- | --- | --- |
+| Criterion     | Planned verification                                                                       | Result                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | Documentation | Links, fences, whitespace, requirement/acceptance IDs and cross-references between 002/004 | 21 documents and 138 local links validated; 12 requirements/10 criteria in this feature and 16/14 in 002 checked |
-| Diff | `git diff --check`; new files also checked by the validator | Passed |
-| CA-01/02 | Finite schedule, navigation, filters, window and pagination | Not run |
-| CA-03/04 | States, snapshots and three times; fake clock | Not run |
-| CA-05/06 | Retries/concurrency, audit and no duplication | Not run |
-| CA-07/08 | Time zones, validation, access, network and out-of-order responses | Not run |
-| CA-09 | JS tests and mobile/keyboard/translation verification | Not run |
-| CA-10 | Separate unit coverage and regressions | Not run |
+| Diff          | `git diff --check`; new files also checked by the validator                                | Passed                                                                                                           |
+| CA-01/02      | Finite schedule, navigation, filters, window and pagination                                | Not run                                                                                                          |
+| CA-03/04      | States, snapshots and three times; fake clock                                              | Not run                                                                                                          |
+| CA-05/06      | Retries/concurrency, audit and no duplication                                              | Not run                                                                                                          |
+| CA-07/08      | Time zones, validation, access, network and out-of-order responses                         | Not run                                                                                                          |
+| CA-09         | JS tests and mobile/keyboard/translation verification                                      | Not run                                                                                                          |
+| CA-10         | Separate unit coverage and regressions                                                     | Not run                                                                                                          |
 
 Document validation on 2026-11-29: `uv run --no-project python -`, with a temporary
 validator through stdin traversing `.spec/**/*.md`, followed by `git diff --check`.
@@ -146,15 +146,15 @@ Rollout completed and local access HTTP 200. No Git push occurred.
 ## Calendar and dose confirmation — 2026-11-29
 
 - [x] 42-day monthly calendar after Overview, month navigation,
-  daily agenda, events spanning dates and scheduled/confirmed doses.
+      daily agenda, events spanning dates and scheduled/confirmed doses.
 - [x] Medications opens upcoming doses, New treatment and History tab; removed
-  legacy standalone-creation shortcuts. Earlier history remains accessible.
+      legacy standalone-creation shortcuts. Earlier history remains accessible.
 - [x] Overview shows events in the next 72 hours and medications only today.
 - [x] Given now / Given earlier reused across three screens; actual time,
-  explicit early-administration confirmation, idempotent retry and protection against
-  outdated prescriptions, duplication and deletion of linked records.
+      explicit early-administration confirmation, idempotent retry and protection against
+      outdated prescriptions, duplication and deletion of linked records.
 - [x] Photo, name and birth date moved to ChildSelector/ChildIdentity in the header,
-  with selection, profile access, Escape, outside click and translation.
+      with selection, profile access, Escape, outside click and translation.
 - [x] Additive migration 0004_doseadministration applied only to babybuddy-test.
 
 ### Automated verification
@@ -197,7 +197,7 @@ hashes passed. DoseAdministration was empty after QA cleanup. Evidence:
 data/k3s-test/calendar-confirm-preservation.json. Production was not changed.
 
 Images pushed only to the test registry; final digests pinned in
- deploy/k3s/kustomization.yaml. No Git push. Push/notifications, audited prescription
+deploy/k3s/kustomization.yaml. No Git push. Push/notifications, audited prescription
 revision, dose correction and other views remain pending as specified.
 
 Final review: selector open on desktop with photo/name/birth date and View profile;

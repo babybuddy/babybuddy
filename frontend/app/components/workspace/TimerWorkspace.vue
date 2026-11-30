@@ -25,7 +25,14 @@ const { saving, errors, start } = useQuickTimer(props.request, props.t);
 </script>
 <template>
   <div>
-    <CountdownWorkspace v-if="canCountdowns" :child-id="childId" :request="request" :t="t" :language="language" :time-zone="timeZone"/>
+    <CountdownWorkspace
+      v-if="canCountdowns"
+      :child-id="childId"
+      :request="request"
+      :t="t"
+      :language="language"
+      :time-zone="timeZone"
+    />
     <h2 class="countdown-legacy-heading">{{ t("Stopwatches") }}</h2>
     <section v-if="resource.can_add" class="workspace-panel timer-start">
       <div class="workspace-toolbar">
@@ -45,7 +52,8 @@ const { saving, errors, start } = useQuickTimer(props.request, props.t);
           v-if="childId || children.length <= 1"
           :disabled="saving"
           @click="start(childId)"
-          >{{ t("Quick Start Timer") }}</Button><template v-else
+          >{{ t("Quick Start Timer") }}</Button
+        ><template v-else
           ><Button
             v-for="child in children"
             :key="child.id"

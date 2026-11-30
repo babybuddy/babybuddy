@@ -116,7 +116,6 @@ buscas nesse caso consideram apenas os registros carregados. O controle de acess
 continua por modelo, como no Baby Buddy; não há permissões novas por criança.
 O frontend é uma SPA servida pelo Nginx no k3s de testes, acessível pelo túnel local.
 
-
 ## Activity Timelines
 
 Selecionar um bebê e uma data no dashboard. Os gráficos diário, semanal, radial e

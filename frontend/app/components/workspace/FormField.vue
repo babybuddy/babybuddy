@@ -38,7 +38,9 @@ function inputValue(event: Event) {
     />
     <MultiChoice
       v-else-if="field.type === 'multi-choice'"
-      :field="field" :model-value="modelValue" :invalid="!!errors?.length"
+      :field="field"
+      :model-value="modelValue"
+      :invalid="!!errors?.length"
       @update:model-value="$emit('update:modelValue', $event)"
     />
     <ChoiceButtons
@@ -103,7 +105,8 @@ function inputValue(event: Event) {
         :href="field.file_url"
         target="_blank"
         rel="noopener"
-        >{{ t("View attachment") }}</a><input
+        >{{ t("View attachment") }}</a
+      ><input
         :id="'field-' + field.name"
         type="file"
         accept="image/*"

@@ -28,7 +28,8 @@ spec:
       initContainers:
         - name: migrate
           image: babybuddy-test-backend
-          command: [uv, run, --no-project, python, manage.py, migrate, --noinput]
+          command:
+            [uv, run, --no-project, python, manage.py, migrate, --noinput]
           envFrom:
             - secretRef:
                 name: django
@@ -36,11 +37,11 @@ spec:
             - name: data
               mountPath: /app/data/local-sandbox
           resources:
-            requests: {cpu: 50m, memory: 128Mi}
-            limits: {cpu: "1", memory: 384Mi}
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: "1", memory: 384Mi }
           securityContext:
             allowPrivilegeEscalation: false
-            capabilities: {drop: [ALL]}
+            capabilities: { drop: [ALL] }
       containers:
         - name: backend
           image: babybuddy-test-backend
@@ -51,27 +52,28 @@ spec:
             - name: data
               mountPath: /app/data/local-sandbox
           ports:
-            - {name: django, containerPort: 8000}
+            - { name: django, containerPort: 8000 }
           readinessProbe:
             httpGet:
               path: /api/v2/session/
               port: django
-              httpHeaders: [{name: Host, value: localhost}]
+              httpHeaders: [{ name: Host, value: localhost }]
           livenessProbe:
             httpGet:
               path: /api/v2/health/
               port: django
-              httpHeaders: [{name: Host, value: localhost}]
+              httpHeaders: [{ name: Host, value: localhost }]
             initialDelaySeconds: 20
           resources:
-            requests: {cpu: 50m, memory: 128Mi}
-            limits: {cpu: "1", memory: 384Mi}
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: "1", memory: 384Mi }
           securityContext:
             allowPrivilegeEscalation: false
-            capabilities: {drop: [ALL]}
+            capabilities: { drop: [ALL] }
         - name: countdown-worker
           image: babybuddy-test-backend
-          command: [uv, run, --no-project, python, manage.py, process_countdowns]
+          command:
+            [uv, run, --no-project, python, manage.py, process_countdowns]
           envFrom:
             - secretRef:
                 name: django
@@ -79,30 +81,30 @@ spec:
             - name: data
               mountPath: /app/data/local-sandbox
           resources:
-            requests: {cpu: 10m, memory: 96Mi}
-            limits: {cpu: 200m, memory: 256Mi}
+            requests: { cpu: 10m, memory: 96Mi }
+            limits: { cpu: 200m, memory: 256Mi }
           securityContext:
             allowPrivilegeEscalation: false
-            capabilities: {drop: [ALL]}
+            capabilities: { drop: [ALL] }
         - name: frontend
           image: babybuddy-test-frontend
           ports:
-            - {name: dashboard, containerPort: 3000}
-            - {name: classic, containerPort: 8001}
+            - { name: dashboard, containerPort: 3000 }
+            - { name: classic, containerPort: 8001 }
           volumeMounts:
             - name: data
               mountPath: /app/data/local-sandbox
               readOnly: true
           readinessProbe:
-            httpGet: {path: /, port: dashboard}
+            httpGet: { path: /, port: dashboard }
           livenessProbe:
-            httpGet: {path: /, port: dashboard}
+            httpGet: { path: /, port: dashboard }
           resources:
-            requests: {cpu: 10m, memory: 24Mi}
-            limits: {cpu: 200m, memory: 64Mi}
+            requests: { cpu: 10m, memory: 24Mi }
+            limits: { cpu: 200m, memory: 64Mi }
           securityContext:
             allowPrivilegeEscalation: false
-            capabilities: {drop: [ALL]}
+            capabilities: { drop: [ALL] }
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -118,5 +120,5 @@ spec:
   selector:
     app: babybuddy
   ports:
-    - {name: dashboard, port: 3000, targetPort: dashboard}
-    - {name: classic, port: 8001, targetPort: classic}
+    - { name: dashboard, port: 3000, targetPort: dashboard }
+    - { name: classic, port: 8001, targetPort: classic }

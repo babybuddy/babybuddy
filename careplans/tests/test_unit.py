@@ -25,9 +25,12 @@ class UpcomingTests(SimpleTestCase):
 
     def test_form_rules(self):
         for end in [None, NOW, NOW + timedelta(hours=1)]:
-            with patch.object(
-                forms.ModelForm, "clean", return_value={"start": NOW, "end": end}
-            ), patch.object(CalendarEventForm, "add_error") as error:
+            with (
+                patch.object(
+                    forms.ModelForm, "clean", return_value={"start": NOW, "end": end}
+                ),
+                patch.object(CalendarEventForm, "add_error") as error,
+            ):
                 CalendarEventForm().clean()
                 self.assertEqual(error.called, end == NOW)
         for values, invalid in [
@@ -36,9 +39,10 @@ class UpcomingTests(SimpleTestCase):
             ({"start": NOW, "time_zone": "invalid"}, True),
             ({"start": NOW, "time_zone": "UTC", "interval_minutes": 60}, False),
         ]:
-            with patch.object(
-                forms.ModelForm, "clean", return_value=values
-            ), patch.object(MedicationTreatmentForm, "add_error") as error:
+            with (
+                patch.object(forms.ModelForm, "clean", return_value=values),
+                patch.object(MedicationTreatmentForm, "add_error") as error,
+            ):
                 MedicationTreatmentForm().clean()
                 self.assertEqual(error.called, invalid)
 
@@ -144,9 +148,10 @@ class UpcomingTests(SimpleTestCase):
                 form = MedicationTreatmentForm(
                     data={"interval_value": amount or "", "interval_unit": unit}
                 )
-                with patch.object(
-                    forms.ModelForm, "clean", return_value=values
-                ), patch.object(form, "add_error") as error:
+                with (
+                    patch.object(forms.ModelForm, "clean", return_value=values),
+                    patch.object(form, "add_error") as error,
+                ):
                     self.assertEqual(form.clean()["interval_minutes"], expected)
                     if field:
                         self.assertEqual(error.call_args.args[0], field)

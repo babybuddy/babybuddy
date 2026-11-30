@@ -100,7 +100,8 @@ async function remove(confirmation: string) {
             as="a"
             variant="outline"
             :href="entryPath('timers', id, 'edit=true')"
-            >{{ t("Edit") }}</Button><Button
+            >{{ t("Edit") }}</Button
+          ><Button
             v-if="data.can_change"
             variant="outline"
             :disabled="saving"

@@ -62,23 +62,23 @@ version is installed in the user's environment.
 
 ## Requirements
 
-| ID | Expected behavior |
-| --- | --- |
-| RF-01 | Associate the treatment with an existing child, retaining Baby Buddy's context. |
-| RF-02 | Register name, supplied dosage/concentration, quantity and unit per administration, form/route and instructions. |
-| RF-03 | Choose exactly one frequency: an interval in hours or specific daily times. |
-| RF-04 | Specify the start date, time and treatment time zone. |
-| RF-05 | Choose a fixed duration with an explicit end, or ongoing use without an end date. |
-| RF-06 | Automatically generate the schedule and show a preview before saving. |
-| RF-07 | Display today's doses, overdue doses still pending and the next scheduled time. |
-| RF-08 | Record each dose as taken or not taken, with user, recording time and actual time when taken. |
-| RF-09 | Identify lateness without treating absence of a record as confirmation of non-administration. |
-| RF-10 | Display progress, counts and remaining time for finite treatments; use period-based indicators for ongoing use. |
-| RF-11 | Send Web Push at scheduled times to subscribed, authorized users/devices. |
-| RF-12 | Maintain a clean, responsive, accessible interface integrated into the existing medication menu. |
-| RF-13 | Preserve history and original instructions when a dose is late, not taken or corrected. |
-| RF-14 | Reuse `Medication` for doses taken, without duplicates in reports or history. |
-| RF-15 | Expose treatments and doses to Medication Calendar, retaining a single schedule and a single outcome per occurrence. |
+| ID    | Expected behavior                                                                                                                                              |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Associate the treatment with an existing child, retaining Baby Buddy's context.                                                                                |
+| RF-02 | Register name, supplied dosage/concentration, quantity and unit per administration, form/route and instructions.                                               |
+| RF-03 | Choose exactly one frequency: an interval in hours or specific daily times.                                                                                    |
+| RF-04 | Specify the start date, time and treatment time zone.                                                                                                          |
+| RF-05 | Choose a fixed duration with an explicit end, or ongoing use without an end date.                                                                              |
+| RF-06 | Automatically generate the schedule and show a preview before saving.                                                                                          |
+| RF-07 | Display today's doses, overdue doses still pending and the next scheduled time.                                                                                |
+| RF-08 | Record each dose as taken or not taken, with user, recording time and actual time when taken.                                                                  |
+| RF-09 | Identify lateness without treating absence of a record as confirmation of non-administration.                                                                  |
+| RF-10 | Display progress, counts and remaining time for finite treatments; use period-based indicators for ongoing use.                                                |
+| RF-11 | Send Web Push at scheduled times to subscribed, authorized users/devices.                                                                                      |
+| RF-12 | Maintain a clean, responsive, accessible interface integrated into the existing medication menu.                                                               |
+| RF-13 | Preserve history and original instructions when a dose is late, not taken or corrected.                                                                        |
+| RF-14 | Reuse `Medication` for doses taken, without duplicates in reports or history.                                                                                  |
+| RF-15 | Expose treatments and doses to Medication Calendar, retaining a single schedule and a single outcome per occurrence.                                           |
 | RF-16 | When confirming “Give now”, record server time; allow “Already given” with an entered date/time, keeping scheduled, administered and recording times separate. |
 
 ## Registration and validation

@@ -9,14 +9,14 @@ The calendar presents and queries the medication domain from
 User-created events use a separate entity as described in the extension below. A read
 projection assembles events from `MedicationDose` and standalone administrations.
 
-| Layer | Proposed responsibility |
-| --- | --- |
-| `core/medications/domain/` | Schedule and outcome rules already in plan 002; testable windows and instant conversions |
-| `core/medications/application/` | Authorized queries, bounded materialization and shared confirmation |
-| `core/medications/infrastructure/` | ORM queries, filters, pagination, joins and exclusion of already-linked standalone records |
-| `api_v2/medication_calendar.py` and schemas | Typed calendar projection under `/api/v2/` |
-| Medication views/templates | Protected page, filters, details and forms |
-| `core/static_src/` | Calendar/agenda rendering, navigation and outcome submission |
+| Layer                                       | Proposed responsibility                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `core/medications/domain/`                  | Schedule and outcome rules already in plan 002; testable windows and instant conversions   |
+| `core/medications/application/`             | Authorized queries, bounded materialization and shared confirmation                        |
+| `core/medications/infrastructure/`          | ORM queries, filters, pagination, joins and exclusion of already-linked standalone records |
+| `api_v2/medication_calendar.py` and schemas | Typed calendar projection under `/api/v2/`                                                 |
+| Medication views/templates                  | Protected page, filters, details and forms                                                 |
+| `core/static_src/`                          | Calendar/agenda rendering, navigation and outcome submission                               |
 
 Dependencies: views/routers → use cases → rules; ORM and clock adapters
 at explicit boundaries. The visual library, if used, only receives events and
@@ -58,11 +58,11 @@ Composition in `api_v2/api.py`, `/api/v2/` prefix, `api-v2` namespace and Django
 All data endpoints require authentication, medication read permission
 and unexpired access. Preserve DRF routes under `/api/`.
 
-| Method and relative path | Responsibility |
-| --- | --- |
-| `GET medication-calendar/` | Window events and counts, filters, cursor, time zone and `server_now` |
-| `GET medication-doses/{id}/` | Occurrence detail, reused from 002 |
-| `PUT medication-doses/{id}/outcome/` | Confirm/correct outcome, reused from 002 |
+| Method and relative path             | Responsibility                                                        |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| `GET medication-calendar/`           | Window events and counts, filters, cursor, time zone and `server_now` |
+| `GET medication-doses/{id}/`         | Occurrence detail, reused from 002                                    |
+| `PUT medication-doses/{id}/outcome/` | Confirm/correct outcome, reused from 002                              |
 
 Proposed read event: typed `id` (`dose:<id>` or `administration:<id>`),
 `kind`, child, treatment/revision when present, `scheduled_at`, `taken_at`,
@@ -172,7 +172,6 @@ workflow retains the push criteria from 002.
 - Test actual-time information across different days and time zones.
 - Do not implement clinical frequency changes based on recorded lateness.
 
-
 ## Update: Nuxt frontend
 
 Migration 009 must design Medications around Today, Calendar, Treatments and
@@ -210,7 +209,6 @@ concurrency units with mocked boundaries, plus ORM/constraints/CSRF integration 
 desktop/mobile light/dark interfaces. Require >=95% line coverage for all new
 Python/TypeScript code; record uv run commands and evidence when implemented.
 
-
 ## Incremental Upcoming care implementation
 
 The additive Django app `careplans` stores CalendarEvent and MedicationTreatment.
@@ -226,7 +224,6 @@ Schedule/time-zone errors return translated validation, without inventing times.
 `UpcomingCare.vue` reuses AsyncState, useResource, useAutoRefresh and ActivityIcon;
 CareOverview integrates the component without coupling rendering to schedule rules.
 New migrations are additive; deployment only to babybuddy-test after backup.
-
 
 ## Calendar and dose confirmation — implementation
 

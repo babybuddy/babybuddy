@@ -24,16 +24,20 @@ class ProcessTests(unittest.TestCase):
         for child in children:
             child.poll.return_value = None
         handlers = {}
-        with patch.object(
-            processes.signal,
-            "signal",
-            side_effect=lambda sig, handler: handlers.update({sig: handler}),
-        ), patch.object(
-            processes.subprocess, "Popen", side_effect=children
-        ) as popen, patch.object(
-            processes.time,
-            "sleep",
-            side_effect=lambda delay: handlers[signal.SIGTERM](signal.SIGTERM, None),
+        with (
+            patch.object(
+                processes.signal,
+                "signal",
+                side_effect=lambda sig, handler: handlers.update({sig: handler}),
+            ),
+            patch.object(processes.subprocess, "Popen", side_effect=children) as popen,
+            patch.object(
+                processes.time,
+                "sleep",
+                side_effect=lambda delay: handlers[signal.SIGTERM](
+                    signal.SIGTERM, None
+                ),
+            ),
         ):
             processes.serve()
         self.assertEqual(popen.call_count, 3)
@@ -49,8 +53,11 @@ class ProcessTests(unittest.TestCase):
         web.poll.return_value = None
         worker.poll.return_value = 1
         nginx.poll.return_value = None
-        with patch.object(processes.signal, "signal"), patch.object(
-            processes.subprocess, "Popen", side_effect=[web, worker, nginx]
+        with (
+            patch.object(processes.signal, "signal"),
+            patch.object(
+                processes.subprocess, "Popen", side_effect=[web, worker, nginx]
+            ),
         ):
             with self.assertRaisesRegex(RuntimeError, "service exited"):
                 processes.serve()
@@ -60,8 +67,11 @@ class ProcessTests(unittest.TestCase):
     def test_failed_launch_stops_already_started_child(self):
         web = MagicMock()
         web.poll.return_value = None
-        with patch.object(processes.signal, "signal"), patch.object(
-            processes.subprocess, "Popen", side_effect=[web, OSError("launch")]
+        with (
+            patch.object(processes.signal, "signal"),
+            patch.object(
+                processes.subprocess, "Popen", side_effect=[web, OSError("launch")]
+            ),
         ):
             with self.assertRaises(OSError):
                 processes.serve()
@@ -86,12 +96,13 @@ class MediaTests(unittest.TestCase):
 
     def test_media_containment_streaming_and_failures(self):
         request = types.SimpleNamespace(path_info="/media/photo.png")
-        with patch.object(
-            media, "settings", types.SimpleNamespace(MEDIA_ROOT="/config/media")
-        ), patch.object(media, "Path") as path, patch.object(
-            media, "FileResponse", return_value={}
-        ) as response, patch.object(
-            media, "HttpResponseNotFound", return_value="missing"
+        with (
+            patch.object(
+                media, "settings", types.SimpleNamespace(MEDIA_ROOT="/config/media")
+            ),
+            patch.object(media, "Path") as path,
+            patch.object(media, "FileResponse", return_value={}) as response,
+            patch.object(media, "HttpResponseNotFound", return_value="missing"),
         ):
             root = path.return_value.resolve.return_value
             target = root.__truediv__.return_value.resolve.return_value

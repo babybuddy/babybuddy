@@ -70,9 +70,14 @@ class WebhookSignalTestCase(TestCase):
         excluded = {
             models.Tag,
             models.Tagged,
+            models.TagCategory,
+            models.NoteAttachment,
             models.HeightPercentile,
             models.WeightPercentile,
         }
+        # Categories organize tags; attachments belong to a note. Neither is
+        # an independent care record with its own webhook event contract.
+        self.assertFalse(watched & excluded)
         for candidate in apps.get_app_config("core").get_models():
             if not issubclass(candidate, Model):
                 continue

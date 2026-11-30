@@ -47,7 +47,8 @@ async function submit() {
         <p v-if="error" role="alert" class="workspace-alert">{{ t(error) }}</p>
         <Button type="submit" :disabled="busy || !ready">{{
           t(busy ? "Loading" : "Sign in")
-        }}</Button><Button
+        }}</Button
+        ><Button
           v-if="error && !ready"
           type="button"
           variant="outline"

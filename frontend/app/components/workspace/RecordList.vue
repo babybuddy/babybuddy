@@ -83,7 +83,15 @@ watch(
 );
 </script>
 <template>
-  <CountdownWorkspace v-if="history && canCountdowns" history :child-id="childId" :request="request" :t="t" :language="language" :time-zone="timeZone"/>
+  <CountdownWorkspace
+    v-if="history && canCountdowns"
+    history
+    :child-id="childId"
+    :request="request"
+    :t="t"
+    :language="language"
+    :time-zone="timeZone"
+  />
   <section class="workspace-panel">
     <div class="workspace-toolbar">
       <label class="grow"
@@ -97,8 +105,13 @@ watch(
         <option
           v-for="item in resources.filter(
             (item) =>
-              !['children', 'users', 'tags', 'tag-categories', 'timers'].includes(item.kind) &&
-              item.can_view,
+              ![
+                'children',
+                'users',
+                'tags',
+                'tag-categories',
+                'timers',
+              ].includes(item.kind) && item.can_view,
           )"
           :key="item.kind"
           :value="item.kind"
@@ -157,7 +170,8 @@ watch(
             </div>
             <span v-if="row.active" class="status-badge">{{
               t("In progress")
-            }}</span><span class="sr-only">{{ t("Open record") }}</span
+            }}</span
+            ><span class="sr-only">{{ t("Open record") }}</span
             ><span aria-hidden="true">→</span></a
           >
         </li>

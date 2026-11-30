@@ -55,7 +55,9 @@ const resource = computed(() =>
 const group = computed(() =>
   section.value === "resources" || section.value === "entries"
     ? (resource.value?.group ?? "")
-    : section.value === "countdowns" ? "timers" : section.value,
+    : section.value === "countdowns"
+      ? "timers"
+      : section.value,
 );
 const title = computed(
   () =>
@@ -100,7 +102,11 @@ function refresh() {
 }
 </script>
 <template>
-  <AsyncState :busy="loading && !workspace" :error="error && !workspace" :t="t" @retry="reload"
+  <AsyncState
+    :busy="loading && !workspace"
+    :error="error && !workspace"
+    :t="t"
+    @retry="reload"
     ><div v-if="workspace" class="care-layout">
       <WorkspaceSidebar
         :workspace="workspace"
@@ -144,9 +150,20 @@ function refresh() {
           </div>
         </header>
         <main class="care-content">
-      <p v-if="error" role="alert" class="workspace-alert">{{ t("Unable to load data. Please try again.") }} <Button @click="reload">{{ t("Retry") }}</Button></p>
+          <p v-if="error" role="alert" class="workspace-alert">
+            {{ t("Unable to load data. Please try again.") }}
+            <Button @click="reload">{{ t("Retry") }}</Button>
+          </p>
 
-          <CountdownWorkspace v-if="section === 'countdowns'" :child-id="childId" :activity-id="route.query.get('activity') ?? undefined" :request="request" :t="t" :language="session.language" :time-zone="session.time_zone"/>
+          <CountdownWorkspace
+            v-if="section === 'countdowns'"
+            :child-id="childId"
+            :activity-id="route.query.get('activity') ?? undefined"
+            :request="request"
+            :t="t"
+            :language="session.language"
+            :time-zone="session.time_zone"
+          />
           <CareOverview
             :can-countdowns="workspace.can_countdowns"
             v-else-if="section === 'overview' && data"
@@ -285,7 +302,8 @@ function refresh() {
                     as="a"
                     :href="'#/resources/' + item.kind"
                     variant="outline"
-                    >{{ t("View records") }}</Button><Button
+                    >{{ t("View records") }}</Button
+                  ><Button
                     v-if="item.can_add"
                     as="a"
                     :href="

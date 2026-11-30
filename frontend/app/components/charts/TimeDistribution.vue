@@ -35,7 +35,7 @@ const active = ref<Distribution | null>(null);
         tabindex="0"
         role="button"
         class="chart-mark"
-        :aria-label="`${item.label}: ${formatDuration(item.duration, language)}, ${new Intl.NumberFormat(language,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}).format(item.percent / 100)}`"
+        :aria-label="`${item.label}: ${formatDuration(item.duration, language)}, ${new Intl.NumberFormat(language, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(item.percent / 100)}`"
         @mouseenter="active = item"
         @focus="active = item"
         @click="active = item"
@@ -57,13 +57,25 @@ const active = ref<Distribution | null>(null);
           :style="{ background: item.color }"
         /><span>{{ item.label }}</span
         ><strong>{{ formatDuration(item.duration, language) }}</strong
-        ><span>{{ new Intl.NumberFormat(language,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}).format(item.percent / 100) }}</span>
+        ><span>{{
+          new Intl.NumberFormat(language, {
+            style: "percent",
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          }).format(item.percent / 100)
+        }}</span>
       </li>
     </ul>
     <p v-if="active" role="tooltip" class="chart-tooltip">
       <strong>{{ active.label }}</strong
       ><br />{{ formatDuration(active.duration, language) }} ·
-      {{ new Intl.NumberFormat(language,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}).format(active.percent / 100) }}
+      {{
+        new Intl.NumberFormat(language, {
+          style: "percent",
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }).format(active.percent / 100)
+      }}
     </p>
   </ChartFrame>
 </template>

@@ -3,7 +3,7 @@
 - [x] Single image and initialization with migrations, cache and static files.
 - [x] Configuration for persistent volume and PostgreSQL through DATABASE_URL.
 - [x] Documentation for execution, proxy, first account and backup.
-- [x] Workflow triggered by v*.*.* tags for GHCR.
+- [x] Workflow triggered by v*._._ tags for GHCR.
 - [x] Unit tests: four tests, 24/24 lines (100%) in babybuddy.container and
       babybuddy.settings.container, without excluding settings.
 - [x] Image smoke test and restart with persistent volume.

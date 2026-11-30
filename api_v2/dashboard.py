@@ -80,7 +80,9 @@ def messages():
     # Source strings are extracted by Django; only catalogs contain translations.
     return {
         "Daily timeline": _("Daily timeline"),
-        "Intervals and moments throughout the day": _("Intervals and moments throughout the day"),
+        "Intervals and moments throughout the day": _(
+            "Intervals and moments throughout the day"
+        ),
         "Weekly timeline": _("Weekly timeline"),
         "Discover patterns across the week": _("Discover patterns across the week"),
         "Activity clock": _("Activity clock"),
@@ -94,13 +96,23 @@ def messages():
         "Total day": _("Total day"),
         "Previous week": _("Previous week"),
         "Next week": _("Next week"),
-        "Select a child to view activity charts.": _("Select a child to view activity charts."),
-        "Hover, focus or tap an activity for details.": _("Hover, focus or tap an activity for details."),
+        "Select a child to view activity charts.": _(
+            "Select a child to view activity charts."
+        ),
+        "Hover, focus or tap an activity for details.": _(
+            "Hover, focus or tap an activity for details."
+        ),
         "No timed activities on this day.": _("No timed activities on this day."),
-        "This day has a clock change; durations use elapsed time.": _("This day has a clock change; durations use elapsed time."),
-        "Records with invalid times were omitted.": _("Records with invalid times were omitted."),
+        "This day has a clock change; durations use elapsed time.": _(
+            "This day has a clock change; durations use elapsed time."
+        ),
+        "Records with invalid times were omitted.": _(
+            "Records with invalid times were omitted."
+        ),
         "Records without a time": _("Records without a time"),
-        "Shown separately to avoid assigning an invented time.": _("Shown separately to avoid assigning an invented time."),
+        "Shown separately to avoid assigning an invented time.": _(
+            "Shown separately to avoid assigning an invented time."
+        ),
         "Theme": _("Theme"),
         "System theme": _("System theme"),
         "Light theme": _("Light theme"),

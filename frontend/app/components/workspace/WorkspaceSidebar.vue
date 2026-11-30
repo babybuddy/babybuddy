@@ -79,11 +79,15 @@ const groups = computed(() =>
     <div class="sidebar-footer">
       <nav :aria-label="t('Account and settings')">
         <a
-          v-for="item in workspace.resources.filter(
-            (item) => ['tags', 'tag-categories'].includes(item.kind),
+          v-for="item in workspace.resources.filter((item) =>
+            ['tags', 'tag-categories'].includes(item.kind),
           )"
           :key="item.kind"
-          :href="item.can_view ? '#/resources/' + item.kind : '#/entries/' + item.kind + '/new'"
+          :href="
+            item.can_view
+              ? '#/resources/' + item.kind
+              : '#/entries/' + item.kind + '/new'
+          "
           class="nav-item"
           :class="{ active: active === item.kind }"
           @click="$emit('close')"
@@ -113,7 +117,8 @@ const groups = computed(() =>
         {{ t("Local workspace") }} · {{ t("Independent test data") }}
       </p>
       <div class="user-menu">
-        <span>{{ username }}</span><Button
+        <span>{{ username }}</span
+        ><Button
           variant="ghost"
           size="icon"
           :aria-label="t('Sign out')"

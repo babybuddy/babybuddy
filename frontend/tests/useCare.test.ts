@@ -51,12 +51,20 @@ describe("dashboard session client", () => {
     const care = useCare(fetcher);
     await care.load();
     expect(care.error.value).toContain("Unable to load");
-    fetcher
-      .mockResolvedValueOnce(response(session))
-      .mockResolvedValueOnce({ ok: false, status: 401, json: async () => ({}) });
+    fetcher.mockResolvedValueOnce(response(session)).mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: async () => ({}),
+    });
     await care.load();
     expect(care.session.value!.username).toBeNull();
-    fetcher.mockResolvedValueOnce({ ok: false, status: 503, json: async () => {throw new Error("invalid json");} });
+    fetcher.mockResolvedValueOnce({
+      ok: false,
+      status: 503,
+      json: async () => {
+        throw new Error("invalid json");
+      },
+    });
     await care.load();
     expect(care.error.value).toContain("Unable to load");
   });
@@ -79,7 +87,9 @@ describe("dashboard session client", () => {
     expect(fetcher.mock.calls[3]![1].headers["X-CSRFToken"]).toBe("csrf-test");
   });
   it("reports login and logout failures without leaking credentials", async () => {
-    const fetcher = vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({}) });
+    const fetcher = vi
+      .fn()
+      .mockResolvedValue({ ok: false, status: 403, json: async () => ({}) });
     const care = useCare(fetcher);
     await care.signIn("private", "secret");
     expect(care.error.value).toBe("Unable to sign in. Check your credentials.");
@@ -89,13 +99,25 @@ describe("dashboard session client", () => {
   });
 });
 
-it("sends multipart uploads without overriding content type and retains field errors",async()=>{
-  const fetcher=vi.fn().mockResolvedValueOnce({ok:false,status:422,json:async()=>({errors:{name:["Required"]}})}).mockResolvedValueOnce(response({id:1}));
-  const care=useCare(fetcher);
-  await expect(care.request("workspace/account/profile",{})).rejects.toMatchObject({fields:{name:["Required"]}});
-  const body=new FormData(); body.append("values","{}");
-  await care.request("workspace/resources/weight?child_id=1",body);
-  expect(fetcher.mock.calls[1]![0]).toBe("/api/v2/workspace/resources/weight/?child_id=1");
+it("sends multipart uploads without overriding content type and retains field errors", async () => {
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce({
+      ok: false,
+      status: 422,
+      json: async () => ({ errors: { name: ["Required"] } }),
+    })
+    .mockResolvedValueOnce(response({ id: 1 }));
+  const care = useCare(fetcher);
+  await expect(
+    care.request("workspace/account/profile", {}),
+  ).rejects.toMatchObject({ fields: { name: ["Required"] } });
+  const body = new FormData();
+  body.append("values", "{}");
+  await care.request("workspace/resources/weight?child_id=1", body);
+  expect(fetcher.mock.calls[1]![0]).toBe(
+    "/api/v2/workspace/resources/weight/?child_id=1",
+  );
   expect(fetcher.mock.calls[1]![1].headers["Content-Type"]).toBeUndefined();
   expect(fetcher.mock.calls[1]![1].body).toBe(body);
 });

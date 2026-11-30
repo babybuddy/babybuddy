@@ -41,7 +41,12 @@ let generation = 0,
   timer: ReturnType<typeof setInterval>;
 const query = computed(() =>
   new URLSearchParams({
-    status: tab.value === "presets" ? "running" : tab.value === "history" ? historyStatus.value : tab.value,
+    status:
+      tab.value === "presets"
+        ? "running"
+        : tab.value === "history"
+          ? historyStatus.value
+          : tab.value,
     page: String(page.value),
     ...(props.childId ? { child_id: props.childId } : {}),
     ...(since.value ? { since: new Date(since.value).toISOString() } : {}),
@@ -83,7 +88,13 @@ async function reload(reset = false) {
   }
 }
 function refresh() {
-  if (!document.hidden && !loading.value && editor.value === undefined && editing.value.size === 0 && !saving.value)
+  if (
+    !document.hidden &&
+    !loading.value &&
+    editor.value === undefined &&
+    editing.value.size === 0 &&
+    !saving.value
+  )
     reload();
 }
 watch(
@@ -242,15 +253,58 @@ function chooseTab(value: string) {
           {{ t("Save a countdown once and reuse it whenever you need.") }}
         </p>
       </template>
-      <div v-if="tab === 'history' && !activityId" class="workspace-actions" role="group" :aria-label="t('Status')"><Button v-for="state in ['history','completed','cancelled']" :key="state" :variant="historyStatus === state ? 'default' : 'outline'" @click="historyStatus = state; page = 1">{{ t(state === 'history' ? 'All' : state === 'completed' ? 'Completed' : 'Cancelled') }}</Button></div>
+      <div
+        v-if="tab === 'history' && !activityId"
+        class="workspace-actions"
+        role="group"
+        :aria-label="t('Status')"
+      >
+        <Button
+          v-for="state in ['history', 'completed', 'cancelled']"
+          :key="state"
+          :variant="historyStatus === state ? 'default' : 'outline'"
+          @click="
+            historyStatus = state;
+            page = 1;
+          "
+          >{{
+            t(
+              state === "history"
+                ? "All"
+                : state === "completed"
+                  ? "Completed"
+                  : "Cancelled",
+            )
+          }}</Button
+        >
+      </div>
       <div
         v-if="tab === 'history' && !activityId"
         class="workspace-actions countdown-filters"
       >
         <label
-          >{{ t("From") }}<DateTimeField v-model="since" :field="{name: 'countdown-from', type: 'datetime-local', required: false, disabled: false, step: '1'}"/></label
+          >{{ t("From")
+          }}<DateTimeField
+            v-model="since"
+            :field="{
+              name: 'countdown-from',
+              type: 'datetime-local',
+              required: false,
+              disabled: false,
+              step: '1',
+            }" /></label
         ><label
-          >{{ t("Until") }}<DateTimeField v-model="until" :field="{name: 'countdown-until', type: 'datetime-local', required: false, disabled: false, step: '1'}"/></label>
+          >{{ t("Until")
+          }}<DateTimeField
+            v-model="until"
+            :field="{
+              name: 'countdown-until',
+              type: 'datetime-local',
+              required: false,
+              disabled: false,
+              step: '1',
+            }"
+        /></label>
       </div>
       <div class="countdown-grid">
         <CountdownCard

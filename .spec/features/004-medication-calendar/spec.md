@@ -35,12 +35,12 @@ doses. There will not be two medication registries or two independent confirmati
 
 Example record, without recommending an administration time:
 
-| Field | Illustrative value |
-| --- | --- |
-| Scheduled | 11/29, 14:00 |
-| Administered | 11/29, 14:12 |
-| Recorded in the system | 11/29, 14:15 |
-| Occurrence display | Given at 14:12 · scheduled for 14:00 |
+| Field                  | Illustrative value                   |
+| ---------------------- | ------------------------------------ |
+| Scheduled              | 11/29, 14:00                         |
+| Administered           | 11/29, 14:12                         |
+| Recorded in the system | 11/29, 14:15                         |
+| Occurrence display     | Given at 14:12 · scheduled for 14:00 |
 
 When using **Given now**, the server fills in the time at confirmation.
 If already given, the user enters when it occurred; do not assume the click time
@@ -75,20 +75,20 @@ implementation, without assuming a commercial dependency.
 
 ## Requirements
 
-| ID | Expected behavior |
-| --- | --- |
-| RF-01 | Show occurrences of registered treatments, respecting start, end, frequency and revisions from feature 002. |
-| RF-02 | Navigate by month, week, day and agenda list; move forward/backward through periods and return to Today. |
-| RF-03 | Filter by child, treatment and status, retaining filters when opening details and returning. |
+| ID    | Expected behavior                                                                                                                |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Show occurrences of registered treatments, respecting start, end, frequency and revisions from feature 002.                      |
+| RF-02 | Navigate by month, week, day and agenda list; move forward/backward through periods and return to Today.                         |
+| RF-03 | Filter by child, treatment and status, retaining filters when opening details and returning.                                     |
 | RF-04 | Distinguish scheduled/pending, overdue without confirmation, given, not given and canceled, with text/icon in addition to color. |
-| RF-05 | Open details with child, medication, amount/unit, form/route, instructions and occurrence times. |
-| RF-06 | Confirm “Given now” using the server clock or “Given earlier” with explicit date/time, using the medication use case. |
-| RF-07 | Show actual time and responsible person after confirmation, preserving scheduled time and recording instant. |
-| RF-08 | Explicitly record “Not given”, without creating a fictional administration; allow authorized and audited corrections. |
-| RF-09 | Reflect changes made in Today, history or by another caregiver; conflicts must not duplicate doses or silently overwrite data. |
-| RF-10 | Open the calendar from a newly created treatment; retain access to existing standalone records. |
-| RF-11 | Respect permissions, session, CSRF, access expiration, time zones and mobile/keyboard use. |
-| RF-12 | Query finite windows with pagination, distinguishing loading, error, empty result and incomplete set. |
+| RF-05 | Open details with child, medication, amount/unit, form/route, instructions and occurrence times.                                 |
+| RF-06 | Confirm “Given now” using the server clock or “Given earlier” with explicit date/time, using the medication use case.            |
+| RF-07 | Show actual time and responsible person after confirmation, preserving scheduled time and recording instant.                     |
+| RF-08 | Explicitly record “Not given”, without creating a fictional administration; allow authorized and audited corrections.            |
+| RF-09 | Reflect changes made in Today, history or by another caregiver; conflicts must not duplicate doses or silently overwrite data.   |
+| RF-10 | Open the calendar from a newly created treatment; retain access to existing standalone records.                                  |
+| RF-11 | Respect permissions, session, CSRF, access expiration, time zones and mobile/keyboard use.                                       |
+| RF-12 | Query finite windows with pagination, distinguishing loading, error, empty result and incomplete set.                            |
 
 ## Source of truth and times
 
@@ -192,12 +192,12 @@ schedule. Feature 003 countdowns remain in their own section.
 
 ## Decisions and outstanding items
 
-| Date | Item | Status |
-| --- | --- | --- |
-| 2026-11-29 | Medication, frequency, until when, how to administer and confirmation with actual time | Requested by the user |
-| 2026-11-29 | Share schedule and confirmation from feature 002 | Technical decision to preserve consistency |
-| 2026-11-29 | Month/week/day/agenda, filters and standalone records | Interface proposal detailed in this specification |
-| 2026-11-29 | Visual library, operational window limit and pagination | Define during implementation |
+| Date       | Item                                                                                   | Status                                            |
+| ---------- | -------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| 2026-11-29 | Medication, frequency, until when, how to administer and confirmation with actual time | Requested by the user                             |
+| 2026-11-29 | Share schedule and confirmation from feature 002                                       | Technical decision to preserve consistency        |
+| 2026-11-29 | Month/week/day/agenda, filters and standalone records                                  | Interface proposal detailed in this specification |
+| 2026-11-29 | Visual library, operational window limit and pagination                                | Define during implementation                      |
 
 ## Outcome of this stage
 
@@ -251,7 +251,6 @@ Recurrence, all-day events and appointment-specific reminders have not yet
 been defined. Web Push already planned for doses remains in medication
 scope; do not assume automatic subscription to appointment notifications.
 
-
 ## Upcoming care — incremental delivery
 
 Request dated 2026-11-29: Overview shows events and doses for the next three
@@ -273,7 +272,6 @@ notifications and monthly/weekly/daily grids still belong to pending stages of 0
 Event creation in this increment uses the shared editor and dedicated permissions
 plus core.view_child; concurrent version control has not yet been delivered.
 Do not mark the feature complete based on the 72-hour summary.
-
 
 ## Calendar and dose confirmation — current decisions as of 2026-11-29
 

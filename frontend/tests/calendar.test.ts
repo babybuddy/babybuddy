@@ -130,10 +130,11 @@ it("confirms now and explicit times, retaining the retry key and showing recorde
   await flushPromises();
   expect(request.mock.calls[2]![1].time_mode).toBe("explicit");
   expect(request.mock.calls[2]![1].taken_at).toContain("11:00");
-  await w.setProps({item:{...item,is_future:true}});
+  await w.setProps({ item: { ...item, is_future: true } });
   await w.findAll("button")[0]!.trigger("click");
   expect(w.text()).toContain("This dose is scheduled for a future time.");
-  await w.get("form").trigger("submit"); await flushPromises();
+  await w.get("form").trigger("submit");
+  await flushPromises();
   expect(request.mock.calls[3]![1].confirm_early).toBe(true);
   await w.findAll("button")[0]!.trigger("click");
   await w.get('button[type="button"]').trigger("click");

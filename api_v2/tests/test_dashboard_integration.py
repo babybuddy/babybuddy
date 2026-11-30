@@ -105,9 +105,11 @@ class SnapshotIntegrationTests(TestCase):
                 ],
             }
         }
-        with tempfile.TemporaryDirectory() as directory, override_settings(
-            MEDIA_ROOT=directory
-        ), patch("babybuddy.local_snapshot.check_destination"):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            override_settings(MEDIA_ROOT=directory),
+            patch("babybuddy.local_snapshot.check_destination"),
+        ):
             counts = restore_snapshot(snapshot, directory, user)
             self.assertEqual(counts["feedings"], 1)
             feeding = Feeding.objects.get(pk=102)

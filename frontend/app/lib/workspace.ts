@@ -13,13 +13,22 @@ export interface FormField {
   group?: string | null;
   min?: string | null;
   max?: string | null;
-  suggestions?: { name: string; color: string; category?: string; category_id?: number | null }[];
+  suggestions?: {
+    name: string;
+    color: string;
+    category?: string;
+    category_id?: number | null;
+  }[];
   file_url: string | null;
   max_length: number | null;
   step: string;
 }
 export interface NoteAttachment {
-  id: number; name: string; size: number; is_image: boolean; url: string;
+  id: number;
+  name: string;
+  size: number;
+  is_image: boolean;
+  url: string;
 }
 export interface Entry {
   attachments?: NoteAttachment[];

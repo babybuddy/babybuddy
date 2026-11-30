@@ -8,16 +8,16 @@ measurements, timers, a timeline and reports.
 
 ## Identified features
 
-| Area | Existing features | Local reference |
-| --- | --- | --- |
-| Children | Profiles, names, birth dates, due dates and photos | [Models](../core/models.py) |
-| Routine | Feeding, sleep, diaper changes, pumping and tummy time | [Routes](../core/urls.py) |
-| Measurements and care | Weight, height, head circumference, BMI, temperature and medication | [Models](../core/models.py) |
-| Organization | Notes, tags and timers | [Routes](../core/urls.py) |
-| Tracking | Dashboard, timeline, charts and growth percentiles | [Dashboard](../dashboard/), [reports](../reports/), [views](../core/views.py) |
-| Accounts | Login, password recovery, preferences and user management | [Application routes](../babybuddy/urls.py) |
-| Integrations | REST API, application data and webhooks | [API](../api/urls.py), [webhooks](../webhooks/) |
-| Administration | Import and export through Django admin | [Guide](../docs/import-export.md) |
+| Area                  | Existing features                                                   | Local reference                                                               |
+| --------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Children              | Profiles, names, birth dates, due dates and photos                  | [Models](../core/models.py)                                                   |
+| Routine               | Feeding, sleep, diaper changes, pumping and tummy time              | [Routes](../core/urls.py)                                                     |
+| Measurements and care | Weight, height, head circumference, BMI, temperature and medication | [Models](../core/models.py)                                                   |
+| Organization          | Notes, tags and timers                                              | [Routes](../core/urls.py)                                                     |
+| Tracking              | Dashboard, timeline, charts and growth percentiles                  | [Dashboard](../dashboard/), [reports](../reports/), [views](../core/views.py) |
+| Accounts              | Login, password recovery, preferences and user management           | [Application routes](../babybuddy/urls.py)                                    |
+| Integrations          | REST API, application data and webhooks                             | [API](../api/urls.py), [webhooks](../webhooks/)                               |
+| Administration        | Import and export through Django admin                              | [Guide](../docs/import-export.md)                                             |
 
 ## Users and access
 

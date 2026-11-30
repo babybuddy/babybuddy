@@ -50,9 +50,10 @@ class ActivityChartsUnitTests(SimpleTestCase):
         with patch.object(service, "require_access", side_effect=PermissionDenied):
             with self.assertRaises(PermissionDenied):
                 service.chart_data(Mock(), 1, date(2026, 1, 1), date(2026, 1, 2))
-        with patch.object(service, "require_access"), patch.object(
-            models.Child.objects, "filter"
-        ) as children:
+        with (
+            patch.object(service, "require_access"),
+            patch.object(models.Child.objects, "filter") as children,
+        ):
             for end in (date(2025, 12, 31), date(2026, 2, 1)):
                 with self.assertRaises(ValidationError):
                     service.chart_data(Mock(), 1, date(2026, 1, 1), end)

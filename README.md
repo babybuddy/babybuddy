@@ -28,8 +28,8 @@ on top of Baby Buddy's Django backend. It includes:
 
 ![New web interface: notes and attachments](docs/assets/images/new-interface/web-notes.jpg)
 
-*Example of the actual web components rendered locally with fictional data.
-No family records or credentials are included.*
+_Example of the actual web components rendered locally with fictional data.
+No family records or credentials are included._
 
 Daily care forms open inside the new interface. Reports remain in the classic
 interface while their migration is deferred. See the [frontend guide](frontend/README.md)
@@ -47,8 +47,8 @@ and requires this fork's `/api/v2/` endpoints.
   <img src="docs/assets/images/new-interface/android-medications.png" width="280" alt="Flutter app example: upcoming medication doses and administration actions">
 </p>
 
-*Flutter widget previews with fictional demonstration data. These are examples,
-not a public demo account. The app normally starts at the server login screen.*
+_Flutter widget previews with fictional demonstration data. These are examples,
+not a public demo account. The app normally starts at the server login screen._
 
 The app includes care logging, medication confirmation, timers, reusable
 countdowns and a journal with links back to the web platform. See its

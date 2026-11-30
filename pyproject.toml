@@ -87,3 +87,7 @@ dev = [
 [tool.uv]
 package = false
 no-binary-package = ["psycopg2"]
+
+[tool.djlint]
+use_gitignore = true
+extend_exclude = "data"

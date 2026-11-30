@@ -104,8 +104,12 @@ def validate_time(time, field_name):
 
 class Tag(TagBase):
     category = models.ForeignKey(
-        TagCategory, verbose_name=_("Category"), null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="tags",
+        TagCategory,
+        verbose_name=_("Category"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="tags",
     )
     model_name = "tag"
     DARK_COLOR = "#101010"

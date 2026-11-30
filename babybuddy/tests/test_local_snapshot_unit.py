@@ -35,12 +35,13 @@ class SnapshotUnitTests(SimpleTestCase):
                 (True, "postgresql", config["NAME"]),
                 (True, config["ENGINE"], "/tmp/other.db"),
             ]:
-                with self.subTest(
-                    flag=flag, engine=engine, name=name
-                ), override_settings(
-                    LOCAL_SANDBOX=flag,
-                    BASE_DIR="/repo",
-                    DATABASES={"default": {"ENGINE": engine, "NAME": name}},
+                with (
+                    self.subTest(flag=flag, engine=engine, name=name),
+                    override_settings(
+                        LOCAL_SANDBOX=flag,
+                        BASE_DIR="/repo",
+                        DATABASES={"default": {"ENGINE": engine, "NAME": name}},
+                    ),
                 ):
                     with self.assertRaisesMessage(ValidationError, "isolated sandbox"):
                         local_snapshot.check_destination()
@@ -91,8 +92,9 @@ class SnapshotUnitTests(SimpleTestCase):
             },
             "media": {"children:1:picture": asset},
         }
-        with patch.object(Path, "is_file", return_value=True), patch.object(
-            Path, "read_bytes", return_value=b"picture"
+        with (
+            patch.object(Path, "is_file", return_value=True),
+            patch.object(Path, "read_bytes", return_value=b"picture"),
         ):
             result = local_snapshot.prepare_records(snapshot, "/media")
             self.assertEqual(result["children"][0][0]["picture"], "children/1.jpg")
@@ -103,9 +105,10 @@ class SnapshotUnitTests(SimpleTestCase):
             with self.assertRaisesMessage(ValidationError, "unsafe"):
                 local_snapshot.prepare_records(snapshot, "/media")
         asset["path"] = "missing.jpg"
-        with patch.object(
-            Path, "is_file", return_value=False
-        ), self.assertRaisesMessage(ValidationError, "missing"):
+        with (
+            patch.object(Path, "is_file", return_value=False),
+            self.assertRaisesMessage(ValidationError, "missing"),
+        ):
             local_snapshot.prepare_records(snapshot, "/media")
 
     @override_settings(MEDIA_ROOT="/media")
@@ -115,13 +118,14 @@ class SnapshotUnitTests(SimpleTestCase):
             "tags": [({"last_used": "stamp"}, [])],
             "timers": [({"id": 9}, ["Test"])],
         }
-        with patch.object(local_snapshot, "check_destination") as check, patch.object(
-            local_snapshot, "prepare_records", return_value=prepared
-        ), patch.object(
-            local_snapshot, "RESOURCE_MODELS", {"tags": tag, "timers": timer}
-        ), patch.object(
-            local_snapshot.transaction, "atomic"
-        ) as atomic:
+        with (
+            patch.object(local_snapshot, "check_destination") as check,
+            patch.object(local_snapshot, "prepare_records", return_value=prepared),
+            patch.object(
+                local_snapshot, "RESOURCE_MODELS", {"tags": tag, "timers": timer}
+            ),
+            patch.object(local_snapshot.transaction, "atomic") as atomic,
+        ):
             counts = local_snapshot.restore_snapshot(
                 {}, "/media", SimpleNamespace(pk=7)
             )
@@ -143,14 +147,16 @@ class SnapshotUnitTests(SimpleTestCase):
         self.assertEqual(parser.add_argument.call_count, 2)
         path = Mock()
         path.read_text.return_value = '{"resources": {}}'
-        with patch(
-            "babybuddy.management.commands.restore_local_snapshot.get_user_model"
-        ) as users, patch(
-            "babybuddy.management.commands.restore_local_snapshot.restore_snapshot",
-            return_value={"children": 1},
-        ) as restore, patch.object(
-            command.stdout, "write"
-        ) as write:
+        with (
+            patch(
+                "babybuddy.management.commands.restore_local_snapshot.get_user_model"
+            ) as users,
+            patch(
+                "babybuddy.management.commands.restore_local_snapshot.restore_snapshot",
+                return_value={"children": 1},
+            ) as restore,
+            patch.object(command.stdout, "write") as write,
+        ):
             command.handle(snapshot=path, user="local")
             restore.assert_called_once_with(
                 {"resources": {}},

@@ -15,14 +15,14 @@ the code, guiding development and making it easier to resume work.
 
 ## Index
 
-| Document | Contents |
-| --- | --- |
-| [Project](projeto.md) | Purpose, features and current limitations |
-| [Architecture](arquitetura.md) | Technologies, modules, data and integrations |
-| [Existing rules](regras.md) | Behavior relevant to future changes |
-| [Development](desenvolvimento.md) | Execution and validation references |
-| [Features](features/README.md) | Planned features, organized into subfolders |
-| [Feature template](features/_template/spec.md) | Requirements and acceptance criteria |
+| Document                                       | Contents                                     |
+| ---------------------------------------------- | -------------------------------------------- |
+| [Project](projeto.md)                          | Purpose, features and current limitations    |
+| [Architecture](arquitetura.md)                 | Technologies, modules, data and integrations |
+| [Existing rules](regras.md)                    | Behavior relevant to future changes          |
+| [Development](desenvolvimento.md)              | Execution and validation references          |
+| [Features](features/README.md)                 | Planned features, organized into subfolders  |
+| [Feature template](features/_template/spec.md) | Requirements and acceptance criteria         |
 
 ## How to use
 

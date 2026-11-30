@@ -144,17 +144,20 @@ class ReadModelUnitTests(SimpleTestCase):
             "first",
             "second",
         ]
-        with patch.object(
-            read_model, "SOURCES", [("feedings", model, "start", "feeding")]
-        ), patch.object(read_model, "require_access"), patch.object(
-            models.Child.objects, "order_by", return_value=[]
-        ), patch.object(
-            read_model,
-            "record_data",
-            side_effect=[
-                {"at": "2026-11-29T09:00:00-03:00"},
-                {"at": "2026-11-29T13:00:00+00:00"},
-            ],
+        with (
+            patch.object(
+                read_model, "SOURCES", [("feedings", model, "start", "feeding")]
+            ),
+            patch.object(read_model, "require_access"),
+            patch.object(models.Child.objects, "order_by", return_value=[]),
+            patch.object(
+                read_model,
+                "record_data",
+                side_effect=[
+                    {"at": "2026-11-29T09:00:00-03:00"},
+                    {"at": "2026-11-29T13:00:00+00:00"},
+                ],
+            ),
         ):
             result = read_model.dashboard_data(user)
             self.assertEqual(result["records"][0]["at"], "2026-11-29T13:00:00+00:00")
@@ -178,13 +181,11 @@ class DashboardEndpointUnitTests(SimpleTestCase):
         user = Mock(is_active=True)
         user.get_username.return_value = "local"
         payload = dashboard.LoginInput(username="local", password="test")
-        with patch.object(
-            dashboard, "authenticate", return_value=user
-        ) as auth, patch.object(
-            dashboard, "access_expired", return_value=False
-        ) as expired, patch.object(
-            dashboard, "login"
-        ) as login:
+        with (
+            patch.object(dashboard, "authenticate", return_value=user) as auth,
+            patch.object(dashboard, "access_expired", return_value=False) as expired,
+            patch.object(dashboard, "login") as login,
+        ):
             login.side_effect = lambda request, current: setattr(
                 request, "user", current
             )

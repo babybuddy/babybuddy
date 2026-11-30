@@ -54,18 +54,18 @@ Screens opened in the browser before this final review: feeding, bottle feeding,
 diaper, sleep, medication, pumping, tummy time, notes and weight. Additional source:
 `core/forms.py`, widgets, templates and classic navigation. Verified comparisons:
 
-| Workflow | Preserved/corrected behavior |
-| --- | --- |
-| Feeding | Child photo, visible types/methods, start/end, recent tags |
-| Bottle feeding | Child → type → start → amount; no method/end fields |
-| Diaper | Grouped content; independent Wet and Solid; eight colors without an empty option |
-| Sleep | Nap as a selectable button; start/end and advanced fields |
-| Pumping / tummy time | Start/end, amount/goal; distinct icons |
-| Existing medication | Administration, next dose, name, dose and units visible |
-| Notes | Text/attachment in the main form and accessible tags |
-| Weight | Child, value and date; advanced fields |
-| Timers | Synchronized counter, author, four conversions, restart and simple deletion |
-| Overview | Add, bottle feeding next to feeding, quick start; care before measurements |
+| Workflow             | Preserved/corrected behavior                                                     |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Feeding              | Child photo, visible types/methods, start/end, recent tags                       |
+| Bottle feeding       | Child → type → start → amount; no method/end fields                              |
+| Diaper               | Grouped content; independent Wet and Solid; eight colors without an empty option |
+| Sleep                | Nap as a selectable button; start/end and advanced fields                        |
+| Pumping / tummy time | Start/end, amount/goal; distinct icons                                           |
+| Existing medication  | Administration, next dose, name, dose and units visible                          |
+| Notes                | Text/attachment in the main form and accessible tags                             |
+| Weight               | Child, value and date; advanced fields                                           |
+| Timers               | Synchronized counter, author, four conversions, restart and simple deletion      |
+| Overview             | Add, bottle feeding next to feeding, quick start; care before measurements       |
 
 Shared components: `ChoiceButtons`, `ToggleChoice`, `DateTimeField`,
 `TagPicker`, `DataForm`, `ActivityIcon`, `QuickAddMenu` and `TimerClock`.
@@ -118,7 +118,6 @@ overflow. Light/dark verified. Capture: `diaper-desktop-full-width.jpg`.
 Final Add menu at 390 px: edges x=16 and x=336, without clipping, with diaper,
 feeding and bottle feeding first. Capture: `quick-add-mobile-final.jpg`.
 Temporary viewport restored and auxiliary inspection server stopped.
-
 
 ### Calendar, medication workspace and child selector
 

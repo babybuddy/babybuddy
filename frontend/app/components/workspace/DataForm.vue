@@ -192,7 +192,8 @@ function submit() {
     <div class="workspace-actions form-actions">
       <Button type="submit" :disabled="busy">{{
         t(busy ? "Saving" : (submitLabel ?? "Save"))
-      }}</Button><Button
+      }}</Button
+      ><Button
         type="button"
         variant="outline"
         :disabled="busy"

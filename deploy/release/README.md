@@ -19,18 +19,18 @@ sem exigir CSRF_TRUSTED_ORIGINS adicional; outras origens requerem configuraçã
 
 ## Persistência e atualização
 
-| Item | Local |
-| --- | --- |
-| Código | `/app/www/public` |
-| Volume | `/config` |
-| Chave persistente | `/config/.secretkey` |
-| SQLite existente | `/config/data/db.sqlite3` |
-| Fotos | `/config/media` |
-| Anexos privados de notas (feature 014, próxima imagem) | `/config/note-attachments` |
-| Estáticos | `/config/static` |
-| Sites Nginx | `/config/nginx/site-confs/*.conf` |
-| Configuração global versionada | `/app/nginx/nginx.conf` |
-| Porta pública | `8000` |
+| Item                                                   | Local                             |
+| ------------------------------------------------------ | --------------------------------- |
+| Código                                                 | `/app/www/public`                 |
+| Volume                                                 | `/config`                         |
+| Chave persistente                                      | `/config/.secretkey`              |
+| SQLite existente                                       | `/config/data/db.sqlite3`         |
+| Fotos                                                  | `/config/media`                   |
+| Anexos privados de notas (feature 014, próxima imagem) | `/config/note-attachments`        |
+| Estáticos                                              | `/config/static`                  |
+| Sites Nginx                                            | `/config/nginx/site-confs/*.conf` |
+| Configuração global versionada                         | `/app/nginx/nginx.conf`           |
+| Porta pública                                          | `8000`                            |
 
 Preservar o volume, SECRET_KEY explícita caso exista, PUID/PGID e configuração
 PostgreSQL. Não criar banco vazio para substituir uma instalação existente.

@@ -1,5 +1,9 @@
 import { onUnmounted, ref, watch } from "vue";
-export function useResource<T>(key: () => string, load: () => Promise<T>, preserveOnReload = false) {
+export function useResource<T>(
+  key: () => string,
+  load: () => Promise<T>,
+  preserveOnReload = false,
+) {
   const data = ref<T | null>(null),
     busy = ref(false),
     error = ref(false);

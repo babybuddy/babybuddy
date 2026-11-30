@@ -28,8 +28,8 @@ observations, reproduced behavior and hypotheses that have not yet been verified
 
 ## Requirements
 
-| ID | Expected behavior |
-| --- | --- |
+| ID    | Expected behavior                                |
+| ----- | ------------------------------------------------ |
 | RF-01 | Replace with a concrete, verifiable requirement. |
 
 Describe relevant permissions, inputs, validations, errors and edge cases.
@@ -50,9 +50,9 @@ specified way to verify them.
 
 ## Decisions and open questions
 
-| Date | Decision or open question | Rationale / status |
-| --- | --- | --- |
-| YYYY-MM-DD | Fill in | Pending or decision made and its reason |
+| Date       | Decision or open question | Rationale / status                      |
+| ---------- | ------------------------- | --------------------------------------- |
+| YYYY-MM-DD | Fill in                   | Pending or decision made and its reason |
 
 ## Outcome
 

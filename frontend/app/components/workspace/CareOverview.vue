@@ -86,8 +86,24 @@ watch(
       />
     </div>
   </div>
-  <CountdownWorkspace v-if="request && canCountdowns" compact :child-id="childId" :request="request" :t="t" :language="language" :time-zone="timeZone"/>
-  <UpcomingCare v-if="request" :request="request" :child-id="childId" :refresh-key="data.server_now" :language="language" :time-zone="timeZone" :t="t" />
+  <CountdownWorkspace
+    v-if="request && canCountdowns"
+    compact
+    :child-id="childId"
+    :request="request"
+    :t="t"
+    :language="language"
+    :time-zone="timeZone"
+  />
+  <UpcomingCare
+    v-if="request"
+    :request="request"
+    :child-id="childId"
+    :refresh-key="data.server_now"
+    :language="language"
+    :time-zone="timeZone"
+    :t="t"
+  />
   <div v-if="!data.children.length" class="workspace-panel workspace-empty">
     <p>{{ t("No children yet") }}</p>
     <a v-if="canAddChild" :href="entryPath('children')">{{
@@ -103,10 +119,8 @@ watch(
       class="workspace-panel stat-card"
     >
       <div>
-        <span>{{ t(stat.label) }}</span><ActivityIcon
-          :kind="stat.kind"
-          :size="20"
-        />
+        <span>{{ t(stat.label) }}</span
+        ><ActivityIcon :kind="stat.kind" :size="20" />
       </div>
       <strong>{{ new Intl.NumberFormat(language).format(stat.value) }}</strong>
       <p>{{ t("in the selected day") }}</p>

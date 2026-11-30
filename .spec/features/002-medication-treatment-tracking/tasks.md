@@ -35,16 +35,16 @@ References: [specification](spec.md) and [plan](plan.md).
 
 ## Planned validation matrix
 
-| Criteria | Expected evidence | Status |
-| --- | --- | --- |
-| CA-01, CA-02 | Registration, frequency, repeated generation, bounds, and time zone tests | Not run |
-| CA-03, CA-05, CA-06 | Mocked clock: midnight, lateness, correction, end, and ongoing use | Not run |
-| CA-04, CA-07 | Use-case unit tests + transaction, concurrency, and legacy history integration | Not run |
-| CA-08, CA-09 | Mocked transport, worker/retries, and a real closed-page test | Not run |
-| CA-10 | Permission matrix, CSRF, expired session, and revocation before delivery | Not run |
-| CA-11 | JS tests, mobile/desktop inspection, keyboard, and translations | Not run |
-| CA-12 | Unit reports with explicit scope and separate regression execution | Not run |
-| CA-13, CA-14 | Single schedule, calendar confirmation, three timestamps, and “now” idempotency | Not run |
+| Criteria            | Expected evidence                                                               | Status  |
+| ------------------- | ------------------------------------------------------------------------------- | ------- |
+| CA-01, CA-02        | Registration, frequency, repeated generation, bounds, and time zone tests       | Not run |
+| CA-03, CA-05, CA-06 | Mocked clock: midnight, lateness, correction, end, and ongoing use              | Not run |
+| CA-04, CA-07        | Use-case unit tests + transaction, concurrency, and legacy history integration  | Not run |
+| CA-08, CA-09        | Mocked transport, worker/retries, and a real closed-page test                   | Not run |
+| CA-10               | Permission matrix, CSRF, expired session, and revocation before delivery        | Not run |
+| CA-11               | JS tests, mobile/desktop inspection, keyboard, and translations                 | Not run |
+| CA-12               | Unit reports with explicit scope and separate regression execution              | Not run |
+| CA-13, CA-14        | Single schedule, calendar confirmation, three timestamps, and “now” idempotency | Not run |
 
 ## Evidence for this stage
 
@@ -91,7 +91,6 @@ uv run --no-project --with coverage coverage run --source=core.medications --dat
 uv run --no-project --with coverage coverage report --data-file=data/.coverage.medication --fail-under=95
 ```
 
-
 ### Upcoming care — persistence increment
 
 Added MedicationTreatment, a shared form, and a projection of upcoming times
@@ -123,7 +122,6 @@ All new/changed production modules are in the unit scope, including
 careplans.forms with 100%. No executable Vue/TypeScript code changed:
 the form reuses existing components. Integration is excluded from the unit
 measurement. Ignored logs in data/k3s-test/interval-unit.log and interval-regression.log.
-
 
 Browser review: previous form inspected; new interval with 8 Hours
 and 30 Minutes checked, including exclusive button selection, translation, and
@@ -157,7 +155,6 @@ Rollout completed in babybuddy-test; migration 0003 applied successfully.
 Validation in the deployed container confirmed required=false in the form projection
 and acceptance of an empty value. No treatment writes during this verification.
 Production unchanged; image pinned by digest in the test manifest.
-
 
 ### Calendar confirmation — increment
 

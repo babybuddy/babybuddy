@@ -15,20 +15,20 @@
 Checks performed on 29/11/2026, with Python dependencies through uv and Node 24
 obtained through npm exec, without changing the system Python/Node.
 
-| Check | Result |
-| --- | --- |
-| VM copy, GET only | 88 records: 1 child, 49 feedings, 16 changes, 4 sleeps, 3 weights, 1 height, 1 tummy time, 13 tags; photo validated by SHA-256 |
-| Local comparison | Equivalent serialized values, relationships, tags, durations and dates; tag `last_used` restored after linking activities |
-| Python unit tests | 22 passed; 100% line coverage, 239/239, in every measured file |
-| API/integration + unit tests | 31 tests passed; after the tag-date adjustment, the 3 integration tests were rerun and passed |
-| Django regressions | 578 tests passed in 124.444 s; includes the importer's 7 new unit tests |
-| Frontend unit tests | 16 passed; 99.61% line coverage, 259/260; lowest file: CareDashboard.vue, 99.46%; other executable files: 100% |
-| Frontend | Type checking and Nuxt build passed; npm audit found no known vulnerabilities in the checked lockfile |
-| Django sandbox | System checks found no issues; classic CSS/JS files served from the versioned directory |
-| pt-BR catalog | msgfmt --check passed; warnings only about preexisting header metadata |
-| Python formatting | Black --check passed for the 9 new/changed files in this delivery |
-| Documentation | 25 documents and 150 local references validated; git diff --check passed |
-| Browser | Login, summary, history (74 activities), note filtering/search, empty medication state, mobile menu and local link checked; 390 and 1440 px layouts inspected |
+| Check                        | Result                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| VM copy, GET only            | 88 records: 1 child, 49 feedings, 16 changes, 4 sleeps, 3 weights, 1 height, 1 tummy time, 13 tags; photo validated by SHA-256                                |
+| Local comparison             | Equivalent serialized values, relationships, tags, durations and dates; tag `last_used` restored after linking activities                                     |
+| Python unit tests            | 22 passed; 100% line coverage, 239/239, in every measured file                                                                                                |
+| API/integration + unit tests | 31 tests passed; after the tag-date adjustment, the 3 integration tests were rerun and passed                                                                 |
+| Django regressions           | 578 tests passed in 124.444 s; includes the importer's 7 new unit tests                                                                                       |
+| Frontend unit tests          | 16 passed; 99.61% line coverage, 259/260; lowest file: CareDashboard.vue, 99.46%; other executable files: 100%                                                |
+| Frontend                     | Type checking and Nuxt build passed; npm audit found no known vulnerabilities in the checked lockfile                                                         |
+| Django sandbox               | System checks found no issues; classic CSS/JS files served from the versioned directory                                                                       |
+| pt-BR catalog                | msgfmt --check passed; warnings only about preexisting header metadata                                                                                        |
+| Python formatting            | Black --check passed for the 9 new/changed files in this delivery                                                                                             |
+| Documentation                | 25 documents and 150 local references validated; git diff --check passed                                                                                      |
+| Browser                      | Login, summary, history (74 activities), note filtering/search, empty medication state, mobile menu and local link checked; 390 and 1440 px layouts inspected |
 
 Local screenshots: `data/local-sandbox/dashboard-desktop.jpg` and
 `data/local-sandbox/dashboard-mobile.jpg`. Fixed during inspection: mobile table

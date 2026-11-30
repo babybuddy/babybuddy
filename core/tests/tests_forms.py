@@ -249,8 +249,9 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "birth_date": timezone.localdate(),
             "picture": self.image_upload(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/children/add/", params, follow=True)
             self.assertEqual(page.status_code, 200)
@@ -265,8 +266,9 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "birth_date": timezone.localdate(),
             "picture": self.invalid_image_upload(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/children/add/", params)
             self.assertEqual(page.status_code, 200)
@@ -556,8 +558,9 @@ class NoteFormsTestCase(FormsTestCaseBase):
             "image": self.image_upload(),
             "time": self.localtime_string(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/notes/add/", params, follow=True)
             self.assertEqual(page.status_code, 200)
@@ -572,8 +575,9 @@ class NoteFormsTestCase(FormsTestCaseBase):
             "image": self.invalid_image_upload(),
             "time": self.localtime_string(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/notes/add/", params)
             self.assertEqual(page.status_code, 200)

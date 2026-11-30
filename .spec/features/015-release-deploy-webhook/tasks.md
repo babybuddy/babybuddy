@@ -13,10 +13,11 @@ uv run coverage report --rcfile=.coveragerc.deploy. HTTP and environment mocked,
 success, HTTP error, network error, timeout (OSError) and invalid URL exercised.
 
 Diagnostic correction on 30/11/2026:
+
 - [x] Visible status for non-2xx responses and HTTPError, including redirects.
 - [x] Safe categories for DNS, timeout, TLS/certificate and connection.
 - [x] Regressions verify absence of the token in logs, closing the error response
-  and a single HTTP call, with mocked dependencies.
+      and a single HTTP call, with mocked dependencies.
 - [x] Coverage commands above repeated: 100% of the helper, without exclusions.
 - [x] `uv run black --check babybuddy/release_deploy.py babybuddy/tests/test_release_deploy_unit.py`.
 

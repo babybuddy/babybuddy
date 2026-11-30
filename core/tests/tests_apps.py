@@ -53,6 +53,12 @@ class ReadOnlyGroupPermissionsTestCase(TestCase):
 
 
 class CaregiverGroupPermissionsTestCase(TestCase):
+    expected_countdown_codenames = {
+        "view_countdownpreset",
+        "view_countdownactivity",
+        "add_countdownactivity",
+        "change_countdownactivity",
+    }
     expected_codenames = {
         "view_child",
         "view_timer",
@@ -89,14 +95,17 @@ class CaregiverGroupPermissionsTestCase(TestCase):
         self.group = Group.objects.get(name=settings.BABY_BUDDY["CAREGIVER_GROUP_NAME"])
 
     def test_fresh_group_has_exact_default_permissions(self):
-        self.assertEqual(self.group.permissions.count(), 29)
         self.assertEqual(
             set(
                 self.group.permissions.values_list(
                     "content_type__app_label", "codename"
                 )
             ),
-            {("core", codename) for codename in self.expected_codenames},
+            {("core", codename) for codename in self.expected_codenames}
+            | {
+                ("countdowns", codename)
+                for codename in self.expected_countdown_codenames
+            },
         )
 
     def test_foreign_app_codename_collision_is_ignored(self):
@@ -125,7 +134,10 @@ class CaregiverGroupPermissionsTestCase(TestCase):
         self.assertEqual(
             set(self.group.permissions.values_list("pk", flat=True)), original_ids
         )
-        self.assertEqual(self.group.permissions.count(), 29)
+        self.assertEqual(
+            self.group.permissions.count(),
+            len(self.expected_codenames) + len(self.expected_countdown_codenames),
+        )
 
     def test_missing_early_permission_is_skipped_until_next_sync(self):
         permission = Permission.objects.get(
@@ -163,7 +175,9 @@ class CaregiverGroupPermissionsTestCase(TestCase):
 
         self.assertEqual(
             set(self.group.permissions.values_list("codename", flat=True)),
-            self.expected_codenames | {"delete_feeding"},
+            self.expected_codenames
+            | self.expected_countdown_codenames
+            | {"delete_feeding"},
         )
 
     def test_existing_member_receives_sync_updates_after_refetch(self):

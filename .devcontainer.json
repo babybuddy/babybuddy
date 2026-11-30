@@ -33,9 +33,7 @@
     "DJANGO_SETTINGS_MODULE": "babybuddy.settings.development"
   },
   "postCreateCommand": "uv sync --frozen && uv run npm install --include=dev && uv run gulp migrate",
-  "appPort": [
-    8000
-  ],
+  "appPort": [8000],
   "build": {
     "dockerfile": ".devcontainer.Dockerfile"
   }

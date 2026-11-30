@@ -23,9 +23,9 @@ Replace the items below with concrete tasks matching the feature's scope.
 
 ## Validation evidence
 
-| Criterion | Check / command | Result |
-| --- | --- | --- |
-| CA-01 | Fill in | Not run |
+| Criterion | Check / command | Result  |
+| --------- | --------------- | ------- |
+| CA-01     | Fill in         | Not run |
 
 ### Unit coverage
 

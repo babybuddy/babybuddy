@@ -69,21 +69,21 @@ has been deployed or validated in the browser.
 
 ## Scope and requirements
 
-| ID | Expected behavior |
-| --- | --- |
-| RF-01 | Create and edit a reusable preset with a required reason and positive duration; archive without deleting runs. |
-| RF-02 | Start a run from an active preset for a child, without reentering the reason or duration. |
-| RF-03 | Copy the reason and duration into the run; editing or archiving the preset does not change ongoing or historical sessions. |
-| RF-04 | Display remaining time, progress, total duration, and the scheduled end time. |
-| RF-05 | Continue correctly after reloading, navigating away, suspending, or closing the browser. |
-| RF-06 | Complete and persist the run automatically on the server when the deadline is reached, independently of notification receipt. |
-| RF-07 | Send completion Web Push to the initiator's subscribed and authorized devices, with the page closed. |
-| RF-08 | List history by child, period, and status, with reason, duration, start, end, and responsible user. |
-| RF-09 | Add and edit notes on finalized runs without changing the historical reason, duration, or timestamps. |
+| ID    | Expected behavior                                                                                                                    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| RF-01 | Create and edit a reusable preset with a required reason and positive duration; archive without deleting runs.                       |
+| RF-02 | Start a run from an active preset for a child, without reentering the reason or duration.                                            |
+| RF-03 | Copy the reason and duration into the run; editing or archiving the preset does not change ongoing or historical sessions.           |
+| RF-04 | Display remaining time, progress, total duration, and the scheduled end time.                                                        |
+| RF-05 | Continue correctly after reloading, navigating away, suspending, or closing the browser.                                             |
+| RF-06 | Complete and persist the run automatically on the server when the deadline is reached, independently of notification receipt.        |
+| RF-07 | Send completion Web Push to the initiator's subscribed and authorized devices, with the page closed.                                 |
+| RF-08 | List history by child, period, and status, with reason, duration, start, end, and responsible user.                                  |
+| RF-09 | Add and edit notes on finalized runs without changing the historical reason, duration, or timestamps.                                |
 | RF-10 | Cancel before the deadline, preserving the actual duration and identifying the session as cancelled; do not send a completion alert. |
-| RF-11 | Prevent duplicates from double taps, repeated requests, multiple tabs, or concurrent workers. |
-| RF-12 | Apply authentication, Django permissions, and access expiration to the interface, API, and push delivery. |
-| RF-13 | Integrate existing navigation, dashboard, and timeline, with a responsive interface and pt-BR translations. |
+| RF-11 | Prevent duplicates from double taps, repeated requests, multiple tabs, or concurrent workers.                                        |
+| RF-12 | Apply authentication, Django permissions, and access expiration to the interface, API, and push delivery.                            |
+| RF-13 | Integrate existing navigation, dashboard, and timeline, with a responsive interface and pt-BR translations.                          |
 
 ## Reusable preset and run
 
@@ -186,11 +186,11 @@ Validate this window and the worker cadence during implementation.
 
 Keep the instance's current scope; do not introduce family isolation in this feature.
 
-| Role | Reusable presets | Runs |
-| --- | --- | --- |
-| Read-only | View active presets | View ongoing runs and history |
-| Caregiver | View active presets | Start, cancel, and edit notes according to granted permissions |
-| Administrator | Create, edit, archive, and reactivate | Manage and view |
+| Role          | Reusable presets                      | Runs                                                           |
+| ------------- | ------------------------------------- | -------------------------------------------------------------- |
+| Read-only     | View active presets                   | View ongoing runs and history                                  |
+| Caregiver     | View active presets                   | Start, cancel, and edit notes according to granted permissions |
+| Administrator | Create, edit, archive, and reactivate | Manage and view                                                |
 
 Use separate permissions for viewing/starting/changing runs and managing presets.
 Having started a session does not grant permission to edit the preset.

@@ -174,11 +174,38 @@ class PushUnitTests(SimpleTestCase):
     def test_settings_load_push_keys_without_side_effects(self):
         import os
         import runpy
-        env = {"WEB_PUSH_PUBLIC_KEY": "public", "WEB_PUSH_PRIVATE_KEY": "private", "WEB_PUSH_SUBJECT": "mailto:test@example.com", "DATABASE_URL": "", "DB_USER": "test", "DB_PASSWORD": "test", "DB_HOST": "localhost", "DB_PORT": "5432", "DB_OPTIONS": "{}", "REVERSE_PROXY_AUTH": "True", "USE_24_HOUR_TIME_FORMAT": "True", "AWS_STORAGE_BUCKET_NAME": "test", "EMAIL_HOST": "example.com", "SECURE_PROXY_SSL_HEADER": "True", "CORS_ALLOWED_ORIGINS": "https://example.com"}
-        with patch.dict(os.environ, env, clear=True), patch('dotenv.load_dotenv'), patch('dotenv.find_dotenv', return_value=''):
-            values = runpy.run_module('babybuddy.settings.base')
-            self.assertEqual(values['WEB_PUSH_PUBLIC_KEY'], 'public')
-            self.assertEqual(values['WEB_PUSH_PRIVATE_KEY'], 'private')
-            with self.assertRaises(ValueError): values['strtobool']('invalid')
-            with patch.dict(os.environ, {'DATABASE_URL':'sqlite:///:memory:'}):
-                self.assertEqual(runpy.run_module('babybuddy.settings.base')['DATABASES']['default']['NAME'], ':memory:')
+
+        env = {
+            "WEB_PUSH_PUBLIC_KEY": "public",
+            "WEB_PUSH_PRIVATE_KEY": "private",
+            "WEB_PUSH_SUBJECT": "mailto:test@example.com",
+            "DATABASE_URL": "",
+            "DB_USER": "test",
+            "DB_PASSWORD": "test",
+            "DB_HOST": "localhost",
+            "DB_PORT": "5432",
+            "DB_OPTIONS": "{}",
+            "REVERSE_PROXY_AUTH": "True",
+            "USE_24_HOUR_TIME_FORMAT": "True",
+            "AWS_STORAGE_BUCKET_NAME": "test",
+            "EMAIL_HOST": "example.com",
+            "SECURE_PROXY_SSL_HEADER": "True",
+            "CORS_ALLOWED_ORIGINS": "https://example.com",
+        }
+        with (
+            patch.dict(os.environ, env, clear=True),
+            patch("dotenv.load_dotenv"),
+            patch("dotenv.find_dotenv", return_value=""),
+        ):
+            values = runpy.run_module("babybuddy.settings.base")
+            self.assertEqual(values["WEB_PUSH_PUBLIC_KEY"], "public")
+            self.assertEqual(values["WEB_PUSH_PRIVATE_KEY"], "private")
+            with self.assertRaises(ValueError):
+                values["strtobool"]("invalid")
+            with patch.dict(os.environ, {"DATABASE_URL": "sqlite:///:memory:"}):
+                self.assertEqual(
+                    runpy.run_module("babybuddy.settings.base")["DATABASES"]["default"][
+                        "NAME"
+                    ],
+                    ":memory:",
+                )

@@ -335,12 +335,12 @@ the requested ID does not exist).
 The Nuxt dashboard uses Django Ninja endpoints under `/api/v2/`, in the `api-v2`
 URL namespace. Existing DRF endpoints and token clients under `/api/` are unchanged.
 
-| Method and path | Authentication and behavior |
-| --- | --- |
-| `GET /api/v2/session/` | Public; returns username or null, CSRF token, language, timezone, local sandbox flag and translated UI messages. |
-| `POST /api/v2/session/login/` | Public entry point with CSRF protection; accepts JSON `username` and `password`, establishes a Django session and returns the refreshed session/CSRF token. Inactive or expired accounts are rejected. |
-| `POST /api/v2/session/logout/` | Requires session authentication and CSRF; ends the session. |
-| `GET /api/v2/dashboard/` | Requires an active, unexpired session and `core.view_child`; returns children, permitted activity categories and records, total, truncation flag and server timestamp. Optional integer `child_id` filters records. |
+| Method and path                | Authentication and behavior                                                                                                                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/v2/session/`         | Public; returns username or null, CSRF token, language, timezone, local sandbox flag and translated UI messages.                                                                                                    |
+| `POST /api/v2/session/login/`  | Public entry point with CSRF protection; accepts JSON `username` and `password`, establishes a Django session and returns the refreshed session/CSRF token. Inactive or expired accounts are rejected.              |
+| `POST /api/v2/session/logout/` | Requires session authentication and CSRF; ends the session.                                                                                                                                                         |
+| `GET /api/v2/dashboard/`       | Requires an active, unexpired session and `core.view_child`; returns children, permitted activity categories and records, total, truncation flag and server timestamp. Optional integer `child_id` filters records. |
 
 Clients first request `/session/`, retain its CSRF cookie, and send the returned
 token as `X-CSRFToken` on login/logout. The legacy `Authorization: Token ...`
@@ -419,7 +419,6 @@ change it. Permissions apply to the model, not to an application, so anyone who
 can read app data reads all of it, for every application and every child. It is
 no place for passwords, tokens or anything else that has to stay secret.
 
-
 ## Activity chart periods (v2)
 
 `GET /api/v2/activity-charts/?child_id=1&start_date=2026-11-23&end_date=2026-11-29`
@@ -477,8 +476,7 @@ Fields preserve the classic form's order, radio/child-photo choices, checkbox
 help text, file URLs and recent tag suggestions. Labels and choices use the
 active Django language; date/time values use the active time zone. Validation
 still runs through the original Django forms. Invalid input returns 422 with
-field errors; missing records return 404, denied access 403 and absent sessions
-401. A timer is consumed only after successfully saving its resulting activity
+field errors; missing records return 404, denied access 403 and absent sessions 401. A timer is consumed only after successfully saving its resulting activity
 within the same transaction.
 
 Password-reset form/request/confirmation endpoints are deliberately public and

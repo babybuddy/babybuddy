@@ -158,7 +158,9 @@ export function projectDay(
   const ticks = Array.from({ length: 9 }, (_, index) => ({
     at: index / 8,
     label:
-      index === 8 ? `${new Intl.NumberFormat(language).format(24)}:${new Intl.NumberFormat(language,{minimumIntegerDigits:2}).format(0)}` : formatter.format(start + (duration * index) / 8),
+      index === 8
+        ? `${new Intl.NumberFormat(language).format(24)}:${new Intl.NumberFormat(language, { minimumIntegerDigits: 2 }).format(0)}`
+        : formatter.format(start + (duration * index) / 8),
   }));
   return {
     day,
@@ -253,10 +255,22 @@ export function distribution(
     });
 }
 
-export function formatDuration(milliseconds: number, language = navigator.language) {
+export function formatDuration(
+  milliseconds: number,
+  language = navigator.language,
+) {
   const minutes = Math.floor(Math.max(0, milliseconds) / 60000);
-  const hours = new Intl.NumberFormat(language, {style:'unit',unit:'hour',unitDisplay:'narrow'}).format(Math.floor(minutes / 60));
-  const remainder = new Intl.NumberFormat(language, {style:'unit',unit:'minute',unitDisplay:'narrow',minimumIntegerDigits:2}).format(minutes % 60);
+  const hours = new Intl.NumberFormat(language, {
+    style: "unit",
+    unit: "hour",
+    unitDisplay: "narrow",
+  }).format(Math.floor(minutes / 60));
+  const remainder = new Intl.NumberFormat(language, {
+    style: "unit",
+    unit: "minute",
+    unitDisplay: "narrow",
+    minimumIntegerDigits: 2,
+  }).format(minutes % 60);
   return `${hours} ${remainder}`;
 }
 export function formatInstant(

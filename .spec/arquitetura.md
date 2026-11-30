@@ -6,19 +6,19 @@ The application is organized as a Django project with local apps, ORM persistenc
 server-rendered pages, the existing Django REST Framework API and the new Django
 Ninja API.
 
-| Path | Responsibility |
-| --- | --- |
+| Path                        | Responsibility                                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------- |
 | [babybuddy/](../babybuddy/) | Configuration, main routes, accounts, preferences, middleware and shared interface |
-| [core/](../core/) | Domain models, forms, activities, measurements and timeline |
-| [dashboard/](../dashboard/) | Tracking dashboard |
-| [reports/](../reports/) | Reports and charts |
-| [api/](../api/) | API routes, serializers, authentication and permissions |
-| [api_v2/](../api_v2/) | New Django Ninja API, schemas and routers under `/api/v2/` |
-| [frontend/](../frontend/) | Nuxt 4, Tailwind 4 and shadcn-vue dashboard; local SPA with a Django proxy |
-| [webhooks/](../webhooks/) | Endpoints, events and notification delivery |
-| [locale/](../locale/) | Translations |
-| [docs/](../docs/) | Documentation published with MkDocs |
-| [static/](../static/) | Static files collected for distribution |
+| [core/](../core/)           | Domain models, forms, activities, measurements and timeline                        |
+| [dashboard/](../dashboard/) | Tracking dashboard                                                                 |
+| [reports/](../reports/)     | Reports and charts                                                                 |
+| [api/](../api/)             | API routes, serializers, authentication and permissions                            |
+| [api_v2/](../api_v2/)       | New Django Ninja API, schemas and routers under `/api/v2/`                         |
+| [frontend/](../frontend/)   | Nuxt 4, Tailwind 4 and shadcn-vue dashboard; local SPA with a Django proxy         |
+| [webhooks/](../webhooks/)   | Endpoints, events and notification delivery                                        |
+| [locale/](../locale/)       | Translations                                                                       |
+| [docs/](../docs/)           | Documentation published with MkDocs                                                |
+| [static/](../static/)       | Static files collected for distribution                                            |
 
 ## Declared technologies
 

@@ -19,8 +19,9 @@ logs, lists or unsolicited responses.
 
 Test units with ORM/network/clock replaced at boundaries, plus integration
 with a temporary database for CRUD, transactions, CSRF and actual rules. Separate coverage
->=95%, including unexecuted code. Node builds and tests in Docker on Jatobá;
-backup before rollout, data comparison and visual review across all workflows.
+
+> =95%, including unexecuted code. Node builds and tests in Docker on Jatobá;
+> backup before rollout, data comparison and visual review across all workflows.
 
 ## Projection and reusable controls
 

@@ -33,7 +33,8 @@ async function reveal(regenerate = false) {
     </p>
     <Button v-if="!credentials" :disabled="saving" @click="reveal()">{{
       t("Show API key")
-    }}</Button><template v-else
+    }}</Button
+    ><template v-else
       ><label class="workspace-field"
         >{{ t("API key") }}<input readonly :value="credentials.key" /></label
       ><img
@@ -47,7 +48,8 @@ async function reveal(regenerate = false) {
           variant="outline"
           :disabled="saving"
           @click="credentials = null"
-          >{{ t("Hide") }}</Button><Button
+          >{{ t("Hide") }}</Button
+        ><Button
           variant="outline"
           :disabled="saving"
           @click="confirming = true"
@@ -63,7 +65,8 @@ async function reveal(regenerate = false) {
         <div class="workspace-actions">
           <Button :disabled="saving" @click="reveal(true)">{{
             t("Confirm replacement")
-          }}</Button><Button
+          }}</Button
+          ><Button
             variant="outline"
             :disabled="saving"
             @click="confirming = false"

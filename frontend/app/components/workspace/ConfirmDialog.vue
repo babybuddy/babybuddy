@@ -51,7 +51,8 @@ function trap(event: KeyboardEvent) {
           )
         }}
       </p>
-      <strong>{{ label }}</strong><label v-if="requireName"
+      <strong>{{ label }}</strong
+      ><label v-if="requireName"
         >{{ t("Confirmation")
         }}<input v-model="input" autocomplete="off" :disabled="busy"
       /></label>
@@ -61,12 +62,10 @@ function trap(event: KeyboardEvent) {
           variant="destructive"
           :disabled="busy || (requireName && input !== label)"
           @click="$emit('confirm', requireName ? input : '')"
-          >{{ t("Delete") }}</Button><Button
-          variant="outline"
-          :disabled="busy"
-          @click="$emit('cancel')"
-          >{{ t("Cancel") }}</Button
-        >
+          >{{ t("Delete") }}</Button
+        ><Button variant="outline" :disabled="busy" @click="$emit('cancel')">{{
+          t("Cancel")
+        }}</Button>
       </div>
     </section>
   </div>

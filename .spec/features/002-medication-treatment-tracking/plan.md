@@ -11,16 +11,16 @@ independent application with a separate medication history.
 
 Suggested organization, to validate during implementation:
 
-| Location | Responsibility |
-| --- | --- |
-| `core/models.py` and migrations | New ORM entities and link to `Medication` |
-| `core/medications/domain/` | Pure schedule, state and progress calculations, without HTTP/ORM |
-| `core/medications/application/` | Use cases, authorization and transaction coordination |
-| `core/medications/infrastructure/` | Queries, persistence, reminder queue and Web Push adapter |
-| `api_v2/medications.py` and schemas | Typed Ninja routers calling the use cases |
-| `core/forms.py`, views and templates | Interface integrated into the existing module |
-| `core/management/commands/` | Periodic generation and dispatch command |
-| `babybuddy/static_src/` and collected files | Push subscription, service worker and interface interaction |
+| Location                                    | Responsibility                                                   |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| `core/models.py` and migrations             | New ORM entities and link to `Medication`                        |
+| `core/medications/domain/`                  | Pure schedule, state and progress calculations, without HTTP/ORM |
+| `core/medications/application/`             | Use cases, authorization and transaction coordination            |
+| `core/medications/infrastructure/`          | Queries, persistence, reminder queue and Web Push adapter        |
+| `api_v2/medications.py` and schemas         | Typed Ninja routers calling the use cases                        |
+| `core/forms.py`, views and templates        | Interface integrated into the existing module                    |
+| `core/management/commands/`                 | Periodic generation and dispatch command                         |
+| `babybuddy/static_src/` and collected files | Push subscription, service worker and interface interaction      |
 
 Main dependency: presentation → application → domain rules. Infrastructure
 implements the access points required by the use cases. Use Django ORM and
@@ -29,15 +29,15 @@ purpose. Do not perform network delivery in `save()` or model signals.
 
 ## Proposed data model
 
-| Entity | Data and invariants |
-| --- | --- |
-| `MedicationTreatment` | Child, status, creator and audit dates; stable treatment identity |
-| `MedicationScheduleRevision` | Name, supplied dosage, decimal quantity/unit, route, instructions, frequency, times, start/end, time zone and effective period; preserve revisions used in history |
-| `MedicationDose` | Treatment/revision, scheduled time, explicit outcome and optional unique link to `Medication`; occurrence uniqueness |
-| `MedicationDoseEvent` | Corrections and transitions with user, timestamp and previous/new values; audit history |
-| `PushSubscription` | User, endpoint, public subscription keys, device and state; never expose another user's subscription |
-| `MedicationReminderPreference` | Opt-in per user, treatment and device |
-| `MedicationReminderDelivery` | Occurrence, subscription, attempts, expiration, state and lease; logical uniqueness per dose/device/reminder type |
+| Entity                         | Data and invariants                                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MedicationTreatment`          | Child, status, creator and audit dates; stable treatment identity                                                                                                  |
+| `MedicationScheduleRevision`   | Name, supplied dosage, decimal quantity/unit, route, instructions, frequency, times, start/end, time zone and effective period; preserve revisions used in history |
+| `MedicationDose`               | Treatment/revision, scheduled time, explicit outcome and optional unique link to `Medication`; occurrence uniqueness                                               |
+| `MedicationDoseEvent`          | Corrections and transitions with user, timestamp and previous/new values; audit history                                                                            |
+| `PushSubscription`             | User, endpoint, public subscription keys, device and state; never expose another user's subscription                                                               |
+| `MedicationReminderPreference` | Opt-in per user, treatment and device                                                                                                                              |
+| `MedicationReminderDelivery`   | Occurrence, subscription, attempts, expiration, state and lease; logical uniqueness per dose/device/reminder type                                                  |
 
 Reconcile `PushSubscription` and the transport/queue with the `notifications` app
 proposed in [feature 003](../003-countdown-activities/plan.md). These are shared
@@ -123,20 +123,20 @@ public webhook type needs its own contract and test.
 All routes below are new and live under `/api/v2/`. Names are contract proposals;
 they have not been implemented.
 
-| Method and relative path | Purpose |
-| --- | --- |
-| `POST medication-treatments/preview/` | Validate and preview the schedule without persisting |
-| `GET/POST medication-treatments/` | List by child and create a treatment |
-| `GET medication-treatments/{id}/` | Data, current revision and summary |
-| `POST medication-treatments/{id}/revisions/` | Change instructions/schedule with an explicit effective period |
-| `POST medication-treatments/{id}/end/` | End without deleting history |
-| `GET medication-doses/` | Paginated schedule by child, period and status |
-| `GET medication-doses/{id}/` | Occurrence and historical instructions |
-| `PUT medication-doses/{id}/outcome/` | Record or correct taken/not taken, with version control |
-| `GET/PUT medication-treatments/{id}/reminders/` | Current user's preference for the treatment |
-| `GET push/public-key/` | Public VAPID key for an authenticated user |
-| `POST push/subscriptions/` | Subscribe the authenticated user's device |
-| `DELETE push/subscriptions/{id}/` | Revoke an owned subscription |
+| Method and relative path                        | Purpose                                                        |
+| ----------------------------------------------- | -------------------------------------------------------------- |
+| `POST medication-treatments/preview/`           | Validate and preview the schedule without persisting           |
+| `GET/POST medication-treatments/`               | List by child and create a treatment                           |
+| `GET medication-treatments/{id}/`               | Data, current revision and summary                             |
+| `POST medication-treatments/{id}/revisions/`    | Change instructions/schedule with an explicit effective period |
+| `POST medication-treatments/{id}/end/`          | End without deleting history                                   |
+| `GET medication-doses/`                         | Paginated schedule by child, period and status                 |
+| `GET medication-doses/{id}/`                    | Occurrence and historical instructions                         |
+| `PUT medication-doses/{id}/outcome/`            | Record or correct taken/not taken, with version control        |
+| `GET/PUT medication-treatments/{id}/reminders/` | Current user's preference for the treatment                    |
+| `GET push/public-key/`                          | Public VAPID key for an authenticated user                     |
+| `POST push/subscriptions/`                      | Subscribe the authenticated user's device                      |
+| `DELETE push/subscriptions/{id}/`               | Revoke an owned subscription                                   |
 
 Define separate read/write schemas; use ISO 8601 dates with offsets, field errors,
 and documented 401/403, 404 and 409 responses. Limit query and subscription sizes.

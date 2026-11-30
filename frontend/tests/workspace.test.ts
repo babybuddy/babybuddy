@@ -286,12 +286,21 @@ describe("workspace requests and routing", () => {
     const key = ref("first");
     let resolve!: (value: string) => void;
     const loader = vi.fn().mockResolvedValue("loaded");
-    render(defineComponent({ setup() {
-      state = useResource(() => key.value, loader, true);
-      return () => null;
-    }}));
+    render(
+      defineComponent({
+        setup() {
+          state = useResource(() => key.value, loader, true);
+          return () => null;
+        },
+      }),
+    );
     await flushPromises();
-    loader.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    loader.mockImplementationOnce(
+      () =>
+        new Promise((done) => {
+          resolve = done;
+        }),
+    );
     const refresh = state.reload();
     expect(state.data.value).toBe("loaded");
     expect(state.busy.value).toBe(true);
@@ -301,7 +310,12 @@ describe("workspace requests and routing", () => {
     await state.reload();
     expect(state.data.value).toBe("updated");
     expect(state.error.value).toBe(true);
-    loader.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+    loader.mockImplementationOnce(
+      () =>
+        new Promise((done) => {
+          resolve = done;
+        }),
+    );
     key.value = "second";
     await flushPromises();
     expect(state.data.value).toBeNull();
@@ -758,16 +772,16 @@ describe("workspace navigation and overview", () => {
       .fn()
       .mockImplementation(async (path: string) =>
         path.startsWith("calendar")
-          ? { server_now:dashboard.server_now, days:[] }
+          ? { server_now: dashboard.server_now, days: [] }
           : path.startsWith("upcoming")
-          ? { events: [], doses: [] }
-          : path === "workspace"
-          ? workspace
-          : path.includes("/forms/") || /resources\/\w+\/\d+/.test(path)
-            ? entry()
-            : path.includes("/account/")
-              ? { fields: [] }
-              : { count: 0, page_size: 25, rows: [] },
+            ? { events: [], doses: [] }
+            : path === "workspace"
+              ? workspace
+              : path.includes("/forms/") || /resources\/\w+\/\d+/.test(path)
+                ? entry()
+                : path.includes("/account/")
+                  ? { fields: [] }
+                  : { count: 0, page_size: 25, rows: [] },
       );
     const route = (...parts: string[]) => ({
       parts,
@@ -784,11 +798,19 @@ describe("workspace navigation and overview", () => {
       },
     });
     await flushPromises();
-    expect(wrapper.getComponent({name:"ChildSelector"}).props("modelValue")).toBe("1");
-    wrapper.getComponent({name:"ChildSelector"}).vm.$emit("update:modelValue","");
+    expect(
+      wrapper.getComponent({ name: "ChildSelector" }).props("modelValue"),
+    ).toBe("1");
+    wrapper
+      .getComponent({ name: "ChildSelector" })
+      .vm.$emit("update:modelValue", "");
     await flushPromises();
-    expect(wrapper.getComponent({name:"ChildSelector"}).props("modelValue")).toBe("");
-    wrapper.getComponent({name:"ChildSelector"}).vm.$emit("update:modelValue","1");
+    expect(
+      wrapper.getComponent({ name: "ChildSelector" }).props("modelValue"),
+    ).toBe("");
+    wrapper
+      .getComponent({ name: "ChildSelector" })
+      .vm.$emit("update:modelValue", "1");
     await flushPromises();
     await wrapper.get(".mobile-menu").trigger("click");
     expect(wrapper.getComponent(WorkspaceSidebar).props("open")).toBe(true);
@@ -802,14 +824,22 @@ describe("workspace navigation and overview", () => {
     await wrapper.get('button[aria-label="Refresh"]').trigger("click");
     await flushPromises();
     expect(wrapper.get(".care-layout").element.children).toHaveLength(2);
-    expect(wrapper.get(".care-content [role=alert]").text()).toContain("Unable to load data");
+    expect(wrapper.get(".care-content [role=alert]").text()).toContain(
+      "Unable to load data",
+    );
     await wrapper.get(".care-content [role=alert] button").trigger("click");
     await flushPromises();
 
-    await wrapper.setProps({ route: route("calendar") }); await flushPromises();
-    expect(wrapper.findComponent({name:"CalendarWorkspace"}).exists()).toBe(true);
-    await wrapper.setProps({ route: route("medication") }); await flushPromises();
-    expect(wrapper.findComponent({name:"MedicationWorkspace"}).exists()).toBe(true);
+    await wrapper.setProps({ route: route("calendar") });
+    await flushPromises();
+    expect(wrapper.findComponent({ name: "CalendarWorkspace" }).exists()).toBe(
+      true,
+    );
+    await wrapper.setProps({ route: route("medication") });
+    await flushPromises();
+    expect(
+      wrapper.findComponent({ name: "MedicationWorkspace" }).exists(),
+    ).toBe(true);
     await wrapper.setProps({ route: route("measurements") });
     expect(wrapper.text()).toContain("View records");
     await wrapper.setProps({ route: route("resources", "weight") });

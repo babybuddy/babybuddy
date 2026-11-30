@@ -12,17 +12,17 @@ to completion.
 
 Proposed organization, to be confirmed during implementation:
 
-| Component | Responsibility |
-| --- | --- |
-| `core/models.py` and migrations | Presets, runs, constraints and indexes |
-| `core/countdowns/domain/` | Validation, deadline/duration calculation and pure transitions |
-| `core/countdowns/application/` | Preset management, start, cancellation, completion and notes |
-| `core/countdowns/infrastructure/` | ORM and selection of overdue sessions |
-| `api_v2/countdowns.py` and schemas | Typed Ninja routers calling use cases |
-| Forms, views and templates in `core` | Presentation integrated with Baby Buddy |
-| `core/static_src/` | Visual countdown and interaction, with JS unit tests |
-| Django app `notifications` | Reusable Web Push subscriptions, preferences and deliveries |
-| Management commands | Complete sessions and dispatch the queue independently of pages |
+| Component                            | Responsibility                                                  |
+| ------------------------------------ | --------------------------------------------------------------- |
+| `core/models.py` and migrations      | Presets, runs, constraints and indexes                          |
+| `core/countdowns/domain/`            | Validation, deadline/duration calculation and pure transitions  |
+| `core/countdowns/application/`       | Preset management, start, cancellation, completion and notes    |
+| `core/countdowns/infrastructure/`    | ORM and selection of overdue sessions                           |
+| `api_v2/countdowns.py` and schemas   | Typed Ninja routers calling use cases                           |
+| Forms, views and templates in `core` | Presentation integrated with Baby Buddy                         |
+| `core/static_src/`                   | Visual countdown and interaction, with JS unit tests            |
+| Django app `notifications`           | Reusable Web Push subscriptions, preferences and deliveries     |
+| Management commands                  | Complete sessions and dispatch the queue independently of pages |
 
 Direction: presentation → application → domain rules; persistence and transport
 are explicit dependencies of use cases. Pure rules receive timestamps and
@@ -158,18 +158,18 @@ Sources consulted on 2026-11-29:
 
 New routes under `/api/v2/`, namespace `api-v2`, composed in `api_v2/api.py`:
 
-| Method and relative path | Purpose |
-| --- | --- |
-| `GET/POST countdown-presets/` | List/create reusable activities |
-| `GET/PATCH countdown-presets/{id}/` | View/edit/archive/reactivate with a version |
-| `GET/POST countdown-activities/` | List sessions or start by preset, child and request ID |
-| `GET countdown-activities/{id}/` | State, snapshots, notes, deadline and server time |
-| `POST countdown-activities/{id}/cancel/` | Cancel idempotently |
-| `PATCH countdown-activities/{id}/notes/` | Edit only notes with the expected version |
-| `GET push/public-key/` | Retrieve the public VAPID key |
-| `GET/POST push/subscriptions/` | View/subscribe own devices |
-| `DELETE push/subscriptions/{id}/` | Revoke an own device |
-| `GET/PUT push/preferences/` | Category consent on own devices |
+| Method and relative path                 | Purpose                                                |
+| ---------------------------------------- | ------------------------------------------------------ |
+| `GET/POST countdown-presets/`            | List/create reusable activities                        |
+| `GET/PATCH countdown-presets/{id}/`      | View/edit/archive/reactivate with a version            |
+| `GET/POST countdown-activities/`         | List sessions or start by preset, child and request ID |
+| `GET countdown-activities/{id}/`         | State, snapshots, notes, deadline and server time      |
+| `POST countdown-activities/{id}/cancel/` | Cancel idempotently                                    |
+| `PATCH countdown-activities/{id}/notes/` | Edit only notes with the expected version              |
+| `GET push/public-key/`                   | Retrieve the public VAPID key                          |
+| `GET/POST push/subscriptions/`           | View/subscribe own devices                             |
+| `DELETE push/subscriptions/{id}/`        | Revoke an own device                                   |
+| `GET/PUT push/preferences/`              | Category consent on own devices                        |
 
 Separate write/read schemas; ISO 8601 with offset; typed status and versions;
 bounded pagination and defined 401/403/404/409/422 errors. Session authentication,

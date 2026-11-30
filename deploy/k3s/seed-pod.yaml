@@ -14,17 +14,17 @@ spec:
     runAsUser: 1000
     runAsGroup: 1000
     fsGroup: 1000
-    seccompProfile: {type: RuntimeDefault}
+    seccompProfile: { type: RuntimeDefault }
   containers:
     - name: transfer
       image: localhost:5000/babybuddy-test/backend:20261129-2
       command: [sleep, "3600"]
       resources:
-        requests: {cpu: 10m, memory: 32Mi}
-        limits: {cpu: 200m, memory: 128Mi}
+        requests: { cpu: 10m, memory: 32Mi }
+        limits: { cpu: 200m, memory: 128Mi }
       securityContext:
         allowPrivilegeEscalation: false
-        capabilities: {drop: [ALL]}
+        capabilities: { drop: [ALL] }
       volumeMounts:
         - name: data
           mountPath: /app/data/local-sandbox

@@ -26,23 +26,24 @@ Copy the `_template` folder when starting a plan:
 `_template` is only a reusable structure; it does not represent a planned feature.
 When creating a feature, add a link to its `spec.md` below.
 
-| ID | Feature / specification | Status | Priority |
-| --- | --- | --- | --- |
-| 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | completed | Not defined |
-| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | in progress | Treatments, schedule and confirmation; push pending |
-| 003 | [Countdown Activities](003-countdown-activities/spec.md) | under validation | Implemented in babybuddy-test; actual Android push delivery pending |
-| 004 | [Medication Calendar and Events](004-medication-calendar/spec.md) | in progress | Monthly calendar and confirmation; other views pending |
-| 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | completed | Current delivery: frontend and local data copy |
-| 006 | [K3s Test Environment](006-k3s-test-environment/spec.md) | completed | Test execution on Jatobá |
-| 007 | [Activity Timelines](007-activity-timelines/spec.md) | specified — review pending | Foundation implemented; visual reference and complete translation pending |
-| 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md) | in progress | Integrated with migration 009 |
-| 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md) | in progress | Current focus: Nuxt workflows, except reports (deferred) |
-| 010 | [Container Release](010-container-release/spec.md) | completed | Distroless release 1.0.3 published to GHCR |
-| 011 | [Distroless Nginx Runtime](011-distroless-nginx-runtime/spec.md) | published 1.0.4 | Nginx restored in distroless, HTTPS from 10.0.0.0/8 proxies, 21 tests and HTTP checks on the published image; public deployment pending |
-| 012 | [Stable Countdown Sync](012-stable-countdown-sync/spec.md) | published 1.0.6 | Preserve countdowns and controls during synchronization without changing the runtime |
-| 013 | [Tag Categories](013-tag-categories/spec.md) | implemented locally | Configurable categories and form selection; deployment pending |
-| 014 | [Note Attachments](014-note-attachments/spec.md) | implemented locally | Multiple private files and photos per note; deployment pending |
-| 015 | [Release Deploy Webhook](015-release-deploy-webhook/spec.md) | implemented; publication pending | Version/latest tags and HTTPS deployment through the prod environment |
+| ID  | Feature / specification                                                      | Status                           | Priority                                                                                                                                |
+| --- | ---------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md)                     | completed                        | Not defined                                                                                                                             |
+| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md)   | in progress                      | Treatments, schedule and confirmation; push pending                                                                                     |
+| 003 | [Countdown Activities](003-countdown-activities/spec.md)                     | under validation                 | Implemented in babybuddy-test; actual Android push delivery pending                                                                     |
+| 004 | [Medication Calendar and Events](004-medication-calendar/spec.md)            | in progress                      | Monthly calendar and confirmation; other views pending                                                                                  |
+| 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | completed                        | Current delivery: frontend and local data copy                                                                                          |
+| 006 | [K3s Test Environment](006-k3s-test-environment/spec.md)                     | completed                        | Test execution on Jatobá                                                                                                                |
+| 007 | [Activity Timelines](007-activity-timelines/spec.md)                         | specified — review pending       | Foundation implemented; visual reference and complete translation pending                                                               |
+| 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md)                         | in progress                      | Integrated with migration 009                                                                                                           |
+| 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md)             | in progress                      | Current focus: Nuxt workflows, except reports (deferred)                                                                                |
+| 010 | [Container Release](010-container-release/spec.md)                           | completed                        | Distroless release 1.0.3 published to GHCR                                                                                              |
+| 011 | [Distroless Nginx Runtime](011-distroless-nginx-runtime/spec.md)             | published 1.0.4                  | Nginx restored in distroless, HTTPS from 10.0.0.0/8 proxies, 21 tests and HTTP checks on the published image; public deployment pending |
+| 012 | [Stable Countdown Sync](012-stable-countdown-sync/spec.md)                   | published 1.0.6                  | Preserve countdowns and controls during synchronization without changing the runtime                                                    |
+| 013 | [Tag Categories](013-tag-categories/spec.md)                                 | implemented locally              | Configurable categories and form selection; deployment pending                                                                          |
+| 014 | [Note Attachments](014-note-attachments/spec.md)                             | implemented locally              | Multiple private files and photos per note; deployment pending                                                                          |
+| 015 | [Release Deploy Webhook](015-release-deploy-webhook/spec.md)                 | implemented; publication pending | Version/latest tags and HTTPS deployment through the prod environment                                                                   |
+| 016 | [Local CI Regression](016-local-ci-regression/spec.md)                       | completed locally                | Local validation and CI regression fixes for PR 1202                                                                                    |
 
 Use priorities only when defined in the project context. Ideas without an agreed
 scope may be recorded as `draft`, with explicit open questions.

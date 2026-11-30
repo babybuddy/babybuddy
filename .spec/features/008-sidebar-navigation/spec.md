@@ -15,16 +15,16 @@ as part of the evolution toward the new frontend.
 
 ## Defined order
 
-| Position | Code name | Portuguese label |
-| --- | --- | --- |
-| 1 | Overview | Visão geral |
-| 2 | Calendar | Calendário |
-| 3 | Measurements | Medidas |
-| 4 | Activities | Atividades |
-| 5 | Timers | Timers |
-| 6 | Medications | Medicações |
-| 7 | Activity history | Histórico de atividades |
-| 8 | Children | Crianças |
+| Position | Code name        | Portuguese label        |
+| -------- | ---------------- | ----------------------- |
+| 1        | Overview         | Visão geral             |
+| 2        | Calendar         | Calendário              |
+| 3        | Measurements     | Medidas                 |
+| 4        | Activities       | Atividades              |
+| 5        | Timers           | Timers                  |
+| 6        | Medications      | Medicações              |
+| 7        | Activity history | Histórico de atividades |
+| 8        | Children         | Crianças                |
 
 Overview opens the list, followed by Calendar. Measurements, Activities, Timers
 and Medications form the care section. Activity history and Children close the

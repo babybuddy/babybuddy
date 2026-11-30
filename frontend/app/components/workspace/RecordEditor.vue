@@ -60,8 +60,10 @@ function cancel() {
 async function save(values: Values, files: Record<string, File>) {
   const body = new FormData();
   body.append("values", JSON.stringify(values));
-  attachmentFiles.value.forEach(file => body.append("attachments", file));
-  removedAttachments.value.forEach(id => body.append("remove_attachments", String(id)));
+  attachmentFiles.value.forEach((file) => body.append("attachments", file));
+  removedAttachments.value.forEach((id) =>
+    body.append("remove_attachments", String(id)),
+  );
   Object.entries(files).forEach(([name, file]) => body.append(name, file));
   if (props.id === "new")
     ["timer_id", "bottle"].forEach((name) => {
@@ -113,7 +115,12 @@ async function action(name: string) {
       </div>
       <DataForm
         v-if="editing && data.can_change"
-        :fields="data.fields.filter(field => kind !== 'notes' || field.name !== 'image' || field.file_url)"
+        :fields="
+          data.fields.filter(
+            (field) =>
+              kind !== 'notes' || field.name !== 'image' || field.file_url,
+          )
+        "
         sticky-actions
         :submit-label="
           kind === 'timers' && id === 'new' ? 'Start Timer' : undefined
@@ -123,10 +130,18 @@ async function action(name: string) {
         :t="t"
         @submit="save"
         @cancel="cancel"
-      ><NoteAttachments v-if="kind === 'notes'" :attachments="data.attachments ?? []"
-          v-model:files="attachmentFiles" v-model:removed="removedAttachments"
-          editing :uploads-enabled="data.uploads_enabled ?? true" :disabled="saving"
-          :errors="errors.attachments" :language="language" :t="t" />
+        ><NoteAttachments
+          v-if="kind === 'notes'"
+          :attachments="data.attachments ?? []"
+          v-model:files="attachmentFiles"
+          v-model:removed="removedAttachments"
+          editing
+          :uploads-enabled="data.uploads_enabled ?? true"
+          :disabled="saving"
+          :errors="errors.attachments"
+          :language="language"
+          :t="t"
+        />
       </DataForm>
       <template v-else
         ><dl class="record-details">
@@ -150,8 +165,16 @@ async function action(name: string) {
             <dd v-else>{{ fieldDisplay(field, field.value, t, language) }}</dd>
           </div>
         </dl>
-        <NoteAttachments v-if="kind === 'notes'" :attachments="data.attachments ?? []"
-          :files="[]" :removed="[]" :editing="false" :uploads-enabled="false" :language="language" :t="t" />
+        <NoteAttachments
+          v-if="kind === 'notes'"
+          :attachments="data.attachments ?? []"
+          :files="[]"
+          :removed="[]"
+          :editing="false"
+          :uploads-enabled="false"
+          :language="language"
+          :t="t"
+        />
         <p
           v-for="message in errors.__all__"
           :key="message"
@@ -163,7 +186,8 @@ async function action(name: string) {
         <div class="workspace-actions">
           <Button v-if="data.can_change" @click="editing = true">{{
             t("Edit")
-          }}</Button><Button
+          }}</Button
+          ><Button
             v-if="data.can_delete"
             variant="outline"
             @click="deleting = true"
