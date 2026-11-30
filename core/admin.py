@@ -1,3 +1,5 @@
+from core.measurement_import import MeasurementImportResource
+
 # -*- coding: utf-8 -*-
 from django.contrib import admin
 from django.conf import settings
@@ -5,6 +7,8 @@ from django.conf import settings
 from import_export import fields, resources
 from import_export.admin import ImportExportMixin, ExportActionMixin
 
+from core.breast_side_import import BreastSideImportMixin
+from core.breast_side_forms import PumpingAdminForm
 from core import models
 
 
@@ -66,13 +70,14 @@ class ChildAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAdmin):
     resource_class = ChildImportExportResource
 
 
-class PumpingImportExportResource(ImportExportResourceBase):
+class PumpingImportExportResource(BreastSideImportMixin, ImportExportResourceBase):
     class Meta:
         model = models.Pumping
 
 
 @admin.register(models.Pumping)
 class PumpingAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAdmin):
+    form = PumpingAdminForm
     list_display = (
         "start",
         "end",
@@ -105,7 +110,7 @@ class DiaperChangeAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAdmin):
     resource_class = DiaperChangeImportExportResource
 
 
-class FeedingImportExportResource(ImportExportResourceBase):
+class FeedingImportExportResource(BreastSideImportMixin, ImportExportResourceBase):
     class Meta:
         model = models.Feeding
 
@@ -136,7 +141,12 @@ class FeedingAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAdmin):
     resource_class = FeedingImportExportResource
 
 
-class HeadCircumferenceImportExportResource(ImportExportResourceBase):
+class HeadCircumferenceImportExportResource(
+    MeasurementImportResource, ImportExportResourceBase
+):
+    measurement_field = "head_circumference"
+    quantity = "length"
+
     class Meta:
         model = models.HeadCircumference
 
@@ -157,7 +167,10 @@ class HeadCircumferenceAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAd
     resource_class = HeadCircumferenceImportExportResource
 
 
-class HeightImportExportResource(ImportExportResourceBase):
+class HeightImportExportResource(MeasurementImportResource, ImportExportResourceBase):
+    measurement_field = "height"
+    quantity = "length"
+
     class Meta:
         model = models.Height
 
@@ -235,7 +248,12 @@ class SleepAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAdmin):
     resource_class = SleepImportExportResource
 
 
-class TemperatureImportExportResource(ImportExportResourceBase):
+class TemperatureImportExportResource(
+    MeasurementImportResource, ImportExportResourceBase
+):
+    measurement_field = "temperature"
+    quantity = "temperature"
+
     class Meta:
         model = models.Temperature
 
@@ -286,7 +304,10 @@ class TummyTimeAdmin(ImportExportMixin, ExportActionMixin, admin.ModelAdmin):
     resource_class = TummyTimeImportExportResource
 
 
-class WeightImportExportResource(ImportExportResourceBase):
+class WeightImportExportResource(MeasurementImportResource, ImportExportResourceBase):
+    measurement_field = "weight"
+    quantity = "weight"
+
     class Meta:
         model = models.Weight
 

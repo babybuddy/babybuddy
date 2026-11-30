@@ -46,3 +46,7 @@ devenv.local.nix
 /frontend/.nuxt/
 /frontend/.output/
 /frontend/coverage/
+
+# Local validation artifacts.
+/output/
+/tmp/

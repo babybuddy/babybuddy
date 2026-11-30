@@ -1,3 +1,5 @@
+from core.measurement_presentation import display_value
+
 # -*- coding: utf-8 -*-
 from datetime import timedelta
 
@@ -327,7 +329,9 @@ def _add_temperature_measurements(min_date, max_date, events, child):
         if instance.notes:
             details.append(instance.notes)
         if instance.temperature:
-            details.append(_("Temperature") + ": " + str(instance.temperature))
+            details.append(
+                _("Temperature") + ": " + display_value(instance, "temperature")
+            )
         events.append(
             {
                 "time": timezone.localtime(instance.time),

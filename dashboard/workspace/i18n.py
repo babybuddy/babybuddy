@@ -1,10 +1,351 @@
 """Translated workspace strings shared with the Nuxt client."""
 
 from django.utils.translation import gettext as _
+from core.milestones.messages import messages as milestone_messages
 
 
 def messages():
     return {
+        "Amount": _("Amount"),
+        "Remove": _("Remove"),
+        "How much did the child like it?": _("How much did the child like it?"),
+        "Rating %(rating)s out of 5": _("Rating %(rating)s out of 5"),
+        "Clear rating": _("Clear rating"),
+        "Rating: %(rating)s/5": _("Rating: %(rating)s/5"),
+        "Search foods": _("Search foods"),
+        "Foods": _("Foods"),
+        "Quick access": _("Quick access"),
+        "No food found. Use Add food to create it.": _(
+            "No food found. Use Add food to create it."
+        ),
+        "Food name": _("Food name"),
+        "Previously used foods": _("Previously used foods"),
+        "Remove food": _("Remove food"),
+        "Add food": _("Add food"),
+        "Breastfeeding duration": _("Breastfeeding duration"),
+        "Last recorded activity: %(elapsed)s": _("Last recorded activity: %(elapsed)s"),
+        "Language": _("Language"),
+        "Unable to change language. Please try again.": _(
+            "Unable to change language. Please try again."
+        ),
+        **milestone_messages(),
+        "BMI": _("BMI"),
+        "Calculated from weight and height measured up to five days apart. No clinical classification.": _(
+            "Calculated from weight and height measured up to five days apart. No clinical classification."
+        ),
+        "Record weight and height on the same date to estimate BMI.": _(
+            "Record weight and height on the same date to estimate BMI."
+        ),
+        "Portuguese": _("Portuguese"),
+        "English": _("English"),
+        "PDF language": _("PDF language"),
+        "A story of care": _("A story of care"),
+        "PDF care reports": _("PDF care reports"),
+        "Generate a visual PDF with the meaningful moments and patterns in your records.": _(
+            "Generate a visual PDF with the meaningful moments and patterns in your records."
+        ),
+        "Report generation is disabled.": _("Report generation is disabled."),
+        "End date": _("End date"),
+        "Requesting report…": _("Requesting report…"),
+        "Generate PDF": _("Generate PDF"),
+        "Care report": _("Care report"),
+        "%(days)s days ending %(date)s": _("%(days)s days ending %(date)s"),
+        "Download PDF": _("Download PDF"),
+        "Your generated PDFs will appear here.": _(
+            "Your generated PDFs will appear here."
+        ),
+        "Queued": _("Queued"),
+        "Analyzing records": _("Analyzing records"),
+        "Building PDF": _("Building PDF"),
+        "Ready to download": _("Ready to download"),
+        "Report generation failed. Please try again.": _(
+            "Report generation failed. Please try again."
+        ),
+        "Unable to generate the report.": _("Unable to generate the report."),
+        "The end date cannot be in the future.": _(
+            "The end date cannot be in the future."
+        ),
+        "The report is not ready.": _("The report is not ready."),
+        "%(start)s to %(end)s": _("%(start)s to %(end)s"),
+        "The period at a glance": _("The period at a glance"),
+        "Records cover %(active)s of %(days)s days in this period.": _(
+            "Records cover %(active)s of %(days)s days in this period."
+        ),
+        "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included.": _(
+            "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+        ),
+        "%(count)s records across %(days)s days.": _(
+            "%(count)s records across %(days)s days."
+        ),
+        "The most frequently recorded time window was %(window)s.": _(
+            "The most frequently recorded time window was %(window)s."
+        ),
+        "Recorded duration: %(value)s %(unit)s.": _(
+            "Recorded duration: %(value)s %(unit)s."
+        ),
+        "Recorded events by day or week. A dash means no records in that interval.": _(
+            "Recorded events by day or week. A dash means no records in that interval."
+        ),
+        "Recent recorded moments": _("Recent recorded moments"),
+        "Activity records describe opportunities to play and explore, not developmental milestones. This report does not make clinical assessments.": _(
+            "Activity records describe opportunities to play and explore, not developmental milestones. This report does not make clinical assessments."
+        ),
+        "Baby Buddy | Care report": _("Baby Buddy | Care report"),
+        "Activities and discoveries": _("Activities and discoveries"),
+        "Select a child at the top of the page before saving.": _(
+            "Select a child at the top of the page before saving."
+        ),
+        "This record remains linked to %(child)s.": _(
+            "This record remains linked to %(child)s."
+        ),
+        "This record is not assigned to a child.": _(
+            "This record is not assigned to a child."
+        ),
+        "Last bath": _("Last bath"),
+        "Bath history": _("Bath history"),
+        "No baths recorded.": _("No baths recorded."),
+        "Expand": _("Expand"),
+        "Collapse": _("Collapse"),
+        "Expand {name}": _("Expand {name}"),
+        "Collapse {name}": _("Collapse {name}"),
+        "Latest incident in the selected day": _("Latest incident in the selected day"),
+        "No incidents in the selected day.": _("No incidents in the selected day."),
+        "View incidents": _("View incidents"),
+        "View activities": _("View activities"),
+        "Completed activities started in the selected day": _(
+            "Completed activities started in the selected day"
+        ),
+        "Completed activity time in the selected day": _(
+            "Completed activity time in the selected day"
+        ),
+        "Currently in progress": _("Currently in progress"),
+        "Incidents": _("Incidents"),
+        "Name": _("Name"),
+        "Description": _("Description"),
+        "Start time": _("Start time"),
+        "End time": _("End time"),
+        "Custom activities": _("Custom activities"),
+        "Custom activity": _("Custom activity"),
+        "Activity category": _("Activity category"),
+        "Activity categories": _("Activity categories"),
+        "Development area": _("Development area"),
+        "Development areas": _("Development areas"),
+        "Activity catalog": _("Activity catalog"),
+        "Discover, repeat and record activities together.": _(
+            "Discover, repeat and record activities together."
+        ),
+        "Search activities": _("Search activities"),
+        "New activity": _("New activity"),
+        "View activity": _("View activity"),
+        "Activity details": _("Activity details"),
+        "Start activity": _("Start activity"),
+        "Finish activity": _("Finish activity"),
+        "Finish and save": _("Finish and save"),
+        "Select a child to start an activity.": _(
+            "Select a child to start an activity."
+        ),
+        "No activities found. Create categories, areas and your first activity.": _(
+            "No activities found. Create categories, areas and your first activity."
+        ),
+        "Create an activity category first.": _("Create an activity category first."),
+        "No records yet.": _("No records yet."),
+        "Show archived": _("Show archived"),
+        "Materials": _("Materials"),
+        "Precautions": _("Precautions"),
+        "Minimum age in months": _("Minimum age in months"),
+        "Maximum age in months": _("Maximum age in months"),
+        "Suggested duration in minutes": _("Suggested duration in minutes"),
+        "Custom fields": _("Custom fields"),
+        "Field label": _("Field label"),
+        "Field type": _("Field type"),
+        "Short text": _("Short text"),
+        "Long text": _("Long text"),
+        "Number": _("Number"),
+        "Yes or no": _("Yes or no"),
+        "Single choice": _("Single choice"),
+        "Required": _("Required"),
+        "Option label": _("Option label"),
+        "Add option": _("Add option"),
+        "Add at least one option.": _("Add at least one option."),
+        "Remove field": _("Remove field"),
+        "Add field": _("Add field"),
+        "Preview form": _("Preview form"),
+        "Create": _("Create"),
+        "Icon": _("Icon"),
+        "In progress": _("In progress"),
+        "Movement and exploration": _("Movement and exploration"),
+        "Sensory discovery": _("Sensory discovery"),
+        "Music and rhythm": _("Music and rhythm"),
+        "Stories and conversations": _("Stories and conversations"),
+        "Building and creating": _("Building and creating"),
+        "Imagination and pretend play": _("Imagination and pretend play"),
+        "Outings and nature": _("Outings and nature"),
+        "Connection and calm": _("Connection and calm"),
+        "Unable to restore the activity draft.": _(
+            "Unable to restore the activity draft."
+        ),
+        "Unable to save the activity draft.": _("Unable to save the activity draft."),
+        "This record changed or already exists. Refresh and try again.": _(
+            "This record changed or already exists. Refresh and try again."
+        ),
+        "Check the activity fields and times.": _(
+            "Check the activity fields and times."
+        ),
+        "Select valid development areas.": _("Select valid development areas."),
+        "This category is archived.": _("This category is archived."),
+        "This development area is archived.": _("This development area is archived."),
+        "Clear": _("Clear"),
+        "Follow the recorded measurements over time. Select a point to see its exact value.": _(
+            "Follow the recorded measurements over time. Select a point to see its exact value."
+        ),
+        "Each bar is an observed interval, not a recommended schedule. Missing entries can make intervals appear longer.": _(
+            "Each bar is an observed interval, not a recommended schedule. Missing entries can make intervals appear longer."
+        ),
+        "Compare the recorded values. Each bar shows its exact value; different measures are displayed separately.": _(
+            "Compare the recorded values. Each bar shows its exact value; different measures are displayed separately."
+        ),
+        "Recorded observations": _("Recorded observations"),
+        "Median of recorded values": _("Median of recorded values"),
+        "Recorded range": _("Recorded range"),
+        "Recorded observation": _("Recorded observation"),
+        "Dotted lines are WHO reference percentiles; solid lines are recorded measurements.": _(
+            "Dotted lines are WHO reference percentiles; solid lines are recorded measurements."
+        ),
+        "Show fewer observations": _("Show fewer observations"),
+        "Show all observations": _("Show all observations"),
+        "Each row is a recorded day. Blocks show actual start and end times; empty space means no record, not necessarily no activity.": _(
+            "Each row is a recorded day. Blocks show actual start and end times; empty space means no record, not necessarily no activity."
+        ),
+        "Periods end at the latest record. Select a bar or point for details.": _(
+            "Periods end at the latest record. Select a bar or point for details."
+        ),
+        "Export all data": _("Export all data"),
+        "Time between recorded starts": _("Time between recorded starts"),
+        "Time between changes": _("Time between changes"),
+        "Time between recorded feedings": _("Time between recorded feedings"),
+        "Based on actual administrations. Confirmed calendar doses are linked to their treatment; standalone records remain separate.": _(
+            "Based on actual administrations. Confirmed calendar doses are linked to their treatment; standalone records remain separate."
+        ),
+        "Recorded administrations": _("Recorded administrations"),
+        "With a scheduled time": _("With a scheduled time"),
+        "Medication histories": _("Medication histories"),
+        "Standalone records": _("Standalone records"),
+        "Time between administrations of this medication": _(
+            "Time between administrations of this medication"
+        ),
+        "Administrations recorded per day": _("Administrations recorded per day"),
+        "Each bar compares consecutive administrations in this history. Different treatments are never combined.": _(
+            "Each bar compares consecutive administrations in this history. Different treatments are never combined."
+        ),
+        "Each bar counts actual administrations of this medication on that day. Select a day to see doses and times.": _(
+            "Each bar counts actual administrations of this medication on that day. Select a day to see doses and times."
+        ),
+        "View treatment": _("View treatment"),
+        "Previous administration": _("Previous administration"),
+        "At least two administrations of the same medication are needed to compare intervals.": _(
+            "At least two administrations of the same medication are needed to compare intervals."
+        ),
+        "A missing confirmation does not prove that a dose was not given. No recommended interval is inferred from these records.": _(
+            "A missing confirmation does not prove that a dose was not given. No recommended interval is inferred from these records."
+        ),
+        "Administration details": _("Administration details"),
+        "Administered": _("Administered"),
+        "No linked treatment": _("No linked treatment"),
+        "Treatment details are not available with your permissions.": _(
+            "Treatment details are not available with your permissions."
+        ),
+        "No administrations recorded in this period.": _(
+            "No administrations recorded in this period."
+        ),
+        "Administered doses": _("Administered doses"),
+        "Intervals by medication": _("Intervals by medication"),
+        "Sex": _("Sex"),
+        "Not specified": _("Not specified"),
+        "Used to select WHO growth reference curves.": _(
+            "Used to select WHO growth reference curves."
+        ),
+        "Use child profile": _("Use child profile"),
+        "Choose boy or girl in the child profile to show WHO reference curves.": _(
+            "Choose boy or girl in the child profile to show WHO reference curves."
+        ),
+        "Edit child profile": _("Edit child profile"),
+        "WHO reference: girls, from the child profile.": _(
+            "WHO reference: girls, from the child profile."
+        ),
+        "WHO reference: boys, from the child profile.": _(
+            "WHO reference: boys, from the child profile."
+        ),
+        "Configured interval exceeded": _("Configured interval exceeded"),
+        "Approaching configured interval": _("Approaching configured interval"),
+        "Within configured interval": _("Within configured interval"),
+        "Last activity (start): %(elapsed)s": _("Last activity (start): %(elapsed)s"),
+        "No activity recorded": _("No activity recorded"),
+        "Percentiles plotted by corrected age": _(
+            "Percentiles plotted by corrected age"
+        ),
+        "Weight": _("Weight"),
+        "Height": _("Height"),
+        "Head Circumference": _("Head Circumference"),
+        "WHO reference curves": _("WHO reference curves"),
+        "Off": _("Off"),
+        "Boys": _("Boys"),
+        "Girls": _("Girls"),
+        "Group feeding amounts": _("Group feeding amounts"),
+        "By type": _("By type"),
+        "By occurrence": _("By occurrence"),
+        "Unit": _("Unit"),
+        "Calculated BMI uses each weight and the last recorded valid height on the same day. Explicit units are required. Recorded BMI remains separate.": _(
+            "Calculated BMI uses each weight and the last recorded valid height on the same day. Explicit units are required. Recorded BMI remains separate."
+        ),
+        "These measurements need a known unit and a valid value before they can appear in reports. Edit the original record to complete it.": _(
+            "These measurements need a known unit and a valid value before they can appear in reports. Edit the original record to complete it."
+        ),
+        "Last breast": _("Last breast"),
+        "Left breast": _("Left breast"),
+        "Right breast": _("Right breast"),
+        "Unknown": _("Unknown"),
+        "No breastfeeding recorded": _("No breastfeeding recorded"),
+        "Date": _("Date"),
+        "Awake": _("Awake"),
+        "Asleep": _("Asleep"),
+        "Period": _("Period"),
+        "Reports": _("Reports"),
+        "Report topics": _("Report topics"),
+        "All reports": _("All reports"),
+        "Feeding": _("Feeding"),
+        "Sleep": _("Sleep"),
+        "Diaper changes": _("Diaper changes"),
+        "Growth": _("Growth"),
+        "Other care": _("Other care"),
+        "Explore patterns in feeding, sleep, growth and daily care.": _(
+            "Explore patterns in feeding, sleep, growth and daily care."
+        ),
+        "Choose a report to explore your records.": _(
+            "Choose a report to explore your records."
+        ),
+        "No reports available.": _("No reports available."),
+        "Select a child to view reports.": _("Select a child to view reports."),
+        "7 days": _("7 days"),
+        "30 days": _("30 days"),
+        "90 days": _("90 days"),
+        "All records": _("All records"),
+        "Reset zoom": _("Reset zoom"),
+        "Download chart": _("Download chart"),
+        "Report chart": _("Report chart"),
+        "View data table": _("View data table"),
+        "Hide data table": _("Hide data table"),
+        "Report data": _("Report data"),
+        "Series": _("Series"),
+        "Value": _("Value"),
+        "Periods end at the latest record. Drag to zoom; select a legend to show or hide a series.": _(
+            "Periods end at the latest record. Drag to zoom; select a legend to show or hide a series."
+        ),
+        "There is not enough data to generate this report.": _(
+            "There is not enough data to generate this report."
+        ),
+        "Feeding Pattern": _("Feeding Pattern"),
+        "Medication Frequency": _("Medication Frequency"),
+        "Medication Intervals": _("Medication Intervals"),
         "Attachments": _("Attachments"),
         "Each file must be nonempty and no larger than 10 MB.": _(
             "Each file must be nonempty and no larger than 10 MB."

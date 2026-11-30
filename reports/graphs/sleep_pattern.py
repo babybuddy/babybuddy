@@ -18,7 +18,7 @@ ASLEEP_COLOR = "rgb(35, 110, 150)"
 AWAKE_COLOR = colors.DEFAULT_PLOTLY_COLORS[2]
 
 
-def sleep_pattern(sleeps):
+def sleep_pattern(sleeps, *, as_figure=False):
     """
     Create a graph showing blocked out periods of sleep during each day.
     :param sleeps: a QuerySet of Sleep instances.
@@ -187,6 +187,8 @@ def sleep_pattern(sleeps):
     layout_args["yaxis"]["tickfont"] = {"size": 10}
 
     fig = go.Figure({"data": traces, "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)
 

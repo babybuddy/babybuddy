@@ -25,3 +25,4 @@ STATICFILES_DIRS = ["/app/static-source"]
 WHITENOISE_USE_FINDERS = False
 
 MIDDLEWARE = [*MIDDLEWARE, "babybuddy.container_media.MediaFiles"]
+PDF_REPORT_ROOT = "/config/reports"

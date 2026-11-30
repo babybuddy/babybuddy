@@ -1,0 +1,23 @@
+[run]
+source =
+    reports.growth
+    reports.references
+    reports.bmi_estimates
+    reports.measurements
+    reports.insights
+    reports.pdf
+    reports.models
+    reports.tasks
+    reports.migrations.0001_initial
+    reports.management.commands.process_pdf_reports
+    babybuddy.task_config
+    babybuddy.celery
+    babybuddy.container
+    dashboard.workspace.i18n
+    babybuddy.container_processes
+    api_v2.pdf_reports
+data_file = data/.coverage.pdf-reports
+relative_files = True
+[report]
+fail_under = 95
+show_missing = True

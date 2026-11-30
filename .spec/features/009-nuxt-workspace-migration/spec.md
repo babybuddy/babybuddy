@@ -67,3 +67,9 @@ Form tag buttons must show all available tags,
 ordered by recent use. Do not limit them to five buttons or truncate the catalog at 256
 suggestions. Selected tags appear in the removable group and return to the options
 when removed. Preserve colors, translation, disabled controls and wrapping.
+
+## Reports follow-up
+
+On 2026-11-30, reports were authorized as a separate redesign in
+[017 — Nuxt Reports](../017-nuxt-reports/spec.md). The deferral above records
+the original scope of feature 009.

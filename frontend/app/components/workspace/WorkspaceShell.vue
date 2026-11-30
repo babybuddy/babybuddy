@@ -7,9 +7,14 @@ import WorkspaceSidebar from "./WorkspaceSidebar.vue";
 import CareOverview from "./CareOverview.vue";
 import RecordList from "./RecordList.vue";
 import ChildSelector from "./ChildSelector.vue";
+import EstimatedBmi from "./EstimatedBmi.vue";
+import ReportsWorkspace from "./ReportsWorkspace.vue";
 import CalendarWorkspace from "./CalendarWorkspace.vue";
 import MedicationWorkspace from "./MedicationWorkspace.vue";
 import CountdownWorkspace from "./CountdownWorkspace.vue";
+import MilestoneEditor from "./MilestoneEditor.vue";
+import MilestoneWorkspace from "./MilestoneWorkspace.vue";
+import CustomActivitiesWorkspace from "./CustomActivitiesWorkspace.vue";
 import TimerWorkspace from "./TimerWorkspace.vue";
 import TimerDetail from "./TimerDetail.vue";
 import RecordEditor from "./RecordEditor.vue";
@@ -17,6 +22,8 @@ import AccountPanel from "./AccountPanel.vue";
 import CredentialPanel from "./CredentialPanel.vue";
 import { useResource } from "../../composables/useResource";
 import { useAutoRefresh } from "../../composables/useAutoRefresh";
+import ActivityResourceCards from "./ActivityResourceCards.vue";
+import { useSelectedChild } from "../../composables/useSelectedChild";
 import type { Dashboard, Session } from "../../lib/types";
 import type { Workspace, Request, Translate } from "../../lib/workspace";
 const props = defineProps<{
@@ -28,8 +35,11 @@ const props = defineProps<{
   route: { parts: string[]; query: URLSearchParams };
 }>();
 const emit = defineEmits<{ refresh: []; signOut: [] }>();
-const childId = ref(""),
-  menuOpen = ref(false),
+const childId = useSelectedChild(
+  () => props.data?.children,
+  () => props.session.username,
+);
+const menuOpen = ref(false),
   refreshKey = ref(0);
 const {
   data: workspace,
@@ -61,6 +71,12 @@ const group = computed(() =>
 );
 const title = computed(
   () =>
+    (section.value === "milestones"
+      ? props.t("Developmental milestones")
+      : undefined) ??
+    (section.value === "custom-activities"
+      ? props.t("Custom activities")
+      : undefined) ??
     resource.value?.label ??
     workspace.value?.groups.find((item) => item.id === group.value)?.label ??
     props.t("Account and settings"),
@@ -78,22 +94,20 @@ const tabs = [
   { id: "password", label: "Password" },
   { id: "credentials", label: "API and devices" },
 ];
-watch(
-  () => props.data?.children,
-  (children) => {
-    if (children?.length === 1 && !childId.value)
-      childId.value = String(children[0]!.id);
-    if (
-      childId.value &&
-      !children?.some((child) => String(child.id) === childId.value)
-    )
-      childId.value = "";
-  },
-  { immediate: true },
-);
+
 watch(
   () => props.route,
-  () => (menuOpen.value = false),
+  (route) => {
+    menuOpen.value = false;
+    const requested = route.query.get("child_id");
+    if (
+      route.parts[0] === "entries" &&
+      requested &&
+      props.data?.children.some((child) => String(child.id) === requested)
+    )
+      childId.value = requested;
+  },
+  { immediate: true },
 );
 function refresh() {
   refreshKey.value++;
@@ -164,7 +178,38 @@ function refresh() {
             :language="session.language"
             :time-zone="session.time_zone"
           />
+          <CustomActivitiesWorkspace
+            v-else-if="section === 'custom-activities'"
+            :request="request"
+            :t="t"
+            :child-id="childId"
+            :language="session.language"
+            :time-zone="session.time_zone"
+            :username="session.username!"
+            :refresh-key="refreshKey"
+          />
+          <MilestoneEditor
+            v-else-if="section === 'milestones' && route.parts[1] === 'new'"
+            :request="request"
+            :t="t"
+            :language="session.language"
+            :child-id="childId"
+            :time-zone="session.time_zone"
+            :server-now="data?.server_now ?? new Date().toISOString()"
+          />
+          <MilestoneWorkspace
+            v-else-if="section === 'milestones'"
+            :child-id="childId"
+            :request="request"
+            :t="t"
+            :can-create="workspace.can_create_milestones ?? false"
+            :language="session.language"
+            :time-zone="session.time_zone"
+            :server-now="data?.server_now ?? new Date().toISOString()"
+            :refresh-key="refreshKey"
+          />
           <CareOverview
+            :can-milestones="workspace.can_milestones"
             :can-countdowns="workspace.can_countdowns"
             v-else-if="section === 'overview' && data"
             :data="data"
@@ -183,8 +228,48 @@ function refresh() {
           />
           <template v-else
             ><h1>{{ title }}</h1>
+            <EstimatedBmi
+              v-if="
+                section === 'measurements' ||
+                (section === 'resources' &&
+                  ['bmi', 'weight', 'height', 'head-circumference'].includes(
+                    resource?.kind ?? '',
+                  ))
+              "
+              :kinds="
+                section === 'measurements'
+                  ? ['bmi', 'weight', 'height', 'head-circumference'].filter(
+                      (kind) =>
+                        kind === 'bmi'
+                          ? ['weight', 'height'].every((measure) =>
+                              workspace?.resources.some(
+                                (item) =>
+                                  item.kind === measure && item.can_view,
+                              ),
+                            )
+                          : workspace?.resources.some(
+                              (item) => item.kind === kind && item.can_view,
+                            ),
+                    )
+                  : [resource!.kind]
+              "
+              :request="request"
+              :t="t"
+              :child-id="childId"
+              :language="session.language"
+              :refresh-key="refreshKey"
+            />
+            <ReportsWorkspace
+              v-if="section === 'reports'"
+              :child-id="childId"
+              :report-id="route.parts[1]"
+              :request="request"
+              :t="t"
+              :language="session.language"
+              :refresh-key="refreshKey"
+            />
             <CalendarWorkspace
-              v-if="section === 'calendar'"
+              v-else-if="section === 'calendar'"
               :key="route.query.get('date') ?? ''"
               :initial-day="route.query.get('date') ?? undefined"
               :server-now="data?.server_now ?? new Date().toISOString()"
@@ -225,6 +310,8 @@ function refresh() {
               v-else-if="section === 'entries'"
               :key="route.parts.join('/') + route.query.toString()"
               :kind="route.parts[1]!"
+              :child-id="childId"
+              @child-context="childId = $event"
               :id="route.parts[2]!"
               :query="route.query"
               :resources="workspace.resources"
@@ -286,6 +373,16 @@ function refresh() {
               :language="session.language"
               :time-zone="session.time_zone"
               :resources="workspace.resources"
+            />
+            <ActivityResourceCards
+              v-else-if="section === 'activities' && data"
+              :resources="workspace.resources"
+              :child-id="childId"
+              :server-now="data.server_now"
+              :language="session.language"
+              :time-zone="session.time_zone"
+              :request="request"
+              :t="t"
             />
             <div v-else class="resource-grid">
               <section

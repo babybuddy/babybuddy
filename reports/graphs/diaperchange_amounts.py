@@ -8,7 +8,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def diaperchange_amounts(instances):
+def diaperchange_amounts(instances, *, as_figure=False):
     """
     Create a graph showing daily diaper change amounts over time.
     :param instances: a QuerySet of DiaperChange instances.
@@ -39,5 +39,7 @@ def diaperchange_amounts(instances):
     layout_args["yaxis"]["title"] = _("Change amount")
 
     fig = go.Figure({"data": [trace], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

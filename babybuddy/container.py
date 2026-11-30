@@ -37,7 +37,7 @@ def initialize_permissions(config=Path("/config")):
     uid, gid = int(os.environ.get("PUID", "911")), int(os.environ.get("PGID", "911"))
     if uid < 1 or gid < 1:
         raise ValueError("PUID and PGID must be positive non-root IDs.")
-    for directory in ("data", "media", "static"):
+    for directory in ("data", "media", "static", "valkey", "reports"):
         (config / directory).mkdir(parents=True, exist_ok=True)
     if os.geteuid() == 0:
         os.chown(config, uid, gid)

@@ -11,7 +11,7 @@ from core.utils import duration_parts
 from reports import utils
 
 
-def feeding_intervals(instances):
+def feeding_intervals(instances, *, as_figure=False):
     """
     Create a graph showing intervals of feeding instances over time.
 
@@ -21,17 +21,22 @@ def feeding_intervals(instances):
     totals = instances.annotate(count=Count("id")).order_by("start")
 
     intervals = []
+    interval_times = []
     last_feeding = totals.first()
     for feeding in totals[1:]:
         interval = feeding.start - last_feeding.start
         if interval.total_seconds() > 0:
             intervals.append(interval)
+            interval_times.append(feeding.start)
         last_feeding = feeding
+
+    if not intervals:
+        return None, None
 
     trace_avg = go.Scatter(
         name=_("Interval"),
         line=dict(shape="spline"),
-        x=list(totals.values_list("start", flat=True)),
+        x=interval_times,
         y=[i.total_seconds() / 3600 for i in intervals],
         hoverinfo="text",
         text=[_duration_string_hms(i) for i in intervals],
@@ -47,6 +52,8 @@ def feeding_intervals(instances):
     layout_args["yaxis"]["title"] = _("Feeding interval (hours)")
 
     fig = go.Figure({"data": [trace_avg], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)
 

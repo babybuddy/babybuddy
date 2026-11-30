@@ -41,8 +41,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v7
       - name: Trigger Easypanel deployment over HTTPS
         env:
           EASYPANEL_DEPLOY_WEBHOOK: ${{ secrets.EASYPANEL_DEPLOY_WEBHOOK }}
-        run: uv run --no-project --python 3.13 python -c 'from babybuddy.release_deploy import main; raise SystemExit(main())'
+        run: bash deploy/release/trigger.sh

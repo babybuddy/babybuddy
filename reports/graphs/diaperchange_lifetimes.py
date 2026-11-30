@@ -7,7 +7,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def diaperchange_lifetimes(changes):
+def diaperchange_lifetimes(changes, *, as_figure=False):
     """
     Create a graph showing how long diapers last (time between changes).
     :param changes: a QuerySet of Diaper Change instances.
@@ -38,5 +38,7 @@ def diaperchange_lifetimes(changes):
     layout_args["yaxis"]["dtick"] = 1
 
     fig = go.Figure({"data": [trace], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

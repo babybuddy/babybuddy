@@ -8,7 +8,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def pumping_amounts(objects):
+def pumping_amounts(objects, *, as_figure=False):
     """
     Create a graph showing pumping amounts over time.
     :param instances: a QuerySet of Pumping instances.
@@ -46,7 +46,7 @@ def pumping_amounts(objects):
     for i in range(0, len(amounts)):
         traces.append(
             go.Bar(
-                name="Amount",
+                name=_("Amount"),
                 x=dates,
                 y=amounts[i],
                 text=amounts[i],
@@ -68,5 +68,7 @@ def pumping_amounts(objects):
 
     fig = go.Figure({"data": traces, "layout": go.Layout(**layout_args)})
     fig.update_layout(barmode="stack", annotations=total_labels)
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

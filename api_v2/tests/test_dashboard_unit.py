@@ -2,7 +2,7 @@ import json
 from contextlib import ExitStack
 from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import ANY, Mock, patch
 
 from django.contrib.auth.models import AnonymousUser
 from django.core.exceptions import PermissionDenied
@@ -17,6 +17,11 @@ NOW = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 
 
 class ReadModelUnitTests(SimpleTestCase):
+    def setUp(self):
+        patcher = patch.object(read_model, "latest_activities", return_value=[])
+        self.latest_activities = patcher.start()
+        self.addCleanup(patcher.stop)
+
     @patch.object(read_model, "access_expired", return_value=False)
     def test_access_checks(self, expired):
         user = Mock(is_active=True)
@@ -33,8 +38,9 @@ class ReadModelUnitTests(SimpleTestCase):
         with self.assertRaises(PermissionDenied):
             read_model.require_access(user)
 
+    @patch("core.food_display.food_details", return_value=[])
     @patch("taggit.managers._TaggableManager.names", return_value=["Tag"])
-    def test_record_projection_uses_real_model_fields(self, tags):
+    def test_record_projection_uses_real_model_fields(self, tags, foods):
         rows = [
             (
                 models.Feeding(
@@ -111,6 +117,13 @@ class ReadModelUnitTests(SimpleTestCase):
             ),
         ]
         with ExitStack() as stack:
+            breastfeeding_query = Mock()
+            breastfeeding_query.order_by.return_value.first.return_value = None
+            stack.enter_context(
+                patch.object(
+                    models.Feeding.objects, "filter", return_value=breastfeeding_query
+                )
+            )
             stack.enter_context(patch.object(read_model, "require_access"))
             stack.enter_context(
                 patch.object(models.Child.objects, "order_by", return_value=children)
@@ -124,10 +137,11 @@ class ReadModelUnitTests(SimpleTestCase):
                     patch.object(model.objects, "all", return_value=query)
                 )
             result = read_model.dashboard_data(user, 1)
+            self.latest_activities.assert_called_once_with(user, ANY, 1)
             self.assertEqual(result["children"][0]["name"], "Baby Test")
             self.assertIsNone(result["children"][1]["picture"])
             self.assertTrue(result["truncated"])
-            self.assertEqual(len(result["categories"]), 12)
+            self.assertEqual(len(result["categories"]), len(read_model.SOURCES))
             with self.assertRaises(models.Child.DoesNotExist):
                 read_model.dashboard_data(user, 999)
             user.has_perm.return_value = False

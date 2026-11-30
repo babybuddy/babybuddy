@@ -28,3 +28,31 @@ api.add_router("", countdown_router)
 from .note_attachments import router as note_attachments_router
 
 api.add_router("", note_attachments_router)
+
+from .reports import router as reports_router
+
+api.add_router("", reports_router)
+
+from .custom_activities import router as custom_activities_router
+
+api.add_router("", custom_activities_router)
+
+from .activity_summary import router as activity_summary_router
+
+api.add_router("", activity_summary_router)
+
+from .baths import router as baths_router
+
+api.add_router("", baths_router)
+
+from .pdf_reports import router as pdf_reports_router
+
+api.add_router("", pdf_reports_router)
+
+from .milestones import router as milestones_router
+
+api.add_router("", milestones_router)
+
+from .latest_activity_cards import router as latest_activity_cards_router
+
+api.add_router("", latest_activity_cards_router)

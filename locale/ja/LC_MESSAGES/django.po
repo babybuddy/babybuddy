@@ -3027,3 +3027,161 @@ msgstr "女の子のWHO体重パーセンタイル（kg）"
 #~ msgid "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
 #~ msgstr ""
 #~ "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
+
+msgid "A story of care"
+msgstr "ケアの記録から生まれる物語"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "記録された出来事や傾向を、見やすいPDFにまとめます。"
+
+msgid "PDF care reports"
+msgstr "ケアレポートPDF"
+
+msgid "Report generation is disabled."
+msgstr "レポートの作成は無効になっています。"
+
+msgid "Requesting report…"
+msgstr "レポートをリクエスト中…"
+
+msgid "Generate PDF"
+msgstr "PDFを作成"
+
+msgid "Care report"
+msgstr "ケアレポート"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(date)sまでの%(days)s日間"
+
+msgid "Download PDF"
+msgstr "PDFをダウンロード"
+
+msgid "Your generated PDFs will appear here."
+msgstr "作成したPDFはここに表示されます。"
+
+msgid "Queued"
+msgstr "待機中"
+
+msgid "Analyzing records"
+msgstr "記録を分析中"
+
+msgid "Building PDF"
+msgstr "PDFを作成中"
+
+msgid "Ready to download"
+msgstr "ダウンロードできます"
+
+msgid "Report generation failed. Please try again."
+msgstr "レポートを作成できませんでした。もう一度お試しください。"
+
+msgid "Unable to generate the report."
+msgstr "レポートをリクエストできませんでした。"
+
+msgid "PDF language"
+msgstr "PDFの言語"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)sから%(end)sまで"
+
+msgid "The period at a glance"
+msgstr "期間の概要"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "記録された出来事：%(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "この期間の%(days)s日間のうち、%(active)s日分の記録があります。"
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "この物語は記録されたケアを反映しています。記録がない日は、ケアがなかったことを意味しません。利用できるデータがある項目のみを掲載しています。"
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "記録数：%(count)s。記録がある日数：%(days)s。"
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "最も多く記録された時間帯は%(window)sでした。"
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "記録された時間：%(value)s %(unit)s。"
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "記録値は%(first)sから%(last)s %(unit)sに変化しました。"
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "日別または週別の記録。横線は、その期間に記録がないことを示します。"
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "時間はこの期間内に開始した記録を対象とし、期間終了時までで集計します。"
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "活動記録は遊びや探索の機会を表し、発達の到達段階を評価するものではありません。"
+
+msgid "Recent recorded moments"
+msgstr "最近記録された出来事"
+
+msgid "Activities and discoveries"
+msgstr "活動と発見"
+
+msgid "Unsupported report language."
+msgstr "このレポート言語には対応していません。"
+
+msgid "The end date cannot be in the future."
+msgstr "終了日を未来に設定することはできません。"
+
+msgid "The report is not ready."
+msgstr "レポートはまだ完成していません。"
+
+msgid "End date"
+msgstr "終了日"
+
+msgid "7 days"
+msgstr "7日間"
+
+msgid "30 days"
+msgstr "30日間"
+
+msgid "90 days"
+msgstr "90日間"
+
+msgid "Estimated BMI"
+msgstr "推定BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "同日の体重と最後に記録された有効な身長から算出します。臨床的な分類は行いません。"
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "BMIを推定するには、同じ日付で体重と身長を記録してください。"
+
+msgid "Baths"
+msgstr "入浴"
+
+msgid "Incidents"
+msgstr "気になる出来事"
+
+msgid "WHO reference curves"
+msgstr "WHOの基準曲線"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "WHO基準：プロフィールに基づく女児。"
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "WHO基準：プロフィールに基づく男児。"
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "WHO基準曲線を表示するには、プロフィールで男児または女児を選択してください。"
+
+msgid "Percentiles plotted by corrected age"
+msgstr "修正月齢に基づくパーセンタイル"
+
+msgid "No records yet."
+msgstr "まだ記録がありません。"
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "最大5日以内の間隔で測定された体重と身長から算出します。臨床的な分類は行いません。"

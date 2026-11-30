@@ -27,6 +27,7 @@ nav:
       - "user-guide/getting-started.md"
       - "user-guide/managing-users.md"
       - "user-guide/adding-entries.md"
+      - "user-guide/pdf-reports.md"
       - "user-guide/using-timers.md"
   - "Contributing":
       - "contributing/development-environment.md"

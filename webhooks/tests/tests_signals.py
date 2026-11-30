@@ -72,6 +72,7 @@ class WebhookSignalTestCase(TestCase):
             models.Tagged,
             models.TagCategory,
             models.NoteAttachment,
+            models.FeedingFood,
             models.HeightPercentile,
             models.WeightPercentile,
         }

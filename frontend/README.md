@@ -10,8 +10,8 @@ histórico paginado, cuidados, medidas, tratamentos e doses, timers, crianças,
 etiquetas, conta e administração de usuários. Cadastros e edições usam componentes
 Nuxt reutilizáveis e APIs Ninja de sessão; preservam validações dos ModelForms Django.
 Tratamentos, calendário de doses/eventos e contagens regressivas reutilizáveis
-estão disponíveis nas features 002/003/004; relatórios permanecem na interface
-clássica para etapa posterior. Notas aceitam múltiplos anexos, com limite de 10 MB
+estão disponíveis nas features 002/003/004. Os 23 relatórios agora também estão
+na interface Nuxt, organizados por assunto (feature 017). Notas aceitam múltiplos anexos, com limite de 10 MB
 por arquivo e 90 MB por envio.
 A auditoria completa de paridade segue em andamento na feature 009.
 
@@ -151,3 +151,38 @@ Formulários ainda não migrados continuam abrindo a interface Django de testes.
 Especificação e evidências: [Activity Timelines](../.spec/features/007-activity-timelines/spec.md).
 
 A validação atual e seus limites estão em [Nuxt Workspace Migration](../.spec/features/009-nuxt-workspace-migration/tasks.md).
+
+## Reports
+
+A seção Relatórios reúne alimentação, sono, fraldas, crescimento e outros cuidados.
+Selecione uma criança e um relatório. Os períodos de 7/30/90 dias terminam no
+registro mais recente; Todos os registros restaura o histórico completo. Os atalhos
+alteram a janela do gráfico; a tabela identificada como Todos os registros mantém
+os dados completos. Distribuições sem eixo de data não exibem atalhos de período.
+
+As séries podem ser ocultadas por botões acessíveis por teclado. O gráfico permite
+zoom e exportação PNG; a tabela oferece uma alternativa textual. Curvas OMS são
+pontilhadas, com as medições em linha contínua. O idioma e o fuso vêm da sessão;
+as cores dos relatórios acompanham o tema, sem alterar os tokens das outras telas.
+Plotly Cartesian e os idiomas são carregados sob demanda ao abrir um gráfico.
+
+A API Ninja `/api/v2/reports/` lista apenas os relatórios permitidos;
+`/api/v2/reports/{report_id}/?child_id=...` entrega dados e layout estruturados.
+Nenhum HTML ou JavaScript do servidor é executado pelo frontend. A interface
+clássica continua disponível. Foram corrigidos os intervalos de alimentação
+(alinhados ao registro posterior) e totais de sono (meia-noite e horário de verão).
+
+Para validar contra outro backend local, configure `BABYBUDDY_API_ORIGIN` ao
+iniciar o Nuxt. O padrão permanece `http://127.0.0.1:8001`.
+Evidências e cobertura: [Nuxt Reports](../.spec/features/017-nuxt-reports/tasks.md).
+
+Os cards de alimentação, sono e fraldas mostram também o tempo desde o início da
+última atividade registrada, com atualização automática e data/hora no fuso ativo.
+Esse indicador considera todo o histórico permitido da criança, independentemente
+do dia escolhido para as contagens (feature 020).
+
+No perfil da criança, configure o intervalo de alimentação e escolha, para fraldas,
+um intervalo em minutos ou uma meta diária. O intervalo da meta é 24 horas dividido
+pelo número de trocas: 8 trocas/dia = 3 horas. O indicador fica normal antes de 80%,
+amarelo de 80% até o limite e vermelho após o limite. Desativar mantém a cor normal.
+As cores por intervalo se aplicam à criança selecionada, não à visão conjunta.

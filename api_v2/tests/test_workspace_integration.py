@@ -115,8 +115,8 @@ class WorkspaceIntegrationTests(TestCase):
             "fields"
         ]
         self.assertEqual(
-            [field["name"] for field in fields[:4]],
-            ["child", "type", "start", "amount"],
+            [field["name"] for field in fields[:5]],
+            ["child", "type", "start", "amount_unit", "amount"],
         )
 
     def test_timer_conversion_is_atomic_and_checks_owner(self):
@@ -210,7 +210,7 @@ class WorkspaceIntegrationTests(TestCase):
                 "child": child,
                 "start": (now - timedelta(minutes=10)).isoformat(),
                 "end": now.isoformat(),
-                "type": "breast milk",
+                "type": "formula",
                 "method": "bottle",
                 "amount": 60,
             },
@@ -444,7 +444,9 @@ class WorkspaceIntegrationTests(TestCase):
         values.update(method="left breast", type="breast milk", tags="Recent")
         # Select actual existing choice identifiers rather than UI labels.
         values["method"] = next(
-            option["value"] for option in fields["method"]["options"] if option["value"]
+            option["value"]
+            for option in fields["method"]["options"]
+            if option["value"] == "left breast"
         )
         values["type"] = next(
             option["value"] for option in fields["type"]["options"] if option["value"]

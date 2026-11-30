@@ -3,11 +3,21 @@ FROM ghcr.io/astral-sh/uv:0.9.11 AS uv
 FROM debian:trixie-slim AS runtime-dependencies
 WORKDIR /packages
 RUN apt-get update \
-    && apt-get install --download-only --reinstall --no-install-recommends -y libpq5 nginx libpcre2-8-0 \
-    && mkdir /runtime \
-    && for package in /var/cache/apt/archives/*.deb; do \
-         dpkg-deb --extract "$package" /runtime; \
-       done
+    && apt-get install --no-install-recommends -y libpq5 nginx valkey-server fonts-dejavu-core fonts-noto-core fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 \
+    && mkdir -p /runtime/usr/bin /runtime/usr/sbin /runtime/etc /runtime/usr/share \
+    && cp /usr/bin/valkey-server /runtime/usr/bin/ \
+    && cp /usr/sbin/nginx /runtime/usr/sbin/ \
+    && cp -a /etc/fonts /etc/nginx /runtime/etc/ \
+    && cp -a /usr/share/fonts /usr/share/fontconfig /runtime/usr/share/ \
+    && for binary in /usr/bin/valkey-server /usr/sbin/nginx /usr/lib/*-linux-gnu/libpq.so.* /usr/lib/*-linux-gnu/libpango*.so.* /usr/lib/*-linux-gnu/libharfbuzz*.so.*; do \
+         echo "$binary"; \
+         ldd "$binary" | awk '/=> \// { print $3 } /^\s*\// { print $1 }'; \
+       done | sort -u > /packages/runtime-libraries \
+    && while read library; do \
+         case "$library" in */lib/*|*/lib64/*) cp --parents -L "$(readlink -f "$library")" /runtime/; \
+           resolved="$(readlink -f "$library")"; \
+           cp -L "$library" "/runtime$(dirname "$resolved")/$(basename "$library")" ;; esac; \
+       done < /packages/runtime-libraries
 
 FROM debian:trixie-slim AS dependencies
 COPY --from=uv /uv /usr/local/bin/uv
@@ -33,12 +43,17 @@ ENV PATH=/opt/venv/bin:$PATH PYTHONPATH=/app/www/public PYTHONDONTWRITEBYTECODE=
 COPY --from=dependencies /opt/venv /opt/venv
 COPY --from=runtime-dependencies /runtime/usr/lib/ /usr/lib/
 COPY --from=runtime-dependencies /runtime/usr/sbin/nginx /usr/sbin/nginx
+COPY --from=runtime-dependencies /runtime/usr/bin/valkey-server /usr/bin/valkey-server
+COPY --from=runtime-dependencies /runtime/usr/share/fonts/ /usr/share/fonts/
+COPY --from=runtime-dependencies /runtime/etc/fonts/ /etc/fonts/
+COPY --from=runtime-dependencies /runtime/usr/share/fontconfig/ /usr/share/fontconfig/
 COPY --from=runtime-dependencies /runtime/etc/nginx/mime.types /app/nginx/mime.types
 COPY deploy/release/nginx/ /app/nginx/
 COPY api api/
 COPY api_v2 api_v2/
 COPY babybuddy babybuddy/
 COPY core core/
+COPY custom_activities custom_activities/
 COPY careplans careplans/
 COPY countdowns countdowns/
 COPY notifications notifications/

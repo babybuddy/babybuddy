@@ -7,3 +7,5 @@ vendor
 /frontend/.nuxt/
 /frontend/.output/
 /frontend/coverage/
+/output/
+/tmp/

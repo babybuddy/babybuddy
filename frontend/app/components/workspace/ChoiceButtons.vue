@@ -17,7 +17,8 @@ defineEmits<{ "update:modelValue": [value: string] }>();
   >
     <label
       v-for="(option, index) in field.options.filter(
-        (item) => item.value !== '',
+        (item) =>
+          item.value !== '' || (!field.required && field.type === 'radio'),
       )"
       :key="option.value"
       class="choice-option"

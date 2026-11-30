@@ -1,12 +1,19 @@
+from core.food_models import Food, FeedingFood
+
 # -*- coding: utf-8 -*-
 import datetime
 import json
 import re
 
+from core.breast_side_models import BreastSideMixin, normalize
+
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.core.validators import RegexValidator
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
+from core.incident_models import Incident, IncidentType
+from core.bath_models import Bath
+from core.milestone_models import MilestoneAchievement, DevelopmentalMilestone
 from django.db.models.functions import Lower
 from django.urls import reverse
 from django.utils import formats, timezone
@@ -206,6 +213,41 @@ class BMI(models.Model):
 
 
 class Child(models.Model):
+    sex = models.CharField(
+        max_length=4,
+        blank=True,
+        default="",
+        verbose_name=_("Sex"),
+        choices=[("", _("Not specified")), ("boy", _("Boy")), ("girl", _("Girl"))],
+        help_text=_("Used to select WHO growth reference curves."),
+    )
+    diaper_daily_target = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1)],
+        verbose_name=_("Diaper changes per day"),
+        help_text=_(
+            "The interval is 24 hours divided by this target. For example, 8 changes per day means 3 hours."
+        ),
+    )
+    feeding_interval_minutes = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1)],
+        verbose_name=_("Feeding interval (minutes)"),
+        help_text=_(
+            "Optional. The card turns yellow at 80% of this interval and red after it. Leave blank to disable."
+        ),
+    )
+    diaper_interval_minutes = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(1)],
+        verbose_name=_("Diaper change interval (minutes)"),
+        help_text=_(
+            "The indicator turns yellow at 80% of this interval and red after it."
+        ),
+    )
     model_name = "child"
     first_name = models.CharField(max_length=255, verbose_name=_("First name"))
     last_name = models.CharField(
@@ -243,6 +285,28 @@ class Child(models.Model):
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["last_name", "first_name"]
         verbose_name = _("Child")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(feeding_interval_minutes__isnull=True)
+                | models.Q(feeding_interval_minutes__gte=1),
+                name="child_feeding_interval_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(diaper_interval_minutes__isnull=True)
+                | models.Q(diaper_interval_minutes__gte=1),
+                name="child_diaper_interval_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(diaper_daily_target__isnull=True)
+                | models.Q(diaper_daily_target__gte=1),
+                name="child_diaper_target_positive",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(diaper_daily_target__isnull=True)
+                | models.Q(diaper_interval_minutes__isnull=True),
+                name="child_diaper_interval_or_target",
+            ),
+        ]
         verbose_name_plural = _("Children")
 
     def __str__(self):
@@ -290,6 +354,9 @@ class DiaperChange(models.Model):
     )
     wet = models.BooleanField(verbose_name=_("Wet"))
     solid = models.BooleanField(verbose_name=_("Solid"))
+    rash_cream = models.BooleanField(
+        blank=True, null=True, verbose_name=_("Used diaper rash cream?")
+    )
     color = models.CharField(
         blank=True,
         choices=[
@@ -334,7 +401,7 @@ class DiaperChange(models.Model):
         validate_time(self.time, "time")
 
 
-class Feeding(models.Model):
+class Feeding(BreastSideMixin, models.Model):
     model_name = "feeding"
     child = models.ForeignKey(
         "Child",
@@ -349,7 +416,10 @@ class Feeding(models.Model):
         verbose_name=_("Start time"),
     )
     end = models.DateTimeField(
-        blank=False, default=timezone.localtime, null=False, verbose_name=_("End time")
+        blank=False,
+        default=timezone.localtime,
+        null=False,
+        verbose_name=_("End time"),
     )
     duration = models.DurationField(
         editable=False, null=True, verbose_name=_("Duration")
@@ -359,7 +429,7 @@ class Feeding(models.Model):
             ("breast milk", _("Breast milk")),
             ("formula", _("Formula")),
             ("fortified breast milk", _("Fortified breast milk")),
-            ("solid food", _("Solid food")),
+            ("solid food", _("Food")),
         ],
         max_length=255,
         verbose_name=_("Type"),
@@ -376,7 +446,29 @@ class Feeding(models.Model):
         max_length=255,
         verbose_name=_("Method"),
     )
+    last_breast = models.CharField(
+        max_length=5,
+        blank=True,
+        null=True,
+        default=None,
+        choices=[("left", _("Left breast")), ("right", _("Right breast"))],
+        verbose_name=_("Last breast"),
+    )
     amount = models.FloatField(blank=True, null=True, verbose_name=_("Amount"))
+    amount_kind = models.CharField(
+        max_length=8,
+        blank=True,
+        default="",
+        choices=[
+            ("", _("Unit not specified")),
+            ("volume", _("Volume")),
+            ("weight", _("Weight")),
+        ],
+        verbose_name=_("Measurement type"),
+    )
+    foods = models.ManyToManyField(
+        "core.Food", through="core.FeedingFood", blank=True, verbose_name=_("Foods")
+    )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
 
@@ -386,6 +478,15 @@ class Feeding(models.Model):
 
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(last_breast__isnull=True)
+                | models.Q(method="left breast", last_breast="left")
+                | models.Q(method="right breast", last_breast="right")
+                | models.Q(method="both breasts", last_breast__in=["left", "right"]),
+                name="feeding_last_breast_matches_method",
+            )
+        ]
         ordering = ["-start"]
         verbose_name = _("Feeding")
         verbose_name_plural = _("Feedings")
@@ -399,6 +500,7 @@ class Feeding(models.Model):
         super(Feeding, self).save(*args, **kwargs)
 
     def clean(self):
+        normalize(self)
         validate_time(self.start, "start")
         validate_duration(self)
         validate_unique_period(Feeding.objects.filter(child_id=self.child_id), self)
@@ -417,6 +519,13 @@ class HeadCircumference(models.Model):
     )
     date = models.DateField(
         blank=False, default=timezone.localdate, null=False, verbose_name=_("Date")
+    )
+    unit = models.CharField(
+        max_length=2,
+        blank=True,
+        default="",
+        choices=[("", _("Unit not specified")), ("cm", "cm")],
+        verbose_name=_("Stored unit"),
     )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
@@ -447,6 +556,13 @@ class Height(models.Model):
     height = models.FloatField(blank=False, null=False, verbose_name=_("Height"))
     date = models.DateField(
         blank=False, default=timezone.localdate, null=False, verbose_name=_("Date")
+    )
+    unit = models.CharField(
+        max_length=2,
+        blank=True,
+        default="",
+        choices=[("", _("Unit not specified")), ("cm", "cm")],
+        verbose_name=_("Stored unit"),
     )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
@@ -517,7 +633,7 @@ class Note(models.Model):
         return str(_("Note"))
 
 
-class Pumping(models.Model):
+class Pumping(BreastSideMixin, models.Model):
     model_name = "pumping"
     child = models.ForeignKey(
         "Child",
@@ -543,6 +659,12 @@ class Pumping(models.Model):
         verbose_name=_("Duration"),
     )
     amount = models.FloatField(blank=False, null=False, verbose_name=_("Amount"))
+    left_amount = models.FloatField(
+        blank=True, null=True, verbose_name=_("Left breast amount")
+    )
+    right_amount = models.FloatField(
+        blank=True, null=True, verbose_name=_("Right breast amount")
+    )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
 
@@ -550,6 +672,20 @@ class Pumping(models.Model):
 
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(left_amount__isnull=True, right_amount__isnull=True)
+                | models.Q(
+                    left_amount__isnull=False,
+                    right_amount__isnull=False,
+                    left_amount__gte=0,
+                    right_amount__gte=0,
+                    amount__gt=0,
+                    amount=models.F("left_amount") + models.F("right_amount"),
+                ),
+                name="pumping_breast_amounts_match_total",
+            )
+        ]
         ordering = ["-start"]
         verbose_name = _("Pumping")
         verbose_name_plural = _("Pumping")
@@ -563,6 +699,7 @@ class Pumping(models.Model):
         super(Pumping, self).save(*args, **kwargs)
 
     def clean(self):
+        normalize(self)
         validate_time(self.start, "start")
         validate_duration(self)
         validate_unique_period(Pumping.objects.filter(child_id=self.child_id), self)
@@ -632,6 +769,13 @@ class Temperature(models.Model):
     )
     time = models.DateTimeField(
         blank=False, default=timezone.localtime, null=False, verbose_name=_("Time")
+    )
+    unit = models.CharField(
+        max_length=2,
+        blank=True,
+        default="",
+        choices=[("", _("Unit not specified")), ("K", "K")],
+        verbose_name=_("Stored unit"),
     )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
@@ -789,6 +933,19 @@ class Weight(models.Model):
     weight = models.FloatField(blank=False, null=False, verbose_name=_("Weight"))
     date = models.DateField(
         blank=False, default=timezone.localdate, null=False, verbose_name=_("Date")
+    )
+    measured_time = models.TimeField(
+        blank=True,
+        null=True,
+        verbose_name=_("Measurement time"),
+        help_text=_("Optional. Leave blank if the time is unknown."),
+    )
+    unit = models.CharField(
+        max_length=2,
+        blank=True,
+        default="",
+        choices=[("", _("Unit not specified")), ("kg", "kg")],
+        verbose_name=_("Stored unit"),
     )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)

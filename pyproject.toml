@@ -1,6 +1,6 @@
 [project]
 name = "babybuddy"
-version = "1.0.8"
+version = "1.0.9"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "annotated-types==0.8.0; python_version >= '3.10'",
@@ -69,6 +69,8 @@ dependencies = [
     "pycparser==3.12",
     "requests==2.34.2",
     "yarl==1.25.1",
+    "celery[redis]>=5.5,<6",
+    "weasyprint>=69,<71",
 ]
 
 [dependency-groups]
@@ -82,6 +84,7 @@ dev = [
     "djlint==1.46.4",
     "pysnooper~=1.0",
     "coverage>=7.6",
+    "pypdf>=6,<7",
 ]
 
 [tool.uv]
@@ -90,4 +93,4 @@ no-binary-package = ["psycopg2"]
 
 [tool.djlint]
 use_gitignore = true
-extend_exclude = "data"
+extend_exclude = "data,tmp,output"

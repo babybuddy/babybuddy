@@ -1,4 +1,3 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: Baby Buddy\n"
@@ -10,6 +9,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: POEditor.com\n"
+
+msgid "Amount unit"
+msgstr "Unidade da quantidade"
+
+msgid "Breastfeeding duration"
+msgstr "Tempo de mamada"
+
+msgid "Feeding amounts"
+msgstr "Quantidades de alimentação"
+
+msgid "Preferred feeding volume unit"
+msgstr "Unidade preferida de volume da alimentação"
+
+msgid "Preferred feeding weight unit"
+msgstr "Unidade preferida de peso da alimentação"
+
+msgid "Measurement type"
+msgstr "Tipo de medida"
+
+msgid "Choose a measurement unit."
+msgstr "Escolha uma unidade de medida."
+
+msgid "Choose a volume unit for this feeding type."
+msgstr "Escolha uma unidade de volume para este tipo de alimentação."
+
+msgid "Food"
+msgstr "Comida"
+
+msgid "Foods"
+msgstr "Alimentos"
+
+msgid "Food name"
+msgstr "Nome do alimento"
+
+msgid "Previously used foods"
+msgstr "Alimentos cadastrados"
+
+msgid "Add food"
+msgstr "Adicionar alimento"
+
+msgid "Remove food"
+msgstr "Remover alimento"
+
+msgid "Choose at most 50 foods."
+msgstr "Escolha no máximo 50 alimentos."
+
+msgid "Food names must contain between 1 and 120 characters."
+msgstr "O nome do alimento deve ter entre 1 e 120 caracteres."
 
 #: babybuddy/admin.py:12 babybuddy/admin.py:13
 #: babybuddy/templates/babybuddy/nav-dropdown.html:345
@@ -46,8 +93,8 @@ msgid ""
 "If supported by browser, the dashboard will only refresh when visible, and "
 "also when receiving focus."
 msgstr ""
-"Se suportado pelo browser, o dashboard apenas será atualizado quando visível"
-" e também quando estiver em foco."
+"Se suportado pelo browser, o dashboard apenas será atualizado quando visível "
+"e também quando estiver em foco."
 
 #: babybuddy/models.py:28
 msgid "disabled"
@@ -243,8 +290,8 @@ msgid ""
 "nap property will be preselected if the start time is within the bounds."
 msgstr ""
 "O tempo mínimo pré-definido que uma entrada de sono é considerada uma "
-"soneca. Se definido, a propriedade soneca será pré-selecionada se o tempo de"
-" início estiver dentro do limite."
+"soneca. Se definido, a propriedade soneca será pré-selecionada se o tempo de "
+"início estiver dentro do limite."
 
 #: babybuddy/site_settings.py:33
 msgid "Default maximum nap start time"
@@ -256,8 +303,8 @@ msgid ""
 "nap property will be preselected if the start time is within the bounds."
 msgstr ""
 "O tempo máximo pré-definido que uma entrada de sono é considerada uma "
-"soneca. Se definido, a propriedade soneca será pré-selecionada se o tempo de"
-" início estiver dentro do limite."
+"soneca. Se definido, a propriedade soneca será pré-selecionada se o tempo de "
+"início estiver dentro do limite."
 
 #: babybuddy/site_settings.py:49
 msgid "Time diff between feedings based on end"
@@ -365,9 +412,8 @@ msgstr "Nota"
 #: babybuddy/templates/babybuddy/welcome.html:47 core/models.py:567
 #: core/models.py:568 core/models.py:571
 #: core/templates/core/sleep_confirm_delete.html:8
-#: core/templates/core/sleep_form.html:12
-#: core/templates/core/sleep_list.html:4 core/templates/core/sleep_list.html:7
-#: core/templates/core/sleep_list.html:11
+#: core/templates/core/sleep_form.html:12 core/templates/core/sleep_list.html:4
+#: core/templates/core/sleep_list.html:7 core/templates/core/sleep_list.html:11
 #: core/templates/core/timer_detail.html:45
 msgid "Sleep"
 msgstr "Sono"
@@ -396,9 +442,8 @@ msgstr "Linha temporal"
 #: babybuddy/templates/babybuddy/nav-dropdown.html:133 core/models.py:215
 #: core/templates/core/child_confirm_delete.html:8
 #: core/templates/core/child_detail.html:6
-#: core/templates/core/child_form.html:12
-#: core/templates/core/child_list.html:4 core/templates/core/child_list.html:7
-#: core/templates/core/child_list.html:11
+#: core/templates/core/child_form.html:12 core/templates/core/child_list.html:4
+#: core/templates/core/child_list.html:7 core/templates/core/child_list.html:11
 #: dashboard/templates/dashboard/child.html:8
 #: reports/templates/reports/base.html:6
 msgid "Children"
@@ -448,7 +493,7 @@ msgstr "Medidas"
 #: reports/templates/reports/bmi_change.html:4
 #: reports/templates/reports/bmi_change.html:9
 msgid "BMI"
-msgstr "Índice de Massa Corporal"
+msgstr "IMC"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:177
 msgid "BMI entry"
@@ -893,8 +938,8 @@ msgstr "Bem-vindo ao Baby Buddy!"
 #: babybuddy/templates/babybuddy/welcome.html:14
 #, fuzzy
 #| msgid ""
-#| "Learn about and predict baby's needs without (<em>as much</em>) guess work "
-#| "by using Baby Buddy to track &mdash;"
+#| "Learn about and predict baby's needs without (<em>as much</em>) guess "
+#| "work by using Baby Buddy to track &mdash;"
 msgid ""
 "Learn about and predict baby's needs without (<em>as much</em>) guess work "
 "by using Baby Buddy to track —"
@@ -921,16 +966,15 @@ msgid ""
 "dads with 2AM feedings and changings. To get started, just click the button "
 "below to add your first (or second, third, etc.) child!"
 msgstr ""
-"À medida que o número de entradas aumenta, o Baby Buddy vai ajudar os pais e"
-" cuidadores a identificar pequenos padrões nos hábitos dos bebes, usando o "
-"painel e os gráficos. Baby Buddy é mobile-friendly e usa um tema escuro para"
-" ajudar mães e pais cansados com alimentações e trocas de fralda às 2 da "
+"À medida que o número de entradas aumenta, o Baby Buddy vai ajudar os pais e "
+"cuidadores a identificar pequenos padrões nos hábitos dos bebes, usando o "
+"painel e os gráficos. Baby Buddy é mobile-friendly e usa um tema escuro para "
+"ajudar mães e pais cansados com alimentações e trocas de fralda às 2 da "
 "manhã. Para começar, simplesmente clique no botão abaixo para adicionar a "
 "sua primeira (ou segunda, ou terceira, etc.) criança!"
 
 #: babybuddy/templates/babybuddy/welcome.html:76
-#: core/templates/core/child_form.html:7
-#: core/templates/core/child_form.html:20
+#: core/templates/core/child_form.html:7 core/templates/core/child_form.html:20
 #: core/templates/core/child_form.html:29
 msgid "Add a Child"
 msgstr "Adicionar uma Criança"
@@ -1062,8 +1106,8 @@ msgid ""
 "You're receiving this email because you requested a password reset for your "
 "user account at %(site_name)s."
 msgstr ""
-"Está a receber este e-mail porque solicitou uma alteração de password para o"
-" seu utilizador de %(site_name)s."
+"Está a receber este e-mail porque solicitou uma alteração de password para o "
+"seu utilizador de %(site_name)s."
 
 #: babybuddy/templates/registration/password_reset_email.html:4
 msgid "Please go to the following page and choose a new password:"
@@ -1083,11 +1127,11 @@ msgstr "Esqueci minha senha"
 
 #: babybuddy/templates/registration/password_reset_form.html:9
 msgid ""
-"Enter your account email address in the form below. If the address is valid,"
-" you will receive instructions for resetting your password."
+"Enter your account email address in the form below. If the address is valid, "
+"you will receive instructions for resetting your password."
 msgstr ""
-"Insira o seu e-mail no formulário abaixo. Se o endereço for válido, receberá"
-" instruções para a redefinição da sua senha."
+"Insira o seu e-mail no formulário abaixo. Se o endereço for válido, receberá "
+"instruções para a redefinição da sua senha."
 
 #: babybuddy/templatetags/babybuddy.py:94
 #, fuzzy, python-format
@@ -1225,13 +1269,11 @@ msgstr "Usado pela última vez"
 #: core/templates/core/weight_list.html:24 reports/graphs/bmi_change.py:28
 #: reports/graphs/diaperchange_amounts.py:37
 #: reports/graphs/diaperchange_intervals.py:67
-#: reports/graphs/diaperchange_types.py:49
-#: reports/graphs/feeding_amounts.py:70 reports/graphs/feeding_duration.py:58
-#: reports/graphs/feeding_intervals.py:42
+#: reports/graphs/diaperchange_types.py:49 reports/graphs/feeding_amounts.py:70
+#: reports/graphs/feeding_duration.py:58 reports/graphs/feeding_intervals.py:42
 #: reports/graphs/feeding_pattern.py:181
 #: reports/graphs/head_circumference_change.py:28
-#: reports/graphs/height_change.py:89
-#: reports/graphs/medication_frequency.py:39
+#: reports/graphs/height_change.py:89 reports/graphs/medication_frequency.py:39
 #: reports/graphs/medication_intervals.py:47
 #: reports/graphs/pumping_amounts.py:60 reports/graphs/sleep_pattern.py:168
 #: reports/graphs/sleep_totals.py:59 reports/graphs/tummytime_duration.py:51
@@ -1420,9 +1462,8 @@ msgstr "Timer"
 #: core/models.py:653 core/templates/core/timer_confirm_delete.html:8
 #: core/templates/core/timer_detail.html:7
 #: core/templates/core/timer_form.html:8 core/templates/core/timer_list.html:4
-#: core/templates/core/timer_list.html:7
-#: core/templates/core/timer_list.html:11 core/templates/core/timer_nav.html:9
-#: core/templates/core/timer_nav.html:49
+#: core/templates/core/timer_list.html:7 core/templates/core/timer_list.html:11
+#: core/templates/core/timer_nav.html:9 core/templates/core/timer_nav.html:49
 #: dashboard/templates/cards/timer_list.html:4
 msgid "Timers"
 msgstr "Timers"
@@ -1561,8 +1602,8 @@ msgstr "Adicionar uma troca de fralda"
 
 #: core/templates/core/diaperchange_form.html:17
 #: core/templates/core/feeding_form.html:19
-#: core/templates/core/note_form.html:17
-#: core/templates/core/sleep_form.html:17 core/templates/core/tag_form.html:20
+#: core/templates/core/note_form.html:17 core/templates/core/sleep_form.html:17
+#: core/templates/core/tag_form.html:20
 #: core/templates/core/tummytime_form.html:17
 #: core/templates/core/widget_tag_editor.html:35
 msgid "Add"
@@ -1755,8 +1796,7 @@ msgstr "Apagar um registro de Sono"
 msgid "Update a Sleep Entry"
 msgstr "Atualizar um registro de Sono"
 
-#: core/templates/core/sleep_form.html:7
-#: core/templates/core/sleep_form.html:26
+#: core/templates/core/sleep_form.html:7 core/templates/core/sleep_form.html:26
 msgid "Add a Sleep Entry"
 msgstr "Adicionar um registro de Sono"
 
@@ -1936,8 +1976,7 @@ msgid "Restart timer"
 msgstr "Reiniciar timer"
 
 #: core/templates/core/timer_form.html:25
-#: core/templates/core/timer_list.html:14
-#: core/templates/core/timer_nav.html:14
+#: core/templates/core/timer_list.html:14 core/templates/core/timer_nav.html:14
 msgid "Start Timer"
 msgstr "Iniciar timer"
 
@@ -2481,8 +2520,7 @@ msgid "Change amount"
 msgstr "Quantidade de trocas"
 
 #: reports/graphs/diaperchange_intervals.py:56
-#: reports/graphs/diaperchange_types.py:41
-#: reports/graphs/feeding_amounts.py:58
+#: reports/graphs/diaperchange_types.py:41 reports/graphs/feeding_amounts.py:58
 msgid "Total"
 msgstr "Total"
 
@@ -2567,9 +2605,8 @@ msgstr "Intervalos refeição (horas)"
 #: reports/templates/reports/feeding_pattern.html:4
 #: reports/templates/reports/feeding_pattern.html:9
 #: reports/templates/reports/report_list.html:37
-#, fuzzy
 msgid "Feeding Pattern"
-msgstr "Padrões de Sono"
+msgstr "Padrão de alimentação"
 
 #: reports/graphs/feeding_pattern.py:195 reports/graphs/sleep_pattern.py:182
 msgid "Time of day"
@@ -2694,22 +2731,20 @@ msgstr "Intervalos refeição"
 #: reports/templates/reports/medication_frequency.html:4
 #: reports/templates/reports/medication_frequency.html:9
 #: reports/templates/reports/report_list.html:53
-#, fuzzy
 #| msgid "Feeding frequency"
 msgid "Medication Frequency"
-msgstr "Frequência de alimentação"
+msgstr "Frequência de medicação"
 
 #: reports/templates/reports/medication_intervals.html:4
 #: reports/templates/reports/medication_intervals.html:9
 #: reports/templates/reports/report_list.html:55
-#, fuzzy
 #| msgid "Feeding Intervals"
 msgid "Medication Intervals"
-msgstr "Intervalos refeição"
+msgstr "Intervalos de medicação"
 
 #: reports/templates/reports/report_base.html:13
 msgid "There is not enough data to generate this report."
-msgstr "Não há dados suficientes para gerar este relatório."
+msgstr "Ainda não há dados suficientes para gerar este relatório."
 
 #: reports/templates/reports/report_list.html:17
 msgid "Body Mass Index (BMI)"
@@ -3107,8 +3142,8 @@ msgid ""
 "This action also removes dependent records. Type the displayed name to "
 "confirm."
 msgstr ""
-"Esta ação também remove os registros dependentes. Digite o nome exibido para"
-" confirmar."
+"Esta ação também remove os registros dependentes. Digite o nome exibido para "
+"confirmar."
 
 msgid "Confirmation"
 msgstr "Confirmação"
@@ -3545,8 +3580,7 @@ msgid "Notifications are not configured on this server."
 msgstr "As notificações não estão configuradas neste servidor."
 
 msgid "This browser does not support push notifications here."
-msgstr ""
-"Este navegador não oferece suporte a notificações push neste endereço."
+msgstr "Este navegador não oferece suporte a notificações push neste endereço."
 
 msgid "Notifications enabled on this device"
 msgstr "Notificações ativadas neste dispositivo"
@@ -3600,6 +3634,1493 @@ msgstr "Todos"
 
 msgid "Status"
 msgstr "Situação"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Tag category"
+msgstr "Categoria de etiqueta"
+
+msgid "Tag categories"
+msgstr "Categorias de etiquetas"
+
+msgid "Use in forms"
+msgstr "Usar nos formulários"
+
+msgid "All forms"
+msgstr "Todos os formulários"
+
+msgid "General tags"
+msgstr "Etiquetas gerais"
+
+msgid "Choose the forms where this category's tags are suggested."
+msgstr ""
+"Escolha os formulários onde as etiquetas desta categoria serão sugeridas."
+
+msgid "Select valid forms for this category."
+msgstr "Selecione formulários válidos para esta categoria."
+
+msgid "Tummy time"
+msgstr "Tempo de bruços"
+
+msgid "Head circumference"
+msgstr "Perímetro cefálico"
+
+msgid "Attachments"
+msgstr "Anexos"
+
+msgid "Add files or photos"
+msgstr "Adicionar arquivos ou fotos"
+
+msgid "Up to 20 files per upload, 10 MB each, 90 MB total."
+msgstr "Até 20 arquivos por envio, com até 10 MB cada e 90 MB no total."
+
+msgid "Download attachment"
+msgstr "Baixar anexo"
+
+msgid "Pending save"
+msgstr "Aguardando salvar"
+
+msgid "Attachments marked for removal will be removed when you save."
+msgstr "Os anexos marcados serão removidos quando você salvar."
+
+msgid "Undo removals"
+msgstr "Desfazer remoções"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "Upload at most 20 files at a time."
+msgstr "Envie no máximo 20 arquivos por vez."
+
+msgid "Each file must be nonempty and no larger than 10 MB."
+msgstr "Cada arquivo deve ter conteúdo e no máximo 10 MB."
+
+msgid "An attachment does not belong to this note."
+msgstr "Um dos anexos não pertence a esta nota."
+
+msgid "Attachments are only supported for notes."
+msgstr "Anexos são permitidos apenas em notas."
+
+msgid "Note attachment"
+msgstr "Anexo da nota"
+
+msgid "Note attachments"
+msgstr "Anexos da nota"
+
+msgid "File name"
+msgstr "Nome do arquivo"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Remove attachment: {name}"
+msgstr "Remover anexo: {name}"
+
+msgid "The total upload exceeds 90 MB. Send fewer files at a time."
+msgstr "O envio ultrapassa 90 MB no total. Envie menos arquivos por vez."
+
+msgid "Report topics"
+msgstr "Assuntos dos relatórios"
+
+msgid "All reports"
+msgstr "Todos os relatórios"
+
+msgid "Growth"
+msgstr "Crescimento"
+
+msgid "Other care"
+msgstr "Outros cuidados"
+
+msgid "Explore patterns in feeding, sleep, growth and daily care."
+msgstr "Explore padrões de alimentação, sono, crescimento e cuidados diários."
+
+msgid "Choose a report to explore your records."
+msgstr "Escolha um relatório para explorar os registros."
+
+msgid "No reports available."
+msgstr "Nenhum relatório disponível."
+
+msgid "Select a child to view reports."
+msgstr "Selecione uma criança para ver os relatórios."
+
+msgid "7 days"
+msgstr "7 dias"
+
+msgid "30 days"
+msgstr "30 dias"
+
+msgid "90 days"
+msgstr "90 dias"
+
+msgid "All records"
+msgstr "Todos os registros"
+
+msgid "Reset zoom"
+msgstr "Redefinir zoom"
+
+msgid "Download chart"
+msgstr "Baixar gráfico"
+
+msgid "Report chart"
+msgstr "Gráfico do relatório"
+
+msgid "View data table"
+msgstr "Ver tabela de dados"
+
+msgid "Hide data table"
+msgstr "Ocultar tabela de dados"
+
+msgid "Report data"
+msgstr "Dados do relatório"
+
+msgid "Series"
+msgstr "Série"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid ""
+"Periods end at the latest record. Drag to zoom; select a legend to show or "
+"hide a series."
+msgstr ""
+"Os períodos terminam no registro mais recente. Arraste para ampliar; "
+"selecione uma legenda para mostrar ou ocultar uma série."
+
+msgid "Period"
+msgstr "Período"
+
+msgid "Awake"
+msgstr "Acordado"
+
+msgid "Asleep"
+msgstr "Dormindo"
+
+msgid "WHO reference curves"
+msgstr "Curvas de referência OMS"
+
+msgid "Off"
+msgstr "Desligadas"
+
+msgid "Boys"
+msgstr "Meninos"
+
+msgid "Girls"
+msgstr "Meninas"
+
+msgid "Group feeding amounts"
+msgstr "Agrupar volumes de alimentação"
+
+msgid "By type"
+msgstr "Por tipo"
+
+msgid "By occurrence"
+msgstr "Por ocorrência"
+
+msgid "Unit"
+msgstr "Unidade"
+
+msgid ""
+"Calculated BMI uses each weight and the last recorded valid height on the "
+"same day. Explicit units are required. Recorded BMI remains separate."
+msgstr ""
+"O IMC calculado usa cada peso e a última altura válida registrada no mesmo "
+"dia. As unidades precisam estar informadas. O IMC registrado permanece "
+"separado."
+
+msgid ""
+"These measurements need a known unit and a positive value before they can "
+"appear in growth charts or calculated BMI. Edit the original record to "
+"complete it."
+msgstr ""
+"Estas medidas precisam de uma unidade conhecida e de um valor positivo para "
+"aparecer nos gráficos de crescimento ou no IMC calculado. Edite o registro "
+"original para completá-lo."
+
+msgid "Measurement time"
+msgstr "Horário da pesagem"
+
+msgid "Optional. Leave blank if the time is unknown."
+msgstr "Opcional. Deixe em branco se o horário for desconhecido."
+
+msgid "Recorded BMI"
+msgstr "IMC registrado"
+
+msgid "Calculated BMI"
+msgstr "IMC calculado"
+
+msgid "Pumping duration"
+msgstr "Tempo de extração"
+
+msgid "Daily pumping duration"
+msgstr "Tempo diário de extração"
+
+msgid "Feeding %(number)s"
+msgstr "Alimentação %(number)s"
+
+msgid "%(time)s · %(type)s"
+msgstr "%(time)s · %(type)s"
+
+msgid "Feeding amounts by occurrence"
+msgstr "Volumes por ocorrência de alimentação"
+
+msgid "Feeding amount (recorded units)"
+msgstr "Volume de alimentação (unidades registradas)"
+
+msgid "Last breast"
+msgstr "Última mama"
+
+msgid "Left breast amount"
+msgstr "Volume da mama esquerda"
+
+msgid "Right breast amount"
+msgstr "Volume da mama direita"
+
+msgid "Amount recording"
+msgstr "Registro do volume"
+
+msgid "Total only"
+msgstr "Somente total"
+
+msgid "By breast"
+msgstr "Por mama"
+
+msgid "No breastfeeding recorded"
+msgstr "Nenhuma amamentação registrada"
+
+msgid "Choose left or right breast."
+msgstr "Escolha a mama esquerda ou direita."
+
+msgid "The last breast must match the feeding method."
+msgstr "A última mama deve corresponder ao método de alimentação."
+
+msgid "The last breast only applies to breastfeeding."
+msgstr "A última mama se aplica apenas à amamentação."
+
+msgid "Enter both breast amounts, using zero when needed."
+msgstr "Informe os volumes das duas mamas, usando zero quando necessário."
+
+msgid "Enter a finite, non-negative amount."
+msgstr "Informe um volume finito e não negativo."
+
+msgid "The combined amount must be positive and finite."
+msgstr "A soma dos volumes deve ser positiva e finita."
+
+msgid "Preferred length unit"
+msgstr "Unidade de comprimento preferida"
+
+msgid "Preferred weight unit"
+msgstr "Unidade de peso preferida"
+
+msgid "Preferred temperature unit"
+msgstr "Unidade de temperatura preferida"
+
+msgid "Unit not specified"
+msgstr "Unidade não informada"
+
+msgid "Stored unit"
+msgstr "Unidade armazenada"
+
+msgid "Enter a valid measurement."
+msgstr "Informe uma medida válida."
+
+msgid ""
+"These measurements need a known unit and a valid value before they can "
+"appear in reports. Edit the original record to complete it."
+msgstr ""
+"Estas medidas precisam de uma unidade conhecida e de um valor válido para "
+"aparecer nos relatórios. Edite o registro original para completá-lo."
+
+msgid "Last activity (start): %(elapsed)s"
+msgstr "Última atividade (início): %(elapsed)s"
+
+msgid "No activity recorded"
+msgstr "Nenhuma atividade registrada"
+
+msgid "Feeding interval (minutes)"
+msgstr "Intervalo entre alimentações (minutos)"
+
+msgid "Diaper change interval (minutes)"
+msgstr "Intervalo entre trocas de fralda (minutos)"
+
+msgid ""
+"Optional. The card turns yellow at 80% of this interval and red after it. "
+"Leave blank to disable."
+msgstr ""
+"Opcional. O indicador fica amarelo a partir de 80% deste intervalo e "
+"vermelho após ultrapassá-lo. Deixe em branco para desativar."
+
+msgid "Diaper changes per day"
+msgstr "Trocas de fralda por dia"
+
+msgid ""
+"The interval is 24 hours divided by this target. For example, 8 changes per "
+"day means 3 hours."
+msgstr ""
+"O intervalo é de 24 horas dividido por esta meta. Por exemplo, 8 trocas por "
+"dia equivalem a 3 horas."
+
+msgid "Diaper change color indicator"
+msgstr "Indicador de cores das trocas de fralda"
+
+msgid "Time interval"
+msgstr "Intervalo de tempo"
+
+msgid "Daily target"
+msgstr "Meta diária"
+
+msgid ""
+"Choose a time interval or a daily target. Colors follow the elapsed time "
+"since the last change."
+msgstr ""
+"Escolha um intervalo de tempo ou uma meta diária. As cores acompanham o "
+"tempo desde a última troca."
+
+msgid "Choose either a time interval or a daily target."
+msgstr "Escolha apenas um intervalo de tempo ou uma meta diária."
+
+msgid "Configured interval exceeded"
+msgstr "Intervalo configurado ultrapassado"
+
+msgid "Approaching configured interval"
+msgstr "Próximo do intervalo configurado"
+
+msgid "Within configured interval"
+msgstr "Dentro do intervalo configurado"
+
+msgid "Disabled"
+msgstr "Desativado"
+
+msgid "The indicator turns yellow at 80% of this interval and red after it."
+msgstr ""
+"O indicador fica amarelo a partir de 80% deste intervalo e vermelho após "
+"ultrapassá-lo."
+
+msgid "Sex"
+msgstr "Sexo"
+
+msgid "Not specified"
+msgstr "Não informado"
+
+msgid "Used to select WHO growth reference curves."
+msgstr "Usado para selecionar as curvas de crescimento da OMS."
+
+msgid "Use child profile"
+msgstr "Usar perfil da criança"
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr ""
+"Informe menino ou menina no perfil da criança para mostrar as curvas de "
+"referência da OMS."
+
+msgid "Edit child profile"
+msgstr "Editar perfil da criança"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "Referência OMS: meninas, conforme o perfil da criança."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "Referência OMS: meninos, conforme o perfil da criança."
+
+msgid ""
+"Based on actual administrations. Confirmed calendar doses are linked to "
+"their treatment; standalone records remain separate."
+msgstr ""
+"Baseado nas doses realmente registradas. As confirmações do calendário "
+"aparecem vinculadas ao tratamento; registros avulsos ficam separados."
+
+msgid "Recorded administrations"
+msgstr "Administrações registradas"
+
+msgid "With a scheduled time"
+msgstr "Com horário previsto"
+
+msgid "Medication histories"
+msgstr "Históricos por medicamento"
+
+msgid "Treatment"
+msgstr "Tratamento"
+
+msgid "Standalone records"
+msgstr "Registros avulsos"
+
+msgid "Time between administrations of this medication"
+msgstr "Tempo entre doses deste medicamento"
+
+msgid "Administrations recorded per day"
+msgstr "Doses registradas por dia"
+
+msgid ""
+"Each bar compares consecutive administrations in this history. Different "
+"treatments are never combined."
+msgstr ""
+"Cada barra compara duas administrações consecutivas deste histórico. "
+"Tratamentos diferentes não são misturados."
+
+msgid ""
+"Each bar counts actual administrations of this medication on that day. "
+"Select a day to see doses and times."
+msgstr ""
+"Cada barra conta as administrações deste medicamento naquele dia. Selecione "
+"um dia para ver as doses e os horários."
+
+msgid "View treatment"
+msgstr "Ver tratamento"
+
+msgid "Previous administration"
+msgstr "Administração anterior"
+
+msgid ""
+"At least two administrations of the same medication are needed to compare "
+"intervals."
+msgstr ""
+"São necessárias pelo menos duas administrações do mesmo medicamento para "
+"comparar intervalos."
+
+msgid ""
+"A missing confirmation does not prove that a dose was not given. No "
+"recommended interval is inferred from these records."
+msgstr ""
+"A ausência de confirmação não significa que a dose não foi dada. Estes "
+"registros não definem um intervalo recomendado."
+
+msgid "Administration details"
+msgstr "Detalhes das administrações"
+
+msgid "Administered"
+msgstr "Administrado"
+
+msgid "Scheduled"
+msgstr "Previsto"
+
+msgid "No linked treatment"
+msgstr "Sem tratamento vinculado"
+
+msgid "Treatment details are not available with your permissions."
+msgstr "Os detalhes do tratamento não estão disponíveis com suas permissões."
+
+msgid "No administrations recorded in this period."
+msgstr "Nenhuma administração registrada neste período."
+
+msgid "Administered doses"
+msgstr "Doses administradas"
+
+msgid "Intervals by medication"
+msgstr "Intervalos por medicamento"
+
+msgid ""
+"Follow the recorded measurements over time. Select a point to see its exact "
+"value."
+msgstr ""
+"Acompanhe as medidas registradas ao longo do tempo. Selecione um ponto para "
+"ver o valor exato."
+
+msgid ""
+"Each bar is an observed interval, not a recommended schedule. Missing "
+"entries can make intervals appear longer."
+msgstr ""
+"Cada barra representa um intervalo entre registros, não um horário "
+"recomendado. Registros ausentes podem fazer o intervalo parecer maior."
+
+msgid ""
+"Compare the recorded values. Each bar shows its exact value; different "
+"measures are displayed separately."
+msgstr ""
+"Compare os valores registrados. Cada barra mostra o valor exato; medidas "
+"diferentes aparecem separadamente."
+
+msgid "Recorded observations"
+msgstr "Valores registrados"
+
+msgid "Median of recorded values"
+msgstr "Mediana dos valores"
+
+msgid "Recorded range"
+msgstr "Menor e maior valor"
+
+msgid "Recorded observation"
+msgstr "Registro"
+
+msgid ""
+"Dotted lines are WHO reference percentiles; solid lines are recorded "
+"measurements."
+msgstr ""
+"As linhas pontilhadas são percentis de referência da OMS; as linhas "
+"contínuas mostram as medidas registradas."
+
+msgid "Show fewer observations"
+msgstr "Mostrar menos registros"
+
+msgid "Show all observations"
+msgstr "Mostrar todos os registros"
+
+msgid ""
+"Each row is a recorded day. Blocks show actual start and end times; empty "
+"space means no record, not necessarily no activity."
+msgstr ""
+"Cada linha representa um dia com registros. Os blocos mostram os horários de "
+"início e fim; espaços vazios indicam ausência de registro, não "
+"necessariamente de atividade."
+
+msgid "Periods end at the latest record. Select a bar or point for details."
+msgstr ""
+"Os períodos terminam no registro mais recente. Selecione uma barra ou um "
+"ponto para ver os detalhes."
+
+msgid "Export all data"
+msgstr "Exportar todos os dados"
+
+msgid "Time between recorded starts"
+msgstr "Tempo entre os inícios registrados"
+
+msgid "Time between changes"
+msgstr "Tempo entre trocas"
+
+msgid "Time between recorded feedings"
+msgstr "Tempo entre alimentações registradas"
+
+msgid "Recorded diaper amounts"
+msgstr "Quantidade registrada nas fraldas"
+
+msgid "Daily changes by type"
+msgstr "Trocas por tipo e por dia"
+
+msgid "Intervals by diaper type"
+msgstr "Intervalos por tipo de fralda"
+
+msgid "Time between diaper changes"
+msgstr "Tempo entre trocas de fralda"
+
+msgid "Feeding volumes"
+msgstr "Volume das alimentações"
+
+msgid "Average feeding duration"
+msgstr "Duração média das alimentações"
+
+msgid "Feeding times"
+msgstr "Horários das alimentações"
+
+msgid "Expressed milk volume"
+msgstr "Volume de leite extraído"
+
+msgid "Sleep times"
+msgstr "Horários de sono"
+
+msgid "Daily sleep duration"
+msgstr "Tempo de sono por dia"
+
+msgid "Daily tummy time"
+msgstr "Tempo de bruços por dia"
+
+msgid "Due date"
+msgstr "Data prevista do parto"
+
+msgid ""
+"Estimated due date. When set and later than the birth date (i.e. the child "
+"was born preterm), growth percentiles are plotted against corrected age."
+msgstr ""
+"Data prevista do parto. Quando posterior à data de nascimento "
+"(prematuridade), os percentis de crescimento são apresentados pela idade "
+"corrigida."
+
+msgid "Custom activities"
+msgstr "Atividades personalizadas"
+
+msgid "Custom activity"
+msgstr "Atividade personalizada"
+
+msgid "Activity category"
+msgstr "Categoria de atividade"
+
+msgid "Activity categories"
+msgstr "Categorias de atividade"
+
+msgid "Development area"
+msgstr "Área de desenvolvimento"
+
+msgid "Development areas"
+msgstr "Áreas de desenvolvimento"
+
+msgid "Activity catalog"
+msgstr "Catálogo de atividades"
+
+msgid "Discover, repeat and record activities together."
+msgstr "Descubra, repita e registre atividades juntos."
+
+msgid "Search activities"
+msgstr "Buscar atividades"
+
+msgid "New activity"
+msgstr "Nova atividade"
+
+msgid "View activity"
+msgstr "Ver atividade"
+
+msgid "Activity details"
+msgstr "Detalhes da atividade"
+
+msgid "Start activity"
+msgstr "Iniciar atividade"
+
+msgid "Finish activity"
+msgstr "Finalizar atividade"
+
+msgid "Finish and save"
+msgstr "Finalizar e salvar"
+
+msgid "Select a child to start an activity."
+msgstr "Selecione uma criança para iniciar uma atividade."
+
+msgid "No activities found. Create categories, areas and your first activity."
+msgstr ""
+"Nenhuma atividade encontrada. Cadastre categorias, áreas e sua primeira "
+"atividade."
+
+msgid "Create an activity category first."
+msgstr "Cadastre uma categoria de atividade primeiro."
+
+msgid "No records yet."
+msgstr "Nenhum registro ainda."
+
+msgid "Show archived"
+msgstr "Mostrar arquivados"
+
+msgid "Materials"
+msgstr "Materiais"
+
+msgid "Precautions"
+msgstr "Cuidados"
+
+msgid "Minimum age in months"
+msgstr "Idade mínima em meses"
+
+msgid "Maximum age in months"
+msgstr "Idade máxima em meses"
+
+msgid "Suggested duration in minutes"
+msgstr "Duração sugerida em minutos"
+
+msgid "Custom fields"
+msgstr "Campos próprios"
+
+msgid "Field label"
+msgstr "Nome do campo"
+
+msgid "Field type"
+msgstr "Tipo de campo"
+
+msgid "Short text"
+msgstr "Texto curto"
+
+msgid "Long text"
+msgstr "Texto longo"
+
+msgid "Number"
+msgstr "Número"
+
+msgid "Yes or no"
+msgstr "Sim ou não"
+
+msgid "Single choice"
+msgstr "Escolha única"
+
+msgid "Required"
+msgstr "Obrigatório"
+
+msgid "Option label"
+msgstr "Nome da opção"
+
+msgid "Add option"
+msgstr "Adicionar opção"
+
+msgid "Add at least one option."
+msgstr "Adicione pelo menos uma opção."
+
+msgid "Remove field"
+msgstr "Remover campo"
+
+msgid "Add field"
+msgstr "Adicionar campo"
+
+msgid "Preview form"
+msgstr "Prévia do formulário"
+
+msgid "Create"
+msgstr "Cadastrar"
+
+msgid "Icon"
+msgstr "Ícone"
+
+msgid "Movement and exploration"
+msgstr "Movimento e exploração"
+
+msgid "Sensory discovery"
+msgstr "Descobertas sensoriais"
+
+msgid "Music and rhythm"
+msgstr "Música e ritmo"
+
+msgid "Stories and conversations"
+msgstr "Histórias e conversas"
+
+msgid "Building and creating"
+msgstr "Montar e criar"
+
+msgid "Imagination and pretend play"
+msgstr "Imaginação e faz de conta"
+
+msgid "Outings and nature"
+msgstr "Passeios e natureza"
+
+msgid "Connection and calm"
+msgstr "Afeto e tranquilidade"
+
+msgid "Unable to restore the activity draft."
+msgstr "Não foi possível recuperar o rascunho da atividade."
+
+msgid "Unable to save the activity draft."
+msgstr "Não foi possível salvar o rascunho da atividade."
+
+msgid "This record changed or already exists. Refresh and try again."
+msgstr "Este registro mudou ou já existe. Atualize e tente novamente."
+
+msgid "Check the activity fields and times."
+msgstr "Confira os campos e horários da atividade."
+
+msgid "Select valid development areas."
+msgstr "Selecione áreas de desenvolvimento válidas."
+
+msgid "This category is archived."
+msgstr "Esta categoria está arquivada."
+
+msgid "This development area is archived."
+msgstr "Esta área de desenvolvimento está arquivada."
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "Description"
+msgstr "Descrição"
+
+msgid "Incident"
+msgstr "Intercorrência"
+
+msgid "Incidents"
+msgstr "Intercorrências"
+
+msgid "Incident situation"
+msgstr "Situação de intercorrência"
+
+msgid "Incident situations"
+msgstr "Situações de intercorrência"
+
+msgid "Situation"
+msgstr "Situação"
+
+msgid "Projectile vomiting"
+msgstr "Vômito em jato"
+
+msgid "Bleeding"
+msgstr "Sangramento"
+
+msgid "Fever"
+msgstr "Febre"
+
+msgid "Reflux"
+msgstr "Refluxo"
+
+msgid "Severe cough"
+msgstr "Tosse forte"
+
+msgid "This situation has recorded incidents and cannot be deleted."
+msgstr "Esta situação tem intercorrências registradas e não pode ser excluída."
+
+msgid "Intensity"
+msgstr "Intensidade"
+
+msgid "Mild"
+msgstr "Leve"
+
+msgid "Moderate"
+msgstr "Moderada"
+
+msgid "Severe"
+msgstr "Intensa"
+
+msgid "Occurred at"
+msgstr "Data e hora da ocorrência"
+
+msgid "Daily incidents by situation"
+msgstr "Intercorrências por situação e dia"
+
+msgid "Daily completed activities"
+msgstr "Atividades concluídas por dia"
+
+msgid "Daily completed activity duration"
+msgstr "Tempo diário em atividades concluídas"
+
+msgid "Occurrences"
+msgstr "Ocorrências"
+
+msgid "Completed activities"
+msgstr "Atividades concluídas"
+
+msgid "Expand"
+msgstr "Expandir"
+
+msgid "Collapse"
+msgstr "Recolher"
+
+msgid "Expand {name}"
+msgstr "Expandir {name}"
+
+msgid "Collapse {name}"
+msgstr "Recolher {name}"
+
+msgid "Latest incident in the selected day"
+msgstr "Última intercorrência no dia selecionado"
+
+msgid "No incidents in the selected day."
+msgstr "Nenhuma intercorrência no dia selecionado."
+
+msgid "View incidents"
+msgstr "Ver intercorrências"
+
+msgid "View activities"
+msgstr "Ver atividades"
+
+msgid "Completed activities started in the selected day"
+msgstr "Atividades concluídas iniciadas no dia selecionado"
+
+msgid "Completed activity time in the selected day"
+msgstr "Tempo de atividades concluídas no dia selecionado"
+
+msgid "Currently in progress"
+msgstr "Em andamento agora"
+
+msgid "Bath"
+msgstr "Banho"
+
+msgid "Baths"
+msgstr "Banhos"
+
+msgid "Last bath"
+msgstr "Último banho"
+
+msgid "Bath history"
+msgstr "Histórico de banhos"
+
+msgid "No baths recorded."
+msgstr "Nenhum banho registrado."
+
+msgid "Used diaper rash cream?"
+msgstr "Usou pomada para assadura?"
+
+msgid "Select a child at the top of the page before saving."
+msgstr "Selecione uma criança no topo da página antes de salvar."
+
+msgid "This record remains linked to %(child)s."
+msgstr "Este registro continua vinculado a %(child)s."
+
+msgid "This record is not assigned to a child."
+msgstr "Este registro não está vinculado a uma criança."
+
+msgid "A story of care"
+msgstr "Uma história de cuidados"
+
+msgid "PDF care reports"
+msgstr "Relatórios de cuidados em PDF"
+
+msgid ""
+"Generate a visual PDF with the meaningful moments and patterns in your "
+"records."
+msgstr ""
+"Gere um PDF visual com os momentos e padrões que os registros permitem "
+"observar."
+
+msgid "Report generation is disabled."
+msgstr "A geração de relatórios está desativada."
+
+msgid "End date"
+msgstr "Data final"
+
+msgid "Requesting report…"
+msgstr "Solicitando relatório…"
+
+msgid "Generate PDF"
+msgstr "Gerar PDF"
+
+msgid "Care report"
+msgstr "Relatório de cuidados"
+
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s dias até %(date)s"
+
+msgid "Download PDF"
+msgstr "Baixar PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Seus PDFs gerados aparecerão aqui."
+
+msgid "Queued"
+msgstr "Na fila"
+
+msgid "Analyzing records"
+msgstr "Analisando registros"
+
+msgid "Building PDF"
+msgstr "Montando PDF"
+
+msgid "Ready to download"
+msgstr "Pronto para baixar"
+
+msgid "Report generation failed. Please try again."
+msgstr "Não foi possível gerar o relatório. Tente novamente."
+
+msgid "Unable to generate the report."
+msgstr "Não foi possível solicitar o relatório."
+
+msgid "The end date cannot be in the future."
+msgstr "A data final não pode estar no futuro."
+
+msgid "The report is not ready."
+msgstr "O relatório ainda não está pronto."
+
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s a %(end)s"
+
+msgid "The period at a glance"
+msgstr "O período em um olhar"
+
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Há registros em %(active)s dos %(days)s dias deste período."
+
+msgid ""
+"This story reflects recorded care. Days without records do not mean care did "
+"not happen. Only topics with usable data are included."
+msgstr ""
+"Esta história reflete os cuidados registrados. Dias sem registros não "
+"significam ausência de cuidados. Só entram assuntos com dados que permitem "
+"apresentar informações."
+
+msgid "%(count)s records across %(days)s days."
+msgstr "%(count)s registros distribuídos em %(days)s dias."
+
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "A faixa de horário com mais registros foi %(window)s."
+
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Duração registrada: %(value)s %(unit)s."
+
+msgid ""
+"Recorded events by day or week. A dash means no records in that interval."
+msgstr ""
+"Ocorrências registradas por dia ou semana. Um traço indica que não há "
+"registros naquele intervalo."
+
+msgid "Recent recorded moments"
+msgstr "Momentos registrados mais recentes"
+
+msgid ""
+"Activity records describe opportunities to play and explore, not "
+"developmental milestones. This report does not make clinical assessments."
+msgstr ""
+"Os registros de atividades descrevem oportunidades de brincar e explorar, "
+"sem avaliar marcos de desenvolvimento. Este relatório não faz avaliações "
+"clínicas."
+
+msgid "Baby Buddy | Care report"
+msgstr "Baby Buddy | Relatório de cuidados"
+
+msgid "Activities and discoveries"
+msgstr "Atividades e descobertas"
+
+#, python-format
+msgid "%(count)s recorded event"
+msgid_plural "%(count)s recorded events"
+msgstr[0] "%(count)s ocorrência registrada"
+msgstr[1] "%(count)s ocorrências registradas"
+
+msgid "PDF language"
+msgstr "Idioma do PDF"
+
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Os valores registrados passaram de %(first)s para %(last)s %(unit)s."
+
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Registros: %(count)s. Dias com registros: %(days)s."
+
+msgid ""
+"Durations include records started in this period and are clipped at its end."
+msgstr ""
+"As durações incluem registros iniciados neste período e são limitadas ao fim "
+"dele."
+
+msgid ""
+"Activity records describe opportunities to play and explore, not "
+"developmental milestones."
+msgstr ""
+"Os registros descrevem oportunidades de brincar e explorar, sem avaliar "
+"marcos de desenvolvimento."
+
+msgid "Recorded events: %(count)s"
+msgstr "Ocorrências registradas: %(count)s"
+
+msgid "Unsupported report language."
+msgstr "Idioma do relatório não suportado."
+
+msgid "Estimated BMI"
+msgstr "IMC estimado"
+
+msgid ""
+"Estimated from weight and the last valid height recorded on the same date. "
+"No clinical classification."
+msgstr ""
+"Estimado a partir do peso e da última altura válida registrada na mesma "
+"data. Sem classificação clínica."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Registre peso e altura na mesma data para estimar o IMC."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentis apresentados pela idade corrigida"
+
+msgid ""
+"Calculated from weight and height measured up to five days apart. No "
+"clinical classification."
+msgstr ""
+"Calculado a partir de peso e altura medidos com até cinco dias de diferença. "
+"Sem classificação clínica."
+
+msgid "Developmental milestones"
+msgstr "Marcos do desenvolvimento"
+
+msgid ""
+"Reference periods guide observation and do not diagnose developmental delay."
+msgstr ""
+"Os períodos de referência orientam a observação e não diagnosticam atraso no "
+"desenvolvimento."
+
+msgid "Observation date"
+msgstr "Data da observação"
+
+msgid "Select a child to view developmental milestones."
+msgstr "Selecione uma criança para ver os marcos do desenvolvimento."
+
+msgid "Choose an observation date."
+msgstr "Escolha uma data de observação."
+
+msgid "Showing {start} to {end}, plus earlier unrecorded milestones."
+msgstr ""
+"Exibindo de {start} a {end}, além dos marcos anteriores ainda não "
+"registrados."
+
+msgid ""
+"Future dates are available for planning. Record achievements on or before "
+"today."
+msgstr ""
+"Datas futuras estão disponíveis para planejamento. Registre conquistas até a "
+"data de hoje."
+
+msgid "The selected date is before this child was born."
+msgstr "A data selecionada é anterior ao nascimento desta criança."
+
+msgid "Unable to save the milestone. Please try again."
+msgstr "Não foi possível salvar o marco. Tente novamente."
+
+msgid "No milestones in this window for the available references."
+msgstr "Nenhum marco nesta janela para as referências disponíveis."
+
+msgid "Assessment age band"
+msgstr "Faixa etária de acompanhamento"
+
+msgid "Achievement window"
+msgstr "Janela de aquisição"
+
+msgid "Expected by"
+msgstr "Referência até"
+
+msgid "Age reference"
+msgstr "Referência de idade"
+
+msgid "Guidance age band"
+msgstr "Faixa etária de orientação"
+
+msgid "Expected"
+msgstr "Esperado"
+
+msgid "Past reference period — not yet recorded"
+msgstr "Período de referência encerrado — ainda não registrado"
+
+msgid "Achieved"
+msgstr "Atingido"
+
+msgid "Recorded on {date}"
+msgstr "Registrado em {date}"
+
+msgid "This achievement was recorded after the selected date."
+msgstr "Esta conquista foi registrada após a data selecionada."
+
+msgid "Undo achievement: {milestone}"
+msgstr "Desfazer conquista: {milestone}"
+
+msgid "Mark as achieved: {milestone}"
+msgstr "Marcar como atingido: {milestone}"
+
+msgid "Undo achievement"
+msgstr "Desfazer conquista"
+
+msgid "Mark as achieved"
+msgstr "Marcar como atingido"
+
+msgid ""
+"Initial catalog: Brazil up to 6 months, WHO motor milestones, CDC at 4 and 6 "
+"months, and selected UNICEF and Australian references."
+msgstr ""
+"Catálogo inicial: Brasil até 6 meses, marcos motores da OMS, CDC aos 4 e 6 "
+"meses e referências selecionadas do UNICEF e da Austrália."
+
+msgid "Choose a date between 1901 and 9997."
+msgstr "Escolha uma data entre 1901 e 9997."
+
+msgid "Unknown developmental milestone."
+msgstr "Marco do desenvolvimento desconhecido."
+
+msgid "Choose an observation date from birth through today."
+msgstr "Escolha uma data de observação entre o nascimento e hoje."
+
+msgid "Achieved on"
+msgstr "Atingido em"
+
+msgid "Milestone achievement"
+msgstr "Conquista de marco"
+
+msgid "Milestone achievements"
+msgstr "Conquistas de marcos"
+
+msgid "Brazil · 2024"
+msgstr "Brasil · 2024"
+
+msgid "WHO · 2006"
+msgstr "OMS · 2006"
+
+msgid "CDC · 4 months · 2026"
+msgstr "CDC · 4 meses · 2026"
+
+msgid "CDC · 6 months · 2026"
+msgstr "CDC · 6 meses · 2026"
+
+msgid "UNICEF · 6 months"
+msgstr "UNICEF · 6 meses"
+
+msgid "Australia · Healthdirect"
+msgstr "Austrália · Healthdirect"
+
+msgid "Bent limbs, head turned sideways."
+msgstr "Membros flexionados, cabeça lateralizada."
+
+msgid "Watches a face."
+msgstr "Observa um rosto."
+
+msgid "Reacts to sound."
+msgstr "Reage ao som."
+
+msgid "Lifts head when prone."
+msgstr "Eleva a cabeça de bruços."
+
+msgid "Smiles in response."
+msgstr "Sorri em resposta."
+
+msgid "Opens hands spontaneously."
+msgstr "Abre as mãos espontaneamente."
+
+msgid "Vocalizes beyond crying."
+msgstr "Vocaliza além do choro."
+
+msgid "Actively moves limbs."
+msgstr "Movimenta ativamente os membros."
+
+msgid "Responds to social interaction."
+msgstr "Responde à interação social."
+
+msgid "Grasps an offered object."
+msgstr "Segura um objeto oferecido."
+
+msgid "Vocalizes and laughs aloud."
+msgstr "Vocaliza e gargalha."
+
+msgid "Raises head on forearms when prone."
+msgstr "De bruços, eleva a cabeça apoiando-se nos antebraços."
+
+msgid "Reaches for objects."
+msgstr "Busca objetos."
+
+msgid "Brings objects to mouth."
+msgstr "Leva objetos à boca."
+
+msgid "Turns toward sounds."
+msgstr "Vira-se para os sons."
+
+msgid "Rolls onto tummy."
+msgstr "Vira de barriga para baixo."
+
+msgid "Sits independently without support."
+msgstr "Senta sem apoio."
+
+msgid "Stands while supported."
+msgstr "Fica em pé com apoio."
+
+msgid "Crawls using hands and knees."
+msgstr "Engatinha sobre mãos e joelhos."
+
+msgid "Takes steps with support."
+msgstr "Dá passos com apoio."
+
+msgid "Stands independently."
+msgstr "Fica em pé sem apoio."
+
+msgid "Walks independently."
+msgstr "Anda sem ajuda."
+
+msgid "Initiates a smile to attract attention."
+msgstr "Sorri espontaneamente para chamar atenção."
+
+msgid "Gives a small chuckle during playful interaction."
+msgstr "Dá risadinhas durante a interação."
+
+msgid "Seeks attention through gaze, movement or vocalization."
+msgstr "Busca atenção com olhar, movimentos ou sons."
+
+msgid "Produces drawn-out vowel sounds."
+msgstr "Produz sons prolongados de vogais."
+
+msgid "Answers speech with vocalizations."
+msgstr "Responde à fala com vocalizações."
+
+msgid "Turns toward a caregiver's voice."
+msgstr "Vira a cabeça para a voz do cuidador."
+
+msgid "Opens the mouth at the sight of breast or bottle when hungry."
+msgstr "Abre a boca ao ver o peito ou a mamadeira quando tem fome."
+
+msgid "Studies their own hands."
+msgstr "Observa as próprias mãos com interesse."
+
+msgid "Keeps the head stable without head support while being held."
+msgstr "Mantém a cabeça firme sem apoio quando está no colo."
+
+msgid "Keeps hold of a toy placed in their hand."
+msgstr "Segura um brinquedo colocado em sua mão."
+
+msgid "Swipes an arm toward toys."
+msgstr "Movimenta o braço em direção aos brinquedos."
+
+msgid "Moves their hands up to their mouth."
+msgstr "Leva as mãos até a boca."
+
+msgid "Raises the upper body on forearms while lying face down."
+msgstr "De bruços, eleva o tronco apoiando-se nos antebraços."
+
+msgid "Recognizes people seen regularly."
+msgstr "Reconhece pessoas de seu convívio."
+
+msgid "Enjoys watching their reflection."
+msgstr "Gosta de observar o próprio reflexo."
+
+msgid "Expresses amusement through laughter."
+msgstr "Expressa diversão com risadas."
+
+msgid "Alternates vocalizations with a caregiver."
+msgstr "Alterna vocalizações com o cuidador."
+
+msgid "Blows air with the tongue sticking out."
+msgstr "Sopra com a língua para fora."
+
+msgid "Produces high-pitched squeals."
+msgstr "Emite gritinhos agudos."
+
+msgid "Explores objects using the mouth."
+msgstr "Explora objetos com a boca."
+
+msgid "Extends a hand to take a wanted toy."
+msgstr "Estende a mão para pegar um brinquedo desejado."
+
+msgid "Signals refusal of more food by shutting the lips."
+msgstr "Fecha os lábios para indicar que não quer mais comida."
+
+msgid "Turns over from face down to face up."
+msgstr "Vira de barriga para baixo para barriga para cima."
+
+msgid "Raises the body on extended arms while face down."
+msgstr "De bruços, ergue o corpo com os braços estendidos."
+
+msgid "Uses their hands for balance while seated."
+msgstr "Apoia-se nas mãos para equilibrar-se ao sentar."
+
+msgid "Begins distinguishing known faces from unfamiliar ones."
+msgstr "Começa a distinguir rostos conhecidos de desconhecidos."
+
+msgid "Recognizes and responds to their name."
+msgstr "Reconhece e responde ao próprio nome."
+
+msgid "Answers a sound with a vocal response."
+msgstr "Responde a sons vocalizando."
+
+msgid "Moves an object from one hand to the other."
+msgstr "Passa um objeto de uma mão para a outra."
+
+msgid "Begins sitting independently."
+msgstr "Começa a sentar sem apoio."
+
+msgid "Turns from back to tummy and from tummy to back."
+msgstr "Vira de costas para a barriga e da barriga para as costas."
+
+msgid "Moves limbs and rolls sideways."
+msgstr "Movimenta os membros e rola para os lados."
+
+msgid "Sits and grasps toys."
+msgstr "Senta e segura brinquedos."
+
+msgid "Crawls and pulls up into standing."
+msgstr "Engatinha e se puxa para ficar em pé."
+
+msgid "Walks and squats during play."
+msgstr "Anda e se agacha para brincar."
+
+msgid "Runs, goes upstairs and pulls bulky toys."
+msgstr "Corre, sobe escadas e puxa brinquedos grandes."
+
+msgid "Tracking date"
+msgstr "Dia do acompanhamento"
+
+msgid ""
+"This date determines the milestones shown and the date saved when you mark "
+"an achievement."
+msgstr ""
+"Esta data define os marcos exibidos e a data registrada ao marcar uma "
+"conquista."
+
+msgid "New milestone"
+msgstr "Novo marco"
+
+msgid "New developmental milestone"
+msgstr "Novo marco do desenvolvimento"
+
+msgid "Create milestone"
+msgstr "Cadastrar marco"
+
+msgid ""
+"This milestone will be available for all children. Achievements are recorded "
+"separately for each child."
+msgstr ""
+"Este marco ficará disponível para todas as crianças. As conquistas são "
+"registradas separadamente para cada criança."
+
+msgid "Milestone name"
+msgstr "Nome do marco"
+
+msgid "Expected from (months)"
+msgstr "Esperado a partir de (meses)"
+
+msgid "Expected through (months)"
+msgstr "Esperado até (meses)"
+
+msgid "Age since birth, in months. For example: 6."
+msgstr "Idade desde o nascimento, em meses. Por exemplo: 6."
+
+msgid "Source name"
+msgstr "Nome da fonte"
+
+msgid "Source link"
+msgstr "Link da fonte"
+
+msgid "Personal milestone"
+msgstr "Marco personalizado"
+
+msgid "Custom developmental milestone"
+msgstr "Marco do desenvolvimento personalizado"
+
+msgid "Custom developmental milestones"
+msgstr "Marcos do desenvolvimento personalizados"
+
+msgid "The end age must be equal to or later than the start age."
+msgstr "A idade final deve ser igual ou posterior à idade inicial."
+
+msgid "Seen before"
+msgstr "Visto antes"
+
+msgid "First seen on"
+msgstr "Visto pela primeira vez em"
+
+msgid "Record an earlier observation for the child selected in the header."
+msgstr ""
+"Registre uma observação anterior para a criança selecionada no cabeçalho."
+
+msgid "Select a child to record an earlier observation."
+msgstr "Selecione uma criança para registrar uma observação anterior."
+
+msgid "Choose when this milestone was first seen."
+msgstr "Escolha quando este marco foi visto pela primeira vez."
+
+msgid "Save earlier observation"
+msgstr "Salvar observação anterior"
+
+msgid "Seen before: {milestone}"
+msgstr "Visto antes: {milestone}"
+
+msgid "Achieved milestones"
+msgstr "Marcos atingidos"
+
+msgid "View developmental milestones"
+msgstr "Ver marcos do desenvolvimento"
+
+msgid "No pending milestones in this window."
+msgstr "Nenhum marco pendente nesta janela."
+
+msgid "Recorded developmental achievements"
+msgstr "Conquistas de desenvolvimento registradas"
+
+#, python-format
+msgid "%(milestone)s. Source: %(source)s. Expected by: %(date)s."
+msgstr "%(milestone)s. Fonte: %(source)s. Esperado até: %(date)s."
+
+msgid "No achieved milestones in this period."
+msgstr "Nenhum marco atingido neste período."
+
+msgid "Unable to change language. Please try again."
+msgstr "Não foi possível alterar o idioma. Tente novamente."
+
+#, python-format
+msgid "Last recorded activity: %(elapsed)s"
+msgstr "Último registro: %(elapsed)s"
+
+msgid "Enter up to 50 different foods with valid quantities and units."
+msgstr ""
+"Informe até 50 alimentos diferentes, com quantidades e unidades válidas."
+
+msgid "Choose a method that matches the feeding type."
+msgstr "Escolha um método compatível com o tipo de alimentação."
+
+msgid "How much did the child like it?"
+msgstr "Quanto a criança gostou?"
+
+msgid "Rating %(rating)s out of 5"
+msgstr "Nota %(rating)s de 5"
+
+msgid "Clear rating"
+msgstr "Limpar nota"
+
+msgid "Rating: %(rating)s/5"
+msgstr "Nota: %(rating)s/5"
+
+msgid "Search foods"
+msgstr "Buscar alimentos"
+
+msgid "Quick access"
+msgstr "Acesso rápido"
+
+msgid "No food found. Use Add food to create it."
+msgstr "Nenhum alimento encontrado. Use Adicionar alimento para cadastrá-lo."
 
 #, python-format
 #~ msgid "Amount: %(amount).0f"
@@ -3663,11 +5184,11 @@ msgstr "Situação"
 #~ msgstr "Administração do Backend"
 
 #~ msgid ""
-#~ "<h1>Are you sure you want to delete <span class=\"text-"
-#~ "info\">%(object)s</span>?</h1>"
+#~ "<h1>Are you sure you want to delete <span class=\"text-info\">%(object)s</"
+#~ "span>?</h1>"
 #~ msgstr ""
-#~ "<h1>Tem a certeza que deseja apagar <span class=\"text-"
-#~ "info\">%(object)s</span>?</h1>"
+#~ "<h1>Tem a certeza que deseja apagar <span class=\"text-info\">%(object)s</"
+#~ "span>?</h1>"
 
 #~ msgid "<h1>Update <span class=\"text-info\">%(object)s</span></h1>"
 #~ msgstr "<h1>Atualizar <span class=\"text-info\">%(object)s</span></h1>"
@@ -3675,27 +5196,36 @@ msgstr "Situação"
 #~ msgid ""
 #~ "<strong>Error:</strong> Some fields have errors. See below for details."
 #~ msgstr ""
-#~ "<strong>Erro:</strong> Alguns campos têm erros. Veja abaixo, para detalhes."
+#~ "<strong>Erro:</strong> Alguns campos têm erros. Veja abaixo, para "
+#~ "detalhes."
 
 #~ msgid ""
 #~ "Learn about and predict baby's needs without\n"
-#~ "            (<em>as much</em>) guess work by using Baby Buddy to track &mdash;"
+#~ "            (<em>as much</em>) guess work by using Baby Buddy to track "
+#~ "&mdash;"
 #~ msgstr ""
 #~ "Aprenda e preveja as necessidades do bebé sem \n"
 #~ "(<em>muita</em>) advinhação usando o Baby Buddy para monitorizar  &mdash;"
 
 #~ msgid ""
 #~ "As the amount of entries grows, Baby Buddy will help\n"
-#~ "            parents and caregivers to identify small patterns in baby's habits\n"
-#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly and\n"
-#~ "            uses a dark theme to help weary moms and dads with 2AM feedings and\n"
-#~ "            changings. To get started, just click the button below to add your\n"
+#~ "            parents and caregivers to identify small patterns in baby's "
+#~ "habits\n"
+#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly "
+#~ "and\n"
+#~ "            uses a dark theme to help weary moms and dads with 2AM "
+#~ "feedings and\n"
+#~ "            changings. To get started, just click the button below to add "
+#~ "your\n"
 #~ "            first (or second, third, etc.) child!"
 #~ msgstr ""
 #~ "À medida que o número de registros cresce, Baby Buddy irá \n"
-#~ "ajudar pais e cuidadores a identificar pequenos padrões nos hábitos do bebê \n"
-#~ "utilizando um painel de gráficos. Baby Buddy é compatível com celulares e utiliza \n"
-#~ "um aspecto escuro para ajudar mães e pais cansados com refeições e fraldas \n"
+#~ "ajudar pais e cuidadores a identificar pequenos padrões nos hábitos do "
+#~ "bebê \n"
+#~ "utilizando um painel de gráficos. Baby Buddy é compatível com celulares e "
+#~ "utiliza \n"
+#~ "um aspecto escuro para ajudar mães e pais cansados com refeições e "
+#~ "fraldas \n"
 #~ "às 2 da manhã. Para começar, pressione o botão abaixo \n"
 #~ "para acrescentar o seu primeiro (ou segundo, terceiro, etc.) filho!"
 
@@ -3708,26 +5238,32 @@ msgstr "Situação"
 
 #~ msgid ""
 #~ "<p>We've emailed you instructions for setting your\n"
-#~ "            password, if an account exists with the email you entered. You\n"
+#~ "            password, if an account exists with the email you entered. "
+#~ "You\n"
 #~ "            should receive them shortly.</p>\n"
-#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure you've\n"
+#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure "
+#~ "you've\n"
 #~ "            entered the address you registered with, and check your spam\n"
 #~ "            folder.</p>"
 #~ msgstr ""
 #~ "<p>Enviamos para o seu e-mail instruções para definir a sua\n"
 #~ "            senha, se uma conta existir com o endereço fornecido. \n"
 #~ "            Deverá recebê-la em breve.</p>\n"
-#~ "        <p class=\"mb-0\">Se não tiver recebido, por favor verifique o endereço\n"
-#~ "            de e-mail introduzido é o que você registrou, e verifique a pasta de \n"
+#~ "        <p class=\"mb-0\">Se não tiver recebido, por favor verifique o "
+#~ "endereço\n"
+#~ "            de e-mail introduzido é o que você registrou, e verifique a "
+#~ "pasta de \n"
 #~ "            spam.</p>"
 
 #~ msgid ""
 #~ "<p class=\"mb-0\">Enter your account email address in the\n"
-#~ "        form below. If the address is valid, you will receive instructions for\n"
+#~ "        form below. If the address is valid, you will receive "
+#~ "instructions for\n"
 #~ "        resetting your password.</p>"
 #~ msgstr ""
 #~ "<p class=\"mb-0\">Introduza o seu endereço de e-mail no\n"
-#~ "        formulário abaixo. Se o endereço for válido, irá receber instruções para\n"
+#~ "        formulário abaixo. Se o endereço for válido, irá receber "
+#~ "instruções para\n"
 #~ "        alterar a sua senha.</p>"
 
 #~ msgid "Wet and/or solid is required."
@@ -3803,7 +5339,8 @@ msgstr "Situação"
 #~ msgstr "Não há dados suficientes para gerar esse relatório."
 
 #~ msgid ""
-#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try again."
+#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try "
+#~ "again."
 #~ msgstr ""
 #~ "<strong>Eita!</strong> As duas senhas não coincidem. Por favor tente "
 #~ "novamente."
@@ -3822,8 +5359,8 @@ msgstr "Situação"
 
 #~ msgid "Are you sure you want to delete %(number)s inactive timer%(plural)s?"
 #~ msgstr ""
-#~ "Tem a certeza que deseja apagar %(number)s timer%(plural)s "
-#~ "inativo%(plural)s?"
+#~ "Tem a certeza que deseja apagar %(number)s timer%(plural)s inativo%"
+#~ "(plural)s?"
 
 #~ msgid "Delete Inactive Timers"
 #~ msgstr "Apagar Timers Inativos"
@@ -3896,7 +5433,8 @@ msgstr "Situação"
 
 #~ msgid ""
 #~ "Add <samp>%(origin)s</samp> to the <code>CSRF_TRUSTED_ORIGINS</code> "
-#~ "environment variable. If multiple origins are required separate with commas."
+#~ "environment variable. If multiple origins are required separate with "
+#~ "commas."
 #~ msgstr ""
 #~ "Adicionar <samp>%(origin)s</samp> à variável de ambiente "
 #~ "<code>CSRF_TRUSTED_ORIGINS</code>. Se várias origens são necessárias, "
@@ -3924,11 +5462,11 @@ msgstr "Situação"
 #~ msgstr[1] "%(count)s entradas de sono"
 
 #~ msgid ""
-#~ "<h1>Are you sure you want to unlock <span class=\"text-"
-#~ "info\">%(object)s</span>?</h1>"
+#~ "<h1>Are you sure you want to unlock <span class=\"text-info\">%(object)s</"
+#~ "span>?</h1>"
 #~ msgstr ""
-#~ "<h1>Tem certeza que quer desbloquear <span class=\"text-"
-#~ "info\">%(object)s</span>?</h1>"
+#~ "<h1>Tem certeza que quer desbloquear <span class=\"text-info\">%"
+#~ "(object)s</span>?</h1>"
 
 #~ msgid " days ago"
 #~ msgstr "␣dias atrás"
@@ -3937,100 +5475,19 @@ msgstr "Situação"
 #~ msgstr "<b>Temperatura</b>"
 
 #~ msgid ""
-#~ "Nap start min. value %(min)s must be less than nap start min. value %(max)s."
+#~ "Nap start min. value %(min)s must be less than nap start min. value %"
+#~ "(max)s."
 #~ msgstr ""
-#~ "Valor min. de início de soneca %(min)s tem de ser menor que o valor max. de "
-#~ "início de soneca %(max)s."
+#~ "Valor min. de início de soneca %(min)s tem de ser menor que o valor max. "
+#~ "de início de soneca %(max)s."
 
-#~ msgid "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
-#~ msgstr "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+#~ msgid ""
+#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+#~ msgstr ""
+#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
 
 #~ msgid "<b>Diaper Change Intervals</b>"
 #~ msgstr "<b>Intervalos troca de fralda</b>"
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Intervalos refeição</b>"
-
-msgid "Category"
-msgstr "Categoria"
-
-msgid "Tag category"
-msgstr "Categoria de etiqueta"
-
-msgid "Tag categories"
-msgstr "Categorias de etiquetas"
-
-msgid "Use in forms"
-msgstr "Usar nos formulários"
-
-msgid "All forms"
-msgstr "Todos os formulários"
-
-msgid "General tags"
-msgstr "Etiquetas gerais"
-
-msgid "Choose the forms where this category's tags are suggested."
-msgstr "Escolha os formulários onde as etiquetas desta categoria serão sugeridas."
-
-msgid "Select valid forms for this category."
-msgstr "Selecione formulários válidos para esta categoria."
-
-msgid "Tummy time"
-msgstr "Tempo de bruços"
-
-msgid "Head circumference"
-msgstr "Perímetro cefálico"
-
-msgid "Attachments"
-msgstr "Anexos"
-
-msgid "Add files or photos"
-msgstr "Adicionar arquivos ou fotos"
-
-msgid "Up to 20 files per upload, 10 MB each, 90 MB total."
-msgstr "Até 20 arquivos por envio, com até 10 MB cada e 90 MB no total."
-
-msgid "Download attachment"
-msgstr "Baixar anexo"
-
-msgid "Pending save"
-msgstr "Aguardando salvar"
-
-msgid "Attachments marked for removal will be removed when you save."
-msgstr "Os anexos marcados serão removidos quando você salvar."
-
-msgid "Undo removals"
-msgstr "Desfazer remoções"
-
-msgid "KB"
-msgstr "KB"
-
-msgid "Upload at most 20 files at a time."
-msgstr "Envie no máximo 20 arquivos por vez."
-
-msgid "Each file must be nonempty and no larger than 10 MB."
-msgstr "Cada arquivo deve ter conteúdo e no máximo 10 MB."
-
-msgid "An attachment does not belong to this note."
-msgstr "Um dos anexos não pertence a esta nota."
-
-msgid "Attachments are only supported for notes."
-msgstr "Anexos são permitidos apenas em notas."
-
-msgid "Note attachment"
-msgstr "Anexo da nota"
-
-msgid "Note attachments"
-msgstr "Anexos da nota"
-
-msgid "File name"
-msgstr "Nome do arquivo"
-
-msgid "Size"
-msgstr "Tamanho"
-
-msgid "Remove attachment: {name}"
-msgstr "Remover anexo: {name}"
-
-msgid "The total upload exceeds 90 MB. Send fewer files at a time."
-msgstr "O envio ultrapassa 90 MB no total. Envie menos arquivos por vez."

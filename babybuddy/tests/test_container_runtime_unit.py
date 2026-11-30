@@ -10,6 +10,10 @@ from babybuddy import container_processes as processes
 from babybuddy import container_media as media
 
 
+@patch.dict(
+    processes.os.environ,
+    {"CELERY_ENABLED": "false", "VALKEY_URL": "redis://external/0"},
+)
 class ProcessTests(unittest.TestCase):
     def test_forwards_child_logs_without_reopening_root_owned_descriptors(self):
         output = io.BytesIO()

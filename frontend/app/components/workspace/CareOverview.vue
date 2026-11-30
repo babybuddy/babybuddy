@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import { childInterval } from "../../lib/activityRecency";
+import BreastfeedingSummary from "./BreastfeedingSummary.vue";
+import ActivityRecency from "./ActivityRecency.vue";
 import CountdownWorkspace from "./CountdownWorkspace.vue";
+import MilestoneSummary from "./MilestoneSummary.vue";
+import BathSummary from "./BathSummary.vue";
+import DailyActivitySummary from "./DailyActivitySummary.vue";
 import UpcomingCare from "./UpcomingCare.vue";
 import QuickAddMenu from "./QuickAddMenu.vue";
 import ActivityCharts from "../charts/ActivityCharts.vue";
@@ -20,6 +26,7 @@ const props = defineProps<{
   data: Dashboard;
   childId: string;
   canCountdowns?: boolean;
+  canMilestones?: boolean;
   language: string;
   timeZone: string;
   t: Translate;
@@ -95,6 +102,16 @@ watch(
     :language="language"
     :time-zone="timeZone"
   />
+  <MilestoneSummary
+    v-if="request && canMilestones"
+    :request="request"
+    :child-id="childId"
+    :day="day"
+    :refresh-key="data.server_now"
+    :language="language"
+    :time-zone="timeZone"
+    :t="t"
+  />
   <UpcomingCare
     v-if="request"
     :request="request"
@@ -110,6 +127,13 @@ watch(
       t("Add a child")
     }}</a>
   </div>
+  <BreastfeedingSummary
+    :children="data.children"
+    :child-id="childId"
+    :language="language"
+    :time-zone="timeZone"
+    :t="t"
+  />
   <div class="stat-grid">
     <section
       v-for="stat in stats.filter(
@@ -124,8 +148,47 @@ watch(
       </div>
       <strong>{{ new Intl.NumberFormat(language).format(stat.value) }}</strong>
       <p>{{ t("in the selected day") }}</p>
+      <ActivityRecency
+        v-if="stat.kind !== 'all'"
+        :activities="data.latest_activities || []"
+        :interval-minutes="
+          childInterval(
+            data.children.find((child) => String(child.id) === childId),
+            stat.kind,
+          )
+        "
+        :kind="stat.kind"
+        :child-id="childId"
+        :server-now="data.server_now"
+        :language="language"
+        :time-zone="timeZone"
+        :t="t"
+      />
     </section>
   </div>
+  <BathSummary
+    v-if="
+      request &&
+      childId &&
+      resources?.some((r) => r.kind === 'baths' && r.can_view)
+    "
+    :request="request"
+    :child-id="childId"
+    :refresh-key="data.server_now"
+    :language="language"
+    :time-zone="timeZone"
+    :t="t"
+  />
+  <DailyActivitySummary
+    v-if="request && data.children.length"
+    :request="request"
+    :child-id="childId"
+    :day="day"
+    :refresh-key="data.server_now"
+    :language="language"
+    :time-zone="timeZone"
+    :t="t"
+  />
   <ActivityCharts
     :child-id="childId"
     :day="day"

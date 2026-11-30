@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "dashboard",
     "careplans",
     "countdowns",
+    "custom_activities",
     "notifications",
     "reports",
     "webhooks.apps.WebhooksConfig",
@@ -424,3 +425,11 @@ ENABLE_HOME_ASSISTANT_SUPPORT = bool(
 WEB_PUSH_PRIVATE_KEY = os.environ.get("WEB_PUSH_PRIVATE_KEY", "")
 WEB_PUSH_PUBLIC_KEY = os.environ.get("WEB_PUSH_PUBLIC_KEY", "")
 WEB_PUSH_SUBJECT = os.environ.get("WEB_PUSH_SUBJECT", "")
+
+# Shared broker configuration also drives the container supervisor.
+from babybuddy.task_config import task_settings
+
+globals().update(task_settings(os.environ))
+PDF_REPORT_ROOT = os.environ.get(
+    "PDF_REPORT_ROOT", os.path.join(BASE_DIR, "data", "reports")
+)

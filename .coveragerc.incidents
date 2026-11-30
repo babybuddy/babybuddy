@@ -1,0 +1,14 @@
+[run]
+source =
+    core.incident_models
+    core.incident_forms
+    core.migrations.0049_incident_tracking
+    dashboard.workspace.catalog
+    dashboard.workspace.resources
+    dashboard.read_model
+data_file = data/.coverage.incidents
+relative_files = True
+
+[report]
+fail_under = 95
+show_missing = True

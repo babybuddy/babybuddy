@@ -14,7 +14,7 @@ defineProps<{
     <img v-if="child?.picture" :src="child.picture" alt="" />
     <span v-else class="child-avatar"><Baby aria-hidden="true" /></span>
     <span class="child-identity-text">
-      <strong>{{ child?.name ?? t("All children") }}</strong>
+      <strong>{{ child?.name ?? t("No children yet") }}</strong>
       <small v-if="child"
         >{{ t("Born on") }}:
         {{ localDate(child.birth_date, language, timeZone) }}</small

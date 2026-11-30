@@ -5,7 +5,7 @@ import type { AgendaItem } from "../../lib/calendar";
 import { useResource } from "../../composables/useResource";
 import { useAutoRefresh } from "../../composables/useAutoRefresh";
 import type { Request, Translate } from "../../lib/workspace";
-import ActivityIcon from "../ActivityIcon.vue";
+import CollapsibleCarePanel from "./CollapsibleCarePanel.vue";
 import AsyncState from "./AsyncState.vue";
 interface Upcoming {
   server_now: string;
@@ -23,6 +23,7 @@ const props = defineProps<{
   medicationOnly?: boolean;
 }>();
 const editing = ref(false);
+const collapsed = ref({ events: false, doses: false });
 const { data, busy, error, reload } = useResource(
   () => props.childId + props.refreshKey + Boolean(props.medicationOnly),
   () =>
@@ -53,18 +54,18 @@ const groups = [
         v-if="data"
         :class="medicationOnly ? 'medication-agenda' : 'resource-grid'"
       >
-        <section
+        <CollapsibleCarePanel
           v-for="group in groups.filter(
             (item) => !medicationOnly || item.key === 'doses',
           )"
           :key="group.key"
-          class="workspace-panel"
+          v-model:collapsed="collapsed[group.key]"
+          :title="t(medicationOnly ? 'Next doses' : group.title)"
+          :icon="group.icon"
+          :count="data[group.key].length"
+          :language="language"
+          :t="t"
         >
-          <h3>
-            <ActivityIcon :kind="group.icon" />{{
-              t(medicationOnly ? "Next doses" : group.title)
-            }}
-          </h3>
           <p v-if="!data[group.key].length" class="workspace-muted">
             {{
               t(
@@ -88,7 +89,14 @@ const groups = [
               />
             </li>
           </ul>
-        </section></div
+        </CollapsibleCarePanel></div
     ></AsyncState>
   </section>
 </template>
+
+<style scoped>
+.resource-grid,
+.medication-agenda {
+  align-items: start;
+}
+</style>

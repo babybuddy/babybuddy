@@ -446,7 +446,7 @@ msgstr "Medidas"
 #: reports/templates/reports/bmi_change.html:4
 #: reports/templates/reports/bmi_change.html:9
 msgid "BMI"
-msgstr "Índice de Massa Corporal"
+msgstr "IMC"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:177
 msgid "BMI entry"
@@ -3109,3 +3109,161 @@ msgstr "Percentis OMS de peso para Meninas em kg"
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Intervalos refeição</b>"
+
+msgid "A story of care"
+msgstr "Uma história de cuidados"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Crie um PDF visual com os momentos e padrões presentes nos registos."
+
+msgid "PDF care reports"
+msgstr "Relatórios de cuidados em PDF"
+
+msgid "Report generation is disabled."
+msgstr "A geração de relatórios está desativada."
+
+msgid "Requesting report…"
+msgstr "A pedir relatório…"
+
+msgid "Generate PDF"
+msgstr "Gerar PDF"
+
+msgid "Care report"
+msgstr "Relatório de cuidados"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s dias até %(date)s"
+
+msgid "Download PDF"
+msgstr "Descarregar PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Os seus PDFs aparecerão aqui."
+
+msgid "Queued"
+msgstr "Em fila"
+
+msgid "Analyzing records"
+msgstr "A analisar registos"
+
+msgid "Building PDF"
+msgstr "A criar PDF"
+
+msgid "Ready to download"
+msgstr "Pronto para descarregar"
+
+msgid "Report generation failed. Please try again."
+msgstr "Não foi possível gerar o relatório. Tente novamente."
+
+msgid "Unable to generate the report."
+msgstr "Não foi possível pedir o relatório."
+
+msgid "PDF language"
+msgstr "Idioma do PDF"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s a %(end)s"
+
+msgid "The period at a glance"
+msgstr "O período num relance"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Ocorrências registadas: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Há registos em %(active)s dos %(days)s dias deste período."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Esta história reflete os cuidados registados. Dias sem registos não significam ausência de cuidados. Só são incluídos assuntos com dados utilizáveis."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Registos: %(count)s. Dias com registos: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "O intervalo horário com mais registos foi %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Duração registada: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Os valores registados passaram de %(first)s para %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Ocorrências por dia ou semana. Um traço indica ausência de registos nesse intervalo."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "As durações incluem registos iniciados neste período e são limitadas ao seu fim."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "As atividades descrevem oportunidades para brincar e explorar, não marcos de desenvolvimento."
+
+msgid "Recent recorded moments"
+msgstr "Momentos registados mais recentes"
+
+msgid "Activities and discoveries"
+msgstr "Atividades e descobertas"
+
+msgid "Unsupported report language."
+msgstr "Idioma do relatório não suportado."
+
+msgid "The end date cannot be in the future."
+msgstr "A data final não pode ser futura."
+
+msgid "The report is not ready."
+msgstr "O relatório ainda não está pronto."
+
+msgid "End date"
+msgstr "Data final"
+
+msgid "7 days"
+msgstr "7 dias"
+
+msgid "30 days"
+msgstr "30 dias"
+
+msgid "90 days"
+msgstr "90 dias"
+
+msgid "Estimated BMI"
+msgstr "IMC estimado"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Estimado a partir do peso e da última altura válida registada na mesma data. Sem classificação clínica."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Registe peso e altura na mesma data para estimar o IMC."
+
+msgid "Baths"
+msgstr "Banhos"
+
+msgid "Incidents"
+msgstr "Intercorrências"
+
+msgid "WHO reference curves"
+msgstr "Curvas de referência da OMS"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "Referência OMS: meninas, conforme o perfil da criança."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "Referência OMS: meninos, conforme o perfil da criança."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Escolha menino ou menina no perfil da criança para mostrar as curvas da OMS."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentis apresentados pela idade corrigida"
+
+msgid "No records yet."
+msgstr "Ainda não há registos."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Calculado a partir de peso e altura medidos com até cinco dias de diferença. Sem classificação clínica."

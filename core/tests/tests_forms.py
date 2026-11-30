@@ -399,7 +399,7 @@ class FeedingFormsTestCase(FormsTestCaseBase):
         page = self.c.post("/feedings/{}/".format(self.feeding.id), params, follow=True)
         self.assertEqual(page.status_code, 200)
         self.feeding.refresh_from_db()
-        self.assertEqual(self.feeding.amount, params["amount"])
+        self.assertIsNone(self.feeding.amount)
         self.assertContains(
             page, "Feeding entry for {} updated".format(str(self.feeding.child))
         )
@@ -843,7 +843,8 @@ class TemperatureFormsTestCase(FormsTestCaseBase):
         page = self.c.post("/temperature/{}/".format(self.temp.id), params, follow=True)
         self.assertEqual(page.status_code, 200)
         self.temp.refresh_from_db()
-        self.assertEqual(self.temp.temperature, params["temperature"])
+        self.assertAlmostEqual(self.temp.temperature, params["temperature"] + 273.15)
+        self.assertEqual(self.temp.unit, "K")
         self.assertContains(
             page, "Temperature entry for {} updated".format(str(self.temp.child))
         )

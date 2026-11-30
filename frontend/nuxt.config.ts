@@ -10,8 +10,12 @@ export default defineNuxtConfig({
   shadcn: { prefix: "", componentDir: "./app/components/ui" },
   vite: { plugins: [tailwindcss()] },
   routeRules: {
-    "/api/**": { proxy: "http://127.0.0.1:8001/api/**" },
-    "/media/**": { proxy: "http://127.0.0.1:8001/media/**" },
+    "/api/**": {
+      proxy: `${process.env.BABYBUDDY_API_ORIGIN ?? "http://127.0.0.1:8001"}/api/**`,
+    },
+    "/media/**": {
+      proxy: `${process.env.BABYBUDDY_API_ORIGIN ?? "http://127.0.0.1:8001"}/media/**`,
+    },
   },
   app: { head: { title: "Baby Buddy", htmlAttrs: { lang: "pt-BR" } } },
 });

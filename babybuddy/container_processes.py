@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 import threading
+from babybuddy.task_config import task_settings
 
 logger = logging.getLogger(__name__)
 
@@ -60,6 +61,48 @@ def serve():
         [sys.executable, "manage.py", "process_countdowns"],
         ["/usr/sbin/nginx", "-c", "/app/nginx/nginx.conf", "-g", "daemon off;"],
     ]
+    config = task_settings(os.environ)
+    if config["VALKEY_INTERNAL"]:
+        commands.insert(
+            0,
+            [
+                "/usr/bin/valkey-server",
+                "--bind",
+                "127.0.0.1",
+                "--port",
+                "6379",
+                "--dir",
+                "/config/valkey",
+                "--appendonly",
+                "yes",
+                "--appendfsync",
+                "everysec",
+                "--save",
+                "",
+                "--maxmemory-policy",
+                "noeviction",
+                "--daemonize",
+                "no",
+            ],
+        )
+    if config["CELERY_ENABLED"]:
+        commands.extend(
+            [
+                [
+                    sys.executable,
+                    "-m",
+                    "celery",
+                    "-A",
+                    "babybuddy.celery:app",
+                    "worker",
+                    "--loglevel=INFO",
+                    "--concurrency=1",
+                    "--without-gossip",
+                    "--without-mingle",
+                ],
+                [sys.executable, "manage.py", "process_pdf_reports"],
+            ]
+        )
     processes = []
     readers = []
     try:

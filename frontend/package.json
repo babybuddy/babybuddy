@@ -19,6 +19,8 @@
     "clsx": "^2.1.1",
     "lucide-vue-next": "^0.482.0",
     "nuxt": "4.7.0",
+    "plotly.js-cartesian-dist-min": "^4.1.1",
+    "plotly.js-locales": "^4.1.1",
     "reka-ui": "^2.5.1",
     "shadcn-nuxt": "2.3.1",
     "tailwind-merge": "^3.3.1",

@@ -52,9 +52,6 @@ onUnmounted(() => document.removeEventListener("pointerdown", outside));
       role="group"
       :aria-label="t('Children')"
     >
-      <button type="button" :aria-pressed="!modelValue" @click="choose('')">
-        {{ t("All children") }}
-      </button>
       <button
         v-for="child in children"
         :key="child.id"

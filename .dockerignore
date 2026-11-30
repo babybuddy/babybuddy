@@ -42,3 +42,9 @@ frontend/coverage
 **/*.sqlite3
 !frontend/tests
 !frontend/tests/**
+
+!custom_activities/
+!custom_activities/**
+custom_activities/tests
+**/__pycache__
+**/*.pyc

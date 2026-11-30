@@ -1,5 +1,13 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from "vue";
+import {
+  feedingUnitField,
+  reconcileFeedingUnit,
+  reconcileFeedingMethod,
+} from "../../lib/feedingUnits";
+import { changeMeasurementUnit } from "../../lib/measurementUnits";
+import { breastFields, breastValues } from "../../lib/breastSide";
+import { intervalFields, intervalValues } from "../../lib/activityRecency";
 import ToggleChoice from "./ToggleChoice.vue";
 import FormField from "./FormField.vue";
 import { Button } from "../ui/button";
@@ -15,6 +23,8 @@ const props = defineProps<{
   t: Translate;
   submitLabel?: string;
   stickyActions?: boolean;
+  childId?: string;
+  preserveChild?: boolean;
 }>();
 const emit = defineEmits<{
   submit: [values: Values, files: Record<string, File>];
@@ -39,16 +49,65 @@ function toggleAdvanced(event: Event) {
     /* Storage may be unavailable in private browsing. */
   }
 }
+const childField = computed(() =>
+  props.childId === undefined
+    ? undefined
+    : props.fields.find((field) => field.name === "child"),
+);
+const visibleFields = computed(() =>
+  props.fields.filter((field) => field !== childField.value),
+);
+const contextualChild = computed(() =>
+  props.preserveChild ? (childField.value?.value ?? "") : (props.childId ?? ""),
+);
+const missingChild = computed(
+  () =>
+    !!childField.value?.required &&
+    !childField.value.disabled &&
+    !contextualChild.value,
+);
+const childMismatch = computed(
+  () =>
+    !!childField.value &&
+    !!props.preserveChild &&
+    String(contextualChild.value) !== props.childId,
+);
+const childLabel = computed(
+  () =>
+    childField.value?.options.find(
+      (option) => String(option.value) === String(contextualChild.value),
+    )?.label ?? String(contextualChild.value),
+);
+const amountUnitSource = computed(() =>
+  visibleFields.value.find((field) => field.name === "amount_unit"),
+);
+const amountUnitField = computed(() =>
+  feedingUnitField(amountUnitSource.value, values),
+);
 const sections = computed(() => {
   const result: { key: string; group: string | null; fields: Field[] }[] = [];
-  for (const field of props.fields.filter((item) => !item.advanced)) {
+  for (const field of intervalFields(
+    breastFields(visibleFields.value, values),
+    values,
+  ).filter(
+    (item) =>
+      !item.advanced &&
+      item.type !== "hidden" &&
+      !(
+        item.name === "amount_unit" &&
+        visibleFields.value.some((field) => field.name === "amount")
+      ),
+  )) {
     if (field.group) {
       if (!result.some((item) => item.group === field.group))
         result.push({
           key: "group-" + field.group,
           group: field.group,
-          fields: props.fields.filter(
-            (item) => !item.advanced && item.group === field.group,
+          fields: visibleFields.value.filter(
+            (item) =>
+              !item.advanced &&
+              item.type !== "hidden" &&
+              item.group === field.group,
           ),
         });
     } else result.push({ key: field.name, group: null, fields: [field] });
@@ -86,12 +145,32 @@ watch(
   },
   { immediate: true },
 );
+watch(
+  () => values.type,
+  () => {
+    reconcileFeedingUnit(values, amountUnitSource.value);
+    reconcileFeedingMethod(values);
+  },
+);
+watch(
+  [contextualChild, childField],
+  () => {
+    if (childField.value && !childField.value.disabled)
+      values.child = contextualChild.value;
+  },
+  { immediate: true },
+);
 function selectFile(name: string, file: File | null) {
   if (file) files[name] = file;
   else delete files[name];
 }
+function updateValue(name: string, value: string | boolean) {
+  if (name === "unit") changeMeasurementUnit(values, String(value));
+  else values[name] = value;
+}
 function submit() {
-  emit("submit", { ...values }, { ...files });
+  if (props.busy || missingChild.value) return;
+  emit("submit", intervalValues(breastValues(values)), { ...files });
 }
 </script>
 <template>
@@ -108,6 +187,29 @@ function submit() {
     >
       {{ message }}
     </p>
+    <p v-if="missingChild" role="status" class="workspace-notice">
+      {{ t("Select a child at the top of the page before saving.") }}
+    </p>
+    <p v-if="childMismatch" role="status" class="workspace-notice">
+      {{
+        contextualChild
+          ? t("This record remains linked to %(child)s.").replace(
+              "%(child)s",
+              childLabel,
+            )
+          : t("This record is not assigned to a child.")
+      }}
+    </p>
+    <template v-if="childField"
+      ><p
+        v-for="message in errors?.child"
+        :key="message"
+        role="alert"
+        class="field-error"
+      >
+        {{ message }}
+      </p></template
+    >
     <fieldset :disabled="busy">
       <template v-for="section in sections" :key="section.key">
         <div v-if="section.group" class="workspace-field choice-group">
@@ -126,7 +228,7 @@ function submit() {
                   field.disabled ? field.value : (values[field.name] ?? '')
                 "
                 :invalid="!!errors?.[field.name]?.length"
-                @update:model-value="values[field.name] = $event"
+                @update:model-value="updateValue(field.name, $event)"
               />
               <div :id="'help-' + field.name">
                 <p v-if="field.help" class="field-help">{{ field.help }}</p>
@@ -151,12 +253,18 @@ function submit() {
               : (values[section.fields[0]!.name] ?? '')
           "
           :errors="errors?.[section.fields[0]!.name]"
+          :unit-field="
+            section.fields[0]!.name === 'amount' ? amountUnitField : undefined
+          "
+          :unit-value="values.amount_unit"
+          :unit-errors="errors?.amount_unit"
+          @update:unit-value="updateValue('amount_unit', $event)"
           :t="t"
-          @update:model-value="values[section.fields[0]!.name] = $event"
+          @update:model-value="updateValue(section.fields[0]!.name, $event)"
           @file="selectFile(section.fields[0]!.name, $event)"
         /> </template
       ><label
-        v-for="field in fields.filter(
+        v-for="field in visibleFields.filter(
           (item) => item.type === 'file' && item.file_url && !item.required,
         )"
         :key="field.name + '-clear'"
@@ -166,7 +274,7 @@ function submit() {
         }}: {{ field.label }}</label
       >
       <details
-        v-if="fields.some((item) => item.advanced)"
+        v-if="visibleFields.some((item) => item.advanced)"
         class="advanced-fields"
         :open="advancedOpen"
         @toggle="toggleAdvanced"
@@ -174,7 +282,7 @@ function submit() {
         <summary>{{ t("Advanced fields") }}</summary>
         <div class="advanced-content">
           <FormField
-            v-for="field in fields.filter((item) => item.advanced)"
+            v-for="field in visibleFields.filter((item) => item.advanced)"
             :key="field.name"
             :field="field"
             :model-value="
@@ -182,7 +290,7 @@ function submit() {
             "
             :errors="errors?.[field.name]"
             :t="t"
-            @update:model-value="values[field.name] = $event"
+            @update:model-value="updateValue(field.name, $event)"
             @file="selectFile(field.name, $event)"
           />
         </div>
@@ -190,7 +298,7 @@ function submit() {
       <slot />
     </fieldset>
     <div class="workspace-actions form-actions">
-      <Button type="submit" :disabled="busy">{{
+      <Button type="submit" :disabled="busy || missingChild">{{
         t(busy ? "Saving" : (submitLabel ?? "Save"))
       }}</Button
       ><Button

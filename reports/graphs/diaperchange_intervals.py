@@ -12,7 +12,7 @@ from core.utils import duration_parts
 from reports import utils
 
 
-def diaperchange_intervals(changes):
+def diaperchange_intervals(changes, *, as_figure=False):
     """
     Create a graph showing intervals of diaper changes.
     :param changes: a QuerySet of Diaper Change instances.
@@ -87,6 +87,8 @@ def diaperchange_intervals(changes):
             "layout": go.Layout(**layout_args),
         }
     )
+    if as_figure:
+        return fig
     output = plotly.plot(
         fig,
         output_type="div",

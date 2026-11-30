@@ -23,6 +23,9 @@ NOW = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 
 
 class CatalogTests(SimpleTestCase):
+    def test_overview_is_the_first_navigation_group(self):
+        self.assertEqual(catalog.GROUPS[0][0], "overview")
+
     @patch.object(catalog, "access_expired", return_value=False)
     def test_catalog_permissions_and_resolution(self, expired):
         user = Mock(is_active=True, is_staff=True)
@@ -267,11 +270,18 @@ class ResourceTests(SimpleTestCase):
     @patch.object(resources, "record_data", return_value={})
     @patch.object(resources, "allowed", return_value=True)
     def test_rows_and_paginated_listing(self, allowed, record):
+        self.instance.measured_time = None
         self.instance.child = None
         self.assertEqual(
             resources.row_data(self.user, self.resource, self.instance)["at"],
             "2026-11-29",
         )
+        self.instance.measured_time = time(8, 15)
+        self.assertEqual(
+            resources.row_data(self.user, self.resource, self.instance)["at"],
+            "2026-11-29T08:15:00",
+        )
+        self.instance.measured_time = None
         self.resource.kind = "users"
         self.instance.get_full_name.return_value = "Full"
         self.instance.email = "email@example.test"
@@ -478,16 +488,24 @@ class TransportTests(SimpleTestCase):
             self.assertIn("errors", json.loads(result.content))
         self.assertEqual(api.errors(lambda: "value")(), "value")
 
+    @patch(
+        "custom_activities.services.capabilities",
+        return_value={"definitions": {"view": True}},
+    )
     @patch.object(api, "catalog")
     @patch.object(api, "resources")
     @patch.object(api, "accounts")
     def test_authenticated_handlers_delegate_explicit_contracts(
-        self, accounts_mock, resource_mock, catalog_mock
+        self, accounts_mock, resource_mock, catalog_mock, capabilities_mock
     ):
         resource_mock.InvalidForm = resources.InvalidForm
         catalog_mock.GROUPS = [("overview", "Overview")]
         catalog_mock.catalog.return_value = []
-        self.assertTrue(api.workspace(self.request)["can_administer"])
+        result = api.workspace(self.request)
+        self.assertTrue(result["can_administer"])
+        self.assertTrue(result["can_custom_activities"])
+        self.assertTrue(result["can_milestones"])
+        capabilities_mock.assert_called_once_with(self.request.user)
         api.history(self.request, 2, 1, "search", "weight", 3)
         resource_mock.history.assert_called_once_with(
             self.request.user, 2, 1, "search", "weight", 3

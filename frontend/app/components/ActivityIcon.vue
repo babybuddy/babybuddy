@@ -1,5 +1,19 @@
 <script setup lang="ts">
 import {
+  Flag,
+  Bath,
+  ClipboardPlus,
+  ListPlus,
+  Shapes,
+  Footprints,
+  Hand,
+  Music,
+  BookOpen,
+  Blocks,
+  Drama,
+  Trees,
+  HeartHandshake,
+  Sprout,
   CalendarDays,
   FolderTree,
   Hourglass,
@@ -23,6 +37,20 @@ import {
 } from "lucide-vue-next";
 withDefaults(defineProps<{ kind: string; size?: number }>(), { size: 18 });
 const icons = {
+  milestones: Flag,
+  baths: Bath,
+  incidents: ClipboardPlus,
+  "incident-types": ListPlus,
+  "custom-activities": Shapes,
+  movement: Footprints,
+  sensory: Hand,
+  music: Music,
+  stories: BookOpen,
+  building: Blocks,
+  imagination: Drama,
+  nature: Trees,
+  connection: HeartHandshake,
+  "development-areas": Sprout,
   countdowns: Hourglass,
   events: CalendarDays,
   treatments: Pill,
@@ -50,7 +78,7 @@ const icons = {
     v-if="kind === 'changes'"
     :width="size"
     :height="size"
-    :style="{ width: size + 'px', height: size + 'px' }"
+    :style="{ width: size + 'px', height: size + 'px', flexShrink: 0 }"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -70,7 +98,7 @@ const icons = {
     v-else
     :size="size"
     :data-icon="kind in icons ? kind : 'unknown'"
-    :style="{ width: size + 'px', height: size + 'px' }"
+    :style="{ width: size + 'px', height: size + 'px', flexShrink: 0 }"
     aria-hidden="true"
   />
 </template>

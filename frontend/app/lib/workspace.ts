@@ -1,6 +1,8 @@
 export type Translate = (key: string) => string;
 export type Values = Record<string, string | boolean | number | null>;
 export interface FormField {
+  quick_options?: string[];
+  unit?: string | null;
   name: string;
   label: string;
   type: string;
@@ -53,6 +55,9 @@ export interface Resource {
   can_delete: boolean;
 }
 export interface Workspace {
+  can_milestones?: boolean;
+  can_create_milestones?: boolean;
+  can_custom_activities?: boolean;
   resources: Resource[];
   groups: { id: string; label: string }[];
   can_administer: boolean;
@@ -105,6 +110,31 @@ export function fieldDisplay(
   t: Translate,
   language = navigator.language,
 ) {
+  if (field.type === "foods") {
+    try {
+      const rows = JSON.parse(String(value || "[]"));
+      if (!Array.isArray(rows)) return "";
+      return rows
+        .map((row) => {
+          const unit =
+            field.options.find((option) => option.value === row.unit)?.label ??
+            row.unit;
+          const amount =
+            row.amount === "" || row.amount == null
+              ? row.name
+              : `${row.name}: ${new Intl.NumberFormat(language, { maximumFractionDigits: 6 }).format(Number(row.amount))} ${unit}`;
+          return (
+            amount +
+            (row.rating
+              ? ` · ${t("Rating: %(rating)s/5").replace("%(rating)s", String(row.rating))}`
+              : "")
+          );
+        })
+        .join("; ");
+    } catch {
+      return "";
+    }
+  }
   if (field.type === "checkbox") return t(value ? "Yes" : "No");
   if (value && ["date", "datetime-local", "time"].includes(field.type)) {
     const text = String(value);

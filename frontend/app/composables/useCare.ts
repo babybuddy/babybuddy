@@ -73,6 +73,19 @@ export function useCare(fetcher: typeof fetch = fetch) {
     }
   }
 
+  async function changeLanguage(language: string) {
+    if (busy.value || !session.value || session.value.username) return;
+    busy.value = true;
+    error.value = "";
+    try {
+      session.value = await request<Session>("session/language", { language });
+    } catch {
+      error.value = "Unable to change language. Please try again.";
+    } finally {
+      busy.value = false;
+    }
+  }
+
   async function signOut() {
     busy.value = true;
     error.value = "";
@@ -86,5 +99,16 @@ export function useCare(fetcher: typeof fetch = fetch) {
     }
   }
 
-  return { session, data, busy, error, t, load, signIn, signOut, request };
+  return {
+    session,
+    data,
+    busy,
+    error,
+    t,
+    load,
+    signIn,
+    signOut,
+    request,
+    changeLanguage,
+  };
 }

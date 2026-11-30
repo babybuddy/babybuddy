@@ -32,6 +32,10 @@ def value_data(value):
 
 
 def field_type(field):
+    if field.widget.attrs.get("data-food-picker"):
+        return "foods"
+    if field.widget.is_hidden and field.widget.attrs.get("data-workspace-hidden"):
+        return "hidden"
     if isinstance(field, forms.MultipleChoiceField):
         return "multi-choice"
     if isinstance(field.widget, forms.RadioSelect):
@@ -85,14 +89,21 @@ def project_form(form):
     )
     for name in ordered_names:
         field = form.fields[name]
-        if field.widget.is_hidden and not isinstance(field.widget, TagsEditor):
+        if (
+            field.widget.is_hidden
+            and not isinstance(field.widget, TagsEditor)
+            and not field.widget.attrs.get("data-workspace-hidden")
+        ):
             continue
         bound = form[name]
         kind = field_type(field)
         value = bound.value()
-        if kind == "tags" and isinstance(value, (list, tuple)):
+        if kind in ("tags", "foods") and isinstance(value, (list, tuple)):
             value = edit_string_for_tags(value)
-        options = []
+        options = [
+            {"value": key, "label": label}
+            for key, label in getattr(field, "food_units", [])
+        ]
         if kind == "nullable-boolean":
             options = [
                 {"value": "", "label": str(_("Unknown"))},
@@ -114,7 +125,10 @@ def project_form(form):
                         picture = key.instance.picture
                         option["image"] = picture.url if picture else None
                     options.append(option)
-        suggestions = []
+        suggestions = [
+            {"name": name, "color": ""}
+            for name in getattr(field, "food_suggestions", [])
+        ]
         if kind == "tags":
             model = getattr(getattr(form, "_meta", None), "model", None)
             model_name = model._meta.model_name if model else None
@@ -137,6 +151,7 @@ def project_form(form):
         file_url = value.url if kind == "file" and value else None
         result.append(
             {
+                "unit": field.widget.attrs.get("data-unit-label"),
                 "name": name,
                 "label": str(_(str(bound.label))),
                 "type": kind,
@@ -154,6 +169,7 @@ def project_form(form):
                 )
                 or None,
                 "suggestions": suggestions,
+                "quick_options": getattr(field, "food_favorites", []),
                 "value": "" if kind in ("file", "password") else value_data(value),
                 "options": options,
                 "file_url": file_url,

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { breastFields } from "../../lib/breastSide";
 import { validateNoteUpload } from "../../lib/noteUploads";
 import NoteAttachments from "./NoteAttachments.vue";
 import AsyncState from "./AsyncState.vue";
@@ -25,8 +26,9 @@ const props = defineProps<{
   t: Translate;
   resources: Resource[];
   language: string;
+  childId?: string;
 }>();
-const emit = defineEmits<{ changed: [] }>();
+const emit = defineEmits<{ changed: []; childContext: [childId: string] }>();
 const editing = ref(props.id === "new" || props.query.get("edit") === "true"),
   deleting = ref(false);
 const path = computed(() =>
@@ -38,6 +40,38 @@ const { data, busy, error, reload } = useResource(
   () => path.value,
   () => props.request<Entry>(path.value),
 );
+const preserveChild = computed(
+  () =>
+    props.id !== "new" ||
+    !!(
+      props.query.get("timer_id") &&
+      data.value?.fields.find((field) => field.name === "child")?.value
+    ),
+);
+watch(data, (entry) => {
+  const child = entry?.fields.find((field) => field.name === "child");
+  if (child && preserveChild.value) emit("childContext", String(child.value));
+});
+const editorFields = computed(
+  () =>
+    data.value?.fields.filter(
+      (field) =>
+        props.kind !== "notes" || field.name !== "image" || field.file_url,
+    ) ?? [],
+);
+const recordFields = computed(() => {
+  const fields = data.value?.fields ?? [];
+  const visible = new Set(
+    breastFields(
+      fields,
+      Object.fromEntries(fields.map((field) => [field.name, field.value])),
+    ).map((field) => field.name),
+  );
+  return fields.filter(
+    (field) =>
+      visible.has(field.name) && !["password", "hidden"].includes(field.type),
+  );
+});
 const { saving, errors, run } = useMutation(props.t);
 const attachmentFiles = ref<File[]>([]);
 const removedAttachments = ref<number[]>([]);
@@ -115,12 +149,10 @@ async function action(name: string) {
       </div>
       <DataForm
         v-if="editing && data.can_change"
-        :fields="
-          data.fields.filter(
-            (field) =>
-              kind !== 'notes' || field.name !== 'image' || field.file_url,
-          )
-        "
+        :fields="editorFields"
+        :child-id="childId"
+        :preserve-child="preserveChild"
+        :lang="language"
         sticky-actions
         :submit-label="
           kind === 'timers' && id === 'new' ? 'Start Timer' : undefined
@@ -145,12 +177,7 @@ async function action(name: string) {
       </DataForm>
       <template v-else
         ><dl class="record-details">
-          <div
-            v-for="field in data.fields.filter(
-              (item) => item.type !== 'password',
-            )"
-            :key="field.name"
-          >
+          <div v-for="field in recordFields" :key="field.name">
             <dt>{{ field.label }}</dt>
             <dd v-if="field.type === 'file'">
               <a
@@ -162,7 +189,10 @@ async function action(name: string) {
                 }}<img :src="field.file_url" alt="" class="record-image"
               /></a>
             </dd>
-            <dd v-else>{{ fieldDisplay(field, field.value, t, language) }}</dd>
+            <dd v-else>
+              {{ fieldDisplay(field, field.value, t, language)
+              }}<template v-if="field.unit"> {{ field.unit }}</template>
+            </dd>
           </div>
         </dl>
         <NoteAttachments

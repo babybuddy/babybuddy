@@ -1,5 +1,5 @@
 {% extends "babybuddy/page.html" %}
-{% load i18n widget_tweaks %}
+{% load i18n widget_tweaks measurement_units %}
 {% block title %}
     {% trans "Head Circumference" %}
 {% endblock %}
@@ -57,7 +57,7 @@
                                 <a href="{% url 'core:child' head_circumference.child.slug %}">{{ head_circumference.child }}</a>
                             </td>
                         {% endif %}
-                        <td>{{ head_circumference.head_circumference }}</td>
+                        <td>{{ head_circumference|measurement:user }}</td>
                         <td>{% include "core/render_tag_list.html" with tags=head_circumference.tags.all %}</td>
                     </tr>
                     {% if head_circumference.notes %}

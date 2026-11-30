@@ -8,6 +8,8 @@ from babybuddy import forms as account_forms
 from babybuddy.models import access_expired
 from core import forms, models
 from core.tag_category_forms import TagCategoryForm
+from core.incident_forms import IncidentForm, IncidentTypeForm
+from core.bath_forms import BathForm
 from careplans.models import CalendarEvent, MedicationTreatment
 from careplans.forms import CalendarEventForm, MedicationTreatmentForm
 
@@ -23,6 +25,23 @@ class Resource:
 
 
 RESOURCES = (
+    Resource("baths", models.Bath, BathForm, "activities", "time", ("notes",)),
+    Resource(
+        "incidents",
+        models.Incident,
+        IncidentForm,
+        "incidents",
+        "time",
+        ("situation__name", "notes"),
+    ),
+    Resource(
+        "incident-types",
+        models.IncidentType,
+        IncidentTypeForm,
+        "incidents",
+        "created_at",
+        ("name",),
+    ),
     Resource(
         "treatments",
         MedicationTreatment,
@@ -99,12 +118,14 @@ RESOURCES = (
 )
 GROUPS = (
     ("overview", _("Overview")),
+    ("incidents", _("Incidents")),
     ("calendar", _("Calendar")),
     ("measurements", _("Measurements")),
     ("activities", _("Activities")),
     ("timers", _("Timers")),
     ("medication", _("Medications")),
     ("history", _("Activity history")),
+    ("reports", _("Reports")),
     ("children", _("Children")),
 )
 
@@ -115,6 +136,14 @@ def require_active(user):
 
 
 def allowed(user, resource, action):
+    if resource.kind == "incidents" and not (
+        user.has_perm("core.view_child") and user.has_perm("core.view_incidenttype")
+    ):
+        return False
+    if resource.kind in ("feedings", "pumping", "baths") and not user.has_perm(
+        "core.view_child"
+    ):
+        return False
     if resource.kind == "users":
         return bool(
             user.is_staff

@@ -807,7 +807,7 @@ describe("workspace navigation and overview", () => {
     await flushPromises();
     expect(
       wrapper.getComponent({ name: "ChildSelector" }).props("modelValue"),
-    ).toBe("");
+    ).toBe("1");
     wrapper
       .getComponent({ name: "ChildSelector" })
       .vm.$emit("update:modelValue", "1");
@@ -881,4 +881,106 @@ it("formats editable form dates, times and numbers in the active language", () =
     "09:30",
   );
   expect(fieldDisplay(field("number"), "4.5", t, "pt-BR")).toBe("4,5");
+});
+
+it("shares header child context with editors and preserves direct child links", async () => {
+  const request = vi.fn().mockImplementation(async (path: string) =>
+    path === "workspace"
+      ? workspace
+      : entry({
+          fields: [
+            field("child-choice", "child", {
+              value: "1",
+              required: true,
+              options: [
+                { value: "1", label: "Baby" },
+                { value: "2", label: "Second" },
+              ],
+            }),
+            field("text", "notes"),
+          ],
+        }),
+  );
+  const wrapper = render(WorkspaceShell, {
+    props: {
+      session,
+      data: {
+        ...dashboard,
+        children: [
+          ...dashboard.children,
+          { ...dashboard.children[0]!, id: 2, name: "Second" },
+        ],
+      },
+      request,
+      t,
+      busy: false,
+      route: {
+        parts: ["entries", "weight", "new"],
+        query: new URLSearchParams("child_id=2"),
+      },
+    },
+  });
+  await flushPromises();
+  expect(wrapper.getComponent(RecordEditor).props("childId")).toBe("2");
+  expect(
+    wrapper.getComponent({ name: "ChildSelector" }).props("modelValue"),
+  ).toBe("2");
+  wrapper.getComponent(RecordEditor).vm.$emit("childContext", "1");
+  await flushPromises();
+  expect(
+    wrapper.getComponent({ name: "ChildSelector" }).props("modelValue"),
+  ).toBe("1");
+  wrapper
+    .getComponent({ name: "ChildSelector" })
+    .vm.$emit("update:modelValue", "2");
+  await flushPromises();
+  expect(wrapper.getComponent(DataForm).props("childId")).toBe("2");
+  await wrapper.setProps({
+    route: {
+      parts: ["entries", "weight", "new"],
+      query: new URLSearchParams("child_id=999"),
+    },
+  });
+  await flushPromises();
+  expect(wrapper.getComponent(RecordEditor).props("childId")).toBe("2");
+});
+
+it("routes developmental milestones with the selected child and shared locale", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValue({ ...workspace, can_milestones: true });
+  const wrapper = render(WorkspaceShell, {
+    props: {
+      session,
+      data: dashboard,
+      request,
+      t,
+      busy: false,
+      route: { parts: ["milestones"], query: new URLSearchParams() },
+    },
+    global: { stubs: { MilestoneWorkspace: true, MilestoneEditor: true } },
+  });
+  await flushPromises();
+  const page = wrapper.getComponent({ name: "MilestoneWorkspace" });
+  expect(page.props()).toMatchObject({
+    childId: "1",
+    language: "en",
+    timeZone: "UTC",
+    serverNow: dashboard.server_now,
+  });
+  expect(wrapper.get(".care-header").text()).toContain(
+    "Developmental milestones",
+  );
+  wrapper
+    .getComponent({ name: "ChildSelector" })
+    .vm.$emit("update:modelValue", "");
+  await flushPromises();
+  expect(page.props("childId")).toBe("1");
+  await wrapper.setProps({
+    route: { parts: ["milestones", "new"], query: new URLSearchParams() },
+  });
+  await flushPromises();
+  expect(
+    wrapper.getComponent({ name: "MilestoneEditor" }).props(),
+  ).toMatchObject({ childId: "1", language: "en", timeZone: "UTC" });
 });

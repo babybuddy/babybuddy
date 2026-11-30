@@ -134,6 +134,13 @@ def save_entry(
 def delete_entry(user, kind, pk, confirmation):
     resource = resolve(user, kind, "delete")
     instance = resource.model.objects.select_for_update().get(pk=pk)
+    if (
+        kind == "incident-types"
+        and models.Incident.objects.filter(situation=instance).exists()
+    ):
+        raise ValidationError(
+            _("This situation has recorded incidents and cannot be deleted.")
+        )
     if kind == "children" and confirmation != str(instance):
         raise InvalidForm(
             {"confirmation": [str(_("The confirmation does not match."))]}
@@ -165,12 +172,18 @@ def filtered_query(resource, child_id=None, search=""):
 def row_data(user, resource, row):
     value = getattr(row, resource.timestamp)
     at = value.isoformat()
+    if resource.kind == "weight" and row.measured_time is not None:
+        at = datetime.combine(value, row.measured_time).isoformat()
     child = str(row.child) if hasattr(row, "child") and row.child else ""
     summary = str(row)
     if resource.kind == "users":
         summary = f"{row.get_full_name()} · {row.email}".strip(" ·")
     source = next((item for item in SOURCES if item[0] == resource.kind), None)
-    facts = record_data(row, *[source[index] for index in (0, 2, 3)]) if source else {}
+    facts = (
+        record_data(row, *[source[index] for index in (0, 2, 3)], user=user)
+        if source
+        else {}
+    )
     return {
         "details": facts.get("details", []),
         "duration_seconds": facts.get("duration_seconds", 0),
@@ -226,7 +239,12 @@ def history(user, page=1, child_id=None, search="", kind="", tag_id=None):
         count += query.count()
         records.extend(
             record_data(
-                row, source_kind, timestamp, route, allowed(user, resource, "change")
+                row,
+                source_kind,
+                timestamp,
+                route,
+                allowed(user, resource, "change"),
+                user=user,
             )
             for row in query.prefetch_related("tags")[: page * size if size else None]
         )

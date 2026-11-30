@@ -90,7 +90,7 @@ it("shows identity in selector choices and supports selecting, escape and outsid
   await w.get("a").trigger("click");
   expect(w.get("img").attributes("src")).toBe("/photo.png");
   await w.get("summary").trigger("click");
-  await w.findAll("button")[2]!.trigger("click");
+  await w.findAll("button")[1]!.trigger("click");
   expect(w.emitted("update:modelValue")?.at(-1)).toEqual(["2"]);
   await w.setProps({ modelValue: "2" });
   expect(w.get("summary").text()).toContain("Other");
@@ -98,9 +98,10 @@ it("shows identity in selector choices and supports selecting, escape and outsid
   await w.get("details").trigger("keydown", { key: "Escape" });
   expect((w.get("details").element as HTMLDetailsElement).open).toBe(false);
   await w.findAll("button")[0]!.trigger("click");
-  expect(w.emitted("update:modelValue")?.at(-1)).toEqual([""]);
+  expect(w.emitted("update:modelValue")?.at(-1)).toEqual(["1"]);
   await w.setProps({ modelValue: "" });
-  expect(w.get("summary").text()).toContain("All children");
+  expect(w.get("summary").text()).toContain("No children yet");
+  expect(w.text()).not.toContain("All children");
   await w.get("summary").trigger("click");
   document.dispatchEvent(new Event("pointerdown"));
   expect((w.get("details").element as HTMLDetailsElement).open).toBe(false);

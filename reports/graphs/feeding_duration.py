@@ -13,7 +13,7 @@ from core.utils import duration_parts
 from reports import utils
 
 
-def feeding_duration(instances):
+def feeding_duration(instances, *, as_figure=False):
     """
     Create a graph showing average duration of feeding instances over time.
 
@@ -69,6 +69,8 @@ def feeding_duration(instances):
     fig = go.Figure(
         {"data": [trace_avg, trace_count], "layout": go.Layout(**layout_args)}
     )
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)
 

@@ -3069,3 +3069,161 @@ msgstr ""
 
 #~ msgid "<b>Temperature</b>"
 #~ msgstr "<b>Hőmérséklet</b>"
+
+msgid "A story of care"
+msgstr "A gondoskodás története"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Készítsen képes PDF-et a feljegyzések pillanatairól és mintázatairól."
+
+msgid "PDF care reports"
+msgstr "Gondozási jelentések PDF-ben"
+
+msgid "Report generation is disabled."
+msgstr "A jelentéskészítés ki van kapcsolva."
+
+msgid "Requesting report…"
+msgstr "Jelentés kérése…"
+
+msgid "Generate PDF"
+msgstr "PDF készítése"
+
+msgid "Care report"
+msgstr "Gondozási jelentés"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s nap, vége: %(date)s"
+
+msgid "Download PDF"
+msgstr "PDF letöltése"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Az elkészült PDF-ek itt jelennek meg."
+
+msgid "Queued"
+msgstr "Várólistán"
+
+msgid "Analyzing records"
+msgstr "Feljegyzések elemzése"
+
+msgid "Building PDF"
+msgstr "PDF készítése"
+
+msgid "Ready to download"
+msgstr "Letöltésre kész"
+
+msgid "Report generation failed. Please try again."
+msgstr "A jelentéskészítés sikertelen. Próbálja újra."
+
+msgid "Unable to generate the report."
+msgstr "Nem sikerült kérni a jelentést."
+
+msgid "PDF language"
+msgstr "A PDF nyelve"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s – %(end)s"
+
+msgid "The period at a glance"
+msgstr "Az időszak áttekintése"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Rögzített események: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Az időszak %(days)s napjából %(active)s napról van feljegyzés."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "A történet a rögzített gondoskodást mutatja. A feljegyzés nélküli napok nem jelentenek gondoskodás nélküli napokat. Csak használható adatokat tartalmazó témák szerepelnek."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Feljegyzések: %(count)s. Rögzített napok: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "A legtöbb feljegyzés időszaka: %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Rögzített időtartam: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "A rögzített értékek %(first)s értékről %(last)s %(unit)s értékre változtak."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Események naponta vagy hetente. A vonal az adott időszakra vonatkozó feljegyzések hiányát jelzi."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Az időtartamok az időszakban kezdett feljegyzéseket tartalmazzák, és annak végéig tartanak."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "A tevékenységek játék- és felfedezési lehetőségeket írnak le, nem fejlődési mérföldköveket."
+
+msgid "Recent recorded moments"
+msgstr "Legutóbb rögzített pillanatok"
+
+msgid "Activities and discoveries"
+msgstr "Tevékenységek és felfedezések"
+
+msgid "Unsupported report language."
+msgstr "Nem támogatott jelentésnyelv."
+
+msgid "The end date cannot be in the future."
+msgstr "A záró dátum nem lehet a jövőben."
+
+msgid "The report is not ready."
+msgstr "A jelentés még nincs kész."
+
+msgid "End date"
+msgstr "Záró dátum"
+
+msgid "7 days"
+msgstr "7 nap"
+
+msgid "30 days"
+msgstr "30 nap"
+
+msgid "90 days"
+msgstr "90 nap"
+
+msgid "Estimated BMI"
+msgstr "Becsült BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "A testsúlyból és az azonos nap utolsó érvényes testmagasságából becsülve. Klinikai besorolás nélkül."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "A BMI becsléséhez rögzítse a testsúlyt és testmagasságot ugyanarra a napra."
+
+msgid "Baths"
+msgstr "Fürdetések"
+
+msgid "Incidents"
+msgstr "Események"
+
+msgid "WHO reference curves"
+msgstr "WHO-referenciagörbék"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "WHO-referencia: lányok, a gyermek profilja alapján."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "WHO-referencia: fiúk, a gyermek profilja alapján."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Válasszon fiút vagy lányt a gyermek profiljában a WHO-görbék megjelenítéséhez."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentilisek korrigált életkor szerint"
+
+msgid "No records yet."
+msgstr "Még nincsenek bejegyzések."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Legfeljebb öt nap eltéréssel mért testsúlyból és testmagasságból számítva. Klinikai besorolás nélkül."

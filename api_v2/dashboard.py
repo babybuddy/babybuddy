@@ -1,11 +1,13 @@
 """Session and read-only dashboard contracts for the Nuxt frontend."""
 
+from typing import Literal
+
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.core.exceptions import PermissionDenied
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.translation import gettext as _, get_language
 from django.views.decorators.csrf import csrf_protect
 from ninja import Router, Schema
@@ -25,7 +27,17 @@ class LoginInput(Schema):
     password: str = Field(min_length=1, max_length=1024)
 
 
+class LanguageOption(Schema):
+    code: str
+    label: str
+
+
+class LanguageInput(Schema):
+    language: str
+
+
 class SessionOutput(Schema):
+    languages: list[LanguageOption] = []
     username: str | None
     csrf_token: str
     language: str
@@ -34,7 +46,17 @@ class SessionOutput(Schema):
     messages: dict[str, str]
 
 
+class BreastfeedingOutput(Schema):
+    feeding_id: int | None
+    end: str | None
+    side: Literal["left", "right"] | None
+
+
 class ChildOutput(Schema):
+    diaper_daily_target: int | None = None
+    feeding_interval_minutes: int | None = None
+    diaper_interval_minutes: int | None = None
+    breastfeeding: BreastfeedingOutput | None = None
     id: int
     name: str
     birth_date: str
@@ -67,7 +89,14 @@ class CategoryOutput(Schema):
     add_path: str
 
 
+class LatestActivityOutput(Schema):
+    child_id: int
+    kind: str
+    at: str
+
+
 class DashboardOutput(Schema):
+    latest_activities: list[LatestActivityOutput] = Field(default_factory=list)
     children: list[ChildOutput]
     records: list[RecordOutput]
     categories: list[CategoryOutput]
@@ -196,6 +225,10 @@ def messages():
 def session(request):
     user = request.user
     return {
+        "languages": [
+            {"code": code.lower(), "label": str(label)}
+            for code, label in settings.LANGUAGES
+        ],
         "username": user.get_username() if user.is_authenticated else None,
         "csrf_token": get_token(request),
         "language": get_language() or "en",
@@ -229,3 +262,31 @@ def overview(request, child_id: int | None = None):
         raise HttpError(403, _("Permission denied."))
     except Child.DoesNotExist:
         raise HttpError(404, _("Child not found."))
+
+
+@router.post("/session/language/", auth=None, response=SessionOutput)
+@csrf_protect
+def select_language(request, payload: LanguageInput):
+    if request.user.is_authenticated:
+        raise HttpError(403, _("Permission denied."))
+    if payload.language.lower() not in {
+        code.lower() for code, _label in settings.LANGUAGES
+    }:
+        raise HttpError(422, _("Select a valid choice."))
+    with translation.override(payload.language.lower()):
+        response = JsonResponse(session(request))
+    response.set_cookie(
+        settings.LANGUAGE_COOKIE_NAME,
+        payload.language.lower(),
+        max_age=(
+            settings.LANGUAGE_COOKIE_AGE
+            if settings.LANGUAGE_COOKIE_AGE is not None
+            else 31536000
+        ),
+        path=settings.LANGUAGE_COOKIE_PATH,
+        domain=settings.LANGUAGE_COOKIE_DOMAIN,
+        secure=settings.LANGUAGE_COOKIE_SECURE,
+        httponly=settings.LANGUAGE_COOKIE_HTTPONLY,
+        samesite=settings.LANGUAGE_COOKIE_SAMESITE,
+    )
+    return response

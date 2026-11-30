@@ -70,6 +70,7 @@ class TagSuggestionOutput(Schema):
 
 
 class FieldOutput(Schema):
+    unit: str | None = None
     name: str
     label: str
     type: str
@@ -86,6 +87,7 @@ class FieldOutput(Schema):
     max: str | None = None
     advanced: bool = False
     suggestions: list[TagSuggestionOutput] = []
+    quick_options: list[str] = []
 
 
 class FieldsOutput(Schema):
@@ -109,6 +111,9 @@ class PreferencesOutput(Schema):
 
 
 class WorkspaceOutput(Schema):
+    can_milestones: bool = False
+    can_create_milestones: bool = False
+    can_custom_activities: bool = False
     resources: list[ResourceOutput]
     groups: list[dict[str, str]]
     can_administer: bool
@@ -216,7 +221,16 @@ def errors(handler):
 @router.get("/workspace/", response=WorkspaceOutput)
 @errors
 def workspace(request):
+    from custom_activities.services import capabilities
+    from core.milestones.services import can_view
+    from core.milestones.custom import can_create
+
     return {
+        "can_milestones": can_view(request.user),
+        "can_create_milestones": can_create(request.user),
+        "can_custom_activities": any(
+            value["view"] for value in capabilities(request.user).values()
+        ),
         "resources": catalog.catalog(request.user),
         "groups": [{"id": key, "label": str(label)} for key, label in catalog.GROUPS],
         "can_administer": request.user.is_staff,

@@ -265,4 +265,6 @@ class CalendarUnits(SimpleTestCase):
     def test_navigation_order(self):
         from dashboard.workspace.catalog import GROUPS
 
-        self.assertEqual([item[0] for item in GROUPS][:2], ["overview", "calendar"])
+        self.assertEqual(
+            [item[0] for item in GROUPS][:3], ["overview", "incidents", "calendar"]
+        )

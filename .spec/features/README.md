@@ -45,5 +45,45 @@ When creating a feature, add a link to its `spec.md` below.
 | 015 | [Release Deploy Webhook](015-release-deploy-webhook/spec.md)                 | implemented; publication pending | Version/latest tags and HTTPS deployment through the prod environment                                                                   |
 | 016 | [Local CI Regression](016-local-ci-regression/spec.md)                       | completed locally                | Local validation and CI regression fixes for PR 1202                                                                                    |
 
+| 017 | [Nuxt Reports](017-nuxt-reports/spec.md) | implemented locally | Modern report workspace, 23 reports, accessible charts, theme support and read-only Ninja API |
+
+| 018 | [Breast Side Tracking](018-breast-side-tracking/spec.md) | implemented — locally verified | Last breast used, pumping amounts per side; unit and migration checks passed |
+
 Use priorities only when defined in the project context. Ideas without an agreed
 scope may be recorded as `draft`, with explicit open questions.
+
+| 019 | [Growth and Care Insights](019-growth-and-care-insights/spec.md) | completed locally | WHO curves, calculated BMI, care reports, canonical units and explicit legacy conversion |
+
+| 020 | [Activity Card Recency](020-activity-card-recency/spec.md) | completed locally | Activity recency colors and child-profile intervals, including daily diaper targets |
+
+| 022 | [Custom Activities](022-custom-activities/spec.md) | in progress — web increment | Web catalog, editable areas, reusable activities and start/finish delivered locally; Android pending |
+
+| 021 | [Data-driven Reports](021-data-driven-reports/spec.md) | completed locally | Native charts, treatment-linked medication history, child growth reference and local API refresh |
+
+| 023 | [Incident Tracking](023-incident-tracking/spec.md) | completed locally | Situations, incident records, intensity and history; validated locally |
+
+| 024 | [Incident and Activity Reports](024-incident-and-activity-reports/spec.md) | completed — Jatobá preview | Daily incident counts and completed custom activity counts/duration |
+
+| 025 | [Overview Care Summary](025-overview-care-summary/spec.md) | completed — Jatobá preview | New daily summaries and collapsible upcoming care panels |
+
+| 026 | [Bath and Diaper Care](026-bath-and-diaper-care/spec.md) | completed — Jatobá preview | Point-in-time baths and optional diaper rash cream tracking |
+
+| 027 | [Selected Child Form Context](027-selected-child-form-context/spec.md) | completed — Jatobá preview | Reuse header child selection across forms |
+
+| 028 | [Narrative PDF Reports](028-narrative-pdf-reports/spec.md) | completed | Background infographic PDFs with Celery and Valkey |
+
+| 029 | [BMI Measurement Window](029-bmi-measurement-window/spec.md) | completed locally | Symmetric five-day calculated BMI projection; no persisted estimates |
+
+| 030 | [Developmental Milestone Catalog](030-developmental-milestone-catalog/spec.md) | completed — documentation only | Initial table: 58 entries from Brazil, WHO, CDC, UNICEF and Australia; English and proposed pt-BR translations |
+
+| 031 | [Developmental Milestone Tracking](031-developmental-milestone-tracking/spec.md) | completed locally | Per-child three-month calendar window, overdue highlights and dated achievements; unit coverage and isolated browser validation passed |
+
+| 032 | [Custom Developmental Milestones](032-custom-developmental-milestones/spec.md) | completed locally | New milestone form and earlier observations, atomic creation and per-child achievements |
+
+| 033 | [Milestone Overview Reports](033-milestone-overview-reports/spec.md) | completed locally; Android APK available | Overview in web/Android, achievement history and PDF with dates and sources |
+
+| 034 | [Login Language Selection](034-login-language-selection/spec.md) | completed locally | Language selection before authentication |
+| 035 | [Feeding Measurement Units](035-feeding-measurement-units/spec.md) | completed locally | Profile preferences, litres/grams storage and combined input |
+| 036 | [Food Catalog](036-food-catalog/spec.md) | completed locally | Reusable foods with individual quantities and units |
+| 037 | [Activity Card Details](037-activity-card-details/spec.md) | completed locally | Latest record per activity and individual child selection |
+| 038 | [Curl Release Webhook](038-curl-release-webhook/spec.md) | in progress | Tested curl deploy trigger and production release |

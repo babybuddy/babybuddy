@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import {
+  ChartNoAxesCombined,
+  ClipboardPlus,
   CalendarDays,
   Activity,
   Baby,
@@ -28,6 +30,8 @@ const props = defineProps<{
 }>();
 defineEmits<{ close: []; signOut: [] }>();
 const icons = {
+  incidents: ClipboardPlus,
+  reports: ChartNoAxesCombined,
   overview: LayoutDashboard,
   calendar: CalendarDays,
   measurements: Ruler,
@@ -41,12 +45,21 @@ const groups = computed(() =>
   props.workspace.groups.filter(
     (group) =>
       ["overview", "history"].includes(group.id) ||
+      (group.id === "reports" &&
+        props.workspace.resources.some(
+          (resource) => resource.kind === "children" && resource.can_view,
+        )) ||
       (group.id === "calendar" &&
         props.workspace.resources.some(
           (resource) => resource.kind === "treatments" && resource.can_view,
         )) ||
       props.workspace.resources.some((resource) => resource.group === group.id),
   ),
+);
+const customActivitiesAnchor = computed(
+  () =>
+    groups.value.find((group) => group.id === "overview")?.id ??
+    groups.value[0]?.id,
 );
 </script>
 <template>
@@ -62,19 +75,46 @@ const groups = computed(() =>
     >
     <p class="eyebrow">{{ t("Care journal") }}</p>
     <nav :aria-label="t('Menu')">
-      <a
-        v-for="group in groups"
-        :key="group.id"
-        :href="'#/' + group.id"
-        :data-nav="group.id"
-        class="nav-item"
-        :class="{ active: active === group.id }"
-        :aria-current="active === group.id ? 'page' : undefined"
-        @click="$emit('close')"
-        ><component :is="icons[group.id as keyof typeof icons]" :size="19" />{{
-          group.label
-        }}</a
-      >
+      <template v-for="group in groups" :key="group.id">
+        <a
+          :href="'#/' + group.id"
+          :data-nav="group.id"
+          class="nav-item"
+          :class="{ active: active === group.id }"
+          :aria-current="active === group.id ? 'page' : undefined"
+          @click="$emit('close')"
+          ><component
+            :is="icons[group.id as keyof typeof icons]"
+            :size="19"
+          />{{ group.label }}</a
+        >
+        <a
+          v-if="
+            group.id === customActivitiesAnchor &&
+            workspace.can_custom_activities
+          "
+          href="#/custom-activities"
+          class="nav-item"
+          :class="{ active: active === 'custom-activities' }"
+          :aria-current="active === 'custom-activities' ? 'page' : undefined"
+          @click="$emit('close')"
+          ><ActivityIcon kind="custom-activities" :size="19" />{{
+            t("Custom activities")
+          }}</a
+        >
+        <a
+          v-if="group.id === customActivitiesAnchor && workspace.can_milestones"
+          href="#/milestones"
+          class="nav-item"
+          :class="{ active: active === 'milestones' }"
+          :aria-current="active === 'milestones' ? 'page' : undefined"
+          @click="$emit('close')"
+        >
+          <ActivityIcon kind="milestones" :size="19" />{{
+            t("Developmental milestones")
+          }}
+        </a>
+      </template>
     </nav>
     <div class="sidebar-footer">
       <nav :aria-label="t('Account and settings')">

@@ -1,4 +1,5 @@
 export interface Session {
+  languages?: { code: string; label: string }[];
   username: string | null;
   csrf_token: string;
   language: string;
@@ -7,6 +8,14 @@ export interface Session {
   messages: Record<string, string>;
 }
 export interface Child {
+  diaper_daily_target?: number | null;
+  feeding_interval_minutes?: number | null;
+  diaper_interval_minutes?: number | null;
+  breastfeeding?: {
+    feeding_id: number | null;
+    end: string | null;
+    side: "left" | "right" | null;
+  } | null;
   id: number;
   name: string;
   birth_date: string;
@@ -26,6 +35,7 @@ export interface CareRecord {
   edit_path: string | null;
 }
 export interface Dashboard {
+  latest_activities?: { child_id: number; kind: string; at: string }[];
   children: Child[];
   records: CareRecord[];
   categories: {
