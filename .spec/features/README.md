@@ -48,3 +48,5 @@ sem escopo podem ser registradas como `rascunho`, com as dúvidas explícitas.
 | 013 | [Tag Categories](013-tag-categories/spec.md) | implementada localmente | Categorias cadastráveis e seleção dos formulários; implantação pendente |
 
 | 014 | [Note Attachments](014-note-attachments/spec.md) | implementada localmente | Múltiplos arquivos e fotos privados por nota; implantação pendente |
+
+| 015 | [Release Deploy Webhook](015-release-deploy-webhook/spec.md) | implementada; publicação pendente | Tags versão/latest e deploy HTTPS pelo ambiente prod |

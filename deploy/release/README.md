@@ -57,8 +57,10 @@ executáveis/bibliotecas necessários. Usa `uv sync --frozen` e compila psycopg2
 contra libpq; não distribui psycopg2-binary. Dependências em pyproject.toml/uv.lock.
 
 Executar builds e testes no Docker do Jatobá. A workflow `Container Release`
-publica tags `vX.Y.Z` no GHCR usando token temporário do GitHub Actions. O deploy
-da instalação pública é uma etapa separada; não ocorre automaticamente ao publicar.
+publica tags `vX.Y.Z` no GHCR usando token temporário do GitHub Actions. Após publicar as tags de versão e `latest`, o job `deploy` usa o ambiente
+GitHub `prod` e o secret `EASYPANEL_DEPLOY_WEBHOOK` para solicitar implantação
+por HTTPS. O serviço Easypanel deve usar `ghcr.io/jairomr/babybuddy:latest`.
+O retorno do webhook confirma apenas a aceitação, não a saúde do serviço.
 
 ## Recuperação
 

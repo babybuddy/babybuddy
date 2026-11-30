@@ -25,9 +25,24 @@ jobs:
           file: deploy/release/Dockerfile
           target: release
           push: true
-          tags: ghcr.io/jairomr/babybuddy:${{ steps.version.outputs.value }}
+          tags: |
+            ghcr.io/jairomr/babybuddy:${{ steps.version.outputs.value }}
+            ghcr.io/jairomr/babybuddy:latest
           build-args: |
             VERSION=${{ steps.version.outputs.value }}
             REVISION=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - name: Trigger Easypanel deployment over HTTPS
+        env:
+          EASYPANEL_DEPLOY_WEBHOOK: ${{ secrets.EASYPANEL_DEPLOY_WEBHOOK }}
+        run: uv run --no-project --python 3.13 python -c 'from babybuddy.release_deploy import main; raise SystemExit(main())'
