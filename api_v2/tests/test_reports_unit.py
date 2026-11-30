@@ -24,7 +24,7 @@ class ReportUnitTests(SimpleTestCase):
         self.addCleanup(self.expired.stop)
 
     def test_catalog_lists_all_reports_and_filters_permissions(self):
-        self.assertEqual(len(services.report_catalog(self.user)), 24)
+        self.assertEqual(len(services.report_catalog(self.user)), 25)
         self.user.has_perms.side_effect = (
             lambda permissions: permissions[-1] == "core.view_weight"
         )
@@ -70,6 +70,7 @@ class ReportUnitTests(SimpleTestCase):
                 "Temperature",
                 "Medication",
             ) or key in (
+                "feeding-foods",
                 "feeding-amounts",
                 "pumping-duration",
                 "feeding-intervals",

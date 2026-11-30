@@ -56,3 +56,7 @@ api.add_router("", milestones_router)
 from .latest_activity_cards import router as latest_activity_cards_router
 
 api.add_router("", latest_activity_cards_router)
+
+from .feeding_summary import router as feeding_summary_router
+
+api.add_router("", feeding_summary_router)

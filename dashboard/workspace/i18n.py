@@ -6,6 +6,46 @@ from core.milestones.messages import messages as milestone_messages
 
 def messages():
     return {
+        "Foods and preferences": _("Foods and preferences"),
+        "Food item": _("Food item"),
+        "%(days)s days": _("%(days)s days"),
+        "Unsupported period.": _("Unsupported period."),
+        "Most frequent food": _("Most frequent food"),
+        "Highest rated food": _("Highest rated food"),
+        "Largest recorded weight": _("Largest recorded weight"),
+        "Largest recorded volume": _("Largest recorded volume"),
+        "Recorded meals: %(count)s": _("Recorded meals: %(count)s"),
+        "Tied results": _("Tied results"),
+        "Other tied foods: %(count)s": _("Other tied foods: %(count)s"),
+        "Feeding quantities": _("Feeding quantities"),
+        "Food and feeding summary": _("Food and feeding summary"),
+        "Feedings started in the period": _("Feedings started in the period"),
+        "Different foods": _("Different foods"),
+        "Breastfeeding time": _("Breastfeeding time"),
+        "Recorded volume": _("Recorded volume"),
+        "Recorded weight": _("Recorded weight"),
+        "Foods in this period": _("Foods in this period"),
+        "Uses / days": _("Uses / days"),
+        "Recorded quantity": _("Recorded quantity"),
+        "Average rating": _("Average rating"),
+        "Last recorded": _("Last recorded"),
+        "Not rated": _("Not rated"),
+        "Not recorded": _("Not recorded"),
+        "Ratings: %(count)s": _("Ratings: %(count)s"),
+        "%(rating)s/5 \u00b7 Ratings: %(count)s": _(
+            "%(rating)s/5 \u00b7 Ratings: %(count)s"
+        ),
+        "Amounts with unknown units are excluded from totals.": _(
+            "Amounts with unknown units are excluded from totals."
+        ),
+        "Quantities describe recorded amounts, not confirmed consumption. Ratings reflect the observations entered by caregivers.": _(
+            "Quantities describe recorded amounts, not confirmed consumption. Ratings reflect the observations entered by caregivers."
+        ),
+        "No feedings recorded in this period.": _(
+            "No feedings recorded in this period."
+        ),
+        "View feeding reports": _("View feeding reports"),
+        "%(minutes)s min": _("%(minutes)s min"),
         "Amount": _("Amount"),
         "Remove": _("Remove"),
         "How much did the child like it?": _("How much did the child like it?"),

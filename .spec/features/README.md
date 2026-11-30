@@ -87,3 +87,4 @@ scope may be recorded as `draft`, with explicit open questions.
 | 036 | [Food Catalog](036-food-catalog/spec.md) | completed locally | Reusable foods with individual quantities and units |
 | 037 | [Activity Card Details](037-activity-card-details/spec.md) | completed locally | Latest record per activity and individual child selection |
 | 038 | [Curl Release Webhook](038-curl-release-webhook/spec.md) | completed | Tested curl deploy trigger and production release |
+| 039 | [Care Reporting Summary](039-care-reporting-summary/spec.md) | in progress: mobile visual verification pending | Shared food statistics, preference highlights and PDF tables |

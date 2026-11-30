@@ -13,6 +13,7 @@ from core.measurement_forms import preferred_unit
 from .catalog import REPORTS
 from .medication_care import report_medications
 from .event_history import intervals, pattern
+from .feeding_summary_queries import feeding_summary
 
 
 def allowed(user, report):
@@ -45,6 +46,8 @@ def report_data(user, child_id, report_id, reference="auto", grouping="type"):
         raise PermissionDenied
     if report_id == "milestones-achieved":
         return milestones.report(user, child_id)
+    if report_id == "feeding-foods":
+        return dict(data=[], layout={}, feeding_summary=feeding_summary(user, child_id))
     child = models.Child.objects.get(pk=child_id)
     if report.app == "custom_activities":
         records = (

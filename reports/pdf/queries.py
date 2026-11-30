@@ -17,6 +17,7 @@ from reports.bmi_estimates import estimates
 from reports.growth import KINDS, curves
 from .domain import period
 from reports.milestones import append_snapshot
+from reports.feeding_summary_queries import feeding_summary
 
 SOURCES = (
     ("Feeding", "start", "Feeding"),
@@ -191,6 +192,13 @@ def snapshot(user, child, days, end, zone):
             for permission in ("core.view_weight", "core.view_height"):
                 if permission not in permissions:
                     permissions.append(permission)
+    if user.has_perm("core.view_feeding"):
+        with timezone.override(zone):
+            food_summary = feeding_summary(user, child.pk, days, end)
+        if food_summary["count"] or food_summary["breast_seconds"]:
+            result["feeding_summary"] = food_summary
+            if "core.view_feeding" not in permissions:
+                permissions.append("core.view_feeding")
     append_snapshot(user, child, start, end, result, permissions)
     result["records"].sort(key=lambda row: (row["day"], row["hour"]))
     result["growth"] = {}

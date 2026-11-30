@@ -6,6 +6,7 @@ import ActivityRecency from "./ActivityRecency.vue";
 import CountdownWorkspace from "./CountdownWorkspace.vue";
 import MilestoneSummary from "./MilestoneSummary.vue";
 import BathSummary from "./BathSummary.vue";
+import FeedingSummary from "./FeedingSummary.vue";
 import DailyActivitySummary from "./DailyActivitySummary.vue";
 import UpcomingCare from "./UpcomingCare.vue";
 import QuickAddMenu from "./QuickAddMenu.vue";
@@ -93,6 +94,52 @@ watch(
       />
     </div>
   </div>
+  <div class="stat-grid">
+    <section
+      v-for="stat in stats.filter(
+        (item) => !preferences?.hide_empty || item.value > 0,
+      )"
+      :key="stat.kind"
+      class="workspace-panel stat-card"
+    >
+      <div>
+        <span>{{ t(stat.label) }}</span
+        ><ActivityIcon :kind="stat.kind" :size="20" />
+      </div>
+      <strong>{{ new Intl.NumberFormat(language).format(stat.value) }}</strong>
+      <p>{{ t("in the selected day") }}</p>
+      <ActivityRecency
+        v-if="stat.kind !== 'all'"
+        :activities="data.latest_activities || []"
+        :interval-minutes="
+          childInterval(
+            data.children.find((child) => String(child.id) === childId),
+            stat.kind,
+          )
+        "
+        :kind="stat.kind"
+        :child-id="childId"
+        :server-now="data.server_now"
+        :language="language"
+        :time-zone="timeZone"
+        :t="t"
+      />
+    </section>
+  </div>
+  <FeedingSummary
+    v-if="
+      request &&
+      childId &&
+      resources?.some((r) => r.kind === 'feedings' && r.can_view)
+    "
+    :request="request"
+    :child-id="childId"
+    :day="day"
+    :refresh-key="data.server_now"
+    :language="language"
+    :t="t"
+    compact
+  />
   <CountdownWorkspace
     v-if="request && canCountdowns"
     compact
@@ -134,38 +181,6 @@ watch(
     :time-zone="timeZone"
     :t="t"
   />
-  <div class="stat-grid">
-    <section
-      v-for="stat in stats.filter(
-        (item) => !preferences?.hide_empty || item.value > 0,
-      )"
-      :key="stat.kind"
-      class="workspace-panel stat-card"
-    >
-      <div>
-        <span>{{ t(stat.label) }}</span
-        ><ActivityIcon :kind="stat.kind" :size="20" />
-      </div>
-      <strong>{{ new Intl.NumberFormat(language).format(stat.value) }}</strong>
-      <p>{{ t("in the selected day") }}</p>
-      <ActivityRecency
-        v-if="stat.kind !== 'all'"
-        :activities="data.latest_activities || []"
-        :interval-minutes="
-          childInterval(
-            data.children.find((child) => String(child.id) === childId),
-            stat.kind,
-          )
-        "
-        :kind="stat.kind"
-        :child-id="childId"
-        :server-now="data.server_now"
-        :language="language"
-        :time-zone="timeZone"
-        :t="t"
-      />
-    </section>
-  </div>
   <BathSummary
     v-if="
       request &&

@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { downloadReport } from "../../lib/reportExport";
 import PdfReports from "./PdfReports.vue";
+import FeedingSummary from "./FeedingSummary.vue";
 import ActivityIcon from "../ActivityIcon.vue";
 import DataSeriesReport from "../charts/DataSeriesReport.vue";
 import PatternReport from "../charts/PatternReport.vue";
@@ -82,7 +83,7 @@ const {
       grouping.value,
     ].join("|"),
   () =>
-    selected.value && props.childId
+    selected.value && selected.value.id !== "feeding-foods" && props.childId
       ? props.request<ReportFigure>(
           `reports/${selected.value.id}?child_id=${encodeURIComponent(props.childId)}&reference=${reference.value}&grouping=${grouping.value}`,
         )
@@ -115,6 +116,19 @@ const description = computed(() =>
       :child-id="childId"
       :language="language"
     />
+    <FeedingSummary
+      v-if="
+        childId &&
+        catalog?.some((report) => report.id.startsWith('feeding')) &&
+        (!selected || selected.id === 'feeding-foods')
+      "
+      :request="request"
+      :child-id="childId"
+      :refresh-key="refreshKey"
+      :language="language"
+      :t="t"
+      :compact="!selected"
+    />
     <p class="report-intro">
       {{ t("Explore patterns in feeding, sleep, growth and daily care.") }}
     </p>
@@ -142,7 +156,28 @@ const description = computed(() =>
           <ActivityIcon :kind="topic.icon" :size="20" />{{ t(topic.label) }}
         </button>
       </nav>
-      <div class="report-picker">
+      <div v-if="!selected && !activeGroup" class="report-topic-grid">
+        <section
+          v-for="topic in reportGroups.filter((topic) =>
+            catalog?.some((report) => reportGroup(report.id).id === topic.id),
+          )"
+          :key="topic.id"
+          class="workspace-panel report-topic"
+        >
+          <h2>
+            <ActivityIcon :kind="topic.icon" :size="21" />{{ t(topic.label) }}
+          </h2>
+          <a
+            v-for="report in catalog?.filter(
+              (report) => reportGroup(report.id).id === topic.id,
+            )"
+            :key="report.id"
+            :href="'#/reports/' + report.id"
+            >{{ report.label }}<span aria-hidden="true">→</span></a
+          >
+        </section>
+      </div>
+      <div v-else class="report-picker">
         <a
           v-for="report in activeGroup === 'all' ? catalog : visible"
           :key="report.id"
@@ -158,7 +193,10 @@ const description = computed(() =>
       <p v-else-if="!selected" class="workspace-empty">
         {{ t("Choose a report to explore your records.") }}
       </p>
-      <section v-else class="workspace-panel report-panel">
+      <section
+        v-else-if="selected.id !== 'feeding-foods'"
+        class="workspace-panel report-panel"
+      >
         <header class="report-heading">
           <div>
             <p class="eyebrow">{{ t(reportGroup(selected.id).label) }}</p>
@@ -384,6 +422,42 @@ const description = computed(() =>
   </section>
 </template>
 <style scoped>
+.report-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.report-topic h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+.report-topic a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.report-topic a:hover {
+  color: var(--primary);
+}
+.report-topic a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .report-topic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .report-options {
   align-items: center;
   margin-bottom: 1rem;

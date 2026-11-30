@@ -5,6 +5,7 @@ from html import escape
 from django.utils import translation
 from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
+from .feeding import feeding_html, feeding_metrics
 
 STYLE = """
 @page { size: A4; margin: 16mm 17mm; @bottom-right { content: counter(page); color: #51686e; font-size: 8pt; } }
@@ -17,7 +18,7 @@ h2 { font-size: 17pt; margin: 0 0 8pt; line-height: 1.4; }
 p { margin: 0 0 9pt; color: #51686e; overflow-wrap: anywhere; }
 .hero { background: #eaf3f1; border-radius: 10pt; padding: 16pt; margin: 18pt 0; break-inside: avoid; }
 .metric { font-size: 19pt; color: #237f86; font-weight: bold; }
-section { margin-top: 20pt; } .summary { break-inside: avoid; }
+section { margin-top: 20pt; } .summary { break-inside: avoid; break-after: avoid; }
 .moment { border-inline-start: 2pt solid #b8d9d4; padding-inline-start: 10pt; break-inside: avoid; }
 .chart { direction: ltr; display: flex; align-items: end; height: 110pt; gap: 4pt; margin-top: 8pt; }
 .column { flex: 1; text-align: center; font-size: 7pt; color: #183e47; }
@@ -25,6 +26,22 @@ section { margin-top: 20pt; } .summary { break-inside: avoid; }
 .missing { background: #eaf3f1; } .tick { height: 22pt; padding-top: 3pt; white-space: nowrap; font-size: 6pt; }
 .small { font-size: 8pt; } .axis { display: flex; justify-content: space-between; direction: ltr; font-size: 8pt; }
 svg { width: 100%; height: 100pt; }
+h2, h3 { break-after: avoid; }
+.feeding-metrics { display: flex; flex-wrap: wrap; gap: 8pt; margin: 10pt 0; }
+.feeding-metric { background: #eaf3f1; border-radius: 6pt; padding: 9pt; width: 28%; break-inside: avoid; }
+.feeding-metric span { display: block; font-size: 8pt; color: #51686e; }
+.feeding-metric strong { display: block; font-size: 15pt; color: #183e47; }
+.feeding-highlights { display: flex; flex-wrap: wrap; gap: 8pt; margin: 12pt 0; }
+.food-highlight { width: 44%; border: 1pt solid #d9e5e2; border-radius: 6pt; padding: 8pt; break-inside: avoid; }
+.food-highlight h3 { font-size: 10pt; margin: 0 0 6pt; }
+.food-highlight p { font-size: 8pt; margin-bottom: 4pt; }
+.food-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 8pt; margin: 8pt 0; }
+.food-table thead { display: table-header-group; }
+.food-table th { text-align: start; background: #eaf3f1; color: #183e47; }
+.food-table th, .food-table td { padding: 7pt 5pt; border-bottom: 1pt solid #d9e5e2; overflow-wrap: anywhere; }
+.food-table tr { break-inside: avoid; }
+.food-table th:first-child { width: 23%; }
+.food-table th:nth-child(2) { width: 12%; }
 """
 
 
@@ -138,6 +155,7 @@ def report_html(snapshot, summary):
         ),
         "</div>",
     ]
+    parts.append(feeding_metrics(snapshot.get("feeding_summary")))
     for section in summary["sections"]:
         parts.extend(
             [
@@ -268,6 +286,8 @@ def report_html(snapshot, summary):
                 )
             )
         parts.append("</div>")
+        if section["kind"] == "Feeding":
+            parts.append(feeding_html(snapshot.get("feeding_summary")))
         if section["highlights"]:
             parts.append(
                 paragraph(

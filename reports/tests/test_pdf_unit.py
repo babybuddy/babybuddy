@@ -96,6 +96,11 @@ class DomainTests(SimpleTestCase):
 
 class QueryTests(SimpleTestCase):
     def setUp(self):
+        feeding = patch.object(
+            queries, "feeding_summary", return_value={"count": 0, "breast_seconds": 0}
+        )
+        feeding.start()
+        self.addCleanup(feeding.stop)
         mock = patch.object(queries, "estimates", return_value=[])
         mock.start()
         self.addCleanup(mock.stop)
@@ -129,6 +134,7 @@ class QueryTests(SimpleTestCase):
             dosage=2,
             amount=0.12,
             amount_kind="volume",
+            foods=True,
             name="Medicine",
             get_dosage_unit_display=lambda: "ml",
             note="Remember",
@@ -142,6 +148,7 @@ class QueryTests(SimpleTestCase):
             patch.object(queries, "models") as models,
             patch.object(queries, "ActivityEntry") as activities,
             patch.object(queries, "append_snapshot"),
+            patch("core.food_display.food_details", return_value=["Apple: 80 g"]),
         ):
             for name, field, label in queries.SOURCES:
                 query = getattr(
@@ -166,6 +173,10 @@ class QueryTests(SimpleTestCase):
             ]
             result, permissions = queries.snapshot(user, NS(pk=1), 7, NOW.date(), "UTC")
             self.assertEqual(len(result["records"]), 14)
+            self.assertIn(
+                "Apple: 80 g",
+                next(r["detail"] for r in result["records"] if r["kind"] == "Feeding"),
+            )
             self.assertEqual(len(permissions), 14)
             self.assertIn("Coordination", result["records"][-1]["detail"])
             self.assertEqual(

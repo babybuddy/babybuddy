@@ -38,7 +38,8 @@ REPORTS = {
     "diaper-lifetimes": Report(
         "DiaperChange", "diaperchange_lifetimes", _("Time between diaper changes")
     ),
-    "feeding-amounts": Report("Feeding", "feeding_amounts", _("Feeding volumes")),
+    "feeding-foods": Report("Feeding", "", _("Foods and preferences")),
+    "feeding-amounts": Report("Feeding", "feeding_amounts", _("Feeding quantities")),
     "feeding-duration": Report(
         "Feeding", "feeding_duration", _("Average feeding duration")
     ),

@@ -10,6 +10,106 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: POEditor.com\n"
 
+msgid "Foods and preferences"
+msgstr "Alimentos e preferências"
+
+msgid "Food item"
+msgstr "Alimento"
+
+msgid "%(days)s days"
+msgstr "%(days)s dias"
+
+msgid "Unsupported period."
+msgstr "Período não suportado."
+
+msgid "Most frequent food"
+msgstr "Alimento mais frequente"
+
+msgid "Highest rated food"
+msgstr "Alimento com maior nota"
+
+msgid "Largest recorded weight"
+msgstr "Maior quantidade em peso"
+
+msgid "Largest recorded volume"
+msgstr "Maior quantidade em volume"
+
+msgid "Recorded meals: %(count)s"
+msgstr "Refeições registradas: %(count)s"
+
+msgid "Tied results"
+msgstr "Resultados empatados"
+
+msgid "Other tied foods: %(count)s"
+msgstr "Outros alimentos empatados: %(count)s"
+
+msgid "Feeding quantities"
+msgstr "Quantidades das alimentações"
+
+msgid "Food and feeding summary"
+msgstr "Resumo de alimentos e alimentação"
+
+msgid "Feedings started in the period"
+msgstr "Alimentações iniciadas no período"
+
+msgid "Different foods"
+msgstr "Alimentos diferentes"
+
+msgid "Breastfeeding time"
+msgstr "Tempo de peito registrado"
+
+msgid "Recorded volume"
+msgstr "Volume registrado"
+
+msgid "Recorded weight"
+msgstr "Peso registrado"
+
+msgid "Foods in this period"
+msgstr "Alimentos neste período"
+
+msgid "Uses / days"
+msgstr "Registros / dias"
+
+msgid "Recorded quantity"
+msgstr "Quantidade registrada"
+
+msgid "Average rating"
+msgstr "Nota média"
+
+msgid "Last recorded"
+msgstr "Último registro"
+
+msgid "Not rated"
+msgstr "Não avaliado"
+
+msgid "Not recorded"
+msgstr "Não registrado"
+
+msgid "Ratings: %(count)s"
+msgstr "Avaliações: %(count)s"
+
+msgid "%(rating)s/5 · Ratings: %(count)s"
+msgstr "%(rating)s/5 · Avaliações: %(count)s"
+
+msgid "Amounts with unknown units are excluded from totals."
+msgstr "Quantidades com unidade desconhecida não entram nos totais."
+
+msgid ""
+"Quantities describe recorded amounts, not confirmed consumption. Ratings "
+"reflect the observations entered by caregivers."
+msgstr ""
+"As quantidades são as registradas, não o consumo confirmado. As notas "
+"representam as observações de quem cuida."
+
+msgid "No feedings recorded in this period."
+msgstr "Nenhuma alimentação registrada neste período."
+
+msgid "View feeding reports"
+msgstr "Ver relatórios de alimentação"
+
+msgid "%(minutes)s min"
+msgstr "%(minutes)s min"
+
 msgid "Amount unit"
 msgstr "Unidade da quantidade"
 
