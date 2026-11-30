@@ -43,4 +43,4 @@ Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
 Usar prioridades somente quando definidas no contexto do projeto. Ideias ainda
 sem escopo podem ser registradas como `rascunho`, com as dúvidas explícitas.
 
-| 012 | [Stable Countdown Sync](012-stable-countdown-sync/spec.md) | em validação | Preservar contagens e controles durante sincronização, sem mudar o runtime |
+| 012 | [Stable Countdown Sync](012-stable-countdown-sync/spec.md) | publicada 1.0.6 | Preservar contagens e controles durante sincronização, sem mudar o runtime |

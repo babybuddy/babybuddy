@@ -4,7 +4,7 @@
 - [x] Preservação opt-in de conteúdo e prevenção de polls sobrepostos.
 - [x] Regressões de resposta lenta, falha e mudança de identidade.
 - [x] Testes/cobertura, typecheck e build Nuxt no Docker Jatobá.
-- [ ] Imagem de distribuição e evidências.
+- [x] Imagem de distribuição e evidências.
 - [ ] Conferência no servidor público após atualização.
 
 ## Validação em 30/11/2026
@@ -21,3 +21,13 @@ Não foi realizada inspeção visual manual nem atualização do servidor públi
 Revisão final: alerta de falha de atualização fica dentro de care-content,
 sem ocupar uma coluna adicional do grid. Regressão de falha/retry aprovada;
 1.0.6 é a versão indicada, sucedendo a publicação intermediária 1.0.5.
+
+## Publicação
+
+Fonte `50758427a5842ca1bcde36615a3453690449f2d2`, tag `v1.0.6`.
+[Release](https://github.com/jairomr/babybuddy/actions/runs/46362780181) concluída
+com sucesso. `ghcr.io/jairomr/babybuddy:1.0.6` (Linux amd64), digest OCI
+`sha256:f210b08dff1fd6f9ecf279c666d080c4f3b7d96534c61f5ba0d2913f29ee60c3`.
+Manifesto consultado diretamente no GHCR. Cobertura de linhas dos arquivos
+alterados: CountdownWorkspace 96,9%, WorkspaceShell 96,66%, useResource 100%.
+A instalação pública não foi atualizada nesta entrega.
