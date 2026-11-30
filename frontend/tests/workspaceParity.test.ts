@@ -265,6 +265,22 @@ describe("direct care form interactions", () => {
     });
     expect(empty.find(".tag-chips").exists()).toBe(false);
   });
+  it("shows every unselected tag as a quick action and restores removed tags", async () => {
+    const suggestions = Array.from({ length: 12 }, (_, index) => ({
+      name: `Tag ${index}`, color: "#123456",
+    }));
+    const wrapper = render(TagPicker, {
+      field: field("tags", { suggestions }), modelValue: "Tag 0", t,
+    });
+    expect(wrapper.findAll('[aria-label^="Add tag:"]')).toHaveLength(11);
+    await wrapper.get('[aria-label="Add tag: Tag 11"]').trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.at(-1)?.[0]).toContain("Tag 11");
+    await wrapper.setProps({ modelValue: "" });
+    expect(wrapper.findAll('[aria-label^="Add tag:"]')).toHaveLength(12);
+    expect(wrapper.get('[aria-label="Add tag: Tag 0"]').exists()).toBe(true);
+    await wrapper.setProps({ field: field("tags", { suggestions, disabled: true }) });
+    expect(wrapper.get('[aria-label="Add tag: Tag 11"]').attributes("disabled")).toBeDefined();
+  });
   it("keeps advanced fields collapsed until needed and opens validation errors without losing values", async () => {
     const fields = [
       field("text", { name: "name" }),

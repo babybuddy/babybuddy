@@ -13,9 +13,9 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 const draft = ref("");
 const selected = computed(() => tagNames(String(props.modelValue ?? "")));
 const recent = computed(() =>
-  (props.field.suggestions ?? [])
-    .filter((item) => !selected.value.includes(item.name))
-    .slice(0, 5),
+  (props.field.suggestions ?? []).filter(
+    (item) => !selected.value.includes(item.name),
+  ),
 );
 function add(name: string) {
   const value = name.trim();

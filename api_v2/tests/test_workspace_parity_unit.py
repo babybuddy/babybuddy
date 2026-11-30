@@ -16,6 +16,19 @@ NOW = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 
 class InteractionProjectionTests(SimpleTestCase):
     @patch.object(models.Tag.objects, "order_by")
+    def test_includes_all_tag_suggestions_without_truncation(self, tags):
+        suggestions = [
+            {"name": f"Tag {index}", "color": "#123456"} for index in range(300)
+        ]
+        tags.return_value.values.return_value = suggestions
+
+        class Example(forms.Form):
+            tags = projection.TagField(widget=TagsEditor, required=False)
+
+        field = projection.project_form(Example())[0]
+        self.assertEqual(field["suggestions"], suggestions)
+
+    @patch.object(models.Tag.objects, "order_by")
     def test_preserves_radio_child_photos_advanced_fields_and_recent_tags(self, tags):
         tags.return_value.values.return_value = [{"name": "Recent", "color": "#123456"}]
         first = SimpleNamespace(picture=SimpleNamespace(url="/photo.jpg"))

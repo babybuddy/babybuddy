@@ -127,3 +127,23 @@ preservando o histórico antigo sem oferecer o cadastro avulso como fluxo princi
 Foto/nome/nascimento movidos da Visão geral ao seletor compartilhado; perfil
 continua acessível. A ordenação da lateral incorpora Calendário após Visão geral.
 Testes/inspeção desta rodada estão em [004/tasks.md](../004-medication-calendar/tasks.md).
+
+## Complete Tag Quick Selection — 2026-11-30
+
+Removidos os cortes de cinco botões no TagPicker e 256 sugestões na projeção do
+formulário. O componente compartilhado mantém seleção, remoção, cores e o layout
+flex-wrap existente. Nenhum texto novo foi introduzido.
+
+Regressões: 12 etiquetas no frontend, seleção da última, restauração das opções e
+estado desabilitado; 300 etiquetas no backend sem truncamento.
+
+- `uv run coverage run --rcfile=.coveragerc.tags -m django test api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit --settings=babybuddy.settings.test --noinput`
+- `uv run coverage report --rcfile=.coveragerc.tags`: 28 testes passaram; form_projection.py 87/87 linhas (100%), medição isolada sem dados de execuções anteriores.
+- `uv run npm --prefix frontend run test:coverage -- tests/workspaceParity.test.ts --coverage.include=app/components/workspace/TagPicker.vue`: 18 testes passaram; TagPicker.vue 23/23 linhas (100%), branches 20/20 (100%).
+- `uv run npm --prefix frontend run typecheck`: passou; ambiente local emitiu aviso sobre Node 20 fora da faixa suportada pelo Nuxt.
+
+Comparação visual tentada em https://babybuddy.gcl.app.br/feedings/add/: redirecionou
+para login. Screenshot anterior fornecido pelo usuário mostra os atalhos de etiquetas;
+o código clássico confirma cinco atalhos e 256 sugestões. A mudança atual remove
+explicitamente esses limites por solicitação do usuário. Validação visual autenticada
+e implantação desta correção não realizadas neste turno.

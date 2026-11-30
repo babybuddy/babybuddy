@@ -60,3 +60,10 @@ campos e validações. Comparar no navegador antes de alterar cada fluxo.
   substituir conceitos distintos pelo mesmo ícone genérico.
 - Exclusão comum tem Excluir/Cancelar. Digitação do nome fica restrita à criança,
   conforme o fluxo clássico; nenhuma confirmação adicional para timer.
+
+## Complete Tag Quick Selection
+
+Os botões de etiquetas dos formulários devem mostrar todas as etiquetas disponíveis,
+ordenadas por uso recente. Não limitar a cinco botões nem truncar o catálogo em 256
+sugestões. Etiquetas selecionadas aparecem no grupo removível e voltam às opções
+quando removidas. Preservar cores, tradução, controles desabilitados e quebra de linha.

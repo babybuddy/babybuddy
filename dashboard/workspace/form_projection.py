@@ -116,7 +116,7 @@ def project_form(form):
             suggestions = list(
                 models.Tag.objects.order_by("-last_used", "name").values(
                     "name", "color"
-                )[:256]
+                )
             )
         file_url = value.url if kind == "file" and value else None
         result.append(
