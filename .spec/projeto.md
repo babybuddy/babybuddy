@@ -1,76 +1,77 @@
-# Projeto
+# Project
 
-## Objetivo
+## Purpose
 
-Baby Buddy é uma aplicação web para ajudar responsáveis e cuidadores a registrar
-a rotina de bebês e consultar seu histórico. A interface reúne atividades,
-medições, cronômetros, uma linha do tempo e relatórios.
+Baby Buddy is a web application that helps parents and caregivers record babies'
+daily routines and review their history. The interface brings together activities,
+measurements, timers, a timeline and reports.
 
-## Funcionalidades identificadas
+## Identified features
 
-| Área | Recursos existentes | Referência local |
+| Area | Existing features | Local reference |
 | --- | --- | --- |
-| Crianças | Cadastro, nomes, nascimento, previsão de nascimento e foto | [Modelos](../core/models.py) |
-| Rotina | Alimentação, sono, troca de fraldas, extração de leite e tempo de bruços | [Rotas](../core/urls.py) |
-| Medições e cuidados | Peso, altura, perímetro cefálico, IMC, temperatura e medicação | [Modelos](../core/models.py) |
-| Organização | Notas, etiquetas e cronômetros | [Rotas](../core/urls.py) |
-| Acompanhamento | Painel, linha do tempo, gráficos e percentis de crescimento | [Dashboard](../dashboard/), [relatórios](../reports/), [views](../core/views.py) |
-| Contas | Login, recuperação de senha, preferências e gestão de usuários | [Rotas da aplicação](../babybuddy/urls.py) |
-| Integrações | API REST, dados de aplicações e webhooks | [API](../api/urls.py), [webhooks](../webhooks/) |
-| Administração | Importação e exportação pelo Django admin | [Guia](../docs/import-export.md) |
+| Children | Profiles, names, birth dates, due dates and photos | [Models](../core/models.py) |
+| Routine | Feeding, sleep, diaper changes, pumping and tummy time | [Routes](../core/urls.py) |
+| Measurements and care | Weight, height, head circumference, BMI, temperature and medication | [Models](../core/models.py) |
+| Organization | Notes, tags and timers | [Routes](../core/urls.py) |
+| Tracking | Dashboard, timeline, charts and growth percentiles | [Dashboard](../dashboard/), [reports](../reports/), [views](../core/views.py) |
+| Accounts | Login, password recovery, preferences and user management | [Application routes](../babybuddy/urls.py) |
+| Integrations | REST API, application data and webhooks | [API](../api/urls.py), [webhooks](../webhooks/) |
+| Administration | Import and export through Django admin | [Guide](../docs/import-export.md) |
 
-## Usuários e acesso
+## Users and access
 
-O sistema possui contas padrão, contas de leitura e cuidadores, além do atributo
-`staff` para acesso administrativo. As permissões efetivas dependem dos grupos,
-das permissões individuais e dos atributos do usuário; esses nomes não representam
-isolamento entre famílias ou crianças.
+The system has standard accounts, read-only accounts and caregivers, as well as
+the `staff` attribute for administrative access. Effective permissions depend on
+groups, individual permissions and user attributes; these names do not imply
+isolation between families or children.
 
-Na documentação atual, cuidadores podem acessar todas as crianças da instância.
-O cadastro de uma criança não constitui uma organização ou um espaço privado
-independente. Consulte as [regras de acesso](regras.md) antes de propor mudanças
-nessa área.
+According to the current documentation, caregivers can access all children in
+the instance. Creating a child profile does not create an organization or an
+independent private space. Consult the [access rules](regras.md) before proposing
+changes in this area.
 
-## Experiência e localização
+## Experience and localization
 
-- Interface web com templates Django e componentes Bootstrap.
-- Dashboard Nuxt/shadcn local com resumo, histórico, perfis e consulta de medicações;
-  cadastros/edições ainda usam os formulários Django. Consulte o
-  [guia local](../frontend/README.md).
-- Traduções disponíveis, incluindo português brasileiro.
-- Preferências de idioma e fuso horário por usuário.
-- API para clientes e integrações externos.
+- Web interface using Django templates and Bootstrap components.
+- Local Nuxt/shadcn dashboard with summaries, history, profiles and medication
+  viewing; creation/editing still uses Django forms. See the
+  [local guide](../frontend/README.md).
+- Translations available, including Brazilian Portuguese.
+- Language and time zone preferences per user.
+- API for external clients and integrations.
 
-Fontes: [README](../README.md), [preferências](../babybuddy/models.py),
-[guia de usuários](../docs/user-guide/managing-users.md) e
-[dependências de interface](../package.json).
+Sources: [README](../README.md), [preferences](../babybuddy/models.py),
+[user guide](../docs/user-guide/managing-users.md) and
+[interface dependencies](../package.json).
 
-## Definições pendentes para as melhorias
+## Open questions for improvements
 
-O frontend e a cópia local em SQLite foram implementados na
+The frontend and local SQLite copy were implemented in
 [Nuxt Dashboard and Local Sandbox](features/005-nuxt-dashboard-local-sandbox/spec.md).
-Produção não recebeu alterações nesta entrega.
+Production was not changed in that delivery.
 
-O [K3s Test Environment](features/006-k3s-test-environment/spec.md) executa agora
-essa cópia no Jatobá, reduzindo o consumo no PC ao túnel de acesso. SQLite e mídia
-persistem em volume exclusivo; não há sincronização automática com a VM.
+The [K3s Test Environment](features/006-k3s-test-environment/spec.md) now runs
+that copy on Jatobá, reducing the PC's resource usage to the access tunnel.
+SQLite and media persist in a dedicated volume; there is no automatic
+synchronization with the VM.
 
-O planejamento de medicações reúne [Medication Treatment Tracking](features/002-medication-treatment-tracking/spec.md)
-e [Medication Calendar](features/004-medication-calendar/spec.md): cadastrar o remédio,
-frequência, início/término e modo de administração, visualizar doses no calendário
-e confirmar quando foram dadas. Horário previsto, horário real e instante do
-registro permanecem distintos. Para essas features, a etapa autorizada continua
-sendo especificação e planejamento, sem implementação.
+Medication planning combines [Medication Treatment Tracking](features/002-medication-treatment-tracking/spec.md)
+and [Medication Calendar](features/004-medication-calendar/spec.md): register the
+medicine, frequency, start/end and administration instructions, view doses in a
+calendar and confirm when they were given. Scheduled time, actual time and record
+creation time remain distinct. For these features, authorization still covers
+specification and planning only, without implementation.
 
-[Countdown Activities](features/003-countdown-activities/spec.md) está implementada
-em `babybuddy-test`: cadastros reutilizáveis, contagem regressiva e histórico com
-notas. A infraestrutura Web Push está configurada; recebimento real no Android
-com Chrome ainda exige validação no dispositivo. Não houve implantação em produção.
+[Countdown Activities](features/003-countdown-activities/spec.md) is implemented
+in `babybuddy-test`: reusable presets, countdowns and history with notes.
+Web Push infrastructure is configured; actual delivery on Android with Chrome
+still requires device validation. There was no production deployment.
 
-- Dispositivos e infraestrutura para os lembretes Web Push.
-- Quem utilizará a instalação e quais restrições de acesso serão necessárias.
-- Ambiente de execução, banco efetivo e processo de implantação.
-- Integrações que precisam manter compatibilidade.
-- Metas de desempenho e usabilidade, caso sejam relevantes para a melhoria.
+- Devices and infrastructure for Web Push reminders.
+- Who will use the installation and which access restrictions will be needed.
+- Runtime environment, effective database and deployment process.
+- Integrations that must remain compatible.
+- Performance and usability targets, if relevant to the improvement.
 
-Esses pontos são contexto ainda não informado, não requisitos já decididos.
+These items are context that has not yet been provided, not settled requirements.

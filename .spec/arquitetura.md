@@ -1,105 +1,106 @@
-# Arquitetura atual
+# Current Architecture
 
-## Organização
+## Organization
 
-A aplicação está organizada em um projeto Django com apps locais, persistência
-via ORM, páginas renderizadas no servidor, a API existente em Django REST Framework
-e a nova API em Django Ninja.
+The application is organized as a Django project with local apps, ORM persistence,
+server-rendered pages, the existing Django REST Framework API and the new Django
+Ninja API.
 
-| Caminho | Responsabilidade |
+| Path | Responsibility |
 | --- | --- |
-| [babybuddy/](../babybuddy/) | Configuração, rotas principais, contas, preferências, middleware e interface compartilhada |
-| [core/](../core/) | Modelos de domínio, formulários, atividades, medições e linha do tempo |
-| [dashboard/](../dashboard/) | Painel de acompanhamento |
-| [reports/](../reports/) | Relatórios e gráficos |
-| [api/](../api/) | Rotas, serializers, autenticação e permissões da API |
-| [api_v2/](../api_v2/) | Nova API Django Ninja, schemas e routers sob `/api/v2/` |
-| [frontend/](../frontend/) | Dashboard Nuxt 4, Tailwind 4 e shadcn-vue; SPA local com proxy para Django |
-| [webhooks/](../webhooks/) | Endpoints, eventos e entrega de notificações |
-| [locale/](../locale/) | Traduções |
-| [docs/](../docs/) | Documentação publicada com MkDocs |
-| [static/](../static/) | Arquivos estáticos coletados para distribuição |
+| [babybuddy/](../babybuddy/) | Configuration, main routes, accounts, preferences, middleware and shared interface |
+| [core/](../core/) | Domain models, forms, activities, measurements and timeline |
+| [dashboard/](../dashboard/) | Tracking dashboard |
+| [reports/](../reports/) | Reports and charts |
+| [api/](../api/) | API routes, serializers, authentication and permissions |
+| [api_v2/](../api_v2/) | New Django Ninja API, schemas and routers under `/api/v2/` |
+| [frontend/](../frontend/) | Nuxt 4, Tailwind 4 and shadcn-vue dashboard; local SPA with a Django proxy |
+| [webhooks/](../webhooks/) | Endpoints, events and notification delivery |
+| [locale/](../locale/) | Translations |
+| [docs/](../docs/) | Documentation published with MkDocs |
+| [static/](../static/) | Static files collected for distribution |
 
-## Tecnologias declaradas
+## Declared technologies
 
-- Python e Django; o `Pipfile` declara `django = "~=5.0"`.
-- Django REST Framework para a API existente; Django Ninja para novos endpoints.
-- Templates Django, Bootstrap, jQuery e Sass na interface.
-- Plotly para gráficos e Gulp para construção de assets e tarefas de desenvolvimento.
-- O checkout ainda contém configuração Pipenv para dependências Python e npm
-  para frontend. A convenção adotada é usar `uv`; a migração técnica do fluxo
-  legado permanece pendente, conforme [AGENTS.md](../AGENTS.md).
-- Gunicorn e WhiteNoise disponíveis na configuração de execução.
+- Python and Django; `Pipfile` declares `django = "~=5.0"`.
+- Django REST Framework for the existing API; Django Ninja for new endpoints.
+- Django templates, Bootstrap, jQuery and Sass in the interface.
+- Plotly for charts and Gulp for asset builds and development tasks.
+- The checkout still contains Pipenv configuration for Python dependencies and
+  npm for the frontend. The adopted convention is to use `uv`; the technical
+  migration of the legacy workflow remains pending, per [AGENTS.md](../AGENTS.md).
+- Gunicorn and WhiteNoise are available in the runtime configuration.
 
-As versões são as declaradas neste checkout, não uma confirmação do ambiente
-instalado. Fontes: [Pipfile](../Pipfile), [requirements.txt](../requirements.txt),
-[package.json](../package.json) e [Gulp](../gulpfile.js).
+These versions are those declared in this checkout, not confirmation of the
+installed environment. Sources: [Pipfile](../Pipfile), [requirements.txt](../requirements.txt),
+[package.json](../package.json) and [Gulp](../gulpfile.js).
 
-## Persistência e configuração
+## Persistence and configuration
 
-Em [settings/base.py](../babybuddy/settings/base.py), o banco usa `DATABASE_URL`
-quando fornecida; alternativamente usa as variáveis `DB_*`. Sem essas configurações,
-o padrão é SQLite em `data/db.sqlite3`. As alterações de schema são versionadas
-em migrations de cada app.
+In [settings/base.py](../babybuddy/settings/base.py), the database uses
+`DATABASE_URL` when supplied; otherwise it uses the `DB_*` variables. Without
+these settings, it defaults to SQLite at `data/db.sqlite3`. Schema changes are
+versioned in each app's migrations.
 
-O cache padrão usa o banco de dados. Uploads usam o sistema de arquivos por padrão,
-com configuração alternativa para armazenamento compatível com S3. Essas opções
-não indicam qual infraestrutura está ativa nesta instalação.
+The default cache uses the database. Uploads use the filesystem by default,
+with optional S3-compatible storage configuration. These options do not indicate
+which infrastructure is active in this installation.
 
-Configurações de ambiente ficam em [babybuddy/settings/](../babybuddy/settings/).
-Há também configurações do site em [site_settings.py](../babybuddy/site_settings.py)
-e preferências por usuário em [models.py](../babybuddy/models.py).
+Environment settings live in [babybuddy/settings/](../babybuddy/settings/).
+There are also site settings in [site_settings.py](../babybuddy/site_settings.py)
+and per-user preferences in [models.py](../babybuddy/models.py).
 
-O ambiente [sandbox](../babybuddy/settings/sandbox.py) fixa SQLite e mídia em
-`data/local-sandbox/`, cache/email em memória e execução em loopback. A importação
-[local_snapshot](../babybuddy/local_snapshot.py) restaura uma exportação da API
-somente em base vazia, com validação de hashes e transação. O frontend usa a
-projeção autorizada de [read_model](../dashboard/read_model.py) por handlers Ninja;
-os formulários Django continuam responsáveis pelas alterações dos registros.
+The [sandbox](../babybuddy/settings/sandbox.py) environment fixes SQLite and
+media under `data/local-sandbox/`, uses in-memory cache/email and runs on loopback.
+The [local_snapshot](../babybuddy/local_snapshot.py) import restores an API export
+only into an empty database, with hash validation and a transaction. The frontend
+uses the authorized [read_model](../dashboard/read_model.py) projection through
+Ninja handlers; Django forms remain responsible for record changes.
 
-O [ambiente k3s de testes](../deploy/k3s/README.md) executa essa cópia no Jatobá:
-Nuxt pré-compilado/Nginx e Gunicorn em um pod, PVC SQLite/mídia, uma réplica e
-Recreate. Acesso por port-forward em loopback; nenhuma rota pública foi criada.
-Configuração [k3s_test](../babybuddy/settings/k3s_test.py) mantém o isolamento,
-desliga DEBUG e exige chave própria. Builds também são feitos no servidor.
+The [k3s test environment](../deploy/k3s/README.md) runs this copy on Jatobá:
+precompiled Nuxt/Nginx and Gunicorn in one pod, an SQLite/media PVC, one replica
+and Recreate. Access uses a loopback port-forward; no public route was created.
+The [k3s_test](../babybuddy/settings/k3s_test.py) configuration maintains isolation,
+disables DEBUG and requires its own key. Builds also run on the server.
 
-## Dados centrais
+## Core data
 
-`Child` é a referência dos registros de rotina e medições. `Timer` pertence a um
-usuário e pode existir sem criança associada. `Tag` e `Tagged` organizam etiquetas.
-`WeightPercentile` e `HeightPercentile` representam dados de percentis.
+`Child` is the reference for routine records and measurements. `Timer` belongs
+to a user and may exist without an associated child. `Tag` and `Tagged` organize
+tags. `WeightPercentile` and `HeightPercentile` represent percentile data.
 
-`AppData` guarda valores JSON identificados por criança, aplicação e chave. Esses
-dados estão disponíveis pela API e administração, fora da linha do tempo de notas.
-Consulte [core/models.py](../core/models.py) para campos, relações, constraints e
-regras de exclusão; este resumo não substitui o schema.
+`AppData` stores JSON values identified by child, application and key. This data
+is available through the API and administration, outside the notes timeline.
+See [core/models.py](../core/models.py) for fields, relationships, constraints
+and deletion rules; this summary does not replace the schema.
 
-## Contratos externos
+## External contracts
 
-- API existente sob `/api/`, registrada em [api/urls.py](../api/urls.py).
-- API Ninja sob `/api/v2/`, composta em [api_v2/api.py](../api_v2/api.py), com
-  namespace `api-v2`, documentação `/api/v2/docs` e schema `/api/v2/openapi.json`.
-  O endpoint público `/api/v2/health/` retorna apenas `{"status": "ok"}`.
-- Na API Ninja, autenticação por sessão é o padrão; autorização deve ser definida
-  por feature. A autenticação por token da API existente não foi migrada.
-- Na API existente, autenticação por sessão ou token e permissões por modelo estão configuradas em
-  [settings/base.py](../babybuddy/settings/base.py) e [api/permissions.py](../api/permissions.py).
-- Referências de contrato em [docs/api.md](../docs/api.md) e
+- Existing API under `/api/`, registered in [api/urls.py](../api/urls.py).
+- Ninja API under `/api/v2/`, composed in [api_v2/api.py](../api_v2/api.py), with
+  the `api-v2` namespace, documentation at `/api/v2/docs` and schema at
+  `/api/v2/openapi.json`. The public `/api/v2/health/` endpoint returns only
+  `{"status": "ok"}`.
+- Session authentication is the default in the Ninja API; authorization must
+  be defined per feature. Token authentication from the existing API was not migrated.
+- In the existing API, session or token authentication and model permissions are
+  configured in [settings/base.py](../babybuddy/settings/base.py) and
+  [api/permissions.py](../api/permissions.py).
+- Contract references in [docs/api.md](../docs/api.md) and
   [openapi-schema.yml](../openapi-schema.yml).
-- Webhooks enfileirados por sinais de criação, edição e exclusão. A entrega é
-  executada pelo comando `deliver_webhooks`, separadamente das requisições web.
-  Fonte: [sinais](../webhooks/signals.py) e [guia](../docs/configuration/webhooks.md).
+- Webhooks are queued by creation, update and deletion signals. Delivery runs
+  through the `deliver_webhooks` command, separately from web requests.
+  Source: [signals](../webhooks/signals.py) and [guide](../docs/configuration/webhooks.md).
 
-Mudanças em modelos podem afetar simultaneamente formulários, API, importação,
-gráficos e webhooks. Cada melhoria deve identificar quais desses caminhos alcança.
-
+Model changes can affect forms, API, imports, charts and webhooks at the same
+time. Each improvement must identify which of these paths it affects.
 
 ## Activity Timelines (007)
 
-A API Ninja de períodos completos usa `dashboard.activity_charts` para projeção
-autorizada das fontes existentes. O frontend separa o cálculo puro em
-`lib/activityCharts.ts`, o acesso HTTP no composable e a apresentação em
-`components/charts/`. Os quatro gráficos compartilham componentes, metadados,
-tema e ícones. Essa composição orienta as próximas telas na migração para Nuxt.
-Sem mudanças de schema ou de persistência. Ver
+The Ninja API for complete periods uses `dashboard.activity_charts` for an
+authorized projection of existing sources. The frontend separates pure
+calculations in `lib/activityCharts.ts`, HTTP access in the composable and
+presentation in `components/charts/`. The four charts share components,
+metadata, theme and icons. This composition guides the next screens in the
+Nuxt migration. No schema or persistence changes. See
 [Activity Timelines](features/007-activity-timelines/spec.md).

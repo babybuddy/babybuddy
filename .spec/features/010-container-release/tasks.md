@@ -1,37 +1,37 @@
 # Container Release — Tasks
 
-- [x] Imagem única e inicialização com migrations, cache e estáticos.
-- [x] Configuração para volume persistente e PostgreSQL via DATABASE_URL.
-- [x] Documentação de execução, proxy, primeira conta e backup.
-- [x] Workflow por tag v*.*.* para GHCR.
-- [x] Unitários: quatro testes, 24/24 linhas (100%) em babybuddy.container e
-      babybuddy.settings.container, sem excluir settings.
-- [x] Smoke de imagem e reinício com volume persistente.
-- [x] Commit/push da branch e tag v1.0.0.
-- [x] Publicação GHCR verificada.
+- [x] Single image and initialization with migrations, cache and static files.
+- [x] Configuration for persistent volume and PostgreSQL through DATABASE_URL.
+- [x] Documentation for execution, proxy, first account and backup.
+- [x] Workflow triggered by v*.*.* tags for GHCR.
+- [x] Unit tests: four tests, 24/24 lines (100%) in babybuddy.container and
+      babybuddy.settings.container, without excluding settings.
+- [x] Image smoke test and restart with persistent volume.
+- [x] Commit/push branch and tag v1.0.0.
+- [x] GHCR publication verified.
 
 ```sh
 uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.release -m unittest babybuddy.tests.test_container_unit
 uv run --no-project --with coverage coverage report --rcfile=.coveragerc.release
 ```
 
-Integração não entra na cobertura unitária. Build executado no Docker remoto do
-Jatobá usando target release; commands Python/npm da imagem passam por uv run.
+Integration does not count toward unit coverage. Build executed in remote Docker on
+Jatobá using the release target; Python/npm commands in the image go through uv run.
 
-Smoke Linux amd64 no Docker remoto: banco SQLite vazio recebeu migrations de
-careplans/countdowns/notifications; raiz Nuxt, service worker e API retornaram
-HTTP 200. Após restart, HTTP 200, migration countdowns única e arquivo de mídia
-preservado. Nginx, Gunicorn e worker supervisionados ativos. Dados sintéticos
-em volume exclusivo `babybuddy-release-smoke`; produção/teste existente intactos.
+Linux amd64 smoke test in remote Docker: empty SQLite database received
+careplans/countdowns/notifications migrations; Nuxt root, service worker and API returned
+HTTP 200. After restart, HTTP 200, a single countdowns migration and media file
+preserved. Supervised Nginx, Gunicorn and worker active. Synthetic data
+in dedicated volume `babybuddy-release-smoke`; existing production/test environments intact.
 
-## Publicação confirmada
+## Publication confirmed
 
-Commit de release `7c50ce7d`; branch `feature/nuxt-workspace-migration` e tag
-`v1.0.0` verificadas no origin. Workflow [46315253880](https://github.com/jairomr/babybuddy/actions/runs/46315253880) terminou com sucesso.
-Imagem `ghcr.io/jairomr/babybuddy:1.0.0`, Linux amd64; manifesto acessível sem
-autenticação, conferido via `docker --context jatoba-docker buildx imagetools inspect`.
-Digest OCI: `sha256:6cff2b7ea759c77d975082a790ded3ec1d604301822812a7ad9fa8f6c53a4267`.
-Container e volume descartáveis do smoke removidos. Sem deploy de produção.
+Release commit `7c50ce7d`; branch `feature/nuxt-workspace-migration` and tag
+`v1.0.0` verified on origin. Workflow [46315253880](https://github.com/jairomr/babybuddy/actions/runs/46315253880) completed successfully.
+Image `ghcr.io/jairomr/babybuddy:1.0.0`, Linux amd64; manifest accessible without
+authentication, checked through `docker --context jatoba-docker buildx imagetools inspect`.
+OCI digest: `sha256:6cff2b7ea759c77d975082a790ded3ec1d604301822812a7ad9fa8f6c53a4267`.
+Disposable smoke container and volume removed. No production deployment.
 
 ## Release runtime correction — 1.0.1
 

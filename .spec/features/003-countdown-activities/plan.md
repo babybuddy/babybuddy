@@ -1,283 +1,296 @@
-# 003 — Plano técnico
+# 003 — Technical Plan
 
-Referência: [Countdown Activities](spec.md).
+Reference: [Countdown Activities](spec.md).
 
-## Solução proposta
+## Proposed solution
 
-Evoluir o domínio `core` com dois conceitos: `CountdownPreset`, cadastro reutilizável,
-e `CountdownActivity`, execução com histórico próprio. Não modificar o ciclo de vida
-do `Timer` legado, cuja conversão apaga o objeto. Evitar criar uma sessão e um segundo
-registro histórico: a execução é o registro canônico desde o início até a conclusão.
+Extend the `core` domain with two concepts: `CountdownPreset`, a reusable preset,
+and `CountdownActivity`, a run with its own history. Do not change the lifecycle
+of the legacy `Timer`, whose conversion deletes the object. Avoid creating a
+session and a second history record: the run is the canonical record from start
+to completion.
 
-Organização proposta, a confirmar durante a implementação:
+Proposed organization, to be confirmed during implementation:
 
-| Componente | Responsabilidade |
+| Component | Responsibility |
 | --- | --- |
-| `core/models.py` e migrations | Presets, execuções, constraints e índices |
-| `core/countdowns/domain/` | Validação, cálculo de prazo/duração e transições puras |
-| `core/countdowns/application/` | Cadastro, início, cancelamento, conclusão e notas |
-| `core/countdowns/infrastructure/` | ORM e seleção de sessões vencidas |
-| `api_v2/countdowns.py` e schemas | Routers Ninja tipados chamando casos de uso |
-| Formulários, views e templates em `core` | Apresentação integrada ao Baby Buddy |
-| `core/static_src/` | Contagem visual e interação, com testes unitários JS |
-| App Django `notifications` | Inscrições, preferências e entregas Web Push reutilizáveis |
-| Comandos de gestão | Concluir sessões e despachar fila independentemente de páginas |
+| `core/models.py` and migrations | Presets, runs, constraints and indexes |
+| `core/countdowns/domain/` | Validation, deadline/duration calculation and pure transitions |
+| `core/countdowns/application/` | Preset management, start, cancellation, completion and notes |
+| `core/countdowns/infrastructure/` | ORM and selection of overdue sessions |
+| `api_v2/countdowns.py` and schemas | Typed Ninja routers calling use cases |
+| Forms, views and templates in `core` | Presentation integrated with Baby Buddy |
+| `core/static_src/` | Visual countdown and interaction, with JS unit tests |
+| Django app `notifications` | Reusable Web Push subscriptions, preferences and deliveries |
+| Management commands | Complete sessions and dispatch the queue independently of pages |
 
-Direção: apresentação → aplicação → regras de domínio; persistência e transporte
-são dependências explícitas dos casos de uso. Regras puras recebem instantes e
-valores, sem request, ORM ou relógio global. Usar ORM diretamente onde ele esclarece
-a operação; interfaces apenas nas fronteiras necessárias a testes e isolamento.
+Direction: presentation → application → domain rules; persistence and transport
+are explicit dependencies of use cases. Pure rules receive timestamps and
+values, without requests, ORM or a global clock. Use the ORM directly where it
+clarifies the operation; introduce interfaces only at boundaries needed for
+testing and isolation.
 
-O módulo de notificações é uma infraestrutura proposta, ainda inexistente. Deve
-atender esta feature primeiro e permitir uso futuro por tratamentos, sem importar
-regras de medicamento para contagens regressivas. A feature 003 não depende da
-implementação da 002. Reconciliar contratos compartilhados quando a 002 for implementada.
+The notification module is proposed infrastructure that does not yet exist.
+It should serve this feature first and support future treatment use without
+importing medication rules into countdowns. Feature 003 does not depend on
+implementation of 002. Reconcile shared contracts when 002 is implemented.
 
-## Dados e invariantes
+## Data and invariants
 
-`CountdownPreset`: motivo, duração padrão em segundos, ativo, autoria e datas de
-criação/atualização. Interface aceita minutos inteiros; domínio valida 60 a 86.400
-segundos em múltiplos de 60. Arquivar/reativar são alterações explícitas.
+`CountdownPreset`: reason, default duration in seconds, active flag, authorship
+and creation/update timestamps. The interface accepts whole minutes; the domain
+validates 60 to 86,400 seconds in multiples of 60. Archive/reactivate are explicit
+changes.
 
-`CountdownActivity`: preset, criança, iniciador, cópia do motivo e da duração,
-`started_at`, `due_at`, `status`, `ended_at`, `finalized_at`, cancelador opcional,
-notas, autor/data da última edição, versão e chave de idempotência do início.
+`CountdownActivity`: preset, child, initiator, copies of the reason and duration,
+`started_at`, `due_at`, `status`, `ended_at`, `finalized_at`, optional cancelling
+user, notes, last-edit author/time, version and start idempotency key.
 
-- Preset protegido contra exclusão enquanto houver sessões; sem delete público.
-- Usuário removido pode deixar autoria nula, preservando o histórico. Definir a
-  cascata da criança consistentemente com os registros `core` existentes.
-- `duration_seconds > 0` e `due_at > started_at`; caso de uso garante soma exata.
-- `running`: sem término/finalização/cancelador; `completed`: término igual a
+- Presets are protected from deletion while sessions exist; no public delete.
+- Deleting a user may leave authorship null while preserving history. Define
+  the child cascade consistently with existing `core` records.
+- `duration_seconds > 0` and `due_at > started_at`; the use case guarantees the exact sum.
+- `running`: no end/finalization/cancelling user; `completed`: end equals
   `due_at`; `cancelled`: `started_at <= ended_at < due_at`.
-- `finalized_at >= ended_at` para estados terminais; enum e combinações protegidos
-  por constraints. Não confiar só em `save()`, que não chama `full_clean()`.
-- Índices por `(status, due_at)` para o worker e `(child, started_at)` para histórico.
-- Unicidade de `(created_by, request_id)` para início idempotente. Payload divergente
-  sob a mesma chave retorna 409. A chave pertence à ação, não ao preset.
-- Versionamento otimista das notas e edições de presets impede sobrescrita silenciosa.
+- `finalized_at >= ended_at` for terminal states; enum and combinations protected
+  by constraints. Do not rely solely on `save()`, which does not call `full_clean()`.
+- Indexes on `(status, due_at)` for the worker and `(child, started_at)` for history.
+- Uniqueness of `(created_by, request_id)` for idempotent starts. A different
+  payload under the same key returns 409. The key belongs to the action, not the preset.
+- Optimistic versioning for notes and preset edits prevents silent overwrites.
 
-Adicionar migrations aditivas a partir das heads reais. O checkout apresenta
-diferenças legadas de estado em idioma/fuso/opções de modelos: comparar com a base
-antes de gerar migrations e não incluir alterações não relacionadas automaticamente.
-Preservar todos os registros legados. Não aplicar migration de produção nesta etapa.
+Add additive migrations from the actual migration heads. The checkout has legacy
+state differences in language/time zone/model options: compare against the
+baseline before generating migrations and do not automatically include unrelated
+changes. Preserve all legacy records. Do not apply a production migration at this stage.
 
-## Casos de uso e transações
+## Use cases and transactions
 
-1. **Gerenciar preset:** autorizar, validar, criar/editar ou arquivar/reativar.
-2. **Iniciar:** autorizar, selecionar criança existente e preset ativo, copiar
-   parâmetros e persistir a sessão atomicamente. Coordenar com edição/arquivamento
-   concorrentes para que a cópia corresponda a uma versão consistente do cadastro.
-3. **Concluir vencidas:** selecionar lotes limitados; transição condicional
-   `running → completed` apenas com prazo atingido. Gravar sessão e evento de
-   notificação na mesma transação. Retries retornam o resultado já existente.
-4. **Cancelar:** serializar contra conclusão; usar relógio do servidor. Antes do
-   prazo, cancelar; após o prazo, executar conclusão idempotente e informar conflito.
-5. **Editar notas:** autorizar, exigir estado terminal e versão esperada; atualizar
-   somente notas, autoria e versão. Não permitir editar snapshots históricos.
-6. **Consultar:** queries paginadas, filtros validados, estado persistido e horário
-   do servidor. GET não é o mecanismo responsável por concluir ou gerar notificações.
+1. **Manage preset:** authorize, validate, create/edit or archive/reactivate.
+2. **Start:** authorize, select an existing child and active preset, copy
+   parameters and persist the session atomically. Coordinate with concurrent
+   editing/archiving so that the copy reflects a consistent preset version.
+3. **Complete overdue sessions:** select bounded batches; conditionally transition
+   `running → completed` only when the deadline is reached. Write the session and
+   notification event in the same transaction. Retries return the existing result.
+4. **Cancel:** serialize against completion; use the server clock. Before the
+   deadline, cancel; after the deadline, perform idempotent completion and report a conflict.
+5. **Edit notes:** authorize, require a terminal state and expected version;
+   update only notes, authorship and version. Do not allow historical snapshot edits.
+6. **Query:** paginated queries, validated filters, persisted state and server
+   time. GET is not responsible for completion or notification generation.
 
-Usar `transaction.atomic()`, unicidade e atualização condicional; locks de linha
-podem complementar no PostgreSQL, mas a correção não pode depender exclusivamente
-de `select_for_update()` no SQLite. Tratar conflitos de unicidade com savepoint e
-leitura do resultado existente. Rollback deve reverter também a criação do evento.
+Use `transaction.atomic()`, uniqueness and conditional updates; row locks may
+complement these in PostgreSQL, but correctness must not depend exclusively on
+`select_for_update()` in SQLite. Handle uniqueness conflicts with a savepoint
+and a read of the existing result. Rollback must also undo event creation.
 
-O worker conclui sessões mesmo quando o iniciador foi desativado ou perdeu acesso;
-somente o envio depende do consentimento e autorização atuais. Erro no provedor
-não desfaz a conclusão. Nunca manter transação aberta durante rede externa.
+The worker completes sessions even when the initiator was deactivated or lost
+access; only delivery depends on current consent and authorization. A provider
+error does not undo completion. Never hold a transaction open during external
+network operations.
 
-## Web Push compartilhado
+## Shared Web Push
 
-Propor `PushSubscription`, preferências por usuário/dispositivo/categoria e
-`NotificationDelivery`, com unicidade de evento/dispositivo. No primeiro corte,
-a única categoria funcional é `countdown_completed`.
+Propose `PushSubscription`, per-user/device/category preferences and
+`NotificationDelivery`, with event/device uniqueness. In the first iteration,
+the only functional category is `countdown_completed`.
 
-Uma inscrição pertence ao usuário autenticado. O cliente não escolhe o proprietário.
-Tratar troca de conta no mesmo dispositivo sem reaproveitar silenciosamente a
-inscrição da outra pessoa; revogar associação e registrar consentimento da conta
-atual. Logout e gestão de dispositivos devem permitir desativar esse canal.
+A subscription belongs to the authenticated user. The client does not choose
+its owner. Handle account switches on the same device without silently reusing
+another person's subscription; revoke the association and record the current
+account's consent. Logout and device management must allow this channel to be disabled.
 
-Selecionar biblioteca Web Push mantida durante a implementação; cadastrar dependências
-com uv no fluxo de tooling então disponível, sem migrar o projeto inteiro por
-conveniência. Chave privada VAPID vem de configuração segura e persistente; somente
-a pública vai ao frontend. Nenhuma chave da migração de dados entra nos documentos.
+Select a maintained Web Push library during implementation; register dependencies
+with uv using the tooling workflow available at that point, without migrating the
+entire project for convenience. The private VAPID key comes from secure, persistent
+configuration; only the public key reaches the frontend. No data-migration keys
+are included in documents.
 
-Fluxo:
+Flow:
 
 ```mermaid
 flowchart LR
-    Preset[Cadastro: Arroto / 20 min] --> Start[Iniciar nova execução]
-    Start --> Session[Execução persistida / prazo UTC]
-    Session --> Screen[Contagem regressiva no navegador]
-    Session --> Worker[Worker conclui no prazo]
-    Worker --> History[Histórico e notas]
-    Worker --> Queue[Entrega persistente]
-    Queue --> Push[Provedor Web Push]
+    Preset[Preset: Burping / 20 min] --> Start[Start a new run]
+    Start --> Session[Persisted run / UTC deadline]
+    Session --> Screen[Browser countdown]
+    Session --> Worker[Worker completes at deadline]
+    Worker --> History[History and notes]
+    Worker --> Queue[Persistent delivery]
+    Queue --> Push[Web Push provider]
     Push --> SW[Service worker]
-    SW --> Notice[Notificação / abrir execução]
+    SW --> Notice[Notification / open run]
 ```
 
-Reivindicar entregas com lease e atualização condicional, recuperar leases expirados
-após crash e processar lotes finitos. Revalidar acesso, inscrição, categoria e
-estado antes do envio. Persistir tentativas, próximo envio e expiração. Respostas
-404/410 desativam a inscrição; 429/5xx e timeouts admitem backoff limitado. Não
-prometer exactly-once: um timeout após aceitação pode repetir o push. Usar `tag`
-estável por execução para reduzir repetição visual no mesmo dispositivo.
+Claim deliveries using a lease and conditional update, recover expired leases
+after a crash and process finite batches. Revalidate access, subscription,
+category and state before sending. Persist attempts, next-send time and
+expiration. Responses 404/410 disable the subscription; 429/5xx and timeouts
+allow bounded backoff. Do not promise exactly-once delivery: a timeout after
+acceptance may repeat the push. Use a stable per-run `tag` to reduce duplicate
+visual notifications on the same device.
 
-Se não houver assinatura elegível na conclusão, registrar ausência de canal;
-habilitar um dispositivo depois não dispara retrospectivamente todo o histórico.
-Proposta: expirar aviso em `due_at + 15 minutos`, com TTL restante no provedor.
-Após indisponibilidade maior, concluir normalmente, mas não despachar avisos expirados.
+If no eligible subscription exists at completion, record the absence of a
+channel; enabling a device later must not retrospectively send all history.
+Proposal: expire the notification at `due_at + 15 minutes`, using the remaining
+TTL at the provider. After a longer outage, complete normally but do not
+dispatch expired notifications.
 
-Validar endpoints push aceitos para impedir SSRF, recusar destinos internos e
-redirecionamentos e limitar payload/chaves. Não registrar endpoints completos,
-segredos, notas ou dados da criança nos logs. Texto genérico e URL relativa
-validada da execução; clique usa somente destinos da própria aplicação.
+Validate accepted push endpoints to prevent SSRF, reject internal destinations
+and redirects, and limit payloads/keys. Do not log full endpoints, secrets,
+notes or child data. Use generic text and a validated relative URL for the run;
+clicks use only destinations within the application.
 
-Service worker deve ser servido no escopo da aplicação, respeitando `SUB_PATH`,
-HTTPS e atualização controlada. `push` usa `showNotification()`; clique foca/abre
-a tela correta, que exige autenticação e autorização. Preservar o manifest e não
-armazenar respostas autenticadas em cache offline. Usar consentimento solicitado
-por gesto explícito, com falhas e suporte detectados em tempo de execução.
+The service worker must be served within the application's scope, respecting
+`SUB_PATH`, HTTPS and controlled updates. `push` uses `showNotification()`;
+a click focuses/opens the appropriate screen, which requires authentication and
+authorization. Preserve the manifest and do not cache authenticated responses
+offline. Request consent through an explicit gesture, detecting failures and
+support at runtime.
 
-Fontes consultadas em 2026-11-29:
+Sources consulted on 2026-11-29:
 
-- [MDN — Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API): mensagens via service worker sem página carregada.
-- [MDN — Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API): consentimento explícito, contexto seguro e notificações em dispositivos móveis.
-- [WebKit — Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/): suporte de apps adicionados à tela inicial em iOS/iPadOS.
+- [MDN — Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API): messages through a service worker without a loaded page.
+- [MDN — Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API): explicit consent, secure context and notifications on mobile devices.
+- [WebKit — Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/): support for apps added to the home screen on iOS/iPadOS.
 
-## API Ninja proposta
+## Proposed Ninja API
 
-Rotas novas sob `/api/v2/`, namespace `api-v2`, compostas em `api_v2/api.py`:
+New routes under `/api/v2/`, namespace `api-v2`, composed in `api_v2/api.py`:
 
-| Método e caminho relativo | Finalidade |
+| Method and relative path | Purpose |
 | --- | --- |
-| `GET/POST countdown-presets/` | Listar/cadastrar atividades reutilizáveis |
-| `GET/PATCH countdown-presets/{id}/` | Consultar/editar/arquivar/reativar com versão |
-| `GET/POST countdown-activities/` | Listar sessões ou iniciar por preset, criança e request ID |
-| `GET countdown-activities/{id}/` | Estado, snapshots, notas, prazo e horário do servidor |
-| `POST countdown-activities/{id}/cancel/` | Cancelar de forma idempotente |
-| `PATCH countdown-activities/{id}/notes/` | Editar somente notas com versão esperada |
-| `GET push/public-key/` | Consultar chave pública VAPID |
-| `GET/POST push/subscriptions/` | Consultar/inscrever dispositivos próprios |
-| `DELETE push/subscriptions/{id}/` | Revogar dispositivo próprio |
-| `GET/PUT push/preferences/` | Consentimento da categoria nos dispositivos próprios |
+| `GET/POST countdown-presets/` | List/create reusable activities |
+| `GET/PATCH countdown-presets/{id}/` | View/edit/archive/reactivate with a version |
+| `GET/POST countdown-activities/` | List sessions or start by preset, child and request ID |
+| `GET countdown-activities/{id}/` | State, snapshots, notes, deadline and server time |
+| `POST countdown-activities/{id}/cancel/` | Cancel idempotently |
+| `PATCH countdown-activities/{id}/notes/` | Edit only notes with the expected version |
+| `GET push/public-key/` | Retrieve the public VAPID key |
+| `GET/POST push/subscriptions/` | View/subscribe own devices |
+| `DELETE push/subscriptions/{id}/` | Revoke an own device |
+| `GET/PUT push/preferences/` | Category consent on own devices |
 
-Schemas separados para escrita/leitura; ISO 8601 com offset; status e versões
-tipados; paginação limitada e erros 401/403/404/409/422 definidos. Autenticação
-por sessão, CSRF e bloqueio de acesso expirado testados. Sem token DRF herdado nem
-endpoint público de conclusão. A rota pública de service worker não expõe dados.
+Separate write/read schemas; ISO 8601 with offset; typed status and versions;
+bounded pagination and defined 401/403/404/409/422 errors. Session authentication,
+CSRF and expired-access blocking are tested. No inherited DRF token or public
+completion endpoint. The public service-worker route exposes no data.
 
-Compatibilizar os endpoints push com os propostos na feature 002. Não implementar
-duas APIs de inscrição. Atualizar os testes de schema que hoje esperam só health,
-mantendo a cobertura dos contratos legados em `/api/`.
+Align push endpoints with those proposed in feature 002. Do not implement two
+subscription APIs. Update schema tests that currently expect only health,
+maintaining coverage of legacy contracts under `/api/`.
 
-## Integração Django e interface
+## Django and interface integration
 
-- Permissões próprias para presets e execuções; ajustar `core/apps.py` para consulta
-  de presets por cuidadores e somente leitura, sem conceder gestão do cadastro.
-- Formulários/views chamam os mesmos casos de uso da API; templates usam tradução
-  Django e catálogo pt-BR, com textos de origem em inglês.
-- Adicionar sessão finalizada à linha do tempo uma única vez e cartão de andamento
-  no dashboard. Preservar filtros de criança e verificações de permissões.
-- Exibir contagem usando referência de `server_now` e relógio monotônico local,
-  resincronizando ao voltar ao foco, após suspensão e periodicamente. `setInterval`
-  serve só para renderização; não determina persistência ou push.
-- Ao zerar, mostrar aviso visual e consultar confirmação do servidor. Coordenar
-  com o service worker para não emitir segunda notificação de sistema na página.
-- Admin não deve permitir alteração arbitrária de estados/horários: campos de
-  controle ficam somente leitura e ações usam casos de uso. Registrar frontend,
-  worker e scripts no escopo dos testes desde o início.
-- Não adicionar webhook público ou exportação específica sem contrato próprio.
-  Backups completos de banco devem incluir as novas tabelas.
+- Dedicated preset and run permissions; adjust `core/apps.py` for caregiver
+  and read-only access to presets without granting preset management.
+- Forms/views call the same use cases as the API; templates use Django
+  translation and the pt-BR catalog, with English source strings.
+- Add a finalized session to the timeline once and an in-progress card to the
+  dashboard. Preserve child filters and permission checks.
+- Display the countdown using a `server_now` reference and a local monotonic
+  clock, resynchronizing on focus, after suspension and periodically.
+  `setInterval` serves only rendering; it does not determine persistence or push.
+- At zero, show a visual notice and request server confirmation. Coordinate with
+  the service worker to avoid emitting a second system notification from the page.
+- Admin must not allow arbitrary state/time changes: control fields are
+  read-only and actions use use cases. Include frontend, worker and scripts
+  in the test scope from the beginning.
+- Do not add a public webhook or dedicated export without its own contract.
+  Full database backups must include the new tables.
 
-## Execução e implantação planejadas
+## Planned execution and deployment
 
-Propor um comando `process_countdown_activities` para conclusão e um dispatcher
-compartilhado de push, executados continuamente ou periodicamente por supervisor.
-Cadência inicial sugerida: 5 segundos, configurável; validar carga e atraso antes
-de definir uma meta operacional. Registrar último ciclo, filas pendentes e falhas
-sem dados pessoais. O processo precisa reiniciar automaticamente com o contêiner.
+Propose a `process_countdown_activities` command for completion and a shared
+push dispatcher, run continuously or periodically by a supervisor. Suggested
+initial cadence: 5 seconds, configurable; validate load and delay before
+setting an operational target. Record the last cycle, pending queues and
+failures without personal data. The process must restart automatically with
+the container.
 
-Desenvolvimento e testes do repositório usam `uv run`, conforme `AGENTS.md`. O
-contêiner atual da VM não possui uv, como informado pelo usuário: sua documentação
-operacional deve usar `python manage.py ...` no interpretador instalado, com as
-mesmas configurações Django e banco do serviço. Não instalar uv na VM como requisito
-implícito. Definir supervisor, volumes/chaves e comandos exatos ao inspecionar a
-imagem realmente usada na implantação.
+Repository development and tests use `uv run`, per `AGENTS.md`. The current VM
+container does not have uv, as reported by the user: its operational documentation
+must use `python manage.py ...` with the installed interpreter and the same
+Django settings and database as the service. Do not install uv on the VM as an
+implicit requirement. Define the supervisor, volumes/keys and exact commands
+when inspecting the image actually used for deployment.
 
-Implantar somente após backup, validação das migrations em PostgreSQL e preparo
-de HTTPS, VAPID e worker. Reversão operacional desativa início/envios e para workers,
-preservando tabelas/histórico; não apagar sessões para reverter a interface.
+Deploy only after a backup, migration validation on PostgreSQL and preparation
+of HTTPS, VAPID and the worker. Operational rollback disables starts/sends and
+stops workers while preserving tables/history; do not delete sessions to roll
+back the interface.
 
-## Estratégia de validação
+## Validation strategy
 
-Unitários Python: relógio fixo, fake de persistência/fila e transporte mockado para
-limites, snapshots, idempotência, permissões, transições, notas e retentativas.
-Testar adaptadores ORM com managers/conexões mockados e modelos sem I/O; não contar
-testes que usam banco como unitários. Cobrir o comando e falhas do worker.
+Python unit tests: fixed clock, fake persistence/queue and mocked transport for
+limits, snapshots, idempotency, permissions, transitions, notes and retries.
+Test ORM adapters with mocked managers/connections and models without I/O;
+do not count database-using tests as unit tests. Cover the command and worker failures.
 
-Unitários JS: relógio, fetch, DOM, storage, APIs de notificação e service worker
-substituídos por fakes, exercitando a lógica real. Incluir suspensão, clock skew,
-reload, negação de permissão, falha de inscrição, click e deduplicação do aviso.
+JS unit tests: replace the clock, fetch, DOM, storage, notification APIs and
+service worker with fakes while exercising the real logic. Include suspension,
+clock skew, reload, denied permission, subscription failure, clicks and
+notification deduplication.
 
-Ampliar `.coveragerc.unit` para todo Python de produção novo e medir linhas
-modificadas dos módulos legados explicitamente. Criar escopo de cobertura JS com
-todos os arquivos novos/alterados, inclusive não importados pelos testes. Exigir
-95% em Python e JS separadamente, sem médias entre linguagens ou integração.
-Inventariar exclusões; registrar arquivos, comandos, linhas e percentuais em `tasks.md`.
+Expand `.coveragerc.unit` to all new production Python and explicitly measure
+changed lines in legacy modules. Create a JS coverage scope containing all
+new/changed files, including those not imported by tests. Require 95% in Python
+and JS separately, without averaging across languages or including integration.
+Inventory exclusions; record files, commands, lines and percentages in `tasks.md`.
 
-Separadamente: integração de ORM/constraints/rollback, corrida entre workers,
-conclusão versus cancelamento e arquivamento versus início, SQLite e PostgreSQL;
-rotas, CSRF, traduções, permissões e timeline/dashboard. Rodar regressões de
-cronômetros, API DRF, base Ninja e acesso expirado. Reconstruir estáticos sem chamar
-Gulp legado que invoque Pipenv silenciosamente; verificar os artefatos usados.
+Separately: integration of ORM/constraints/rollback, worker races, completion
+versus cancellation and archiving versus starting, SQLite and PostgreSQL;
+routes, CSRF, translations, permissions and timeline/dashboard. Run timer,
+DRF API, Ninja foundation and expired-access regressions. Rebuild static assets
+without calling legacy Gulp that silently invokes Pipenv; verify the artifacts used.
 
-Validação real: iniciar atividade, fechar todas as páginas e verificar push no
-dispositivo alvo; testar retomada, clique, reautenticação e notas. Não declarar
-entrega operacional concluída com base apenas em mocks ou aceitação pelo provedor.
+Real validation: start an activity, close all pages and verify push on the
+target device; test resume, click, reauthentication and notes. Do not declare
+operational delivery complete based only on mocks or provider acceptance.
 
-## Riscos e pendências
+## Risks and follow-ups
 
-- Confirmar limites de duração, cancelamento e política de notificações propostas.
-- Definir navegadores/dispositivos, instalação iOS e suporte a segundo plano.
-- Preparar execução persistente do worker na imagem da VM, VAPID e observabilidade.
-- Validar TTL de 15 minutos, cadência de 5 segundos e recuperação de indisponibilidade.
-- Biblioteca push e comandos exatos de cobertura JS serão selecionados na implementação.
-- Resolver diferenças legadas de migrations sem misturá-las à entrega desta feature.
+- Confirm proposed duration limits, cancellation and notification policy.
+- Define browsers/devices, iOS installation and background support.
+- Prepare persistent worker execution in the VM image, VAPID and observability.
+- Validate the 15-minute TTL, 5-second cadence and recovery after outages.
+- The push library and exact JS coverage commands will be selected during implementation.
+- Resolve legacy migration differences without including them in this feature's delivery.
 
-## Implementação Nuxt e k3s — 29/11/2026
+## Nuxt and k3s implementation — 2026-11-29
 
-A autorização de implementação substitui a fase apenas documental. A lógica foi
-isolada nos apps countdowns (presets, sessões, domínio, serviços e consultas) e
-notifications (dispositivos, outbox e transporte). O Timer legado permanece intacto.
-As telas são Nuxt; não foram duplicadas em templates Django. A seção Timers mantém
-os cronômetros e acrescenta contagens reutilizáveis. Visão geral mostra andamento;
-Histórico de atividades inclui a seção de contagens e filtros por período/situação.
+Implementation authorization supersedes the documentation-only phase. Logic was
+isolated in the countdowns app (presets, sessions, domain, services and queries)
+and notifications app (devices, outbox and transport). The legacy Timer remains
+intact. Screens use Nuxt; they were not duplicated in Django templates. The
+Timers section retains elapsed timers and adds reusable countdowns. The overview
+shows progress; activity history includes a countdown section and period/status
+filters.
 
-APIs efetivas: GET /countdowns/, POST /countdowns/start/, GET /countdowns/{pk}/,
-POST /countdowns/{pk}/cancel/ e /notes/; POST /countdown-presets/ e /{pk}/.
-Atualizações usam POST para compartilhar o transporte CSRF existente do Nuxt.
-GET /push/, POST /push/subscriptions/ e /push/subscriptions/{pk}/disable/ gerenciam
-apenas dispositivos da conta autenticada. A única categoria é countdown_completed;
-ativar/revogar dispositivo é seu consentimento, sem preferências redundantes.
+Actual APIs: GET /countdowns/, POST /countdowns/start/, GET /countdowns/{pk}/,
+POST /countdowns/{pk}/cancel/ and /notes/; POST /countdown-presets/ and /{pk}/.
+Updates use POST to share Nuxt's existing CSRF transport.
+GET /push/, POST /push/subscriptions/ and /push/subscriptions/{pk}/disable/ manage
+only the authenticated account's devices. The only category is countdown_completed;
+enabling/revoking a device represents its consent, without redundant preferences.
 
-O worker process_countdowns executa lotes de 100 a cada cinco segundos; recupera
-vencidas sem depender de GET. Conclusão e criação da outbox são transacionais;
-atualização condicional de status evita dupla finalização. Leases de 60 segundos,
-cinco tentativas, backoff limitado e TTL de 15 minutos limitam envios atrasados.
-404/410 revogam inscrição; permissões, expiração do usuário e sessão de login
-vigente são revalidadas no despacho. Logout invalida o canal dessa sessão; após
-novo login, o usuário pode ativar novamente no mesmo dispositivo.
+The process_countdowns worker processes batches of 100 every five seconds;
+it recovers overdue sessions without depending on GET. Completion and outbox
+creation are transactional; conditional status updates prevent double finalization.
+60-second leases, five attempts, bounded backoff and a 15-minute TTL limit late
+sends. 404/410 revoke subscriptions; permissions, user expiration and the current
+login session are revalidated at dispatch. Logout invalidates that session's
+channel; after logging in again, the user may reenable the same device.
 
-Web Push usa pywebpush 2.5.0, dependências resolvidas com uv pip compile e fixadas
-em requirements.txt, pois a imagem usa uv pip sync (não resolve transitivas).
-Chaves VAPID persistem no Secret django do namespace de teste e nunca no Git.
-Endpoints aceitos são HTTPS em FCM, Mozilla e Apple; sem redirecionamentos, timeout
-10s e payload sem nome da criança/notas. Service worker no escopo da aplicação,
-sem cache de respostas autenticadas, abre uma rota relativa autenticada.
+Web Push uses pywebpush 2.5.0, dependencies resolved with uv pip compile and pinned
+in requirements.txt, because the image uses uv pip sync (which does not resolve
+transitive dependencies). VAPID keys persist in the test namespace's django
+Secret and never in Git. Accepted endpoints use HTTPS on FCM, Mozilla and Apple;
+no redirects, a 10s timeout and a payload without the child's name or notes.
+The service worker is scoped to the application, does not cache authenticated
+responses and opens an authenticated relative route.
 
-O alvo confirmado é Android com Chrome. A implantação desta rodada é restrita
-à cópia de testes no k3s, acessível pelo túnel local. Recebimento real no Android
-continua dependendo de dispositivo inscrito e endereço HTTPS acessível por ele;
-não confundir conclusão do servidor com aceitação pelo provedor ou exibição.
+The confirmed target is Android with Chrome. Deployment in this round is
+restricted to the k3s test copy, accessible through the local tunnel. Actual
+Android delivery still depends on a subscribed device and an HTTPS address it
+can reach; do not confuse server completion with provider acceptance or display.

@@ -1,10 +1,10 @@
 # Implementation Plan
 
-CountdownWorkspace preserva cards por ID e ignora poll enquanto já carrega ou
-edita. WorkspaceShell mantém conteúdo em refresh da mesma identidade. useResource
-oferece preservação opt-in; mudança de identidade limpa os dados como antes.
-Erro de recarga exibe mensagem sem desmontar o conteúdo preservado.
+CountdownWorkspace preserves cards by ID and skips polling while already loading or
+editing. WorkspaceShell retains content when refreshing the same identity. useResource
+provides opt-in preservation; identity changes clear the data as before.
+Reload errors display a message without unmounting the preserved content.
 
-Testes com respostas atrasadas e identidade de componentes; cobertura >=95% no
-código modificado. Build Nuxt, typecheck e testes via uv em Docker Jatobá.
-Não alterar estilos nem sequência de ações, não escrever no servidor da família.
+Tests with delayed responses and component identity; coverage >=95% in modified
+code. Nuxt build, typecheck and tests through uv in Docker on Jatobá.
+Do not change styles or action sequences, or write to the family's server.

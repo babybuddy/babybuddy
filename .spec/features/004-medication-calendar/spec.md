@@ -1,305 +1,305 @@
 # 004 — Medication Calendar and Events
 
-- Estado: em implementação; calendário mensal, agenda diária e confirmação disponíveis.
-- Criada em: 2026-11-29.
-- Atualizada em: 2026-11-29.
-- Prioridade: foco atual junto de Medication Treatment Tracking.
-- Dependências: [001](../001-ninja-api-foundation/spec.md) para API Ninja e
-  [002](../002-medication-treatment-tracking/spec.md) para tratamentos, doses e confirmação.
-- Implementação autorizada; eventos próprios acrescentados ao escopo em 29/11/2026.
-- Base consultada: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`,
-  com alterações locais preexistentes.
+- Status: in implementation; monthly calendar, daily agenda and confirmation available.
+- Created on: 2026-11-29.
+- Updated on: 2026-11-29.
+- Priority: current focus alongside Medication Treatment Tracking.
+- Dependencies: [001](../001-ninja-api-foundation/spec.md) for the Ninja API and
+  [002](../002-medication-treatment-tracking/spec.md) for treatments, doses and confirmation.
+- Implementation authorized; user-created events added to scope on 2026-11-29.
+- Consulted baseline: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`,
+  with preexisting local changes.
 
-Documentos relacionados: [plano técnico](plan.md) e [tarefas](tasks.md).
+Related documents: [technical plan](plan.md) and [tasks](tasks.md).
 
-## Problema e objetivo
+## Problem and objective
 
-O usuário quer cadastrar um remédio, como administrar, quando dar e até quando,
-visualizar as doses no calendário e marcar quais foram dadas, guardando o horário
-real. A listagem atual de administrações avulsas não representa esse planejamento.
+The user wants to register a medication, how to administer it, when to give it and until when,
+view doses in the calendar and mark which were given, storing the actual
+time. The current standalone administration listing does not represent this planning.
 
-Esta feature acrescenta o calendário à medicação existente. A feature 002 é dona
-do tratamento e da agenda; o calendário apresenta e permite agir sobre as mesmas
-doses. Não haverá dois cadastros de remédio nem duas confirmações independentes.
+This feature adds a calendar to existing medication functionality. Feature 002 owns
+the treatment and schedule; the calendar presents and allows acting on the same
+doses. There will not be two medication registries or two independent confirmations.
 
-## Fluxo esperado
+## Expected workflow
 
-1. Em **Novo tratamento**, escolher a criança, informar o remédio, quantidade e
-   unidade, como dar, frequência/horários, início e término ou uso contínuo.
-2. Conferir a prévia das doses e salvar. Usar **Ver no calendário** para abrir o
-   período correspondente com criança e tratamento selecionados.
-3. Abrir uma ocorrência e conferir o horário previsto e as orientações.
-4. Selecionar **Dei agora** e confirmar, ou **Já dei antes** e informar data/hora.
-5. Após o servidor salvar, a ocorrência passa a **Dada**, exibindo o horário real.
-   O histórico de medicação e a tela Hoje refletem a mesma atualização.
+1. In **New treatment**, choose the child, enter medication, amount and
+   unit, how to administer, frequency/times, start and end or continuous use.
+2. Check the dose preview and save. Use **View in calendar** to open the
+   corresponding period with child and treatment selected.
+3. Open an occurrence and check the scheduled time and instructions.
+4. Select **Given now** and confirm, or **Given earlier** and enter date/time.
+5. After the server saves, the occurrence becomes **Given**, displaying the actual time.
+   Medication history and the Today screen reflect the same update.
 
-Exemplo de registro, sem recomendação de horário de administração:
+Example record, without recommending an administration time:
 
-| Campo | Valor ilustrativo |
+| Field | Illustrative value |
 | --- | --- |
-| Previsto | 29/11, 14:00 |
-| Administrado | 29/11, 14:12 |
-| Registrado no sistema | 29/11, 14:15 |
-| Apresentação na ocorrência | Dada às 14:12 · prevista para 14:00 |
+| Scheduled | 11/29, 14:00 |
+| Administered | 11/29, 14:12 |
+| Recorded in the system | 11/29, 14:15 |
+| Occurrence display | Given at 14:12 · scheduled for 14:00 |
 
-Ao usar **Dei agora**, o servidor preenche o horário no momento da confirmação.
-Se já foi dada, o usuário informa quando ocorreu; não assumir que o horário do
-clique ou o previsto seja o horário real de uma administração passada.
+When using **Given now**, the server fills in the time at confirmation.
+If already given, the user enters when it occurred; do not assume the click time
+or scheduled time is the actual time of a past administration.
 
-## Comportamento atual e fontes
+## Current behavior and sources
 
-- [Medication](../../../core/models.py) registra uma administração avulsa em `time`,
-  com nome, quantidade/unidade, intervalo opcional e notas.
-- [MedicationForm](../../../core/forms.py) permite registrar o horário real, mas
-  não cadastra um tratamento com ocorrências futuras e data final.
-- [Listagem](../../../core/templates/core/medication_list.html),
-  [views](../../../core/views.py) e [cartão](../../../dashboard/templates/cards/medication_last.html)
-  apresentam registros existentes e o próximo intervalo calculado.
-- [Feature 002](../002-medication-treatment-tracking/spec.md) planeja o domínio
-  de tratamentos, doses e lembretes, ainda não implementado.
-- [API Ninja](../../../api_v2/api.py) é a composição prevista para novas rotas.
+- [Medication](../../../core/models.py) records a standalone administration in `time`,
+  with name, amount/unit, optional interval and notes.
+- [MedicationForm](../../../core/forms.py) allows recording the actual time, but
+  does not register a treatment with future occurrences and an end date.
+- [Listing](../../../core/templates/core/medication_list.html),
+  [views](../../../core/views.py) and [card](../../../dashboard/templates/cards/medication_last.html)
+  show existing records and the next calculated interval.
+- [Feature 002](../002-medication-treatment-tracking/spec.md) plans the treatment,
+  dose and reminder domain, not yet implemented.
+- [Ninja API](../../../api_v2/api.py) is the planned composition point for new routes.
 
-Na inspeção do código relevante não foi identificado calendário de doses de
-tratamentos. Os ícones de calendário disponíveis não constituem essa funcionalidade.
+Inspection of the relevant code did not identify a treatment-dose
+calendar. Available calendar icons do not constitute that functionality.
 
-## Decisões confirmadas e propostas
+## Confirmed decisions and proposals
 
-Confirmado pelo usuário: melhorar medicação usando o plano existente, cadastrar
-remédio/frequência/término/modo de administração, ter calendário e marcar doses
-dadas com o horário efetivo. Preservar planejamento antes da implementação.
+Confirmed by the user: improve medication using the existing plan, register
+medication/frequency/end/administration method, provide a calendar and mark doses
+given with the actual time. Preserve planning before implementation.
 
-Propostas de interface: visões **Mês**, **Semana**, **Dia** e **Agenda**, começando
-pela agenda do dia em celular; filtros por criança, tratamento e situação;
-atalhos **Hoje** e **Novo tratamento**. A escolha de biblioteca visual fica para
-a implementação, sem dependência comercial presumida.
+Interface proposals: **Month**, **Week**, **Day** and **Agenda** views, starting
+with the daily agenda on mobile; child, treatment and status filters;
+**Today** and **New treatment** shortcuts. The visual library choice is left for
+implementation, without assuming a commercial dependency.
 
-## Requisitos
+## Requirements
 
-| ID | Comportamento esperado |
+| ID | Expected behavior |
 | --- | --- |
-| RF-01 | Mostrar as ocorrências dos tratamentos cadastrados, respeitando início, término, frequência e revisões da feature 002. |
-| RF-02 | Navegar por mês, semana, dia e lista de agenda; avançar/voltar período e retornar a Hoje. |
-| RF-03 | Filtrar por criança, tratamento e situação, mantendo filtros ao abrir detalhes e voltar. |
-| RF-04 | Distinguir prevista/pendente, atrasada sem confirmação, dada, não dada e cancelada, com texto/ícone além de cor. |
-| RF-05 | Abrir detalhes com criança, remédio, quantidade/unidade, forma/via, orientações e horários da ocorrência. |
-| RF-06 | Confirmar “Dei agora” pelo relógio do servidor ou “Já dei antes” com data/hora explícita, usando o caso de uso de medicação. |
-| RF-07 | Mostrar horário real e responsável após confirmação, preservando horário previsto e instante de registro. |
-| RF-08 | Registrar “Não dada” explicitamente, sem criar administração fictícia; permitir correções autorizadas e auditadas. |
-| RF-09 | Refletir mudanças feitas em Hoje, histórico ou por outro cuidador; conflitos não podem duplicar doses nem sobrescrever dados silenciosamente. |
-| RF-10 | Abrir o calendário a partir do tratamento recém-criado; conservar acesso aos registros avulsos existentes. |
-| RF-11 | Respeitar permissões, sessão, CSRF, expiração de acesso, fusos e uso em celular/teclado. |
-| RF-12 | Consultar janelas finitas com paginação, distinguindo carregamento, erro, resultado vazio e conjunto incompleto. |
+| RF-01 | Show occurrences of registered treatments, respecting start, end, frequency and revisions from feature 002. |
+| RF-02 | Navigate by month, week, day and agenda list; move forward/backward through periods and return to Today. |
+| RF-03 | Filter by child, treatment and status, retaining filters when opening details and returning. |
+| RF-04 | Distinguish scheduled/pending, overdue without confirmation, given, not given and canceled, with text/icon in addition to color. |
+| RF-05 | Open details with child, medication, amount/unit, form/route, instructions and occurrence times. |
+| RF-06 | Confirm “Given now” using the server clock or “Given earlier” with explicit date/time, using the medication use case. |
+| RF-07 | Show actual time and responsible person after confirmation, preserving scheduled time and recording instant. |
+| RF-08 | Explicitly record “Not given”, without creating a fictional administration; allow authorized and audited corrections. |
+| RF-09 | Reflect changes made in Today, history or by another caregiver; conflicts must not duplicate doses or silently overwrite data. |
+| RF-10 | Open the calendar from a newly created treatment; retain access to existing standalone records. |
+| RF-11 | Respect permissions, session, CSRF, access expiration, time zones and mobile/keyboard use. |
+| RF-12 | Query finite windows with pagination, distinguishing loading, error, empty result and incomplete set. |
 
-## Fonte de verdade e horários
+## Source of truth and times
 
-Cada evento de dose corresponde a uma `MedicationDose`; confirmar cria/vincula
-um único `Medication`. `taken_at` na API/leitura vem de `Medication.time`,
-`scheduled_at` da ocorrência e `recorded_at` do evento de auditoria vigente.
-O calendário não persiste um booleano independente de “dada”.
+Each dose event corresponds to a `MedicationDose`; confirmation creates/links
+a single `Medication`. `taken_at` in API/reads comes from `Medication.time`,
+`scheduled_at` from the occurrence and `recorded_at` from the current audit event.
+The calendar does not persist an independent “given” boolean.
 
-O evento permanece ancorado no horário **previsto**, mesmo depois de administrado
-com atraso. O detalhe sempre mostra ambos os horários com data completa quando
-forem de dias diferentes. O histórico de administrações continua ordenado pelo
-horário real. Isso não gera dois eventos para a mesma dose no calendário.
+The event remains anchored to its **scheduled** time, even after late
+administration. Details always show both times with full dates when
+they fall on different days. Administration history remains sorted by
+actual time. This does not generate two calendar events for the same dose.
 
-Registros avulsos antigos podem aparecer como **Administração avulsa**, no horário
-real, sem horário previsto inventado ou identificação de tratamento presumida.
-Uma administração vinculada é representada somente pela dose correspondente,
-evitando duplicação. Registros avulsos usam a tela existente para edição conforme
-permissão; não recebem ações para confirmar novamente.
+Old standalone records may appear as **Standalone administration**, at the actual
+time, without an invented scheduled time or presumed treatment identification.
+A linked administration is represented only by its corresponding dose,
+avoiding duplication. Standalone records use the existing editing screen according to
+permission; they do not receive actions to confirm again.
 
-O fuso de exibição deve ficar visível e seguir a preferência do usuário. A agenda
-mantém o fuso originalmente cadastrado no tratamento; mudar a visualização não
-altera o planejamento. O detalhe mostra também o fuso do tratamento se for diferente.
-O limite final do tratamento segue a regra da 002, `[start_at, end_at)`: a prévia
-mostra a última ocorrência para deixar claro até quando há doses.
+The display time zone must be visible and follow the user's preference. The schedule
+retains the time zone originally registered in the treatment; changing the view does not
+alter planning. Details also show the treatment time zone if different.
+The treatment end boundary follows rule 002, `[start_at, end_at)`: the preview
+shows the last occurrence to make clear how long doses continue.
 
-## Estados e interação
+## States and interaction
 
-- **Pendente:** sem desfecho; horário ainda não passou.
-- **Atrasada, sem confirmação:** pendente com horário previsto anterior ao agora
-  do servidor. Não implica que o usuário deixou de administrar.
-- **Dada:** existe administração vinculada, com data/hora efetivas.
-- **Não dada:** decisão explícita do usuário, com ator/data do registro e motivo opcional.
-- **Cancelada:** ocorrência retirada por revisão/encerramento do tratamento,
-  preservada para consulta, sem botão de confirmar ou lembrete pendente.
+- **Pending:** no outcome; time has not passed yet.
+- **Overdue, without confirmation:** pending with scheduled time before the server's
+  now. Does not imply the user failed to administer it.
+- **Given:** a linked administration exists, with actual date/time.
+- **Not given:** explicit user decision, with recording actor/date and optional reason.
+- **Canceled:** occurrence removed by treatment revision/termination,
+  preserved for consultation, without a confirmation button or pending reminder.
 
-Proposta: o calendário padrão oculta canceladas, com filtro para mostrá-las.
-As demais situações aparecem por padrão; contagens respeitam os filtros e a janela.
-Somente leitura vê os detalhes sem ações de escrita. Cuidadores confirmam conforme
-permissão; alteração de tratamento exige autorização específica.
+Proposal: the default calendar hides canceled occurrences, with a filter to show them.
+Other statuses appear by default; counts respect filters and the window.
+Read-only users see details without write actions. Caregivers confirm according to
+permission; treatment changes require specific authorization.
 
-Abrir um evento não marca tomada. A ação de confirmar exige revisão da criança e
-da dose selecionada. Para registro anterior, o formulário exige data/hora com
-resolução de fuso; rejeita futuro. Uma ocorrência futura selecionada para uma
-administração já realizada exige confirmação explícita dessa associação, sem
-sugerir que a dose deva ser antecipada. A API também valida esse reconhecimento.
+Opening an event does not mark it given. Confirmation requires reviewing the child and
+selected dose. For a past record, the form requires date/time with
+time-zone resolution; rejects future times. Selecting a future occurrence for an
+administration already performed requires explicit confirmation of that association, without
+suggesting the dose should be given early. The API also validates this acknowledgment.
 
-Bloquear botões durante envio, reutilizar a chave de idempotência após timeout e
-mostrar **Dada** somente após a resposta persistida. Falha de conexão mantém o
-estado pendente de sincronização e orienta recarregar, sem afirmar sucesso offline.
-Em conflito, carregar o registro atual e informar quem confirmou e quando.
+Disable buttons during submission, reuse the idempotency key after timeout and
+show **Given** only after the persisted response. Connection failure retains the
+pending-synchronization state and instructs reloading, without claiming offline success.
+On conflict, load the current record and indicate who confirmed it and when.
 
-Correções usam versão e nova ação auditada; não basta desmarcar um checkbox para
-apagar o histórico. O horário real pode ser corrigido sem mover a agenda futura.
-Receber ou abrir uma notificação também não confirma administração.
+Corrections use version and a new audited action; unchecking a checkbox is not enough to
+erase history. The actual time can be corrected without shifting the future schedule.
+Receiving or opening a notification does not confirm administration either.
 
-## Navegação e acessibilidade
+## Navigation and accessibility
 
-Integrar **Hoje / Calendário / Tratamentos / Histórico** na seção de medicação.
-No mês, mostrar resumo por dia e acesso à lista completa; não ocultar doses
-excedentes sem indicar “Ver todas”. Semana/dia mostram horários legíveis; agenda
-fornece alternativa simples em celular e para navegação por teclado.
+Integrate **Today / Calendar / Treatments / History** in the medication section.
+In month view, show a daily summary and access to the full list; do not hide excess
+doses without indicating “View all”. Week/day show readable times; agenda
+provides a simple alternative on mobile and for keyboard navigation.
 
-Sem depender de arrastar eventos, hover ou cor. Não oferecer arrastar para mudar
-horários, pois isso alteraria a agenda. Permitir operar por botões, manter foco ao
-fechar o detalhe e anunciar confirmação/erros sem ler toda a grade novamente.
-Strings de origem em inglês e traduções em catálogo pt-BR.
+Do not depend on dragging events, hover or color. Do not offer dragging to change
+times, as that would alter the schedule. Allow operation through buttons, retain focus when
+closing details and announce confirmation/errors without reading the entire grid again.
+Source strings in English and translations in the pt-BR catalog.
 
-Trocar rapidamente de período deve descartar respostas de buscas antigas. Ao
-retomar foco, recarregar dados e horário do servidor. Uma atualização concorrente
-em outra tela não pode deixar uma confirmação obsoleta sobrescrever o estado salvo.
+Switching periods quickly must discard old query responses. On regaining
+focus, reload data and server time. A concurrent update
+on another screen must not allow a stale confirmation to overwrite the saved state.
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [ ] CA-01 (RF-01/10): criar tratamento com frequência e término mostra exatamente
-      suas ocorrências no calendário; nenhuma dose é criada depois do limite final.
-- [ ] CA-02 (RF-02/03/12): alternar períodos/visões preserva filtros; todas as doses
-      da janela são acessíveis, inclusive dias com muitas ocorrências.
-- [ ] CA-03 (RF-04/05): pendente atrasada difere de não dada; detalhe mostra as
-      orientações da revisão correta e nenhuma abertura confirma automaticamente.
-- [ ] CA-04 (RF-06/07): “Dei agora” salva hora do servidor; “Já dei antes” mantém
-      14:00 previsto, 14:12 administrado e 14:15 registrado, sem alterar próximas doses.
-- [ ] CA-05 (RF-08/09): repetir requisição ou confirmar em duas abas/cuidadores
-      não duplica `Medication`; correção é auditada e conflito mostra o estado atual.
-- [ ] CA-06 (RF-01/07/10): confirmação no dia seguinte preserva a ocorrência original;
-      administrações avulsas aparecem sem duplicar as vinculadas.
-- [ ] CA-07 (RF-11): fusos diferentes, meia-noite e transições de horário local
-      produzem janela/horários corretos; data/hora futura de administração é rejeitada.
-- [ ] CA-08 (RF-09/11/12): falta de rede, sessão vencida, permissão negada e respostas
-      fora de ordem não apresentam confirmação falsa nem dados de outra consulta.
-- [ ] CA-09 (RF-02/11): calendário/agenda funcionam em celular, teclado e pt-BR;
-      filtros, legendas e ações têm nomes acessíveis.
-- [ ] CA-10: unitários cobrem pelo menos 95% das linhas novas/alteradas Python e JS,
-      separadamente de integração/E2E; regressões de medicação/Ninja/DRF passam via uv.
+- [ ] CA-01 (RF-01/10): creating a treatment with frequency and end shows exactly
+      its occurrences in the calendar; no dose is created after the end boundary.
+- [ ] CA-02 (RF-02/03/12): switching periods/views preserves filters; all doses
+      in the window are accessible, including days with many occurrences.
+- [ ] CA-03 (RF-04/05): overdue pending differs from not given; details show
+      instructions from the correct revision and opening never confirms automatically.
+- [ ] CA-04 (RF-06/07): “Given now” saves server time; “Given earlier” retains
+      14:00 scheduled, 14:12 administered and 14:15 recorded, without changing subsequent doses.
+- [ ] CA-05 (RF-08/09): repeating requests or confirming in two tabs/by two caregivers
+      does not duplicate `Medication`; correction is audited and conflict shows current state.
+- [ ] CA-06 (RF-01/07/10): next-day confirmation preserves the original occurrence;
+      standalone administrations appear without duplicating linked ones.
+- [ ] CA-07 (RF-11): different time zones, midnight and local-time transitions
+      produce correct windows/times; future administration date/time is rejected.
+- [ ] CA-08 (RF-09/11/12): no network, expired session, denied permission and out-of-order
+      responses do not show false confirmation or data from another query.
+- [ ] CA-09 (RF-02/11): calendar/agenda work on mobile, keyboard and in pt-BR;
+      filters, legends and actions have accessible names.
+- [ ] CA-10: unit tests cover at least 95% of new/changed Python and JS lines,
+      separately from integration/E2E; medication/Ninja/DRF regressions pass through uv.
 
-## Fora do escopo inicial
+## Outside initial scope
 
-Sincronização com Google
-Calendar/Outlook, exportação iCalendar, drag-and-drop de prescrições, tomada em lote,
-confirmação automática offline, recomendações clínicas e criação de outra agenda
-de lembretes. Contagens regressivas da feature 003 permanecem em sua seção própria.
+Google Calendar/Outlook
+synchronization, iCalendar export, prescription drag-and-drop, bulk administration,
+automatic offline confirmation, clinical recommendations and creating another reminder
+schedule. Feature 003 countdowns remain in their own section.
 
-## Decisões e pendências
+## Decisions and outstanding items
 
-| Data | Item | Situação |
+| Date | Item | Status |
 | --- | --- | --- |
-| 2026-11-29 | Remédio, frequência, até quando, como dar e confirmação com horário real | Solicitado pelo usuário |
-| 2026-11-29 | Compartilhar agenda e confirmação da feature 002 | Decisão técnica para preservar consistência |
-| 2026-11-29 | Mês/semana/dia/agenda, filtros e avulsos | Proposta de interface detalhada nesta especificação |
-| 2026-11-29 | Biblioteca visual, limite operacional da janela e paginação | Definir na implementação |
+| 2026-11-29 | Medication, frequency, until when, how to administer and confirmation with actual time | Requested by the user |
+| 2026-11-29 | Share schedule and confirmation from feature 002 | Technical decision to preserve consistency |
+| 2026-11-29 | Month/week/day/agenda, filters and standalone records | Interface proposal detailed in this specification |
+| 2026-11-29 | Visual library, operational window limit and pagination | Define during implementation |
 
-## Resultado desta etapa
+## Outcome of this stage
 
-Feature especificada e plano de medicação atualizado. Nenhum calendário, modelo,
-migration, endpoint ou confirmação de dose foi implementado ou implantado.
+Feature specified and medication plan updated. No calendar, model,
+migration, endpoint or dose confirmation was implemented or deployed.
 
-## Calendar events — ampliação solicitada em 29/11/2026
+## Calendar events — extension requested on 2026-11-29
 
-O calendário também reúne eventos cadastrados pelo usuário: consulta médica,
-exame, retorno ou outro compromisso. O tipo de compromisso é livre; não restringir
-o cadastro a eventos médicos. Esta ampliação substitui a exclusão anterior de
-compromissos do escopo e mantém a implementação de medicação em andamento.
+The calendar also includes user-created events: medical appointments,
+tests, follow-ups or other appointments. Appointment type is unrestricted; do not limit
+creation to medical events. This extension supersedes the previous exclusion of
+appointments from scope and keeps medication implementation in progress.
 
-### Cadastro e uso propostos
+### Proposed creation and use
 
-- Botão **Novo evento** acessível no calendário, junto de Novo tratamento.
-- Criança, título obrigatório, início com data/hora e fuso; término opcional,
-  posterior ao início. Local e observações opcionais.
-- Exemplo: Consulta pediátrica, criança selecionada, 05/12 às 14h, local e notas.
-- Criar, consultar, editar, reagendar e cancelar eventos. Cancelamento não apaga
-  o histórico e fica identificado; eventos cancelados podem ser ocultados por filtro.
-- Visualizar eventos e doses nas mesmas visões de mês/semana/dia/agenda, com filtro
-  **Todos / Doses / Eventos**, além do filtro por criança.
-- Eventos simultâneos permanecem acessíveis; eventos que atravessam a meia-noite
-  aparecem nos dias correspondentes, mantendo uma única identidade.
-- Um evento sem término aparece como compromisso pontual, sem duração inventada.
-- Detalhe de compromisso mostra local, horário e notas e oferece Editar/Cancelar.
-  Ações de medicação (Dei agora/Não dada) aparecem somente em doses.
-- Cadastrar consulta não cria uma administração `Medication`, tratamento ou dose.
-  Reagendar/cancelar consulta não modifica a agenda de medicamentos.
-- Componentes Nuxt reutilizáveis, ícones semânticos e todos os textos traduzidos,
-  inclusive validação, filtros, rótulos acessíveis e estados vazios.
+- **New event** button accessible in the calendar, next to New treatment.
+- Child, required title, start with date/time and time zone; optional end,
+  after start. Optional location and notes.
+- Example: Pediatric appointment, selected child, December 5 at 14:00, location and notes.
+- Create, view, edit, reschedule and cancel events. Cancellation does not erase
+  history and is identified; canceled events may be hidden by a filter.
+- View events and doses in the same month/week/day/agenda views, with an
+  **All / Doses / Events** filter, in addition to the child filter.
+- Simultaneous events remain accessible; events crossing midnight
+  appear on the corresponding days, retaining a single identity.
+- An event without an end appears as a point-in-time appointment, without invented duration.
+- Appointment details show location, time and notes and offer Edit/Cancel.
+  Medication actions (Given now/Not given) appear only for doses.
+- Creating an appointment does not create a `Medication` administration, treatment or dose.
+  Rescheduling/canceling an appointment does not modify the medication schedule.
+- Reusable Nuxt components, semantic icons and all text translated,
+  including validation, filters, accessible labels and empty states.
 
-Título, local e observações são dados do usuário e não são traduzidos automaticamente.
-A API exige permissões de visualizar/criar/alterar evento e consulta da criança;
-a visibilidade de doses continua usando as permissões de medicação. Não conceder
-novos privilégios automaticamente aos usuários existentes.
+Title, location and notes are user data and are not automatically translated.
+The API requires event view/create/change permissions and child lookup;
+dose visibility continues using medication permissions. Do not automatically
+grant new privileges to existing users.
 
-### Critérios adicionais
+### Additional criteria
 
-- [ ] CA-11: cadastrar consulta e evento de outro tipo mostra ambos no período e
-      na criança corretos, sem criar `Medication` ou `MedicationDose`.
-- [ ] CA-12: editar/reagendar/cancelar evento altera somente o compromisso;
-      preservar doses, histórico de medicação e eventos simultâneos.
-- [ ] CA-13: filtros por tipo/criança e navegação preservam contexto; término
-      opcional, meia-noite e fusos são tratados sem duplicação de eventos.
-- [ ] CA-14: permissões, conflito de edição, validações, traduções e layout móvel
-      são verificados, com cobertura unitária mínima de 95% no código alterado.
+- [ ] CA-11: creating a medical appointment and another event type shows both in the correct
+      period and child, without creating `Medication` or `MedicationDose`.
+- [ ] CA-12: editing/rescheduling/canceling an event changes only the appointment;
+      preserve doses, medication history and simultaneous events.
+- [ ] CA-13: type/child filters and navigation preserve context; optional
+      end, midnight and time zones are handled without event duplication.
+- [ ] CA-14: permissions, edit conflicts, validation, translations and mobile layout
+      are verified, with at least 95% unit coverage of changed code.
 
-Recorrência, eventos de dia inteiro e lembretes específicos de compromissos ainda
-não foram definidos. O Web Push já planejado para doses permanece no escopo de
-medicação; não presumir inscrição automática em notificações de consultas.
-
-
-## Upcoming care — entrega incremental
-
-Pedido de 29/11/2026: a Visão geral mostra eventos e doses dos próximos três
-dias. Janela adotada: [agora, agora + 72 horas), calculada no servidor. O seletor
-de criança filtra ambas as listas; sem seleção, reúne as crianças acessíveis.
-Itens ordenados por horário, com nome, criança, data/hora localizada e detalhes.
-Atualização ao trocar criança, atualizar painel, retomar foco e a cada minuto.
-O histórico continua separado: registros avulsos não viram tratamentos.
-
-Implementado: cadastro/edição/cancelamento de eventos (título, criança, início,
-fim opcional, local e notas), cadastro/edição/encerramento de tratamentos
-(nome, quantidade/unidade, instruções, início/fim, intervalo OU horários diários
-e fuso), menus e inclusão rápida na interface Nuxt. Formulários reutilizam
-controles de criança, data/hora e botões de escolha existentes.
-
-A listagem mostra previsões calculadas, não confirma administrações. Confirmação
-de tomada, persistência/auditoria de desfechos, prévia antes de salvar, notificações
-push e grade mensal/semanal/diária ainda pertencem às etapas pendentes de 002/004.
-O cadastro de eventos neste incremento usa o editor compartilhado e permissões
-próprias mais core.view_child; controle de versão concorrente ainda não foi entregue.
-Não marcar a feature completa com base no resumo de 72 horas.
+Recurrence, all-day events and appointment-specific reminders have not yet
+been defined. Web Push already planned for doses remains in medication
+scope; do not assume automatic subscription to appointment notifications.
 
 
-## Calendar and dose confirmation — decisões atuais de 29/11/2026
+## Upcoming care — incremental delivery
 
-- Calendário fica imediatamente após Visão geral na lateral, com grade mensal
-  de seis semanas, navegação anterior/próximo/Hoje e agenda completa do dia selecionado.
-  Exibe eventos e doses reais dos tratamentos; dias vizinhos ao mês também carregam.
-- Evento com duração aparece em todos os dias atravessados, com fim exclusivo.
-  Filtro de criança, datas no fuso ativo e permissões são aplicados no servidor.
-- Visão geral: eventos continuam nas próximas 72h; medicações passam a mostrar
-  somente o dia local atual, inclusive doses ainda não registradas mais cedo.
-- Medicações: próxima agenda de três dias locais, Novo tratamento, acesso aos
-  tratamentos e aba Histórico. Remover bloco/atalho de registro avulso antigo;
-  manter os registros antigos no histórico e preservar endpoints legados.
-- Cada dose mostra Dei agora / Já dei antes, tanto no calendário quanto nas
-  listas de medicação e na Visão geral. Confirmar salva o horário real em Medication,
-  vincula à ocorrência prevista, registra responsável/instante e mostra Dada.
-- Administração antecipada é identificada no formulário de confirmação e exige
-  intenção explícita no contrato; nunca aceitar horário real futuro. Confirmar uma
-  dose não reprograma as próximas. Após timeout, retry reutiliza a mesma chave.
-- Confirmação duplicada ou tratamento alterado gera conflito; não sobrescreve
-  o registro. Encerrar/editar o tratamento não remove confirmações existentes
-  da projeção do calendário. Exclusão de registros vinculados é protegida.
-- Foto, nome e nascimento passam ao seletor de criança compartilhado no topo;
-  remover o cartão duplicado da Visão geral. Manter acesso ao perfil no seletor.
+Request dated 2026-11-29: Overview shows events and doses for the next three
+days. Adopted window: [now, now + 72 hours), calculated on the server. The child
+selector filters both lists; without a selection, it includes accessible children.
+Items sorted by time, with name, child, localized date/time and details.
+Refresh on child change, dashboard refresh, regaining focus and every minute.
+History remains separate: standalone records do not become treatments.
 
-Esta entrega inclui mês e agenda diária, não grade semanal, desfecho Não dada,
-correções auditadas de desfechos, revisão completa de prescrições ou push.
-Esses itens continuam pendentes nas especificações; não são requisito implícito
-para considerar atendidas as alterações de interface pedidas nesta rodada.
+Implemented: event creation/editing/cancellation (title, child, start,
+optional end, location and notes), treatment creation/editing/termination
+(name, amount/unit, instructions, start/end, interval OR daily times
+and time zone), menus and quick add in the Nuxt interface. Forms reuse
+existing child, date/time and choice-button controls.
+
+The listing shows calculated forecasts, not confirmation of administration. Administration
+confirmation, outcome persistence/audit, preview before saving, push
+notifications and monthly/weekly/daily grids still belong to pending stages of 002/004.
+Event creation in this increment uses the shared editor and dedicated permissions
+plus core.view_child; concurrent version control has not yet been delivered.
+Do not mark the feature complete based on the 72-hour summary.
+
+
+## Calendar and dose confirmation — current decisions as of 2026-11-29
+
+- Calendar is immediately after Overview in the sidebar, with a six-week monthly
+  grid, previous/next/Today navigation and a complete agenda for the selected day.
+  Shows actual events and treatment doses; neighboring days outside the month are also loaded.
+- An event with duration appears on every day it spans, with an exclusive end.
+  Child filter, dates in the active time zone and permissions are applied server-side.
+- Overview: events remain within the next 72h; medications now show
+  only the current local day, including earlier doses not yet recorded.
+- Medications: upcoming three-local-day agenda, New treatment, access to
+  treatments and History tab. Remove the old standalone-record block/shortcut;
+  keep old records in history and preserve legacy endpoints.
+- Each dose shows Given now / Given earlier, both in the calendar and in
+  medication lists and Overview. Confirmation saves actual time in Medication,
+  links it to the scheduled occurrence, records responsible person/instant and shows Given.
+- Early administration is identified in the confirmation form and requires
+  explicit intent in the contract; never accept a future actual time. Confirming a
+  dose does not reschedule subsequent doses. After timeout, retry reuses the same key.
+- Duplicate confirmation or changed treatment causes a conflict; does not overwrite
+  the record. Ending/editing treatment does not remove existing confirmations
+  from the calendar projection. Deletion of linked records is protected.
+- Photo, name and birth date move to the shared child selector at the top;
+  remove the duplicate Overview card. Retain access to the profile in the selector.
+
+This delivery includes month and daily agenda, not a weekly grid, Not given outcome,
+audited outcome corrections, complete prescription revision or push.
+These items remain pending in the specifications; they are not an implicit requirement
+for considering the interface changes requested in this round fulfilled.

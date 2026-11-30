@@ -1,36 +1,36 @@
 # 009 — Technical Plan
 
-Referências: [spec](spec.md), [tarefas](tasks.md).
+References: [spec](spec.md), [tasks](tasks.md).
 
-Criar catálogo explícito de recursos e serviços de aplicação no app dashboard.
-Reutilizar ModelForms Django existentes para validação, invariantes, etiquetas,
-consumo transacional de timers e permissões. Camada de apresentação projeta campos,
-valores, opções, erros e detalhes; routers Ninja tipados apenas validam transporte,
-sessão/CSRF, chamam serviços e montam respostas. Sem schema ou migrations novas.
+Create an explicit catalog of resources and application services in the dashboard app.
+Reuse existing Django ModelForms for validation, invariants, tags,
+transactional timer consumption and permissions. The presentation layer projects fields,
+values, options, errors and details; typed Ninja routers only validate transport,
+session/CSRF, call services and assemble responses. No new schema or migrations.
 
-Frontend: componentes compartilhados para lateral/grupos, formulário/campo,
-lista/detalhe, confirmação, paginação, timers e conta. Rotas internas
-preservam navegação de voltar/avançar. Transporte de sessão e API em composables,
-formatação independente e traduzida. Tokens semânticos para todos os temas.
+Frontend: shared components for sidebar/groups, form/field,
+list/detail, confirmation, pagination, timers and account. Internal routes
+preserve back/forward navigation. Session and API transport in composables,
+independent and translated formatting. Semantic tokens for all themes.
 
-Relatórios ficam fora desta entrega e mantêm suas rotas atuais. Conta/admin
-seguem políticas existentes, sem ampliação de privilégios. Chaves não entram em
-logs, listas ou respostas não solicitadas.
+Reports remain outside this delivery and retain their current routes. Account/admin
+follow existing policies, without expanding privileges. Keys do not appear in
+logs, lists or unsolicited responses.
 
-Testar unidades com ORM/rede/relógio substituídos nas fronteiras, mais integração
-com banco temporário para CRUD, transações, CSRF e regras reais. Cobertura separada
->=95%, incluindo código não executado. Builds e testes Node no Docker do Jatobá;
-backup antes do rollout, comparação de dados e revisão visual em todos os fluxos.
+Test units with ORM/network/clock replaced at boundaries, plus integration
+with a temporary database for CRUD, transactions, CSRF and actual rules. Separate coverage
+>=95%, including unexecuted code. Node builds and tests in Docker on Jatobá;
+backup before rollout, data comparison and visual review across all workflows.
 
 ## Projection and reusable controls
 
-A projeção dos ModelForms respeita `fieldsets`, `layout=choices` e
-`layout=advanced`, sem inferir a apresentação apenas do tipo do model.
-`ChoiceButtons`, `ToggleChoice`, `DateTimeField` e `TagPicker` concentram os
-controles usados por `DataForm`/`FormField`. A API fornece limites e traduções;
-a UI preserva controles nativos acessíveis, agrupamento, ordem e valores.
+ModelForm projection respects `fieldsets`, `layout=choices` and
+`layout=advanced`, without inferring presentation solely from the model type.
+`ChoiceButtons`, `ToggleChoice`, `DateTimeField` and `TagPicker` centralize the
+controls used by `DataForm`/`FormField`. The API provides limits and translations;
+the UI preserves accessible native controls, grouping, order and values.
 
-`useTimer` separa relógio/sincronização da apresentação; `useQuickTimer` é
-compartilhado pelo menu de adição e página de timers. `ActivityIcon` concentra o
-mapeamento semântico. A revisão visual compara telas clássicas e novas, com
-registro separado dos testes unitários e de integração.
+`useTimer` separates clock/synchronization from presentation; `useQuickTimer` is
+shared by the add menu and timers page. `ActivityIcon` centralizes the
+semantic mapping. Visual review compares classic and new screens, with
+evidence recorded separately from unit and integration tests.

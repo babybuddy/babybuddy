@@ -89,7 +89,7 @@ Visit [https://docs.baby-buddy.net](https://docs.baby-buddy.net) for full docume
 
 ### Additional documentation
 
-- [Project specifications and improvement planning (Português)](.spec/README.md)
+- [Project specifications and improvement planning](.spec/README.md)
 - [Security](/SECURITY.md)
 - [License](/LICENSE) (BSD-2 Clause)
 

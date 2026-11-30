@@ -1,74 +1,73 @@
-# 007 — Tarefas
+# 007 — Tasks
 
-Referências: [spec](spec.md), [plano](plan.md).
+References: [spec](spec.md), [plan](plan.md).
 
-## Revisão visual e tradução — pendente
+## Visual and translation revision — pending
 
-- [x] Preservar a referência fornecida e descrever a composição esperada.
-- [x] Registrar localização integral no AGENTS.md e nas specs de gráficos e menus.
-- [ ] Adequar diária/semanal à referência com componentes compartilhados.
-- [ ] Definir paleta e ordenação por metadados sem inventar tipos ou registros.
-- [ ] Auditar e corrigir strings, unidades, plurais e locales fixos do frontend.
-- [ ] Validar pt-BR e inglês, cobertura >=95% e regressões temporais.
-- [ ] Rever todas as telas/estados nos temas disponíveis e em desktop/celular.
-- [ ] Registrar novas evidências antes de considerar a revisão concluída.
+- [x] Preserve the supplied reference and describe the expected composition.
+- [x] Record complete localization in AGENTS.md and the chart/menu specs.
+- [ ] Align daily/weekly views with the reference using shared components.
+- [ ] Define palette and ordering through metadata without inventing types or records.
+- [ ] Audit and fix frontend strings, units, plurals and hard-coded locales.
+- [ ] Validate pt-BR and English, >=95% coverage and time-related regressions.
+- [ ] Review all screens/states in the available themes on desktop/mobile.
+- [ ] Record new evidence before considering the revision complete.
 
-Nesta revisão, somente documentação e cópia da imagem de referência. Links e
-estrutura documental validados; código, dados e deploy não foram alterados.
-Os resultados abaixo são históricos da entrega inicial. Não comprovam aceite
-da nova referência nem suporte visual integral aos temas: o usuário identificou
-textos sem suporte consistente na versão inicial.
+This revision includes only documentation and a copy of the reference image.
+Links and document structure validated; code, data and deployment were not changed.
+The results below are historical evidence from the initial delivery. They do not
+establish acceptance of the new reference or full visual theme support: the user
+identified text without consistent support in the initial version.
 
-## Entrega inicial
+## Initial delivery
 
-- [x] Definir contrato, componentes e regras temporais.
-- [x] Implementar projeção/API com metadados e cobertura unitária.
-- [x] Implementar processamento puro, quatro gráficos e componentes compartilhados.
-- [x] Integrar navegação, tema e ícone de fralda ao dashboard.
-- [x] Validar unitários >=95%, integração, typecheck e build remoto.
-- [x] Implantar no k3s preservando PVC; conferir dados e interface desktop/mobile.
-- [x] Documentar contratos, resultados e limitações.
+- [x] Define the contract, components and temporal rules.
+- [x] Implement projection/API with metadata and unit coverage.
+- [x] Implement pure processing, four charts and shared components.
+- [x] Integrate navigation, theme and diaper icon into the dashboard.
+- [x] Validate >=95% unit coverage, integration, type checking and remote build.
+- [x] Deploy to k3s while preserving the PVC; check data and desktop/mobile UI.
+- [x] Document contracts, results and limitations.
 
+## Evidence on 29/11/2026
 
-## Evidências em 29/11/2026
+- 28 Python unit tests passed, isolating ORM, clock and infrastructure.
+  Full `.coveragerc.unit` scope: 316/316 lines, 100%.
+  New modules `dashboard.activity_charts` (44/44) and
+  `api_v2.activity_charts` (21/21): 100% each.
+  Exclusions inspected: only two preexisting media-URL lines in DEBUG,
+  no exclusions added.
+- 32 Vitest unit tests passed; scope includes all TS/Vue files in `app/`
+  and `nuxt.config.ts`, including unexecuted files. 474/475 lines, 99.78%.
+  Each new component, composable and processing module: 100%;
+  changed `CareDashboard.vue`: 155/156, 99.35%. Type-only/reexport files
+  have no executable lines. CSS does not count toward JavaScript coverage.
+- Separate integration: 8 period/route tests passed. Expanded regression
+  `api_v2.tests`: 31 tests passed. None of these results was used to
+  increase the unit measurement.
+- Tests cover permissions, authentication, invalid periods, nonexistent children,
+  more than 500 records, timestamps/date-only, midnight, points, active timers,
+  overlaps including within the same type, gaps, 23/25h DST, per-day weekly
+  scale during clock changes, out-of-order responses, error/retry, themes,
+  touch/click/keyboard and navigation.
+- Static build and type checking passed on Jatobá's remote Docker. Translations
+  compiled/validated with msgfmt (preexisting header warnings).
+- Images published to the private registry and pinned by digest in
+  `deploy/k3s/kustomization.yaml`; dry-run and rollout in namespace
+  `babybuddy-test` passed, pod 2/2 Ready.
+- Online SQLite backup and media copy before deployment in
+  `data/k3s-test/charts-backup/`. All `core_*` table hashes/counts and all
+  media hashes are identical before/after. PVC preserved.
+- Browser check with real data: four charts, date switching, tooltip,
+  forward/backward week navigation, empty period, light/dark/system themes.
+  390px mobile layout without horizontal page overflow; timelines have
+  internal horizontal scrolling. Console without errors.
+- Diaper icon confirmed in summary, history and legends (five instances).
+- Point-in-time measurement after deployment: backend 94Mi/5m CPU, frontend 13Mi/1m CPU.
+- No changes to the production VM; no migration, synchronization or
+  data reimport performed.
 
-- 28 testes unitários Python passaram, isolando ORM, relógio e infraestrutura.
-  Escopo completo de `.coveragerc.unit`: 316/316 linhas, 100%.
-  Novos módulos `dashboard.activity_charts` (44/44) e
-  `api_v2.activity_charts` (21/21): 100% cada.
-  Exclusões inspecionadas: somente duas linhas preexistentes de URLs de mídia
-  em DEBUG, nenhuma exclusão adicionada.
-- 32 testes unitários Vitest passaram; escopo inclui todos os TS/Vue de `app/`
-  e `nuxt.config.ts`, inclusive arquivos não executados. 474/475 linhas, 99,78%.
-  Cada novo componente, composable e módulo de processamento: 100%;
-  `CareDashboard.vue` alterado: 155/156, 99,35%. Arquivos apenas de tipos/reexports
-  não têm linhas executáveis. CSS não entra na cobertura de JavaScript.
-- Integração separada: 8 testes de períodos/rotas passaram. Regressão ampliada
-  `api_v2.tests`: 31 testes passaram. Nenhum desses resultados foi usado para
-  aumentar a medição unitária.
-- Testes cobrem permissões, autenticação, período inválido, criança inexistente,
-  mais de 500 registros, timestamps/date-only, meia-noite, pontos, timers ativos,
-  sobreposições inclusive do mesmo tipo, lacunas, DST de 23/25h, escala semanal
-  por dia em mudança de relógio, respostas fora de ordem, erro/retry, temas,
-  toque/clique/teclado e navegação.
-- Build estático e typecheck passaram no Docker remoto do Jatobá. Traduções
-  compiladas/validadas com msgfmt (avisos de cabeçalho preexistentes).
-- Imagens publicadas no registry privado e fixadas por digest em
-  `deploy/k3s/kustomization.yaml`; dry-run e rollout no namespace
-  `babybuddy-test` passaram, pod 2/2 Ready.
-- Backup online SQLite e cópia de mídia antes do deploy em
-  `data/k3s-test/charts-backup/`. Todos os hashes e contagens das tabelas
-  `core_*` e todos os hashes de mídia são iguais antes/depois. PVC preservado.
-- Conferência no navegador com dados reais: quatro gráficos, troca de data,
-  tooltip, ida/volta entre semanas, período vazio, temas claro/escuro/sistema.
-  Layout de celular de 390px sem overflow horizontal da página; timelines
-  têm rolagem horizontal interna. Console sem erros.
-- Ícone de fralda confirmado no resumo, histórico e legendas (cinco instâncias).
-- Medição pontual após deploy: backend 94Mi/5m CPU, frontend 13Mi/1m CPU.
-- Nenhuma alteração na VM de produção; nenhuma migration, sincronização ou
-  reimportação de dados realizada.
-
-### Comandos
+### Commands
 
 ```bash
 uv run --no-project --with-requirements requirements.txt --with coverage python -m coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit --settings=babybuddy.settings.test --verbosity=0
@@ -85,16 +84,16 @@ msgfmt --check locale/pt_BR/LC_MESSAGES/django.po -o /tmp/babybuddy-charts.mo
 git diff --check
 ```
 
-O target `frontend-check` executa `uv run --no-project npm run test:coverage` e
-`uv run --no-project npm run typecheck`. Relatório copiado da imagem:
-`data/k3s-test/charts-frontend-coverage.json`. Logs de build/test/push e captura
-`data/k3s-test/activity-timelines.jpg` são artefatos locais ignorados pelo Git.
-Credenciais temporárias de push foram removidas após a publicação.
+The `frontend-check` target runs `uv run --no-project npm run test:coverage` and
+`uv run --no-project npm run typecheck`. Report copied from the image:
+`data/k3s-test/charts-frontend-coverage.json`. Build/test/push logs and screenshot
+`data/k3s-test/activity-timelines.jpg` are local artifacts ignored by Git.
+Temporary push credentials were removed after publication.
 
-## Limites e continuidade
+## Limits and continuation
 
-O histórico geral mantém seu limite existente de 500 por tipo; os gráficos usam
-o contrato completo por período. A cópia de dados não sincroniza a VM.
-Timers atualizam a cada minuto. Os formulários legados ainda abrem Django;
-a migração completa ao novo frontend segue como direção das próximas features,
-reutilizando os componentes desta entrega.
+General history retains its existing limit of 500 per type; charts use the
+complete period contract. The data copy does not synchronize with the VM.
+Timers update every minute. Legacy forms still open Django; full migration to
+the new frontend remains the direction for subsequent features, reusing the
+components from this delivery.

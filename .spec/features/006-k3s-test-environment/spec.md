@@ -1,42 +1,42 @@
 # 006 — K3s Test Environment
 
-- Estado: concluída.
-- Criada em: 2026-11-29.
-- Prioridade: entrega atual.
+- Status: completed.
+- Created on: 2026-11-29.
+- Priority: current delivery.
 
-Documentos: [plano](plan.md), [tarefas](tasks.md).
+Documents: [plan](plan.md), [tasks](tasks.md).
 
-## Problema e objetivo
+## Problem and goal
 
-Executar o ambiente de testes da feature 005 no k3s do Jatobá para reduzir consumo
-no computador do usuário. Preservar a VM de produção, a cópia SQLite local e mídia.
+Run the feature 005 test environment on Jatobá's k3s to reduce resource use on
+the user's computer. Preserve the production VM, local SQLite copy and media.
 
-## Escopo e requisitos
+## Scope and requirements
 
-- RF-01: build remoto no Docker do Jatobá; imagens sem dados pessoais ou credenciais.
-- RF-02: namespace babybuddy-test, PVC próprio, uma réplica e estratégia Recreate.
-- RF-03: copiar SQLite de forma consistente e conferir contagens e hash da mídia.
-- RF-04: servir Nuxt pré-compilado em Nginx e Django em Gunicorn; sem dev servers.
-- RF-05: acesso por port-forward em loopback, preservando URLs locais 3000/8001.
-- RF-06: configurações isoladas, chave Django própria e recursos limitados.
-- RF-07: reiniciar o pod sem perder dados; documentar atualização e recuperação.
+- RF-01: remote build on Jatobá's Docker; images without personal data or credentials.
+- RF-02: babybuddy-test namespace, dedicated PVC, one replica and Recreate strategy.
+- RF-03: copy SQLite consistently and check counts and media hashes.
+- RF-04: serve precompiled Nuxt through Nginx and Django through Gunicorn; no dev servers.
+- RF-05: access through a loopback port-forward, preserving local URLs 3000/8001.
+- RF-06: isolated settings, a dedicated Django key and resource limits.
+- RF-07: restart the pod without losing data; document updates and recovery.
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [x] Builds remotos, rollout e acesso HTTP funcionam.
-- [x] Dados e foto conferidos no PVC e preservados após reinício.
-- [x] Nenhuma alteração na VM de produção ou nos dados locais originais.
-- [x] Configuração Python nova com testes unitários e cobertura >=95%.
-- [x] Manifests validados no servidor e comandos/evidências documentados.
+- [x] Remote builds, rollout and HTTP access work.
+- [x] Data and photo checked in the PVC and preserved after restart.
+- [x] No changes to the production VM or original local data.
+- [x] New Python configuration has unit tests and >=95% coverage.
+- [x] Manifests validated on the server and commands/evidence documented.
 
-## Decisões
+## Decisions
 
-Cluster default em k3s.jatoba.gcl.app.br, nó jairo-jatoba, storage local-path.
-Usar registry existente, com credencial já utilizada pelo cluster. Não criar
-Ingress/NodePort: o acesso continua limitado ao túnel autenticado do kubectl.
+Default cluster at k3s.jatoba.gcl.app.br, node jairo-jatoba, local-path storage.
+Use the existing registry with the credential already used by the cluster. Do not
+create an Ingress/NodePort: access remains limited to the authenticated kubectl tunnel.
 
-## Resultado
+## Outcome
 
-Ambiente implantado no Jatobá, com dados conferidos após reinício e acesso por
-túnel local com reconexão automática. Ver [operação](../../../deploy/k3s/README.md)
-e [evidências](tasks.md).
+Environment deployed on Jatobá, with data checked after restart and access through
+a local tunnel with automatic reconnection. See [operations](../../../deploy/k3s/README.md)
+and [evidence](tasks.md).

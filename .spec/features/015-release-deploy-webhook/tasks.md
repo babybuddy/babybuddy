@@ -1,13 +1,13 @@
 # Release Deploy Webhook — Tasks
 
-- [x] Tags versão/latest e job dependente usando ambiente prod.
-- [x] Secret referenciado, sem valor persistido no código.
-- [x] Helper HTTPS com timeout, logs sem URL e bloqueio de redirects.
-- [x] 3 testes unitários passando; cobertura 29/29 linhas (100%).
-- [x] YAML validado e contratos needs/environment/tags conferidos.
-- [ ] Confirmar build/push no GitHub Actions e resposta do webhook.
-- [ ] Confirmar saúde da instalação após implantação.
+- [x] Version/latest tags and dependent job using the prod environment.
+- [x] Secret referenced, without persisting its value in code.
+- [x] HTTPS helper with timeout, logs without URL and blocked redirects.
+- [x] 3 unit tests passing; coverage 29/29 lines (100%).
+- [x] YAML validated and needs/environment/tags contracts checked.
+- [ ] Confirm build/push in GitHub Actions and webhook response.
+- [ ] Confirm installation health after deployment.
 
-Comandos: uv run coverage run --rcfile=.coveragerc.deploy -m unittest babybuddy.tests.test_release_deploy_unit;
-uv run coverage report --rcfile=.coveragerc.deploy. HTTP e ambiente mockados,
-sucesso, erro HTTP, erro de rede, timeout (OSError) e URL inválida exercitados.
+Commands: uv run coverage run --rcfile=.coveragerc.deploy -m unittest babybuddy.tests.test_release_deploy_unit;
+uv run coverage report --rcfile=.coveragerc.deploy. HTTP and environment mocked,
+success, HTTP error, network error, timeout (OSError) and invalid URL exercised.

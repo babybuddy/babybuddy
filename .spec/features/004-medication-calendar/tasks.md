@@ -1,166 +1,167 @@
-# 004 — Tarefas
+# 004 — Tasks
 
-Referências: [especificação](spec.md) e [plano técnico](plan.md).
+References: [specification](spec.md) and [technical plan](plan.md).
 
-## Planejamento
+## Planning
 
-- [x] Registrar cadastro de remédio, frequência, até quando e como administrar.
-- [x] Definir integração com tratamentos/doses da 002, sem agenda duplicada.
-- [x] Detalhar confirmação com horários previsto, administrado e registrado.
-- [x] Definir visões, filtros, estados, avulsos e acesso ao histórico.
-- [x] Planejar fronteiras, API Ninja, concorrência, permissões e validação.
-- [x] Atualizar plano de medicação, índice e visão do projeto.
-- [x] Validar documentos, links, requisitos e consistência entre 002/004.
+- [x] Record medication creation, frequency, until when and how to administer.
+- [x] Define integration with treatments/doses from 002, without a duplicate schedule.
+- [x] Detail confirmation with scheduled, administered and recorded times.
+- [x] Define views, filters, states, standalone records and history access.
+- [x] Plan boundaries, Ninja API, concurrency, permissions and validation.
+- [x] Update medication plan, index and project vision.
+- [x] Validate documents, links, requirements and consistency between 002/004.
 
-## Implementação futura
+## Future implementation
 
-- [ ] Entregar dependências da 002: tratamentos, doses, snapshots e confirmação.
-- [ ] Implementar consulta por janela, filtros, materialização limitada e paginação.
-- [ ] Implementar projeção única de doses e administrações avulsas.
-- [ ] Criar router/schema Ninja e testes unitários de autorização e contrato.
-- [ ] Selecionar componente visual e registrar dependências/licença.
-- [ ] Implementar mês/semana/dia/agenda e testes unitários JS.
-- [ ] Implementar detalhes, “Dei agora”, “Já dei antes” e “Não dada”.
-- [ ] Tratar versão, retry idempotente, conflito, offline e respostas fora de ordem.
-- [ ] Integrar tratamento → calendário e atualização de Hoje/histórico.
-- [ ] Localizar pt-BR, testar acessibilidade e reconstruir estáticos.
-- [ ] Alcançar 95% de cobertura unitária Python e JS separadamente via uv.
-- [ ] Executar integrações SQLite/PostgreSQL e regressões pertinentes.
-- [ ] Verificar fluxo completo em celular e desktop, com fusos distintos.
-- [ ] Documentar comportamento e limites efetivamente entregues.
+- [ ] Deliver dependencies from 002: treatments, doses, snapshots and confirmation.
+- [ ] Implement window queries, filters, bounded materialization and pagination.
+- [ ] Implement a single projection for doses and standalone administrations.
+- [ ] Create Ninja router/schema and authorization/contract unit tests.
+- [ ] Select a visual component and record dependencies/license.
+- [ ] Implement month/week/day/agenda and JS unit tests.
+- [ ] Implement details, “Given now”, “Given earlier” and “Not given”.
+- [ ] Handle version, idempotent retry, conflict, offline and out-of-order responses.
+- [ ] Integrate treatment → calendar and Today/history refresh.
+- [ ] Localize pt-BR, test accessibility and rebuild static files.
+- [ ] Reach 95% Python and JS unit coverage separately through uv.
+- [ ] Run SQLite/PostgreSQL integration and relevant regressions.
+- [ ] Verify the complete workflow on mobile and desktop, with different time zones.
+- [ ] Document behavior and limitations actually delivered.
 
-## Evidências de validação
+## Validation evidence
 
-| Critério | Verificação prevista | Resultado |
+| Criterion | Planned verification | Result |
 | --- | --- | --- |
-| Documentação | Links, fences, whitespace, IDs de requisitos/aceite e referências entre 002/004 | 21 documentos e 138 links locais validados; 12 requisitos/10 critérios desta feature e 16/14 da 002 conferidos |
-| Diff | `git diff --check`; arquivos novos também conferidos pelo validador | Passou |
-| CA-01/02 | Agenda finita, navegação, filtros, janela e paginação | Não executado |
-| CA-03/04 | Estados, snapshots e três horários; relógio fake | Não executado |
-| CA-05/06 | Retries/concorrência, auditoria e ausência de duplicação | Não executado |
-| CA-07/08 | Fusos, validação, acesso, rede e respostas fora de ordem | Não executado |
-| CA-09 | Testes JS e verificação de celular/teclado/tradução | Não executado |
-| CA-10 | Cobertura unitária e regressões separadas | Não executado |
+| Documentation | Links, fences, whitespace, requirement/acceptance IDs and cross-references between 002/004 | 21 documents and 138 local links validated; 12 requirements/10 criteria in this feature and 16/14 in 002 checked |
+| Diff | `git diff --check`; new files also checked by the validator | Passed |
+| CA-01/02 | Finite schedule, navigation, filters, window and pagination | Not run |
+| CA-03/04 | States, snapshots and three times; fake clock | Not run |
+| CA-05/06 | Retries/concurrency, audit and no duplication | Not run |
+| CA-07/08 | Time zones, validation, access, network and out-of-order responses | Not run |
+| CA-09 | JS tests and mobile/keyboard/translation verification | Not run |
+| CA-10 | Separate unit coverage and regressions | Not run |
 
-Validação documental em 2026-11-29: `uv run --no-project python -`, com validador
-temporário via stdin percorrendo `.spec/**/*.md`, seguido de `git diff --check`.
-Conferidos destinos dos links locais, newline final, espaços finais, pares de
-fences, sequência de RF/CA, presença de spec/plan/tasks, estados e referências do
-índice/projeto. Nenhum script ou código de produção foi acrescentado.
+Document validation on 2026-11-29: `uv run --no-project python -`, with a temporary
+validator through stdin traversing `.spec/**/*.md`, followed by `git diff --check`.
+Checked local link targets, final newline, trailing spaces, paired
+fences, RF/CA sequence, spec/plan/tasks presence, statuses and index/project
+references. No script or production code was added.
 
-### Cobertura unitária futura
+### Future unit coverage
 
-Ainda não há código de produção entregue nesta feature. Na implementação, registrar
-inventário de arquivos e linhas novas/alteradas, suítes unitárias, mocks/fakes,
-comandos completos via `uv run` e relatórios com mínimo de 95% em cada linguagem.
-Incluir arquivos não executados e conferir exclusões de coverage. Separar resultados
-de integração e E2E; não reutilizar métricas de outras features como comprovação.
+No production code has been delivered in this feature yet. During implementation, record
+an inventory of new/changed files and lines, unit suites, mocks/fakes,
+complete commands through `uv run` and reports with at least 95% in each language.
+Include unexecuted files and check coverage exclusions. Separate integration
+and E2E results; do not reuse metrics from other features as evidence.
 
-## Encerramento
+## Closure
 
-- [ ] Registrar implementação e limitações em `spec.md`.
-- [ ] Confirmar critérios de aceite, testes passando e cobertura comprovada.
-- [ ] Atualizar estado no índice somente após a entrega.
+- [ ] Record implementation and limitations in `spec.md`.
+- [ ] Confirm acceptance criteria, passing tests and demonstrated coverage.
+- [ ] Update index status only after delivery.
 
-A etapa inicial foi exclusivamente documental; nenhum dado de produção foi alterado.
+The initial stage was documentation-only; no production data was changed.
 
-## Calendar events — escopo ampliado
+## Calendar events — expanded scope
 
-- [x] Registrar consultas e outros compromissos no mesmo calendário.
-- [x] Atualizar escopo anterior e separar eventos próprios de doses.
-- [ ] Implementar modelo/migration, permissões e casos de uso de eventos.
-- [ ] Implementar API Ninja e projeção conjunta com filtros por tipo/criança.
-- [ ] Criar formulário Nuxt reutilizável e ações de editar/reagendar/cancelar.
-- [ ] Validar concorrência, fusos, meia-noite e ausência de impacto em doses.
-- [ ] Entregar testes >=95% e revisão visual conforme CA-11 a CA-14.
+- [x] Record medical and other appointments in the same calendar.
+- [x] Update previous scope and separate user-created events from doses.
+- [ ] Implement event model/migration, permissions and use cases.
+- [ ] Implement Ninja API and combined projection with type/child filters.
+- [ ] Create a reusable Nuxt form and edit/reschedule/cancel actions.
+- [ ] Validate concurrency, time zones, midnight and no impact on doses.
+- [ ] Deliver tests >=95% and visual review according to CA-11 through CA-14.
 
-A atualização inicial registrou requisitos e plano; eventos ainda não estavam disponíveis
-no sistema. Validação documental por links locais e git diff --check; não houve
-alteração executável, migration ou deploy nesta atualização.
+The initial update recorded requirements and plan; events were not yet available
+in the system. Document validation through local links and git diff --check; no
+executable change, migration or deployment in this update.
 
-## Upcoming care — implementação e validação em 29/11/2026
+## Upcoming care — implementation and validation on 2026-11-29
 
-- [x] Eventos persistentes com cadastro, edição, cancelamento e campos traduzidos.
-- [x] Tratamentos persistentes com início/fim, frequência exclusiva e instruções.
-- [x] Resumo dos próximos 3 dias na Visão geral: janela móvel de 72h no servidor.
-- [x] Filtro por criança, ordenação, permissões distintas, estados vazio/erro/retry.
-- [x] Componentes reutilizados, inclusão rápida, ícones e traduções novas.
-- [x] Testes, cobertura, build, typecheck e implantação no k3s de teste.
-- [ ] Completar grade de calendário, confirmação de doses e demais critérios acima.
+- [x] Persistent events with creation, editing, cancellation and translated fields.
+- [x] Persistent treatments with start/end, mutually exclusive frequency modes and instructions.
+- [x] Next-3-day summary in Overview: rolling 72h window on the server.
+- [x] Child filter, ordering, distinct permissions, empty/error/retry states.
+- [x] Reused components, quick add, icons and new translations.
+- [x] Tests, coverage, build, typecheck and deployment to test k3s.
+- [ ] Complete calendar grid, dose confirmation and remaining criteria above.
 
-### Evidência automatizada
+### Automated evidence
 
-Python: 61 testes unitários sem banco, rede ou relógio real; **960/960 linhas,
-100%** no escopo ampliado de .coveragerc.unit. Inclui todos os módulos novos de
-produção (careplans.models, careplans.forms, careplans.queries, api_v2.upcoming)
-e módulos alterados do catálogo, i18n e composição da API.
-Migrations são verificadas pela integração ORM e aplicação no SQLite de teste,
-não usadas para elevar a cobertura unitária.
+Python: 61 unit tests without a real database, network or clock; **960/960 lines,
+100%** in the expanded .coveragerc.unit scope. Includes all new production
+modules (careplans.models, careplans.forms, careplans.queries, api_v2.upcoming)
+and changed catalog, i18n and API composition modules.
+Migrations are verified by ORM integration and application to test SQLite,
+not used to increase unit coverage.
 
     uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit --settings=babybuddy.settings.test --verbosity=0
     uv run --no-project --with coverage coverage report --rcfile=.coveragerc.unit
     uv run --no-project --with-requirements requirements.txt python manage.py test careplans api_v2 --settings=babybuddy.settings.test --verbosity=0
 
-Último comando: 76 testes de regressão, unidades e integração; sem medição de
-cobertura combinada. Exercita criação/edição/cancelamento, janela futura, criança,
-sessão, contratos e a suíte preexistente da API. PostgreSQL não testado nesta etapa.
+Last command: 76 regression, unit and integration tests; no combined coverage
+measurement. Exercises creation/editing/cancellation, future window, child,
+session, contracts and the preexisting API suite. PostgreSQL not tested at this stage.
 
-Frontend: **65 testes**, **926/931 linhas (99,46%)**. UpcomingCare tem 100%;
-todos os arquivos executáveis medidos atingem >=95%. Inclui arquivos de app não
-importados nos testes. Testes de troca de criança, refresh, erro/retry, datas,
-conteúdo e estados vazios; regressão do shell com a nova chamada de agenda.
+Frontend: **65 tests**, **926/931 lines (99.46%)**. UpcomingCare has 100%;
+all measured executable files reach >=95%. Includes app files not
+imported by tests. Tests for child switching, refresh, error/retry, dates,
+content and empty states; shell regression with the new schedule call.
 
     docker --context jatoba-docker build --target frontend-check -f deploy/k3s/Dockerfile -t babybuddy-frontend-check:calendar1 .
 
-O target executou uv run --no-project npm exec -- nuxt generate,
-uv run --no-project npm run test:coverage e uv run --no-project npm run typecheck.
-Build e typecheck passaram. Relatórios ignorados pelo Git em
+The target ran uv run --no-project npm exec -- nuxt generate,
+uv run --no-project npm run test:coverage and uv run --no-project npm run typecheck.
+Build and typecheck passed. Reports ignored by Git in
 data/k3s-test/calendar-unit.log, calendar-final-regression.log,
-calendar-frontend-check.log e calendar-frontend-coverage.json.
+calendar-frontend-check.log and calendar-frontend-coverage.json.
 
-### Revisão visual e dados
+### Visual review and data
 
-Inspecionado o formulário clássico /medication/add/ no navegador: criança,
-data/hora, nome, quantidade, unidade por botões e campos avançados. Mantido o
-registro avulso; o tratamento novo usa o editor compartilhado e escolhas visíveis.
+Inspected the classic /medication/add/ form in the browser: child,
+date/time, name, amount, unit buttons and advanced fields. Standalone
+recording retained; the new treatment uses the shared editor and visible choices.
 
-Verificados: Visão geral com um evento e três doses fictícias (datas 29/11,
-30/11 e 01/12), links de detalhe, formulário de evento, tratamento e rótulos;
-desktop claro/escuro e viewport de 390x844. No celular, cartões empilhados,
-botões de salvar acessíveis e unidades por botões. Estado vazio conferido após
-remover exclusivamente as fixtures de QA. Tema anterior e viewport restaurados.
-Não equivale a revisão de todos os fluxos/estados de medicação.
+Verified: Overview with one event and three fictional doses (dates November 29,
+November 30 and December 1), detail links, event form, treatment and labels;
+light/dark desktop and 390x844 viewport. On mobile, stacked cards,
+accessible save buttons and unit buttons. Empty state checked after
+removing only QA fixtures. Previous theme and viewport restored.
+Does not amount to reviewing all medication workflows/states.
 
-Implantação restrita ao namespace babybuddy-test; nenhuma alteração de produção.
-Backup SQLite online e mídia em data/k3s-test/calendar-backup antes das migrations.
-Comparação posterior preservou integralmente as 19 tabelas core e hashes de mídia;
-evidência data/k3s-test/calendar-preservation.json. Nenhuma fixture ficou cadastrada.
+Deployment restricted to the babybuddy-test namespace; no production changes.
+Online SQLite and media backup in data/k3s-test/calendar-backup before migrations.
+Subsequent comparison fully preserved the 19 core tables and media hashes;
+evidence in data/k3s-test/calendar-preservation.json. No fixture was left registered.
 
-Imagens finais, fixadas por digest em deploy/k3s/kustomization.yaml:
+Final images, pinned by digest in deploy/k3s/kustomization.yaml:
+
 - Backend 20261129-calendar2: sha256:c50cf76b895d2a18cf9daf84c349a00d422409ad433cef22a15cbf4d11e10f96.
 - Frontend 20261129-calendar1: sha256:b8b19cee4e1ae1e4c4c39819c62a5c9b3d4b02ec157b4c8eb76c3e5e125431fd.
 
-Rollout concluído e acesso local HTTP 200. Não houve push Git.
+Rollout completed and local access HTTP 200. No Git push occurred.
 
-## Calendar and dose confirmation — 29/11/2026
+## Calendar and dose confirmation — 2026-11-29
 
-- [x] Calendário mensal de 42 dias após Visão geral, navegação entre meses,
-  agenda do dia, eventos que atravessam datas e doses previstas/confirmadas.
-- [x] Medicações abre próximas doses, Novo tratamento e aba Histórico; removidos
-  atalhos legados de criação avulsa. Histórico anterior continua acessível.
-- [x] Visão geral mostra eventos nas próximas 72 horas e medicações apenas hoje.
-- [x] Dei agora / Já dei antes reutilizados nas três telas; horário efetivo,
-  confirmação explícita de antecipação, retentativa idempotente e proteção contra
-  prescrição desatualizada, duplicação e exclusão de registros vinculados.
-- [x] Foto, nome e nascimento movidos para ChildSelector/ChildIdentity no cabeçalho,
-  com seleção, acesso ao perfil, Escape, clique externo e tradução.
-- [x] Migração aditiva 0004_doseadministration aplicada somente em babybuddy-test.
+- [x] 42-day monthly calendar after Overview, month navigation,
+  daily agenda, events spanning dates and scheduled/confirmed doses.
+- [x] Medications opens upcoming doses, New treatment and History tab; removed
+  legacy standalone-creation shortcuts. Earlier history remains accessible.
+- [x] Overview shows events in the next 72 hours and medications only today.
+- [x] Given now / Given earlier reused across three screens; actual time,
+  explicit early-administration confirmation, idempotent retry and protection against
+  outdated prescriptions, duplication and deletion of linked records.
+- [x] Photo, name and birth date moved to ChildSelector/ChildIdentity in the header,
+  with selection, profile access, Escape, outside click and translation.
+- [x] Additive migration 0004_doseadministration applied only to babybuddy-test.
 
-### Verificação automatizada
+### Automated verification
 
-Unidades Python: 71 testes; 1121/1121 linhas (100%) no escopo de
-.coveragerc.unit, incluindo careplans.administrations e careplans.queries.
-Cada módulo medido alcançou 100%. Comandos:
+Python units: 71 tests; 1121/1121 lines (100%) in the scope of
+.coveragerc.unit, including careplans.administrations and careplans.queries.
+Every measured module reached 100%. Commands:
 
 ```sh
 uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit careplans.tests.test_calendar_unit --settings=babybuddy.settings.test --verbosity=0
@@ -169,37 +170,37 @@ uv run --no-project --with-requirements requirements.txt python manage.py test c
 docker --context jatoba-docker build --target frontend-check -f deploy/k3s/Dockerfile -t babybuddy-frontend-check:calendar-confirm .
 ```
 
-Regressão/integração: 90 testes aprovados, sem usar sua cobertura para o gate
-unitário. Inclui rollback atômico, snapshot persistido, permissões e cancelamento.
-Frontend: 71 testes aprovados, 99,52% de linhas; todos os arquivos executáveis
-alterados >=95%. Componentes novos e calendar.ts: 100%; WorkspaceShell 96,55%,
-WorkspaceSidebar 95,45%, QuickAddMenu 96,55%. Build Nuxt e typecheck aprovados.
-Mudanças finais de CSS e catálogo gettext verificadas por build e msgfmt --check;
-sem alteração de lógica após essas suítes. Logs em data/k3s-test/calendar-confirm-*.
+Regression/integration: 90 tests passed, without using their coverage for the unit
+gate. Includes atomic rollback, persisted snapshot, permissions and cancellation.
+Frontend: 71 tests passed, 99.52% lines; all changed executable
+files >=95%. New components and calendar.ts: 100%; WorkspaceShell 96.55%,
+WorkspaceSidebar 95.45%, QuickAddMenu 96.55%. Nuxt build and typecheck passed.
+Final CSS and gettext catalog changes checked through build and msgfmt --check;
+no logic changes after these suites. Logs in data/k3s-test/calendar-confirm-*.
 
-### Verificação visual e preservação
+### Visual verification and preservation
 
-Comparação clássica de /medication/add/ registrada na entrega anterior;
-inspecionada também a tela Nuxt anterior com os dois cartões de atalhos antes
-substituí-la. No navegador: seletor com nome/nascimento, escolha de criança,
-agenda com evento e dose fictícios, navegação novembro/dezembro e Hoje,
-confirmação de dose fictícia com horário real visível e aba Histórico com o
-registro criado. Visão geral conferida com apenas doses de hoje e eventos futuros.
-Calendário, visão geral e seletor revisados em celular 390x844, claro/escuro;
-cabeçalho ajustado para acomodar nome completo e nascimento sem altura fixa.
-Não representa revisão de todas as telas antigas nem teste concorrente PostgreSQL.
+Classic /medication/add/ comparison recorded in the previous delivery;
+also inspected the previous Nuxt screen with its two shortcut cards before
+replacing it. In the browser: selector with name/birth date, child selection,
+agenda with fictional event and dose, November/December and Today navigation,
+fictional dose confirmation with actual time visible and History tab showing the
+created record. Overview checked with only today's doses and future events.
+Calendar, overview and selector reviewed on 390x844 mobile, light/dark;
+header adjusted to fit full name and birth date without fixed height.
+Does not represent reviewing all old screens or concurrent PostgreSQL testing.
 
-Fixture isolada QA criada para validação; removida ao terminar. Nenhuma dose da
-criança real foi confirmada. Backup anterior em calendar-confirm-backup; comparação
-posterior integral das 19 tabelas core e duas careplans existentes e hashes da
-mídia aprovada. DoseAdministration ficou vazia após limpeza de QA. Evidência:
-data/k3s-test/calendar-confirm-preservation.json. Produção não foi alterada.
+Isolated QA fixture created for validation; removed when finished. No dose for the
+real child was confirmed. Previous backup in calendar-confirm-backup; subsequent
+full comparison of the 19 core and two existing careplans tables and media
+hashes passed. DoseAdministration was empty after QA cleanup. Evidence:
+data/k3s-test/calendar-confirm-preservation.json. Production was not changed.
 
-Push de imagens somente para registry de teste; digests finais fixados em
- deploy/k3s/kustomization.yaml. Sem push Git. Push/notificações, revisão auditada de
-prescrições, correção de doses e demais visões continuam pendentes conforme spec.
+Images pushed only to the test registry; final digests pinned in
+ deploy/k3s/kustomization.yaml. No Git push. Push/notifications, audited prescription
+revision, dose correction and other views remain pending as specified.
 
-Revisão final: seletor aberto no desktop com foto/nome/nascimento e Ver perfil;
-no celular, cabeçalho acomoda identidade completa sem corte. Tema Claro e viewport
-original restaurados. Captura: data/k3s-test/child-selector-final.jpg.
-Rollout final concluído, dois containers prontos e acesso HTTP 200.
+Final review: selector open on desktop with photo/name/birth date and View profile;
+on mobile, the header fits the full identity without clipping. Light theme and original
+viewport restored. Capture: data/k3s-test/child-selector-final.jpg.
+Final rollout completed, two containers ready and HTTP 200 access.

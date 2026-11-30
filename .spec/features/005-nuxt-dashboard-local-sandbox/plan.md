@@ -1,31 +1,31 @@
-# 005 — Plano técnico
+# 005 — Technical Plan
 
-## Arquitetura
+## Architecture
 
-`frontend/`: Nuxt 4, Tailwind 4 e shadcn-vue, com componentes selecionados do template
-MIT e créditos preservados. Nuxt encaminha API/mídia exclusivamente ao Django local.
-Sem acesso direto à VM pelo navegador. Usar Node 24 e npm, invocados via uv.
+`frontend/`: Nuxt 4, Tailwind 4 and shadcn-vue, with selected components from the
+MIT template and preserved attribution. Nuxt forwards API/media requests exclusively
+to local Django. No direct browser access to the VM. Use Node 24 and npm, invoked through uv.
 
-API Ninja em `api_v2/`: sessão/CSRF e projeção somente leitura de crianças/atividades.
-Queries e autorização ficam em serviço separado do handler. Strings em inglês
-traduzidas pelo Django e entregues ao Nuxt; pt-BR somente nos catálogos.
+Ninja API in `api_v2/`: sessions/CSRF and a read-only child/activity projection.
+Queries and authorization live in a service separate from the handler. English
+strings are translated by Django and delivered to Nuxt; pt-BR appears only in catalogs.
 
-`babybuddy/settings/sandbox.py`: SQLite e mídia locais explícitos, cache em memória,
-email local e webhooks sem destinos importados. Não reutilizar configuração S3,
-autenticação de proxy ou credenciais de produção. Escutar somente loopback.
+`babybuddy/settings/sandbox.py`: explicit local SQLite and media, in-memory cache,
+local email and webhooks without imported destinations. Do not reuse S3 settings,
+proxy authentication or production credentials. Listen on loopback only.
 
-Importação: snapshot JSON e arquivos baixados da origem autorizada via GET, sem
-seguir redirecionamentos autenticados para outros hosts. Exportação imutável antes
-da escrita; reconstrução ORM atômica em banco vazio, com IDs, relacionamentos,
-tags e datas preservados. Usuário local independente; não copiar contas/tokens.
+Import: JSON snapshot and files downloaded from the authorized source via GET,
+without following authenticated redirects to other hosts. Immutable export before
+writing; atomic ORM reconstruction in an empty database, preserving IDs,
+relationships, tags and dates. Independent local user; do not copy accounts/tokens.
 
-## Validação
+## Validation
 
-Unitários de importação e transporte com rede/filesystem/persistência mockados,
-API com requests/clientes leves, queries com ORM mockado. Medir também configurações
-e comandos novos. Integração separada para restauração, transação, login/CSRF e
-permissões. Frontend: Vitest/Vue Test Utils, mocks apenas nas fronteiras HTTP/Nuxt,
-cobertura de todos os arquivos de aplicação e componentes incluídos no build.
-Build Nuxt e verificação visual em navegador após dados locais disponíveis.
+Import and transport unit tests with mocked network/filesystem/persistence,
+API tests with lightweight requests/clients, queries with mocked ORM. Also measure
+new settings and commands. Separate integration tests for restoration, transactions,
+login/CSRF and permissions. Frontend: Vitest/Vue Test Utils, mocks only at HTTP/Nuxt
+boundaries, coverage of all application files and components included in the build.
+Nuxt build and visual browser verification after local data is available.
 
-Não migrar todo o tooling legado nem implementar as features 002/003/004 nesta entrega.
+Do not migrate all legacy tooling or implement features 002/003/004 in this delivery.

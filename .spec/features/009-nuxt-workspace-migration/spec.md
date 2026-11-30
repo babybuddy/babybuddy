@@ -1,69 +1,69 @@
 # 009 — Nuxt Workspace Migration
 
-- Estado: em implementação.
-- Criada em: 2026-11-29.
+- Status: in implementation.
+- Created on: 2026-11-29.
 
-Referências: [plano](plan.md), [tarefas](tasks.md), [navegação](../008-sidebar-navigation/spec.md).
+References: [plan](plan.md), [tasks](tasks.md), [navigation](../008-sidebar-navigation/spec.md).
 
-## Escopo confirmado
+## Confirmed scope
 
-Migrar os fluxos da interface de usuário para Nuxt, exceto relatórios: medidas, atividades,
-medicação existente, timers, histórico, crianças, etiquetas, conta, senha,
-preferências, chave API/dispositivo, recuperação de senha, configurações do site,
-administração de usuários (inclusive desbloqueio).
-Remover dependência de links para formulários clássicos nos fluxos migrados. Preservar regras atuais,
-permissões, validações, fotos, anexos, etiquetas e dados. A medicação passa a integrar a evolução de tratamentos e calendário das features
-002/004, conforme autorização adicional do usuário. Countdown Activities (003)
-continua planejada separadamente.
+Migrate user interface workflows to Nuxt, except reports: measurements, activities,
+existing medication, timers, history, children, tags, account, password,
+preferences, API/device key, password recovery, site settings,
+user administration (including unlocking).
+Remove dependencies on links to classic forms in migrated workflows. Preserve current rules,
+permissions, validation, photos, attachments, tags and data. Medication becomes part of the treatment and calendar improvements in features
+002/004, as additionally authorized by the user. Countdown Activities (003)
+remains planned separately.
 
-## Aceite
+## Acceptance
 
-- Navegação na ordem da 008; conta/administração em área auxiliar,
-  sem deslocar a ordem principal aprovada.
-- CRUD completo em componentes compartilhados, estados de erro por campo,
-  confirmação explícita de exclusão, paginação e busca sem truncar o histórico.
-- Timers podem iniciar, editar, reiniciar e converter em atividades com a mesma
-  autorização e transação do sistema existente.
-- Relatórios ficam para uma entrega posterior, conforme ajuste explícito do usuário.
-  Preservar suas rotas e interface existentes; não migrar seus gráficos nesta etapa.
-  Isso não adia os gráficos de rotina da feature 007 nem o calendário de medicação.
-- Todos os textos traduzidos pelos catálogos Django; idioma/fuso da sessão.
-- Temas consistentes em todas as telas e estados, desktop/celular.
-- APIs Ninja v2 com sessão/CSRF, testes de permissões e cobertura unitária >=95%.
-- Validar no k3s de testes, preservar PVC e dados reais; produção não é alterada.
+- Navigation follows the order in 008; account/administration in an auxiliary area,
+  without displacing the approved main order.
+- Complete CRUD in shared components, per-field error states,
+  explicit deletion confirmation, pagination and search without truncating history.
+- Timers can be started, edited, restarted and converted into activities with the same
+  authorization and transaction as the existing system.
+- Reports are deferred to a later delivery, as explicitly requested by the user.
+  Preserve their existing routes and interface; do not migrate their charts at this stage.
+  This does not defer the routine charts in feature 007 or the medication calendar.
+- All text translated through Django catalogs; session language/time zone.
+- Consistent themes across all screens and states, desktop/mobile.
+- Ninja v2 APIs with session/CSRF, permission tests and unit coverage >=95%.
+- Validate in the test k3s environment, preserve PVC and real data; production is unchanged.
 
-## Ajuste de escopo
+## Scope adjustment
 
-Em 29/11/2026, o usuário retirou relatórios da migração atual. Conta,
-configurações e usuários continuam incluídos; medicação evolui com 002/004.
+On 2026-11-29, the user removed reports from the current migration. Account,
+settings and users remain included; medication evolves with 002/004.
 
 ## Classic interaction parity
 
-A migração deve preservar o esforço de uso das telas clássicas, além de seus
-campos e validações. Comparar no navegador antes de alterar cada fluxo.
+The migration must preserve the effort required to use classic screens, as well as their
+fields and validation. Compare in the browser before changing each workflow.
 
-- Alimentação: foto da criança, tipos e métodos como opções visíveis de um toque.
-- Mamadeira: criança, tipo, início e quantidade, nessa ordem; sem método/fim extras.
-- Fralda: grupo Conteúdo com botões independentes Molhado/Sólido; opções de cor
-  visíveis, sem botão vazio e com todas as traduções.
-- Sono: Soneca como botão selecionável, mantendo a semântica booleana.
-- Notas: texto e anexo no corpo do formulário; etiquetas diretamente acessíveis.
-- Campos avançados e etiquetas recentes preservados, incluindo preferência de
-  expansão. Data/hora abre o seletor ao clicar no campo inteiro.
-- No desktop, formulários ocupam a largura disponível da área principal, com
-  margens consistentes e sem limites de card/conteúdo que deixem espaço lateral vazio.
-- Salvar permanece acessível no celular; controles e cartões não podem ultrapassar
-  a largura da tela ou esconder opções.
-- Visão geral mantém Adicionar e início rápido de timer. Etiquetas são auxiliares,
-  não atividades. Timers mantêm contador, autor e conversões diretas.
-- Ícones próprios compartilhados: fralda, extração, sono e tempo de bruços, sem
-  substituir conceitos distintos pelo mesmo ícone genérico.
-- Exclusão comum tem Excluir/Cancelar. Digitação do nome fica restrita à criança,
-  conforme o fluxo clássico; nenhuma confirmação adicional para timer.
+- Feeding: child photo, types and methods as visible one-tap choices.
+- Bottle feeding: child, type, start and amount, in that order; no extra method/end fields.
+- Diaper: Content group with independent Wet/Solid buttons; visible color
+  choices, without an empty button and with all translations.
+- Sleep: Nap as a selectable button, preserving boolean semantics.
+- Notes: text and attachment in the form body; tags directly accessible.
+- Preserve advanced fields and recent tags, including the expansion
+  preference. Date/time opens the picker when clicking anywhere in the field.
+- On desktop, forms occupy the available main-area width, with
+  consistent margins and no card/content limits that leave empty side space.
+- Save remains accessible on mobile; controls and cards must not exceed
+  the screen width or hide options.
+- Overview retains Add and quick timer start. Tags are auxiliary,
+  not activities. Timers retain the counter, author and direct conversions.
+- Dedicated shared icons: diaper, pumping, sleep and tummy time, without
+  replacing distinct concepts with the same generic icon.
+- Ordinary deletion has Delete/Cancel. Typing the name is restricted to children,
+  following the classic workflow; no additional confirmation for timers.
 
 ## Complete Tag Quick Selection
 
-Os botões de etiquetas dos formulários devem mostrar todas as etiquetas disponíveis,
-ordenadas por uso recente. Não limitar a cinco botões nem truncar o catálogo em 256
-sugestões. Etiquetas selecionadas aparecem no grupo removível e voltam às opções
-quando removidas. Preservar cores, tradução, controles desabilitados e quebra de linha.
+Form tag buttons must show all available tags,
+ordered by recent use. Do not limit them to five buttons or truncate the catalog at 256
+suggestions. Selected tags appear in the removable group and return to the options
+when removed. Preserve colors, translation, disabled controls and wrapping.

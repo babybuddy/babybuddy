@@ -1,39 +1,39 @@
 # 008 — Tasks
 
-Referências: [especificação](spec.md) e [plano técnico](plan.md).
+References: [specification](spec.md) and [technical plan](plan.md).
 
-## Especificação
+## Specification
 
-- [x] Registrar a ordem solicitada e Medicações como menu próprio.
-- [x] Conferir navegação atual e referências clássicas.
-- [x] Registrar reutilização, permissões, temas e critérios de aceite.
-- [x] Atualizar índice e validar referências locais dos documentos.
+- [x] Record the requested order and Medications as its own menu.
+- [x] Check current navigation and classic references.
+- [x] Record reuse, permissions, themes and acceptance criteria.
+- [x] Update the index and validate local document references.
 
-## Implementação integrada à 009
+## Implementation integrated with 009
 
-- [x] Mapear destinos/submenus e documentar estado da migração para Nuxt.
-- [x] Implementar definição compartilhada e componentes reutilizáveis.
-- [x] Aplicar ordem, permissões e estados no desktop e no celular.
-- [x] Criar testes e atingir cobertura unitária de linhas >=95% no escopo alterado.
-- [ ] Validar contratos afetados e revisar visualmente todos os temas e estados.
-- [ ] Registrar comandos, resultados e evidências antes de concluir a feature.
+- [x] Map destinations/submenus and document Nuxt migration status.
+- [x] Implement a shared definition and reusable components.
+- [x] Apply order, permissions and states on desktop and mobile.
+- [x] Create tests and achieve >=95% unit line coverage of the changed scope.
+- [ ] Validate affected contracts and visually review all themes and states.
+- [ ] Record commands, results and evidence before completing the feature.
 
-## Evidências da etapa inicial (documental)
+## Evidence from the initial stage (documentation)
 
-Somente documentação, em 29/11/2026. Ordem revisada contra o pedido do usuário;
-links locais e estrutura spec/plan/tasks validados. Nenhuma alteração de código,
-banco ou ambiente de execução. Testes de aplicação e cobertura não se aplicam
-a esta etapa documental; são obrigatórios para a futura implementação.
+Documentation only, on 29/11/2026. Order reviewed against the user's request;
+local links and spec/plan/tasks structure validated. No code, database or runtime
+environment changes. Application tests and coverage do not apply to this
+documentation stage; they are mandatory for future implementation.
 
-## Atualização da implementação
+## Implementation update
 
-Navegação compartilhada em WorkspaceSidebar/WorkspaceShell, com sete grupos na ordem
-aprovada, filtragem de permissões e área auxiliar de conta/administração.
-Etiquetas ficam fora de Atividades. Destinos de cuidados, timers, histórico,
-crianças e conta usam rotas Nuxt. Relatórios permanecem adiados. Evidências de
-testes e revisão visual estão na [009](../009-nuxt-workspace-migration/tasks.md).
+Shared navigation in WorkspaceSidebar/WorkspaceShell, with seven groups in the
+approved order, permission filtering and a separate account/administration area.
+Tags stay outside Activities. Care, timer, history, child and account destinations
+use Nuxt routes. Reports remain deferred. Test and visual-review evidence is in
+[009](../009-nuxt-workspace-migration/tasks.md).
 
 ### Calendar navigation — 29/11/2026
 
-Calendário movido para imediatamente após Visão geral. Ordem validada por teste
-unitário e navegador; evidências da entrega em ../004-medication-calendar/tasks.md.
+Calendar moved immediately after Overview. Order validated by a unit test and
+browser inspection; delivery evidence in ../004-medication-calendar/tasks.md.

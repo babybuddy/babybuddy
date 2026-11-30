@@ -1,248 +1,250 @@
 # 003 — Countdown Activities
 
-- Estado: implementada no ambiente de testes; aceite de push Android pendente.
-- Criada em: 2026-11-29.
-- Atualizada em: 2026-11-29.
-- Prioridade: implementação autorizada pelo usuário.
-- Escopo atual: implementação autorizada em 29/11/2026; frontend Nuxt e teste k3s.
-- Base consultada: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`,
-  com alterações locais preexistentes, incluindo a base Ninja.
+- Status: implemented in the test environment; Android push acceptance pending.
+- Created on: 2026-11-29.
+- Updated on: 2026-11-29.
+- Priority: implementation authorized by the user.
+- Current scope: implementation authorized on 29/11/2026; Nuxt frontend and k3s testing.
+- Reference inspected: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`,
+  with preexisting local changes, including the Ninja foundation.
 
-Documentos relacionados: [plano técnico](plan.md) e [tarefas](tasks.md).
+Related documents: [technical plan](plan.md) and [tasks](tasks.md).
 
-## Problema e objetivo
+## Problem and objective
 
-Cadastrar uma atividade reutilizável com motivo e duração, iniciar uma contagem
-regressiva, receber aviso ao terminar e consultar o histórico com notas posteriores.
-O usuário não deve precisar cadastrar “Arroto — 20 minutos” a cada utilização.
+Create a reusable activity with a reason and duration, start a countdown,
+receive an alert when it ends, and consult its history with notes added afterward.
+The user should not need to register “Burping — 20 minutes” every time it is used.
 
-Exemplo: cadastrar **Arroto**, duração **20 minutos**. Selecionar a criança e tocar
-em **Iniciar**. A tela mostra o tempo restante; ao atingir o término, o servidor
-conclui a execução e solicita uma notificação push. O histórico registra a sessão
-de 20 minutos, permitindo anotar “Arrotou após alguns minutos”. No próximo uso,
-basta iniciar novamente o mesmo cadastro.
+Example: register **Burping**, duration **20 minutes**. Select the child and tap
+**Start**. The screen shows the remaining time; when the deadline is reached, the
+server completes the run and requests a push notification. History records the
+20-minute session, allowing a note such as “Burped after a few minutes”. On the next
+use, simply start the same preset again.
 
-## Decisões confirmadas e propostas
+## Confirmed decisions and proposals
 
-Confirmado pelo usuário:
+Confirmed by the user:
 
-- Planejar primeiro, sem implementar nesta etapa.
-- Cadastro reutilizável: motivo e duração não precisam ser redigitados a cada uso.
-- Contagem regressiva visível no navegador.
-- Aviso via Web Push, inclusive sem a página aberta.
-- Registro da execução ao terminar e possibilidade de adicionar notas depois.
+- Plan first, without implementing at this stage.
+- Reusable preset: the reason and duration do not need to be reentered each time.
+- Countdown visible in the browser.
+- Web Push alert, including when the page is not open.
+- Record the run when it finishes and allow notes to be added afterward.
 
-Propostas para a primeira implementação:
+Proposals for the first implementation:
 
-- Associar cada execução a uma criança; cadastros reutilizáveis pertencem à
-  instância e podem ser usados para crianças diferentes.
-- Usar minutos inteiros de 1 a 1.440 no cadastro; armazenar duração em segundos.
-- Conclusão automática ao atingir o prazo; cancelamento explícito antes dele.
-- Não incluir pausa, retomada, recorrência nem alteração do prazo de uma execução.
-- Notificar o usuário que iniciou a execução, nos dispositivos que ele habilitou
-  para essa categoria. Não notificar todos os cuidadores por padrão.
+- Associate each run with a child; reusable presets belong to the instance and
+  can be used for different children.
+- Use whole minutes from 1 to 1,440 in the preset; store the duration in seconds.
+- Complete automatically when the deadline is reached; allow explicit cancellation before it.
+- Do not include pausing, resuming, recurrence, or changing a run's deadline.
+- Notify the user who started the run, on devices they enabled for this category.
+  Do not notify all caregivers by default.
 
-Essas propostas completam o fluxo, mas não representam escolhas adicionais já
-confirmadas pelo usuário. Dispositivos e infraestrutura são pendências de implantação.
+These proposals complete the workflow but do not represent additional choices
+already confirmed by the user. Devices and infrastructure are deployment prerequisites
+that remain pending.
 
-## Comportamento atual e fontes
+## Current behavior and sources
 
-O `core.Timer` existente conta tempo decorrido, permite reinício e é apagado ao
-ser convertido em outro registro. Não tem duração-alvo, cadastro reutilizável,
-histórico próprio de conclusão nem despacho Web Push.
+The existing `core.Timer` counts elapsed time, allows restarting, and is deleted
+when converted into another record. It has no target duration, reusable preset,
+completion history of its own, or Web Push dispatch.
 
-Fontes consultadas:
+Sources inspected:
 
-- [Modelos](../../../core/models.py), classe `Timer`.
-- [Formulários](../../../core/forms.py), classe `TimerForm`.
-- [Views](../../../core/views.py) e [rotas](../../../core/urls.py).
-- [Contagem atual](../../../core/static_src/js/timer.js).
-- [Menu de temporizadores](../../../core/templates/core/timer_nav.html).
-- [Linha do tempo](../../../core/timeline.py) e [permissões](../../../core/apps.py).
-- [Composição Ninja](../../../api_v2/api.py).
-- [Plano de tratamentos](../002-medication-treatment-tracking/plan.md), que prevê
-  Web Push, mas ainda não entrega essa infraestrutura.
+- [Models](../../../core/models.py), `Timer` class.
+- [Forms](../../../core/forms.py), `TimerForm` class.
+- [Views](../../../core/views.py) and [routes](../../../core/urls.py).
+- [Current timer](../../../core/static_src/js/timer.js).
+- [Timer menu](../../../core/templates/core/timer_nav.html).
+- [Timeline](../../../core/timeline.py) and [permissions](../../../core/apps.py).
+- [Ninja composition](../../../api_v2/api.py).
+- [Treatment plan](../002-medication-treatment-tracking/plan.md), which plans
+  Web Push but does not yet deliver that infrastructure.
 
-As observações acima são de código local. Nenhuma funcionalidade desta especificação
-foi implantada ou validada no navegador.
+The observations above come from local code. No functionality in this specification
+has been deployed or validated in the browser.
 
-## Escopo e requisitos
+## Scope and requirements
 
-| ID | Comportamento esperado |
+| ID | Expected behavior |
 | --- | --- |
-| RF-01 | Criar e editar um cadastro reutilizável com motivo obrigatório e duração positiva; arquivar sem apagar execuções. |
-| RF-02 | Iniciar uma execução de um cadastro ativo para uma criança, sem redigitar motivo ou duração. |
-| RF-03 | Copiar motivo e duração para a execução; editar ou arquivar o cadastro não modifica sessões em andamento ou históricas. |
-| RF-04 | Exibir tempo restante, progresso, duração total e horário previsto de término. |
-| RF-05 | Continuar corretamente após recarregar, trocar de tela, suspender ou fechar o navegador. |
-| RF-06 | Concluir e persistir a execução automaticamente no servidor ao atingir o prazo, independentemente de receber a notificação. |
-| RF-07 | Enviar Web Push de término aos dispositivos inscritos e autorizados do iniciador, com a página fechada. |
-| RF-08 | Listar histórico por criança, período e situação, com motivo, duração, início, término e responsável. |
-| RF-09 | Adicionar e editar notas de execuções finalizadas sem mudar motivo, duração ou horários históricos. |
-| RF-10 | Cancelar antes do prazo, preservando a duração efetiva e identificando a sessão como cancelada; não enviar aviso de conclusão. |
-| RF-11 | Evitar duplicação por duplo toque, repetição de requisição, múltiplas abas ou workers concorrentes. |
-| RF-12 | Aplicar autenticação, permissões Django e expiração de acesso à interface, API e envio de push. |
-| RF-13 | Integrar navegação, dashboard e linha do tempo existentes, com interface responsiva e traduções pt-BR. |
+| RF-01 | Create and edit a reusable preset with a required reason and positive duration; archive without deleting runs. |
+| RF-02 | Start a run from an active preset for a child, without reentering the reason or duration. |
+| RF-03 | Copy the reason and duration into the run; editing or archiving the preset does not change ongoing or historical sessions. |
+| RF-04 | Display remaining time, progress, total duration, and the scheduled end time. |
+| RF-05 | Continue correctly after reloading, navigating away, suspending, or closing the browser. |
+| RF-06 | Complete and persist the run automatically on the server when the deadline is reached, independently of notification receipt. |
+| RF-07 | Send completion Web Push to the initiator's subscribed and authorized devices, with the page closed. |
+| RF-08 | List history by child, period, and status, with reason, duration, start, end, and responsible user. |
+| RF-09 | Add and edit notes on finalized runs without changing the historical reason, duration, or timestamps. |
+| RF-10 | Cancel before the deadline, preserving the actual duration and identifying the session as cancelled; do not send a completion alert. |
+| RF-11 | Prevent duplicates from double taps, repeated requests, multiple tabs, or concurrent workers. |
+| RF-12 | Apply authentication, Django permissions, and access expiration to the interface, API, and push delivery. |
+| RF-13 | Integrate existing navigation, dashboard, and timeline, with a responsive interface and pt-BR translations. |
 
-## Cadastro reutilizável e execução
+## Reusable preset and run
 
-O cadastro contém **motivo**, **duração padrão** e situação **ativo/arquivado**.
-Motivo é texto livre de até 255 caracteres, removendo espaços nas extremidades;
-texto vazio é inválido. A proposta não impõe unicidade de motivo: duas configurações
-podem ter durações diferentes, exibidas junto do nome para distingui-las.
+The preset contains a **reason**, **default duration**, and **active/archived** status.
+The reason is free text up to 255 characters, with leading/trailing whitespace removed;
+empty text is invalid. The proposal does not enforce unique reasons: two presets
+may have different durations, displayed alongside their names to distinguish them.
 
-Cada toque confirmado em **Iniciar** cria uma execução nova. Repetições da mesma
-requisição reutilizam a mesma chave de idempotência e retornam a execução existente.
-Uma ação nova recebe outra chave; não deduplicar por motivo ou pelo horário.
-Na tela de cadastros, mostrar sessões ativas para evitar iniciar outra por engano.
-Permitir atividades simultâneas, inclusive para crianças diferentes.
+Each confirmed tap on **Start** creates a new run. Repetitions of the same request
+reuse the same idempotency key and return the existing run.
+A new action gets another key; do not deduplicate by reason or time.
+On the presets screen, show active sessions to avoid starting another accidentally.
+Allow simultaneous activities, including for different children.
 
-O servidor define início e término previsto. Uma execução guarda uma cópia do
-motivo e da duração, além do vínculo com o cadastro, criança e iniciador.
-Arquivar impede novos inícios, mas deixa sessões atuais concluírem normalmente.
-Reativar permite voltar a usar o cadastro. Não oferecer exclusão física pela nova UI.
+The server defines the start and scheduled end. A run stores a copy of the reason
+and duration, as well as links to the preset, child, and initiator.
+Archiving prevents new starts but lets current sessions complete normally.
+Reactivation allows the preset to be used again. Do not offer physical deletion in the new UI.
 
-Não criar `Timer`, `Medication`, `TummyTime` ou uma nota genérica como substituto
-do registro desta execução. A nova atividade é seu próprio registro histórico.
-Concluir o intervalo significa que o temporizador terminou; não afirma que o bebê
-arrotou ou que algum resultado clínico ocorreu. Esse resultado pode ser descrito nas notas.
+Do not create a `Timer`, `Medication`, `TummyTime`, or generic note as a substitute
+for this run's record. The new activity is its own historical record.
+Completing the interval means the timer ended; it does not assert that the baby
+burped or that any clinical outcome occurred. That outcome can be described in notes.
 
-## Tempo, conclusão e cancelamento
+## Time, completion, and cancellation
 
-- Estados persistidos: `running`, `completed`, `cancelled`.
-- `due_at = started_at + duration_seconds`, comparando instantes em UTC.
-- Restante: `max(0, due_at - server_now)`; arredondar segundos para cima na tela.
-- Progresso: tempo decorrido dividido pela duração, limitado entre 0% e 100%.
-- A atualização visual não decremente um contador como fonte de verdade: use o
-  prazo e a referência de horário do servidor; resincronize ao retomar a página.
-- Em conclusão normal, `ended_at = due_at`. Registrar separadamente quando o
-  servidor processou a conclusão (`finalized_at`), sem alongar a sessão por atraso.
-- Se o processo de fundo parar, reconciliar as sessões vencidas quando retornar.
-  O histórico será recuperado com os horários originais, sem duplicação.
-- Antes da persistência confirmada, a tela pode mostrar “Tempo encerrado —
-  aguardando confirmação”, sem afirmar que houve gravação ou envio bem-sucedidos.
-- Cancelamento antes de `due_at` grava `ended_at` no instante do servidor e duração
-  efetiva inferior à prevista. Não conta como atividade concluída de 20 minutos.
-- Se o pedido de cancelamento chegar em ou após `due_at`, concluir a execução e
-  responder conflito com o estado atual. Um cancelamento repetido retorna o
-  resultado já salvo; concluir nunca reabre uma sessão cancelada.
-- Notas podem ser editadas em sessões concluídas ou canceladas, com autor da
-  última edição, data e versão para detectar atualizações concorrentes.
+- Persisted states: `running`, `completed`, `cancelled`.
+- `due_at = started_at + duration_seconds`, comparing instants in UTC.
+- Remaining: `max(0, due_at - server_now)`; round seconds up on screen.
+- Progress: elapsed time divided by duration, bounded between 0% and 100%.
+- Visual updates must not decrement a counter as the source of truth: use the
+  deadline and server time reference; resynchronize when returning to the page.
+- On normal completion, `ended_at = due_at`. Separately record when the server
+  processed completion (`finalized_at`), without lengthening the session due to delay.
+- If the background process stops, reconcile overdue sessions when it returns.
+  History will be recovered with the original times, without duplication.
+- Before persistence is confirmed, the screen may show “Time is up — awaiting
+  confirmation”, without claiming successful recording or delivery.
+- Cancellation before `due_at` records `ended_at` at the server's current time and
+  an actual duration shorter than planned. It does not count as a completed 20-minute activity.
+- If the cancellation request arrives at or after `due_at`, complete the run and
+  return a conflict with the current state. A repeated cancellation returns the
+  already-saved result; completion never reopens a cancelled session.
+- Notes can be edited on completed or cancelled sessions, with the last editor,
+  date, and version to detect concurrent updates.
 
-## Interface proposta
+## Proposed interface
 
-Usar o menu **Temporizadores**, acrescentando **Contagens regressivas** e preservando
-os cronômetros atuais. A seção nova tem três áreas:
+Use the **Timers** menu, adding **Countdowns** and preserving the current
+stopwatches. The new section has three areas:
 
-1. **Atividades:** cartões reutilizáveis, como “Arroto · 20 min”, botão **Iniciar**,
-   criança selecionada visível, criar/editar/arquivar conforme permissão.
-2. **Em andamento:** cartões com motivo, criança, `19:59`, progresso, término
-   previsto e opção de cancelar. No dashboard, mostrar as sessões ativas com link.
-3. **Histórico:** sessões concluídas e canceladas, filtros, duração efetiva, acesso
-   ao detalhe e **Adicionar notas**. Na linha do tempo, uma entrada por execução finalizada.
+1. **Activities:** reusable cards, such as “Burping · 20 min”, a **Start** button,
+   the selected child visible, and create/edit/archive according to permission.
+2. **In progress:** cards with reason, child, `19:59`, progress, scheduled end,
+   and a cancel option. Show active sessions with a link on the dashboard.
+3. **History:** completed and cancelled sessions, filters, actual duration, detail
+   access, and **Add notes**. One entry per finalized run in the timeline.
 
-No detalhe, “Arroto — 20 minutos” permanece mesmo se o cadastro mudar depois.
-Oferecer **Iniciar novamente** usando a configuração atual do cadastro; mostrar
-essa duração antes de iniciar. Cadastro arquivado não oferece reinício.
+In the detail view, “Burping — 20 minutes” remains even if the preset changes later.
+Offer **Start again** using the preset's current settings; show that duration before
+starting. Archived presets do not offer a restart.
 
-Ativar notificações exige uma ação explícita. Mostrar estado por dispositivo:
-ativo, negado, indisponível ou inscrição expirada. Falha de push não impede usar a
-atividade nem consultar o histórico; não apresentar “notificações ativas” somente
-porque a permissão foi concedida, sem uma inscrição salva com sucesso.
+Enabling notifications requires an explicit action. Show status per device:
+active, denied, unavailable, or subscription expired. Push failure does not prevent
+using the activity or consulting history; do not show “notifications active” merely
+because permission was granted, without a successfully saved subscription.
 
-Usar texto e ícones além de cor, foco visível, teclado, campos com erros associados
-e layout sem rolagem horizontal em celular. Anunciar conclusão uma vez com região
-acessível; não ler cada segundo em leitores de tela. Estados offline devem indicar
-que a contagem local continua, mas criação, cancelamento e notas precisam do servidor.
-As strings de origem ficam em inglês, com localização no catálogo pt-BR.
+Use text and icons in addition to color, visible focus, keyboard support, fields
+with associated errors, and a mobile layout without horizontal scrolling. Announce
+completion once through an accessible region; do not read every second in screen
+readers. Offline states must indicate that the local countdown continues, but creation,
+cancellation, and notes require the server.
+Source strings remain in English, with localization in the pt-BR catalog.
 
-## Notificações com a página fechada
+## Notifications with the page closed
 
-O servidor agenda o envio; um service worker recebe Web Push e apresenta a
-notificação, sem depender do JavaScript da página permanecer ativo. Exige HTTPS,
-suporte do dispositivo e consentimento. Ver [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API).
-Em iPhone/iPad, prever o fluxo de instalação na tela inicial quando exigido pelo
-ambiente, conforme [WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/).
+The server schedules delivery; a service worker receives Web Push and displays
+the notification without relying on the page's JavaScript staying active. This
+requires HTTPS, device support, and consent. See [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API).
+On iPhone/iPad, account for the home-screen installation flow when required by
+the environment, according to [WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/).
 
-“Navegador fechado” significa não depender de uma aba aberta. Não prometer entrega
-com dispositivo desligado, aplicativo forçadamente interrompido, permissão revogada
-ou restrições de segundo plano do sistema. A entrega no dispositivo não tem horário
-exato garantido; distinguir conclusão, envio aceito pelo provedor e exibição.
+“Browser closed” means not depending on an open tab. Do not promise delivery
+with the device turned off, the application force-stopped, permission revoked,
+or system background restrictions. Delivery to the device has no guaranteed exact
+time; distinguish completion, provider-accepted delivery, and display.
 
-Proposta: uma notificação de sistema por execução/dispositivo, sem repetição
-periódica. A página aberta exibe o aviso visual, sem criar uma segunda notificação
-de sistema por conta própria. Usar identificador estável para reduzir duplicações.
-Texto genérico na tela bloqueada; ao tocar, abrir o detalhe com autenticação e notas.
-Não incluir nome da criança ou observações no payload por padrão.
+Proposal: one system notification per run/device, without periodic repetition.
+The open page displays the visual alert without creating a second system
+notification on its own. Use a stable identifier to reduce duplicates.
+Use generic lock-screen text; tapping opens the detail with authentication and notes.
+Do not include the child's name or notes in the payload by default.
 
-Vencimento proposto para envio: até 15 minutos após `due_at`, com tentativas
-limitadas dentro da janela. Aviso atrasado informa que o prazo já terminou.
-Após esse limite, manter o registro concluído e marcar a entrega como expirada.
-Validar essa janela e a cadência do worker durante a implementação.
+Proposed delivery expiration: up to 15 minutes after `due_at`, with bounded
+attempts within that window. A late alert states that the deadline has already passed.
+After that limit, retain the completed record and mark delivery as expired.
+Validate this window and the worker cadence during implementation.
 
-## Permissões propostas
+## Proposed permissions
 
-Manter o alcance atual da instância; não introduzir isolamento por família nesta feature.
+Keep the instance's current scope; do not introduce family isolation in this feature.
 
-| Perfil | Cadastros reutilizáveis | Execuções |
+| Role | Reusable presets | Runs |
 | --- | --- | --- |
-| Somente leitura | Consultar ativos | Consultar andamento e histórico |
-| Cuidador | Consultar ativos | Iniciar, cancelar e editar notas conforme permissões concedidas |
-| Administrador | Criar, editar, arquivar e reativar | Gerenciar e consultar |
+| Read-only | View active presets | View ongoing runs and history |
+| Caregiver | View active presets | Start, cancel, and edit notes according to granted permissions |
+| Administrator | Create, edit, archive, and reactivate | Manage and view |
 
-Usar permissões distintas de visualizar/iniciar/alterar execuções e gerenciar
-cadastros. Ter iniciado uma sessão não concede permissão para editar o cadastro.
-Cada usuário gerencia apenas as próprias inscrições e preferências push.
-Revogar acesso interrompe notificações, mas não apaga nem impede a conclusão de
-atividades já iniciadas. Registrar iniciador e responsável pelo cancelamento.
+Use separate permissions for viewing/starting/changing runs and managing presets.
+Having started a session does not grant permission to edit the preset.
+Each user manages only their own push subscriptions and preferences.
+Revoking access stops notifications but does not delete or prevent completion of
+activities already started. Record the initiator and the user responsible for cancellation.
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [ ] CA-01 (RF-01/02): cadastrar “Arroto — 20 minutos” uma vez e iniciar várias
-      execuções independentes sem redigitar os campos.
-- [ ] CA-02 (RF-03): editar para 15 minutos preserva sessões anteriores e atuais;
-      arquivar bloqueia novos inícios sem afetar histórico ou conclusão em andamento.
-- [ ] CA-03 (RF-04/05): restam 15 minutos após 5 minutos; recarregar, suspender,
-      trocar dispositivo ou atravessar mudança de fuso não reinicia nem estende o prazo.
-- [ ] CA-04 (RF-06): com todas as páginas fechadas, o servidor conclui e salva uma
-      única sessão de 20 minutos, inclusive após recuperação de indisponibilidade.
-- [ ] CA-05 (RF-07): dispositivo compatível e inscrito recebe push sem página aberta;
-      clique abre a sessão correta, exigindo autenticação quando necessário.
-- [ ] CA-06 (RF-08/09): histórico e linha do tempo mostram uma execução; adicionar
-      notas depois preserva duração e horários; edição concorrente retorna conflito.
-- [ ] CA-07 (RF-10/11): cancelamento e conclusão concorrentes têm resultado único;
-      duplo toque e retries de início não criam sessões duplicadas.
-- [ ] CA-08 (RF-07/12): negar notificações, desativar usuário, expirar acesso ou
-      revogar inscrição impede envios indevidos e não apaga o histórico.
-- [ ] CA-09 (RF-11): workers concorrentes e falhas de rede recuperam a fila sem
-      duplicar registros; TTL vencido impede uma enxurrada de avisos antigos.
-- [ ] CA-10 (RF-12/13): UI/API respeitam leitura/cuidador/admin, CSRF e acesso
-      vencido; interface pt-BR funciona em celular e com teclado.
-- [ ] CA-11: cronômetros, rotas DRF e registros anteriores continuam funcionando;
-      adicionar a feature não converte nem apaga dados legados.
-- [ ] CA-12: testes unitários de todo código novo/alterado, incluindo frontend,
-      worker e scripts, atingem pelo menos 95% de linhas; integrações e regressões
-      passam separadamente via `uv run`, com evidências em `tasks.md`.
+- [ ] CA-01 (RF-01/02): register “Burping — 20 minutes” once and start several
+      independent runs without reentering the fields.
+- [ ] CA-02 (RF-03): editing to 15 minutes preserves previous and current sessions;
+      archiving blocks new starts without affecting history or ongoing completion.
+- [ ] CA-03 (RF-04/05): 15 minutes remain after 5 minutes; reloading, suspending,
+      switching devices, or crossing a time zone change does not restart or extend the deadline.
+- [ ] CA-04 (RF-06): with all pages closed, the server completes and saves a
+      single 20-minute session, including after recovery from an outage.
+- [ ] CA-05 (RF-07): a compatible subscribed device receives push without an open page;
+      tapping opens the correct session, requiring authentication when necessary.
+- [ ] CA-06 (RF-08/09): history and timeline show one run; adding notes later
+      preserves duration and timestamps; concurrent editing returns a conflict.
+- [ ] CA-07 (RF-10/11): concurrent cancellation and completion have a single outcome;
+      double taps and start retries do not create duplicate sessions.
+- [ ] CA-08 (RF-07/12): denying notifications, disabling a user, expiring access, or
+      revoking a subscription prevents improper delivery and does not erase history.
+- [ ] CA-09 (RF-11): concurrent workers and network failures recover the queue
+      without duplicate records; expired TTL prevents a flood of old alerts.
+- [ ] CA-10 (RF-12/13): UI/API respect read-only/caregiver/admin access, CSRF, and
+      expired access; the pt-BR interface works on mobile and with a keyboard.
+- [ ] CA-11: stopwatches, DRF routes, and previous records keep working;
+      adding the feature neither converts nor deletes legacy data.
+- [ ] CA-12: unit tests for all new/changed code, including frontend, worker,
+      and scripts, reach at least 95% line coverage; integrations and regressions
+      pass separately through `uv run`, with evidence in `tasks.md`.
 
-## Fora do escopo inicial
+## Outside the initial scope
 
-Pausa/retomada, agendamento para começar depois, repetição automática, sequência de
-etapas, prolongar prazo em andamento, relatórios estatísticos novos, exportação/importação
-específica da feature, WhatsApp/SMS/e-mail, recomendações de duração e comprovação
-automática de resultados. Não alterar as APIs DRF nem implementar tratamentos agora.
+Pausing/resuming, scheduling a later start, automatic repetition, step sequences,
+extending an ongoing deadline, new statistical reports, feature-specific export/import,
+WhatsApp/SMS/email, duration recommendations, and automatic outcome verification.
+Do not change the DRF APIs or implement treatments now.
 
-## Resultado desta etapa
+## Outcome of this stage
 
-Implementados presets reutilizáveis, execuções com snapshots e conclusão no servidor,
-histórico com notas, API Ninja, componentes Nuxt e infraestrutura Web Push.
-Implantados somente em `babybuddy-test`. Os critérios acima são o aceite integral,
-ainda aberto: recebimento real de push no Android não foi verificado.
-O histórico da nova interface apresenta as contagens em seção própria; a timeline
-Django clássica permanece inalterada. Evidências e limitações em [tarefas](tasks.md).
+Implemented reusable presets, runs with snapshots and server-side completion,
+history with notes, Ninja API, Nuxt components, and Web Push infrastructure.
+Deployed only in `babybuddy-test`. The criteria above represent full acceptance,
+which remains open: actual push receipt on Android has not been verified.
+The new interface's history presents countdowns in a separate section; the classic
+Django timeline remains unchanged. Evidence and limitations in [tasks](tasks.md).
 
-## Implementação autorizada
+## Authorized implementation
 
-Em 29/11/2026, usuário autorizou implementar e confirmou Android com Chrome
-como alvo de push. Adotadas as propostas de 1–1440 minutos, cancelamento explícito,
-notificação apenas ao iniciador e TTL de 15 minutos. UI nova em Nuxt; cronômetros
-clássicos preservados. Apps countdowns e notifications isolam o novo domínio.
+On 29/11/2026, the user authorized implementation and confirmed Android with Chrome
+as the push target. Adopted the proposals of 1–1440 minutes, explicit cancellation,
+notifications only to the initiator, and a 15-minute TTL. New UI in Nuxt; classic
+stopwatches preserved. The countdowns and notifications apps isolate the new domain.

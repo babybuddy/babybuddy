@@ -1,41 +1,41 @@
 # Tag Categories — Tasks
 
-- [x] Especificar categorias cadastráveis, escopo e preservação de registros.
-- [x] Modelos, migration, validação e integração Ninja.
-- [x] Componentes, tradução e testes.
-- [x] Cobertura e regressões; registrar limitações visuais e implantação.
+- [x] Specify user-defined categories, scope and record preservation.
+- [x] Models, migration, validation and Ninja integration.
+- [x] Components, translation and tests.
+- [x] Coverage and regressions; record visual and deployment limitations.
 
-## Validação — 2026-11-30
+## Validation — 2026-11-30
 
-- Cadastro/edição de categorias via CRUD Ninja existente; categoria opcional em
-  etiquetas; migration 0041 apenas cria categoria e adiciona FK com SET_NULL.
-- Seleção múltipla reutilizável, agrupamento e filtragem por formulário;
-  etiquetas já vinculadas não são removidas por mudanças no escopo.
-- Catálogo pt_BR atualizado e compilado. Categorias são dados cadastrados pelo usuário.
+- Category creation/editing through existing Ninja CRUD; optional category on
+  tags; migration 0041 only creates the category and adds an FK with SET_NULL.
+- Reusable multiple selection, grouping and filtering by form;
+  already associated tags are not removed by scope changes.
+- pt_BR catalog updated and compiled. Categories are user-entered data.
 
-Unidades backend (31 testes):
+Backend unit tests (31 tests):
 `uv run coverage run --rcfile=.coveragerc.tag-categories -m django test api_v2.tests.test_tag_categories_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit --settings=babybuddy.settings.test --noinput`
-seguido de `uv run coverage report --rcfile=.coveragerc.tag-categories`:
-core/tag_categories.py 20/20, core/tag_category_forms.py 14/14 e
-form_projection.py 92/92: 100% em cada módulo, total 126/126.
+followed by `uv run coverage report --rcfile=.coveragerc.tag-categories`:
+core/tag_categories.py 20/20, core/tag_category_forms.py 14/14 and
+form_projection.py 92/92: 100% in each module, total 126/126.
 
-Integração separada: `uv run manage.py test api_v2.tests.test_tag_categories_integration api_v2.tests.test_workspace_integration --settings=babybuddy.settings.test --noinput`:
-13 testes passaram, incluindo migration, escopos, nome duplicado, permissões,
-exclusão da categoria preservando etiquetas/vínculos e seleção existente fora do escopo.
+Separate integration: `uv run manage.py test api_v2.tests.test_tag_categories_integration api_v2.tests.test_workspace_integration --settings=babybuddy.settings.test --noinput`:
+13 tests passed, including migration, scopes, duplicate name, permissions,
+category deletion preserving tags/associations and existing selection outside the scope.
 
-Frontend: `uv run npm --prefix frontend run test:coverage`: 86 testes/11 arquivos
-passaram. Linhas nos componentes alterados: TagPicker 100%, MultiChoice 100%,
-FormField 100%, RecordList 100%, ActivityIcon 100%, WorkspaceSidebar 95,45%.
-Suíte focal também passou (21 testes), TagPicker/MultiChoice 40/40 linhas (100%).
-`uv run npm --prefix frontend run typecheck` passou; Nuxt avisa que o Node 20 local
-está fora da faixa suportada. A imagem de build usa Node 24.
+Frontend: `uv run npm --prefix frontend run test:coverage`: 86 tests/11 files
+passed. Lines in changed components: TagPicker 100%, MultiChoice 100%,
+FormField 100%, RecordList 100%, ActivityIcon 100%, WorkspaceSidebar 95.45%.
+The focused suite also passed (21 tests), TagPicker/MultiChoice 40/40 lines (100%).
+`uv run npm --prefix frontend run typecheck` passed; Nuxt warns that local Node 20
+is outside the supported range. The build image uses Node 24.
 
-Verificação visual em prévia local com componentes reais e dados fictícios:
-desktop 1280px e celular 390px, tema claro; celular 390px no tema escuro.
-Seleção múltipla de formulários e inclusão de etiqueta verificadas no navegador,
-sem transbordamento observado. Não equivale a validar todos os fluxos autenticados
-na instalação pública. A tela clássica exigia login na comparação anterior.
+Visual check in a local preview with actual components and fictional data:
+desktop 1280px and mobile 390px, light theme; mobile 390px in dark theme.
+Multiple form selection and adding a tag verified in the browser,
+with no overflow observed. This is not equivalent to validating every authenticated
+flow on the public installation. The classic screen required login in the previous comparison.
 
-Não houve migration nem implantação em produção. Atualização exige nova imagem e
-execução da migration 0041. Não foram incluídas as alterações Meta preexistentes
-sugeridas por makemigrations para outros modelos.
+No migration or production deployment was performed. Updating requires a new image and
+running migration 0041. Preexisting Meta changes suggested by makemigrations
+for other models were not included.

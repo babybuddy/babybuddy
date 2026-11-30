@@ -1,31 +1,31 @@
 # Implementation Plan
 
-1. **Inventário:** comparar a configuração persistida no volume com a imagem
-   LinuxServer 2.8.0, identificar listeners, certificados, uploads, redirects e
-   customizações. Registrar diferenças e não editar o volume original.
-2. **Runtime:** incluir Nginx e a árvore de bibliotecas no distroless, manter
-   bootstrap Python e adicionar supervisão/prontidão dos três processos.
-3. **Roteamento:** Nginx entrega Nuxt/static e encaminha Django ao loopback;
-   preservar as rotas clássicas e a proteção de media. Remover a responsabilidade
-   de entrega do site de WhiteNoise somente nessa implementação validada.
-4. **Protocolo:** interpretar HTTPS para peer TCP 10.0.0.0/8 no Nginx, normalizar
-   os headers enviados ao Gunicorn, manter CSRF e autenticação.
-5. **Compatibilidade:** validar migração numa cópia do volume existente e numa
-   instalação PostgreSQL sintética. Preservar chave, fotos, registros e hashes
-   de senha. Não escrever na instalação em uso pela família.
-6. **Entrega:** imagem versionada, evidências, backup e procedimento de
-   atualização/rollback. Identificar a implantação pública antes de aplicar.
+1. **Inventory:** compare the configuration persisted in the volume with the
+   LinuxServer 2.8.0 image, identify listeners, certificates, uploads, redirects and
+   customizations. Record differences and do not edit the original volume.
+2. **Runtime:** include Nginx and its library tree in distroless, retain
+   Python bootstrap and add supervision/readiness for the three processes.
+3. **Routing:** Nginx serves Nuxt/static and forwards Django to loopback;
+   preserve classic routes and media protection. Remove site-serving
+   responsibilities from WhiteNoise only in this validated implementation.
+4. **Protocol:** interpret HTTPS for TCP peers in 10.0.0.0/8 in Nginx, normalize
+   the headers sent to Gunicorn, and retain CSRF and authentication.
+5. **Compatibility:** validate migration on a copy of the existing volume and on a
+   synthetic PostgreSQL installation. Preserve the key, photos, records and password
+   hashes. Do not write to the installation used by the family.
+6. **Delivery:** versioned image, evidence, backup and upgrade/rollback
+   procedure. Identify the public deployment before applying changes.
 
-## Evidência já coletada
+## Evidence already collected
 
-Imagem antiga baixada e inspecionada no Docker do Jatobá:
+Old image downloaded and inspected in Docker on Jatobá:
 `linuxserver/babybuddy:2.8.0`, digest
 `sha256:81ffeb763cbcb9f8b9807abca05e5c46170bd2777a88f441ec35b79b3e6dc813`.
-Seu Nginx encaminha para `127.0.0.1:3000`; Gunicorn confia em 127.0.0.1/::1.
-A inicialização mantém chave/banco/media em /config. A imagem publicada 1.0.3
-removeu Nginx e recebe diretamente do proxy externo. Esta decisão foi rejeitada
-pelo usuário e foi corrigida pela feature 011, com validação no Docker do Jatobá.
+Its Nginx forwards to `127.0.0.1:3000`; Gunicorn trusts 127.0.0.1/::1.
+Initialization retains the key/database/media in /config. Published image 1.0.3
+removed Nginx and receives traffic directly from the external proxy. The user
+rejected this decision, which feature 011 corrected and validated in Docker on Jatobá.
 
-O ensaio de correção WSGI não representa a arquitetura aceita. Seus arquivos
-foram retirados dos fontes e arquivados fora do build, em
-`babybuddy-for-android/artifacts/rejected-wsgi-proxy/`. Esse ensaio não foi publicado.
+The WSGI correction experiment does not represent the accepted architecture. Its
+files were removed from the sources and archived outside the build, in
+`babybuddy-for-android/artifacts/rejected-wsgi-proxy/`. That experiment was not published.

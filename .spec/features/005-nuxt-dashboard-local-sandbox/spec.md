@@ -1,46 +1,46 @@
 # 005 — Nuxt Dashboard and Local Sandbox
 
-- Estado: concluída.
-- Criada em: 2026-11-29.
-- Escopo autorizado: implementar frontend Nuxt Shadcn Dashboard e copiar os dados
-  da VM para testes locais em SQLite, preservando produção.
+- Status: completed.
+- Created on: 2026-11-29.
+- Authorized scope: implement the Nuxt Shadcn Dashboard frontend and copy the VM
+  data for local SQLite testing, preserving production.
 
-Documentos: [plano](plan.md) e [tarefas](tasks.md).
+Documents: [plan](plan.md) and [tasks](tasks.md).
 
-## Resultado esperado
+## Expected outcome
 
-Dashboard Nuxt com componentes shadcn-vue, sessão Django, tradução pt-BR,
-seleção de criança, resumo, histórico pesquisável e consulta de medicação.
-Os dados vêm exclusivamente do backend local com SQLite. A interface clássica
-permanece disponível para cadastrar/editar os tipos existentes durante a migração.
-Tratamentos, calendário de doses e contagens regressivas continuam especificados
-nas features 002/003/004; esta entrega não os apresenta como implementados.
+A Nuxt dashboard with shadcn-vue components, Django sessions, pt-BR translation,
+child selection, summaries, searchable history and medication viewing.
+Data comes exclusively from the local SQLite backend. The classic interface
+remains available for creating/editing existing types during the migration.
+Treatments, the dose calendar and countdowns remain specified in features
+002/003/004; this delivery does not present them as implemented.
 
-## Requisitos
+## Requirements
 
-- RF-01: copiar todas as coleções disponíveis na API da VM e suas mídias usando
-  somente GET, sem transportar usuários, senhas, tokens, webhooks ou configurações.
-- RF-02: guardar snapshot bruto, mídia e evidência de validação em diretório local
-  ignorado pelo Git; não sobrescrever dados existentes durante a importação.
-- RF-03: usar configurações locais explícitas para SQLite, cache, mídia e notificações;
-  variáveis de produção não podem redirecionar escrita para outro banco ou storage.
-- RF-04: frontend baseado em Nuxt Shadcn Dashboard, responsivo e com dados reais;
-  estados de login, carregamento, erro e vazio precisam funcionar.
-- RF-05: nova API em Ninja, com sessão Django, CSRF, autorização e acesso expirado.
-- RF-06: preservar os contratos DRF e todas as alterações preexistentes do checkout.
-- RF-07: entregar testes unitários com cobertura mínima de 95% Python/JS separada,
-  integrações pertinentes, build e inspeção visual local.
+- RF-01: copy all collections available through the VM API and their media using
+  GET only, without transferring users, passwords, tokens, webhooks or settings.
+- RF-02: store the raw snapshot, media and validation evidence in a local directory
+  ignored by Git; do not overwrite existing data during import.
+- RF-03: use explicit local settings for SQLite, cache, media and notifications;
+  production variables must not redirect writes to another database or storage.
+- RF-04: frontend based on Nuxt Shadcn Dashboard, responsive and using real data;
+  login, loading, error and empty states must work.
+- RF-05: new Ninja API with Django sessions, CSRF, authorization and expired access handling.
+- RF-06: preserve DRF contracts and all preexisting checkout changes.
+- RF-07: deliver unit tests with at least 95% Python/JS coverage measured separately,
+  relevant integrations, a build and local visual inspection.
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [x] Snapshot atual da VM e foto preservados, com contagens/conteúdos conferidos.
-- [x] Importação local protegida contra destino não SQLite e banco já preenchido.
-- [x] Login local, filtro de criança, resumo e histórico funcionam no Nuxt.
-- [x] Nenhum código de frontend conhece o token ou o endereço de produção.
-- [x] Testes, cobertura, build, evidências e comandos registrados em tasks.md.
+- [x] Current VM snapshot and photo preserved, with counts/content checked.
+- [x] Local import protected against non-SQLite destinations and populated databases.
+- [x] Local login, child filter, summary and history work in Nuxt.
+- [x] No frontend code knows the production token or address.
+- [x] Tests, coverage, build, evidence and commands recorded in tasks.md.
 
-## Referência visual
+## Visual reference
 
 [Nuxt Shadcn Dashboard](https://nuxt.com/templates/nuxt-shadcn-dashboard),
-[fonte MIT](https://github.com/dianprata/nuxt-shadcn-dashboard). Aproveitar configuração
-e componentes necessários, retirando demos e serviços de hospedagem alheios ao projeto.
+[MIT source](https://github.com/dianprata/nuxt-shadcn-dashboard). Reuse the required
+configuration and components, removing demos and hosting services unrelated to the project.

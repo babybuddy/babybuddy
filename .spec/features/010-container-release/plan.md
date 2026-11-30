@@ -1,38 +1,38 @@
 # Container Release — Plan
 
-## Arquitetura final — 1.0.3
+## Final architecture — 1.0.3
 
-Imagem final `gcr.io/distroless/python3-debian13`, fixada por digest. Construção
-separada do runtime: `uv sync --frozen --no-dev` usa pyproject.toml/uv.lock e cria o virtualenv com o Python Debian 13 e compila
-psycopg2 contra libpq. Um estágio Debian limpo resolve e baixa libpq5 com suas
-dependências via APT; extrai os pacotes e transfere somente suas bibliotecas para
-o runtime. Não há descoberta por ldd, cópia do sistema inteiro ou ferramentas de
-build na imagem final. Node compila o frontend em estágio próprio.
+Final image `gcr.io/distroless/python3-debian13`, pinned by digest. Build
+separated from runtime: `uv sync --frozen --no-dev` uses pyproject.toml/uv.lock and creates the virtualenv with Debian 13 Python and compiles
+psycopg2 against libpq. A clean Debian stage resolves and downloads libpq5 and its
+dependencies through APT; it extracts the packages and transfers only their libraries
+to the runtime. There is no ldd discovery, whole-system copying or build tooling
+in the final image. Node builds the frontend in its own stage.
 
-O entrypoint Python preserva /config/.secretkey, prepara permissões PUID/PGID
-(padrão 911), abandona root e executa migrations/cache/collectstatic. Falhas impedem
-iniciar os serviços. Um gerenciador Python executa Gunicorn e worker de timers,
-propaga encerramento e termina se um serviço falhar. Nenhuma chamada a shell,
-runuser, Nginx ou Supervisor. Módulos independentes para ambiente, processos,
-WSGI e mídia; regras de negócio e contratos API permanecem nos apps existentes.
+The Python entrypoint preserves /config/.secretkey, prepares PUID/PGID permissions
+(default 911), drops root and runs migrations/cache/collectstatic. Failures prevent
+services from starting. A Python manager runs Gunicorn and the timer worker,
+propagates shutdown and exits if a service fails. No shell,
+runuser, Nginx or Supervisor calls. Separate modules for environment, processes,
+WSGI and media; business rules and API contracts remain in the existing apps.
 
-Aplicativo em /app/www/public; SQLite existente em /config/data/db.sqlite3,
-mídia em /config/media e estáticos em /config/static. PostgreSQL configurado por
-DATABASE_URL ou DB_* é preservado; sem conversão automática e sem criar SQLite
-vazio na ausência do banco antigo. Frontend e estáticos servidos por WhiteNoise;
-mídia transmitida por Django com validação do caminho resolvido. HTTP na porta 8000.
+Application in /app/www/public; existing SQLite in /config/data/db.sqlite3,
+media in /config/media and static files in /config/static. PostgreSQL configured through
+DATABASE_URL or DB_* is preserved; no automatic conversion or creation of an empty
+SQLite database when the old database is missing. WhiteNoise serves the frontend and static files;
+Django streams media with resolved-path validation. HTTP on port 8000.
 
-Compatibilidade baseada na implementação LinuxServer, revisão
-adab7a49346d44dc7c25536923e33cdc2004264f, sem herdar sua imagem. Arquivos Nginx
-persistentes são mantidos, mas não usados. TLS continua no proxy externo.
+Compatibility based on the LinuxServer implementation, revision
+adab7a49346d44dc7c25536923e33cdc2004264f, without inheriting its image. Persistent Nginx
+files are retained but unused. TLS remains at the external proxy.
 
-## Validação e publicação
+## Validation and publication
 
-Unidades com mocks em subprocess, filesystem, ambiente, sinais e respostas HTTP;
-cobertura medida separadamente por módulo, mínimo 95%. Integração com PostgreSQL
-isolado e cópia do volume SQLite antigo; comparar registros, chave, mídia e hashes
-de senhas. Inspecionar ferramentas ausentes no runtime, HTTP/frontend/API/mídia,
-permissões e encerramento/reinício. Banco original não é alterado pelos testes.
+Unit tests mock subprocesses, filesystem, environment, signals and HTTP responses;
+coverage measured separately per module, minimum 95%. Integration with isolated PostgreSQL
+and a copy of the old SQLite volume; compare records, key, media and password
+hashes. Inspect the absence of runtime tools, HTTP/frontend/API/media,
+permissions and shutdown/restart. Tests do not modify the original database.
 
-Publicação por tag Git via Actions/GITHUB_TOKEN temporário. Verificar resultado
-real do workflow e manifest GHCR. Não implantar automaticamente em produção.
+Publish through a Git tag using Actions/a temporary GITHUB_TOKEN. Verify the actual
+workflow result and GHCR manifest. Do not automatically deploy to production.

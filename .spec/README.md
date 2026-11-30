@@ -1,49 +1,48 @@
-# Especificações do Baby Buddy
+# Baby Buddy Specifications
 
-Esta pasta reúne o contexto do projeto e as especificações das melhorias. O objetivo
-é manter requisitos, decisões e critérios de aceite junto do código, para orientar
-o desenvolvimento e facilitar a retomada do trabalho.
+This folder brings together the project context and improvement specifications.
+Its purpose is to keep requirements, decisions and acceptance criteria alongside
+the code, guiding development and making it easier to resume work.
 
-## Base inicial
+## Initial baseline
 
-- Levantamento em **29/11/2026**, na branch `master`.
-- Commit de referência: `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`.
-- A base descreve o código e a documentação local consultados. A aplicação, os
-  testes e o ambiente de implantação não foram executados neste levantamento.
-- A evolução posterior está registrada no [índice de features](features/README.md).
-  Propostas devem ser identificadas como propostas, sem serem apresentadas como
-  funcionalidades existentes.
+- Survey conducted on **2026-11-29**, on the `master` branch.
+- Reference commit: `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`.
+- The baseline describes the local code and documentation inspected. The
+  application, tests and deployment environment were not run during this survey.
+- Subsequent developments are recorded in the [feature index](features/README.md).
+  Proposals must be identified as proposals, not presented as existing features.
 
-## Índice
+## Index
 
-| Documento | Conteúdo |
+| Document | Contents |
 | --- | --- |
-| [Projeto](projeto.md) | Objetivo, funcionalidades e limites atuais |
-| [Arquitetura](arquitetura.md) | Tecnologias, módulos, dados e integrações |
-| [Regras existentes](regras.md) | Comportamentos relevantes para futuras alterações |
-| [Desenvolvimento](desenvolvimento.md) | Referências de execução e validação |
-| [Features](features/README.md) | Funcionalidades planejadas, organizadas em subpastas |
-| [Modelo de feature](features/_template/spec.md) | Requisitos e critérios de aceite |
+| [Project](projeto.md) | Purpose, features and current limitations |
+| [Architecture](arquitetura.md) | Technologies, modules, data and integrations |
+| [Existing rules](regras.md) | Behavior relevant to future changes |
+| [Development](desenvolvimento.md) | Execution and validation references |
+| [Features](features/README.md) | Planned features, organized into subfolders |
+| [Feature template](features/_template/spec.md) | Requirements and acceptance criteria |
 
-## Como usar
+## How to use
 
-1. Consultar esta base e conferir o código relacionado antes de especificar uma mudança.
-2. Copiar `features/_template/` para `features/NNN-english-feature-name/`, começando por `001`.
-3. Registrar o problema, o resultado esperado, o escopo e critérios de aceite
-   verificáveis. Marcar dúvidas como pendentes, sem inventar decisões.
-4. Incluir a feature no índice de `features/README.md` e atualizar seu estado em
-   `spec.md` conforme o trabalho evolui. Usar `plan.md` para a solução técnica e
-   `tasks.md` para acompanhar a execução.
-5. Durante a implementação, registrar decisões relevantes e os resultados das verificações.
-6. Ao concluir, atualizar a base afetada e a documentação de uso em `docs/`, quando aplicável.
+1. Consult this baseline and inspect the related code before specifying a change.
+2. Copy `features/_template/` to `features/NNN-english-feature-name/`, starting at `001`.
+3. Record the problem, expected outcome, scope and verifiable acceptance criteria.
+   Mark open questions as pending rather than inventing decisions.
+4. Add the feature to `features/README.md` and update its status in `spec.md` as
+   work progresses. Use `plan.md` for the technical solution and `tasks.md` to
+   track execution.
+5. During implementation, record relevant decisions and verification results.
+6. On completion, update the affected baseline and user documentation in `docs/`,
+   where applicable.
 
-Estados sugeridos: `rascunho`, `especificada`, `em implementação`, `concluída` e
-`cancelada`. Uma especificação concluída mantém o histórico; alterações posteriores
-podem referenciá-la em outra melhoria.
+Suggested statuses: `draft`, `specified`, `in progress`, `completed` and
+`cancelled`. Completed specifications retain their history; subsequent changes
+may refer to them from another improvement.
 
-As especificações podem ser escritas em português brasileiro, mas os nomes das
-features (títulos e pastas) e o código-fonte devem estar em inglês. Seguir os padrões
-do Django e os princípios de arquitetura limpa conforme o [AGENTS.md](../AGENTS.md).
-`docs/` continua sendo a documentação de uso e
-configuração. Em caso de divergência, registrar o comportamento observado e o
-comportamento desejado separadamente, com suas fontes.
+Specifications may be written in Brazilian Portuguese, but feature names
+(titles and folders) and source code must be in English. Follow Django conventions
+and clean architecture principles as described in [AGENTS.md](../AGENTS.md).
+`docs/` remains the user and configuration documentation. If information conflicts,
+record observed and desired behavior separately, with their sources.

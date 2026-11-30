@@ -1,54 +1,54 @@
 # 001 — Ninja API Foundation
 
-- Estado: concluída
-- Criada em: 2026-11-29
-- Atualizada em: 2026-11-29
-- Prioridade: não definida
-- Base: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`.
+- Status: complete
+- Created: 2026-11-29
+- Updated: 2026-11-29
+- Priority: undefined
+- Baseline: `master`, commit `1638cfb02e2681c5a0c2f24fdf8d20048fda995a`.
 
-Documentos: [plano](plan.md) e [tarefas](tasks.md).
+Documents: [plan](plan.md) and [tasks](tasks.md).
 
-## Objetivo e escopo
+## Objective and scope
 
-Adotar Django Ninja para todo novo endpoint e reservar um prefixo independente
-da API DRF existente. Criar a base da API com um endpoint de liveness, documentação
-e schema próprios, preservando as rotas e os contratos dos clientes atuais.
+Adopt Django Ninja for every new endpoint and reserve a prefix independent of the
+existing DRF API. Create the API foundation with its own liveness endpoint,
+documentation and schema, preserving current clients' routes and contracts.
 
-Esta entrega não migra os endpoints de negócio existentes nem implementa uma nova
-autenticação por token. A migração completa do fluxo Pipenv para um projeto uv
-também permanece fora desta entrega; a execução usa uv com as dependências atuais.
+This delivery does not migrate existing business endpoints or implement new token
+authentication. Full migration from Pipenv to a uv project also remains outside
+this delivery; execution uses uv with the current dependencies.
 
-## Requisitos
+## Requirements
 
-- RF-01: novos endpoints usam Ninja sob `/api/v2/`, namespace `api-v2`.
-- RF-02: `/api/`, `/api/children/` e os demais endpoints DRF mantêm seus contratos.
-- RF-03: `GET /api/v2/health/` retorna HTTP 200 e exatamente `{"status": "ok"}`,
-  sem autenticação, acesso a banco ou serviços externos. Escritas retornam 405.
-- RF-04: docs e OpenAPI ficam em `/api/v2/docs` e `/api/v2/openapi.json`.
-- RF-05: operações futuras herdam autenticação de sessão; cada feature define
-  permissões explicitamente. A exceção pública de health é explícita.
-- RF-06: testes unitários isolados atingem pelo menos 95% de cobertura do código
-  de produção novo ou alterado. Verificações de roteamento são medidas separadamente.
+- RF-01: new endpoints use Ninja under `/api/v2/`, namespace `api-v2`.
+- RF-02: `/api/`, `/api/children/` and other DRF endpoints retain their contracts.
+- RF-03: `GET /api/v2/health/` returns HTTP 200 and exactly `{"status": "ok"}`,
+  without authentication, database access or external services. Writes return 405.
+- RF-04: docs and OpenAPI live at `/api/v2/docs` and `/api/v2/openapi.json`.
+- RF-05: future operations inherit session authentication; each feature defines
+  permissions explicitly. The public health exception is explicit.
+- RF-06: isolated unit tests achieve at least 95% coverage of new or changed
+  production code. Routing checks are measured separately.
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [x] Health responde com o contrato acima e rejeita métodos de escrita.
-- [x] Namespace, prefixo, docs e schema são independentes da API legada.
-- [x] Resolução das rotas legadas e suíte de regressão aplicável passam.
-- [x] Testes unitários passam e cobertura mínima de 95% está comprovada via uv.
-- [x] Convenção Ninja está registrada no `AGENTS.md` e na documentação.
+- [x] Health responds with the contract above and rejects write methods.
+- [x] Namespace, prefix, docs and schema are independent of the legacy API.
+- [x] Legacy route resolution and the applicable regression suite pass.
+- [x] Unit tests pass and at least 95% coverage is demonstrated through uv.
+- [x] The Ninja convention is recorded in `AGENTS.md` and the documentation.
 
-## Decisões
+## Decisions
 
-- Usar `/api/v2/` antes da inclusão das rotas legadas no URLconf compartilhado.
-- Health é apenas liveness, sem diagnóstico de banco ou exposição de dados.
-- Nenhuma camada de domínio artificial será criada para uma resposta estática.
-  Futuras regras de negócio ficam fora dos handlers HTTP.
-- Docs e schema públicos contêm somente o contrato desta API.
+- Use `/api/v2/` before including legacy routes in the shared URLconf.
+- Health is liveness only, without database diagnostics or data exposure.
+- Do not create an artificial domain layer for a static response. Future business
+  rules belong outside HTTP handlers.
+- Public docs and schema contain only this API's contract.
 
-## Resultado
+## Outcome
 
-API Ninja implementada em `/api/v2/`, com endpoint de liveness, docs e schema
-independentes. Validação: 585 testes passaram, sendo 13 novos, 571 de regressão e
-1 legado isolado. A cobertura exclusivamente unitária do escopo desta feature
-atingiu 100%. Comandos e limites estão em `tasks.md`; nenhum deploy foi realizado.
+Ninja API implemented at `/api/v2/`, with independent liveness endpoint, docs and
+schema. Validation: 585 tests passed, including 13 new tests, 571 regression tests
+and 1 isolated legacy test. Unit-only coverage of this feature's scope reached
+100%. Commands and limitations are in `tasks.md`; no deployment was performed.

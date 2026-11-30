@@ -1,126 +1,127 @@
 # Countdown Activities — Tasks
 
-Estado: implementada em `babybuddy-test`; aceite de push real no Android pendente.
-Validação em 2026-11-29. Referências: [spec](spec.md), [plan](plan.md).
+Status: implemented in `babybuddy-test`; acceptance of actual Android push delivery pending.
+Validation on 2026-11-29. References: [spec](spec.md), [plan](plan.md).
 
-## Implementação entregue
+## Delivered implementation
 
-- [x] Regras puras de duração, snapshots, prazo e transições.
-- [x] Presets reutilizáveis; editar/arquivar sem alterar execuções anteriores.
-- [x] Execuções por criança, início idempotente, conclusão e cancelamento atômicos.
-- [x] Histórico paginado, filtros e notas posteriores com controle de versão.
-- [x] Migrations aditivas, constraints e permissões readonly/caregiver/admin.
-- [x] API Ninja com sessão, CSRF e autorização explícita.
-- [x] Componentes Nuxt reutilizáveis, relógio sincronizado e polling sem interromper edição.
-- [x] Visão geral e histórico da nova interface; cronômetro clássico preservado.
-- [x] Inscrições Web Push, fila, leases, retries, TTL e revogação por sessão/acesso.
-- [x] Service worker sem cache autenticado; consentimento explícito por dispositivo.
-- [x] Traduções gettext/pt-BR, ícones semânticos, temas e layout móvel.
-- [x] Worker k3s com VAPID persistente em Secret; dependências completas na imagem.
-- [x] Documentação de uso, configuração, backup e reversão.
-- [x] Commit local; sem publicação Git ou alteração da produção.
+- [x] Pure rules for duration, snapshots, deadlines and transitions.
+- [x] Reusable presets; edit/archive without changing previous runs.
+- [x] Runs per child, idempotent start, atomic completion and cancellation.
+- [x] Paginated history, filters and subsequent notes with version control.
+- [x] Additive migrations, constraints and readonly/caregiver/admin permissions.
+- [x] Ninja API with sessions, CSRF and explicit authorization.
+- [x] Reusable Nuxt components, synchronized clock and polling without interrupting editing.
+- [x] Overview and history in the new interface; classic timer preserved.
+- [x] Web Push subscriptions, queue, leases, retries, TTL and session/access-based revocation.
+- [x] Service worker without authenticated caching; explicit consent per device.
+- [x] gettext/pt-BR translations, semantic icons, themes and mobile layout.
+- [x] k3s worker with persistent VAPID in a Secret; complete dependencies in the image.
+- [x] Usage, configuration, backup and rollback documentation.
+- [x] Local commit; no Git publication or production changes.
 
-## Evidências automatizadas
+## Automated evidence
 
-### Unitários Python
+### Python unit tests
 
-Escopo integral em `.coveragerc.unit`: `countdowns`, `notifications`, `api_v2`,
-`dashboard.workspace` e demais módulos existentes listados na configuração,
-incluindo `babybuddy.settings.base`. Migrations são verificadas por integração;
-testes não compõem o denominador. Não foram excluídos módulos executáveis novos.
-Mocks de ORM, relógio, provedor push e rede nos testes unitários.
+Full scope in `.coveragerc.unit`: `countdowns`, `notifications`, `api_v2`,
+`dashboard.workspace` and other existing modules listed in the configuration,
+including `babybuddy.settings.base`. Migrations are checked by integration tests;
+tests are not part of the denominator. No new executable modules were excluded.
+ORM, clock, push provider and network mocked in unit tests.
 
 ```sh
 uv run --no-project --with-requirements requirements.txt --with coverage coverage run --rcfile=.coveragerc.unit manage.py test countdowns.tests.test_unit countdowns.tests.test_api_unit notifications.tests.test_unit api_v2.tests.test_unit api_v2.tests.test_dashboard_unit api_v2.tests.test_activity_charts_unit api_v2.tests.test_workspace_unit api_v2.tests.test_workspace_parity_unit babybuddy.tests.test_local_snapshot_unit babybuddy.tests.test_k3s_settings_unit careplans.tests.test_unit careplans.tests.test_calendar_unit --settings=babybuddy.settings.test --verbosity=0
 uv run --no-project --with coverage coverage report --rcfile=.coveragerc.unit
 ```
 
-Resultado: **89 testes passaram; 1.647/1.648 linhas, 99,94%**. Todos os módulos
-alterados atingem 95%; notifications.services tem 100/101 linhas (99,01%).
-Log local: `data/k3s-test/countdown-unit.log`.
+Result: **89 tests passed; 1,647/1,648 lines, 99.94%**. All changed modules
+reach 95%; notifications.services has 100/101 lines (99.01%).
+Local log: `data/k3s-test/countdown-unit.log`.
 
-### Unitários frontend
+### Frontend unit tests
 
-`frontend/vitest.config.ts` mede componentes/composables/libs e o novo service
-worker, incluindo arquivos não executados. Integração de tela legada usa stub do
-novo componente; a suíte própria testa a implementação real separadamente.
+`frontend/vitest.config.ts` measures components/composables/libs and the new service
+worker, including unexecuted files. Legacy screen integration uses a stub of the
+new component; its own suite tests the actual implementation separately.
 
 ```sh
 docker --context jatoba-docker build -f deploy/k3s/Dockerfile --target frontend-check -t babybuddy-frontend-check:countdowns .
-# O target executa:
+# The target runs:
 uv run --no-project npm run test:coverage
 uv run --no-project npm run typecheck
 ```
 
-Resultado: **79 testes, 10 arquivos; 99,28% de linhas**. Cada módulo executável
-novo/alterado atinge pelo menos 95%; o menor novo é CountdownPresetEditor (95%).
-Clock, push e service worker atingem 100%. Typecheck e geração Nuxt passaram.
-Log: `data/k3s-test/countdown-frontend.log`. Configurações/reexports sem linhas
-executáveis aparecem com zero no relatório; não são apresentados como código coberto.
+Result: **79 tests, 10 files; 99.28% line coverage**. Every new/changed executable
+module reaches at least 95%; the lowest new module is CountdownPresetEditor (95%).
+Clock, push and service worker reach 100%. Typecheck and Nuxt generation passed.
+Log: `data/k3s-test/countdown-frontend.log`. Configurations/reexports without
+executable lines appear as zero in the report; they are not presented as covered code.
 
-### Integração e regressão (separadas da cobertura)
+### Integration and regression (separate from coverage)
 
 ```sh
 uv run --no-project --with-requirements requirements.txt python manage.py test countdowns notifications careplans api_v2 --settings=babybuddy.settings.test --verbosity=0
 ```
 
-**113 testes passaram** em SQLite, incluindo constraints, rotas, autorização,
-outbox única e logout impedindo envio. Log: `data/k3s-test/countdown-regression.log`.
+**113 tests passed** on SQLite, including constraints, routes, authorization,
+a unique outbox and logout preventing delivery. Log: `data/k3s-test/countdown-regression.log`.
 
-PostgreSQL 17 descartável no Docker remoto: migrations passaram; quatro inícios
-concorrentes com mesmo UUID produziram uma execução; quatro finalizadores
-produziram uma conclusão; notas persistiram. Container/rede de teste removidos.
-Isso não representa execução de toda a suíte PostgreSQL nem validação de todas
-as corridas possíveis. Log: `data/k3s-test/countdown-postgres.log`.
+Disposable PostgreSQL 17 on remote Docker: migrations passed; four concurrent
+starts with the same UUID produced one run; four finalizers produced one
+completion; notes persisted. Test container/network removed.
+This does not represent execution of the entire PostgreSQL suite or validation
+of every possible race condition. Log: `data/k3s-test/countdown-postgres.log`.
 
-## Verificação no ambiente de testes
+## Test environment verification
 
-- [x] Backup anterior de SQLite e mídia em `data/k3s-test/countdown-backup/`.
-- [x] Rollout de backend, frontend e countdown-worker; imagens fixadas por digest.
-- [x] Comparação das linhas preexistentes de core/careplans e hashes de mídia sem
-      alterações; evidência `data/k3s-test/countdown-preservation.json`.
-- [x] Execução descartável de um minuto pela UI, aba fechada antes do prazo.
-      Worker concluiu 1,868681 s depois do vencimento, gravando exatamente 60 s.
-      Reabertura exibiu histórico; notas salvas sem alterar duração/horários.
-- [x] Criança, preset e execução QA removidos; modelo real **Arroto / 20 minutos**
-      mantido, sem iniciar uma execução para a criança real.
-- [x] Comparação visual do cronômetro clássico; fluxo legado preservado.
-- [x] Layout 390 × 844 claro/escuro e desktop; seleção da criança e consentimento
-      legíveis. Captura: `data/k3s-test/countdown-final.jpg`.
-- [x] Chave VAPID carregável na imagem; dispatch sem fila retorna zero.
+- [x] Prior SQLite and media backup in `data/k3s-test/countdown-backup/`.
+- [x] Backend, frontend and countdown-worker rollout; images pinned by digest.
+- [x] Comparison of pre-existing core/careplans rows and media hashes found no
+      changes; evidence in `data/k3s-test/countdown-preservation.json`.
+- [x] Disposable one-minute run through the UI, with the tab closed before the deadline.
+      The worker completed it 1.868681 s after the deadline, recording exactly 60 s.
+      Reopening displayed history; notes saved without changing duration/times.
+- [x] QA child, preset and run removed; actual **Arroto / 20 minutes** preset
+      retained, without starting a run for the real child.
+- [x] Visual comparison of the classic timer; legacy workflow preserved.
+- [x] 390 × 844 light/dark layout and desktop; child selection and consent
+      legible. Screenshot: `data/k3s-test/countdown-final.jpg`.
+- [x] VAPID key loadable in the image; dispatch with an empty queue returns zero.
 
-## Aceite pendente e limites
+## Pending acceptance and limitations
 
-- [ ] Receber push real no **Android com Chrome**, todas as páginas fechadas,
-      e tocar para abrir a execução correta.
-- [ ] Validar esse mesmo fluxo com sessão expirada no dispositivo real.
-- [ ] Ensaio operacional de parada/reinício do worker durante uma execução.
+- [ ] Receive actual push on **Android with Chrome**, with all pages closed,
+      and tap to open the correct run.
+- [ ] Validate the same workflow with an expired session on the actual device.
+- [ ] Operational rehearsal of stopping/restarting the worker during a run.
 
-A validação móvel acima é de viewport, não de aparelho Android físico. O endereço
-loopback do teste não é acessível no celular; o ensaio real exige HTTPS acessível
-ao aparelho. Não houve inscrição real nem entrega a provedor push neste teste.
-Retry, TTL, revogação e recuperação são cobertos por testes determinísticos, sem
-alegar entrega exatamente uma vez pelo provedor. O backend conclui sem navegador;
-a entrega do push depende do dispositivo, permissões, rede e serviço push.
+The mobile validation above covers the viewport, not a physical Android device.
+The loopback test address is not accessible on a phone; an actual rehearsal requires
+HTTPS accessible to the device. There was no actual subscription or delivery to a
+push provider in this test. Retry, TTL, revocation and recovery are covered by
+deterministic tests, without claiming exactly-once delivery by the provider.
+The backend completes without a browser; push delivery depends on the device,
+permissions, network and push service.
 
-O histórico Nuxt mostra contagens em seção própria; a timeline Django antiga não
-foi modificada. A infraestrutura compartilhada não envia lembretes de medicação
-automaticamente nesta entrega. Não houve implantação em produção.
+Nuxt history displays countdowns in a separate section; the old Django timeline
+was not modified. The shared infrastructure does not automatically send medication
+reminders in this delivery. There was no production deployment.
 
 ## LAN HTTP Start regression — 2026-11-29
 
-Ao acessar `http://192.168.10.1:18766`, Chrome não oferece `crypto.randomUUID`.
-O botão gerava o identificador fora do tratamento de erros e falhava antes do POST.
-Substituído por UUID v4 com `crypto.getRandomValues`, disponível nesse contexto,
-preservando a chave em retries. A geração agora fica dentro de `useMutation`,
-para exibir erro e liberar o botão se falhar.
+When accessing `http://192.168.10.1:18766`, Chrome does not provide `crypto.randomUUID`.
+The button generated the identifier outside error handling and failed before the POST.
+Replaced with UUID v4 using `crypto.getRandomValues`, available in this context,
+preserving the key across retries. Generation is now inside `useMutation`,
+to display an error and release the button if it fails.
 
-Teste reproduziu a falha anterior (`crypto.randomUUID is not a function`). Após
-correção, 80 testes passaram; cobertura frontend 99,28%, helper countdowns.ts
-100%, CountdownWorkspace acima de 95%; typecheck e geração Nuxt passaram.
-Comando: `docker --context jatoba-docker build -f deploy/k3s/Dockerfile --target frontend-check -t babybuddy-frontend-check:http-start .`, usando `uv run` dentro da imagem.
-Logs locais: `data/k3s-test/countdown-http-before.log` e `countdown-http-check.log`.
-A correção permite iniciar por HTTP; notificações push continuam exigindo HTTPS.
-Rollout concluído em `babybuddy-test`; HTTP 200 pelo gateway LAN e bundle servido
-contém o gerador corrigido. Não houve novo registro de atividade para validar a
-publicação, nem alteração de dados do usuário.
+The test reproduced the previous failure (`crypto.randomUUID is not a function`).
+After the fix, 80 tests passed; frontend coverage 99.28%, countdowns.ts helper
+100%, CountdownWorkspace above 95%; typecheck and Nuxt generation passed.
+Command: `docker --context jatoba-docker build -f deploy/k3s/Dockerfile --target frontend-check -t babybuddy-frontend-check:http-start .`, using `uv run` inside the image.
+Local logs: `data/k3s-test/countdown-http-before.log` and `countdown-http-check.log`.
+The fix allows starting over HTTP; push notifications still require HTTPS.
+Rollout completed in `babybuddy-test`; HTTP 200 through the LAN gateway and the
+served bundle contains the corrected generator. No new activity record was
+created to validate publication, and no user data was changed.

@@ -1,11 +1,11 @@
 # Release Deploy Webhook
 
-Estado: implementada; execução de publicação pendente. Data: 2026-11-30.
+Status: implemented; publication run pending. Date: 2026-11-30.
 
-Publicar imagens de release com versão e latest. Após o job image concluir com
-sucesso, usar o ambiente GitHub prod e seu secret EASYPANEL_DEPLOY_WEBHOOK para
-acionar Easypanel por HTTPS. Nunca gravar o token no repositório ou nos logs.
-Usuário confirmou que o serviço está configurado com ghcr.io/jairomr/babybuddy:latest.
-A resposta do webhook indica aceitação do pedido, não conclusão da implantação.
-Não alterar Dockerfile, volumes, bancos ou contratos de runtime.
-Fonte: https://easypanel.io/docs/services/app
+Publish release images with version and latest tags. After the image job succeeds,
+use the GitHub prod environment and its EASYPANEL_DEPLOY_WEBHOOK secret to
+trigger Easypanel over HTTPS. Never write the token to the repository or logs.
+The user confirmed that the service is configured with ghcr.io/jairomr/babybuddy:latest.
+The webhook response indicates acceptance of the request, not deployment completion.
+Do not change the Dockerfile, volumes, databases or runtime contracts.
+Source: https://easypanel.io/docs/services/app
