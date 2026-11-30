@@ -49,7 +49,7 @@ COPY locale locale/
 COPY static /app/static-source/
 COPY manage.py LICENSE ./
 COPY --from=frontend-build /build/.output/public/ /app/frontend-dist/
-ARG VERSION=1.0.5
+ARG VERSION=1.0.6
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="Baby Buddy" \
     org.opencontainers.image.version=$VERSION \

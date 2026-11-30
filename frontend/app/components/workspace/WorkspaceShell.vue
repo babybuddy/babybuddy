@@ -102,7 +102,6 @@ function refresh() {
 <template>
   <AsyncState :busy="loading && !workspace" :error="error && !workspace" :t="t" @retry="reload"
     ><div v-if="workspace" class="care-layout">
-      <p v-if="error" role="alert" class="workspace-alert">{{ t("Unable to load data. Please try again.") }} <Button @click="reload">{{ t("Retry") }}</Button></p>
       <WorkspaceSidebar
         :workspace="workspace"
         :active="group"
@@ -145,6 +144,8 @@ function refresh() {
           </div>
         </header>
         <main class="care-content">
+      <p v-if="error" role="alert" class="workspace-alert">{{ t("Unable to load data. Please try again.") }} <Button @click="reload">{{ t("Retry") }}</Button></p>
+
           <CountdownWorkspace v-if="section === 'countdowns'" :child-id="childId" :activity-id="route.query.get('activity') ?? undefined" :request="request" :t="t" :language="session.language" :time-zone="session.time_zone"/>
           <CareOverview
             :can-countdowns="workspace.can_countdowns"

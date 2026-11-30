@@ -798,6 +798,14 @@ describe("workspace navigation and overview", () => {
     await wrapper.get('button[aria-label="Refresh"]').trigger("click");
     await flushPromises();
     expect(wrapper.emitted("refresh")).toBeTruthy();
+    request.mockRejectedValueOnce(new Error("offline"));
+    await wrapper.get('button[aria-label="Refresh"]').trigger("click");
+    await flushPromises();
+    expect(wrapper.get(".care-layout").element.children).toHaveLength(2);
+    expect(wrapper.get(".care-content [role=alert]").text()).toContain("Unable to load data");
+    await wrapper.get(".care-content [role=alert] button").trigger("click");
+    await flushPromises();
+
     await wrapper.setProps({ route: route("calendar") }); await flushPromises();
     expect(wrapper.findComponent({name:"CalendarWorkspace"}).exists()).toBe(true);
     await wrapper.setProps({ route: route("medication") }); await flushPromises();
