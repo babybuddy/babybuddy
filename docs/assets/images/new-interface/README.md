@@ -12,3 +12,10 @@ Captured/collected on 2026-11-30 for the repository README.
   remain documented in that repository's mobile/README.md and in-app credits.
 
 No private photos, server credentials or actual care records are used.
+
+- `web-calendar.jpg`, `web-medications.jpg`: browser screenshots of the actual
+  WorkspaceShell, CalendarWorkspace and MedicationWorkspace components at
+  7d051667, rendered locally with fictional child, appointment and treatment
+  fixtures on 2026-11-30. The calendar shows a monthly view and daily agenda;
+  medications shows upcoming doses, history navigation and confirmation actions.
+  These are documentation previews, not production data or end-to-end evidence.
