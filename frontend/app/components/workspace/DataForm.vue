@@ -187,6 +187,7 @@ function submit() {
           />
         </div>
       </details>
+      <slot />
     </fieldset>
     <div class="workspace-actions form-actions">
       <Button type="submit" :disabled="busy">{{

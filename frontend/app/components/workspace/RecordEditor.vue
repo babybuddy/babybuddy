@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import NoteAttachments from "./NoteAttachments.vue";
 import AsyncState from "./AsyncState.vue";
 import DataForm from "./DataForm.vue";
 import ConfirmDialog from "./ConfirmDialog.vue";
@@ -37,6 +38,8 @@ const { data, busy, error, reload } = useResource(
   () => props.request<Entry>(path.value),
 );
 const { saving, errors, run } = useMutation(props.t);
+const attachmentFiles = ref<File[]>([]);
+const removedAttachments = ref<number[]>([]);
 function back() {
   location.hash =
     props.kind === "medication"
@@ -44,6 +47,8 @@ function back() {
       : `#/resources/${props.kind}`;
 }
 function cancel() {
+  attachmentFiles.value = [];
+  removedAttachments.value = [];
   if (props.query.get("timer_id"))
     location.hash = entryPath("timers", props.query.get("timer_id")!);
   else if (props.kind === "timers" && props.id !== "new")
@@ -54,6 +59,8 @@ function cancel() {
 async function save(values: Values, files: Record<string, File>) {
   const body = new FormData();
   body.append("values", JSON.stringify(values));
+  attachmentFiles.value.forEach(file => body.append("attachments", file));
+  removedAttachments.value.forEach(id => body.append("remove_attachments", String(id)));
   Object.entries(files).forEach(([name, file]) => body.append(name, file));
   if (props.id === "new")
     ["timer_id", "bottle"].forEach((name) => {
@@ -65,6 +72,8 @@ async function save(values: Values, files: Record<string, File>) {
       `workspace/resources/${props.kind}${props.id === "new" ? "" : "/" + props.id}`,
       body,
     );
+    attachmentFiles.value = [];
+    removedAttachments.value = [];
     editing.value = false;
     emit("changed");
     if (props.id === "new") location.hash = entryPath(props.kind, saved.id);
@@ -102,7 +111,7 @@ async function action(name: string) {
       </div>
       <DataForm
         v-if="editing && data.can_change"
-        :fields="data.fields"
+        :fields="data.fields.filter(field => kind !== 'notes' || field.name !== 'image' || field.file_url)"
         sticky-actions
         :submit-label="
           kind === 'timers' && id === 'new' ? 'Start Timer' : undefined
@@ -112,7 +121,11 @@ async function action(name: string) {
         :t="t"
         @submit="save"
         @cancel="cancel"
-      />
+      ><NoteAttachments v-if="kind === 'notes'" :attachments="data.attachments ?? []"
+          v-model:files="attachmentFiles" v-model:removed="removedAttachments"
+          editing :uploads-enabled="data.uploads_enabled ?? true" :disabled="saving"
+          :errors="errors.attachments" :language="language" :t="t" />
+      </DataForm>
       <template v-else
         ><dl class="record-details">
           <div
@@ -135,6 +148,8 @@ async function action(name: string) {
             <dd v-else>{{ fieldDisplay(field, field.value, t, language) }}</dd>
           </div>
         </dl>
+        <NoteAttachments v-if="kind === 'notes'" :attachments="data.attachments ?? []"
+          :files="[]" :removed="[]" :editing="false" :uploads-enabled="false" :language="language" :t="t" />
         <p
           v-for="message in errors.__all__"
           :key="message"

@@ -5,6 +5,16 @@ from django.utils.translation import gettext as _
 
 def messages():
     return {
+        "Attachments": _("Attachments"),
+        "Remove attachment: {name}": _("Remove attachment: {name}"),
+        "Add files or photos": _("Add files or photos"),
+        "Up to 20 files per upload, 25 MB each.": _("Up to 20 files per upload, 25 MB each."),
+        "Download attachment": _("Download attachment"),
+        "Pending save": _("Pending save"),
+        "Attachments marked for removal will be removed when you save.": _("Attachments marked for removal will be removed when you save."),
+        "Undo removals": _("Undo removals"),
+        "KB": _("KB"),
+
         "General tags": _("General tags"),
         "All": _("All"),
         "Status": _("Status"),

@@ -495,7 +495,7 @@ class TransportTests(SimpleTestCase):
         api.entries(self.request, "weight", 2, 1, "search")
         api.new_entry(self.request, "sleep", 1, 2, False)
         api.entry(self.request, "weight", 1)
-        payload = SimpleNamespace(values={"weight": 4}, timer_id=2, bottle=True)
+        payload = SimpleNamespace(values={"weight": 4}, timer_id=2, bottle=True, remove_attachments=[])
         api.create(self.request, "weight", payload, picture="file")
         resource_mock.save_entry.assert_called_with(
             self.request.user,
@@ -504,6 +504,8 @@ class TransportTests(SimpleTestCase):
             files={"picture": "file"},
             timer_id=2,
             bottle=True,
+            uploads=None,
+            remove_attachments=[],
         )
         api.update(self.request, "weight", 1, payload, image="image")
         api.delete(

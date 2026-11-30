@@ -17,6 +17,7 @@ from taggit.managers import TaggableManager as TaggitTaggableManager
 from taggit.models import GenericTaggedItemBase, TagBase
 
 from babybuddy.site_settings import NapSettings, FeedingSettings
+from core.note_attachments import NoteAttachment
 from core.tag_categories import TagCategory
 from core.utils import random_color, timezone_aware_duration
 

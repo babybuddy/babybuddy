@@ -588,3 +588,12 @@ input[type="date"] {
 .countdown-filters label { flex:1; min-width:180px; }
 
 .tag-chips button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+
+.note-attachments { display: grid; gap: 12px; min-width: 0; margin-block: 16px; }
+.attachment-list { display: grid; gap: 10px; list-style: none; padding: 0; }
+.attachment-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; min-width: 0; }
+.attachment-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.attachment-info { display: grid; gap: 4px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.attachment-info small { color: var(--muted-foreground); }
+.attachment-info a { color: var(--primary); text-decoration: underline; }
+.attachment-item button { padding: 8px; flex-shrink: 0; }

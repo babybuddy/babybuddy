@@ -1,6 +1,7 @@
 """Permission-aware use cases shared by the workspace endpoints."""
 
 from datetime import datetime
+from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import Q
@@ -9,6 +10,7 @@ from django.utils.translation import gettext as _
 from babybuddy import forms as account_forms
 from core import forms, models
 from dashboard.read_model import SOURCES, record_data
+from . import attachments
 from .catalog import RESOURCES, allowed, require_active, resolve
 from .form_projection import form_errors, project_form
 
@@ -66,6 +68,10 @@ def entry(user, kind, pk=None, child_id=None, timer_id=None, bottle=False):
         user, resource, instance, child_id=child_id, timer_id=timer_id, bottle=bottle
     )
     return {
+        "attachments": (
+            attachments.output(instance) if kind == "notes" and instance else []
+        ),
+        "uploads_enabled": settings.BABY_BUDDY["ALLOW_UPLOADS"],
         "id": pk,
         "kind": kind,
         "label": str(instance) if instance else str(resource.model._meta.verbose_name),
@@ -85,9 +91,24 @@ def entry(user, kind, pk=None, child_id=None, timer_id=None, bottle=False):
 
 
 @transaction.atomic
-def save_entry(user, kind, values, pk=None, files=None, timer_id=None, bottle=False):
+def save_entry(
+    user,
+    kind,
+    values,
+    pk=None,
+    files=None,
+    timer_id=None,
+    bottle=False,
+    uploads=None,
+    remove_attachments=None,
+):
     resource = resolve(user, kind, "change" if pk else "add")
     instance = resource.model.objects.select_for_update().get(pk=pk) if pk else None
+    uploads, remove_attachments = uploads or [], remove_attachments or []
+    if kind != "notes" and (uploads or remove_attachments):
+        raise ValidationError(_("Attachments are only supported for notes."))
+    attachments.validate_uploads(uploads)
+    attachments.validate_removals(instance, remove_attachments)
     form = build_form(
         user, resource, instance, values, files, timer_id=timer_id, bottle=bottle
     )
@@ -102,6 +123,8 @@ def save_entry(user, kind, values, pk=None, files=None, timer_id=None, bottle=Fa
         raise InvalidForm(
             getattr(error, "message_dict", {"__all__": error.messages})
         ) from error
+    if kind == "notes":
+        attachments.persist(saved, uploads, remove_attachments)
     return {"id": saved.pk, "kind": kind}
 
 

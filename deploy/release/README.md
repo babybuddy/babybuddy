@@ -26,6 +26,7 @@ sem exigir CSRF_TRUSTED_ORIGINS adicional; outras origens requerem configuraçã
 | Chave persistente | `/config/.secretkey` |
 | SQLite existente | `/config/data/db.sqlite3` |
 | Fotos | `/config/media` |
+| Anexos privados de notas (feature 014, próxima imagem) | `/config/note-attachments` |
 | Estáticos | `/config/static` |
 | Sites Nginx | `/config/nginx/site-confs/*.conf` |
 | Configuração global versionada | `/app/nginx/nginx.conf` |
@@ -67,3 +68,13 @@ backup; o arquivo novo encaminha Nuxt e não deve ser usado sem a imagem corresp
 Nenhuma reversão deve substituir a chave ou converter/trocar o banco configurado.
 A 1.0.3 sem Nginx é a versão com regressão de HTTPS; evitar usá-la como destino
 permanente de recuperação. Registrar e validar a versão de retorno antes do deploy.
+
+## Note Attachments (próxima imagem)
+
+A feature 014 exige a migration `core.0042_note_attachments`. Não foi publicada
+na imagem 1.0.6. Preserve o volume `/config` completo nos backups: anexos novos
+ficam em `/config/note-attachments`, fora da mídia pública, e dependem dos registros
+no banco para download autenticado. As imagens antigas de notas continuam em
+`/config/media`. Fora do container, o diretório de anexos é irmão de `MEDIA_ROOT`.
+O envio aceita até 20 arquivos por requisição, com 25 MiB por arquivo; o proxy
+externo pode impor um limite menor de corpo da requisição.

@@ -26,6 +26,7 @@ class EntryInput(ValuesInput):
     values: Json[dict[str, str | bool | float | int | None]]
     timer_id: int | None = None
     bottle: bool = False
+    remove_attachments: list[int] = []
 
 
 class ConfirmationInput(Schema):
@@ -115,7 +116,17 @@ class WorkspaceOutput(Schema):
     preferences: PreferencesOutput
 
 
+class AttachmentOutput(Schema):
+    id: int
+    name: str
+    size: int
+    is_image: bool
+    url: str
+
+
 class EntryOutput(FieldsOutput):
+    attachments: list[AttachmentOutput] = []
+    uploads_enabled: bool = True
     id: int | None
     kind: str
     label: str
@@ -267,6 +278,7 @@ def create(
     payload: Form[EntryInput],
     picture: File[UploadedFile] = None,
     image: File[UploadedFile] = None,
+    attachments: File[list[UploadedFile]] = None,
 ):
     return resources.save_entry(
         request.user,
@@ -275,6 +287,8 @@ def create(
         files={k: v for k, v in {"picture": picture, "image": image}.items() if v},
         timer_id=payload.timer_id,
         bottle=payload.bottle,
+        uploads=attachments,
+        remove_attachments=payload.remove_attachments,
     )
 
 
@@ -287,12 +301,15 @@ def update(
     payload: Form[EntryInput],
     picture: File[UploadedFile] = None,
     image: File[UploadedFile] = None,
+    attachments: File[list[UploadedFile]] = None,
 ):
     return resources.save_entry(
         request.user,
         kind,
         payload.values,
         pk,
+        uploads=attachments,
+        remove_attachments=payload.remove_attachments,
         files={k: v for k, v in {"picture": picture, "image": image}.items() if v},
     )
 

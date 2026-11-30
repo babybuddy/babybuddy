@@ -18,7 +18,12 @@ export interface FormField {
   max_length: number | null;
   step: string;
 }
+export interface NoteAttachment {
+  id: number; name: string; size: number; is_image: boolean; url: string;
+}
 export interface Entry {
+  attachments?: NoteAttachment[];
+  uploads_enabled?: boolean;
   id: number | null;
   kind: string;
   label: string;

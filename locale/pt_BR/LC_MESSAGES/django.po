@@ -3980,3 +3980,54 @@ msgstr "Tempo de bruços"
 
 msgid "Head circumference"
 msgstr "Perímetro cefálico"
+
+msgid "Attachments"
+msgstr "Anexos"
+
+msgid "Add files or photos"
+msgstr "Adicionar arquivos ou fotos"
+
+msgid "Up to 20 files per upload, 25 MB each."
+msgstr "Até 20 arquivos por envio, com até 25 MB cada."
+
+msgid "Download attachment"
+msgstr "Baixar anexo"
+
+msgid "Pending save"
+msgstr "Aguardando salvar"
+
+msgid "Attachments marked for removal will be removed when you save."
+msgstr "Os anexos marcados serão removidos quando você salvar."
+
+msgid "Undo removals"
+msgstr "Desfazer remoções"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "Upload at most 20 files at a time."
+msgstr "Envie no máximo 20 arquivos por vez."
+
+msgid "Each file must be nonempty and no larger than 25 MB."
+msgstr "Cada arquivo deve ter conteúdo e no máximo 25 MB."
+
+msgid "An attachment does not belong to this note."
+msgstr "Um dos anexos não pertence a esta nota."
+
+msgid "Attachments are only supported for notes."
+msgstr "Anexos são permitidos apenas em notas."
+
+msgid "Note attachment"
+msgstr "Anexo da nota"
+
+msgid "Note attachments"
+msgstr "Anexos da nota"
+
+msgid "File name"
+msgstr "Nome do arquivo"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Remove attachment: {name}"
+msgstr "Remover anexo: {name}"
