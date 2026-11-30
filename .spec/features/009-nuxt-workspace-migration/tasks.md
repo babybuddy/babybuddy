@@ -147,3 +147,12 @@ para login. Screenshot anterior fornecido pelo usuário mostra os atalhos de eti
 o código clássico confirma cinco atalhos e 256 sugestões. A mudança atual remove
 explicitamente esses limites por solicitação do usuário. Validação visual autenticada
 e implantação desta correção não realizadas neste turno.
+
+## README showcase — 2026-11-30
+
+- README atualizado com nova interface Nuxt, funcionalidades implementadas,
+  imagem de exemplo do editor de notas e prévias reais de widgets do app Flutter.
+- Dados fictícios somente; imagens clássicas mantidas em seção identificada.
+- Guia frontend alinhado com funcionalidades atuais e comandos uv run.
+- Validação documental: imagens inspecionadas, destinos relativos conferidos,
+  git diff --check. Sem alteração executável; testes unitários não se aplicam.

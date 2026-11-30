@@ -6,11 +6,13 @@ Esse é o caminho recomendado neste computador; os comandos abaixo continuam
 disponíveis para execução inteiramente local quando necessário.
 
 Interface local em Nuxt 4, Tailwind 4 e shadcn-vue: resumo diário, gráficos de rotina,
-histórico paginado, cuidados, medidas, medicação existente, timers, crianças,
+histórico paginado, cuidados, medidas, tratamentos e doses, timers, crianças,
 etiquetas, conta e administração de usuários. Cadastros e edições usam componentes
 Nuxt reutilizáveis e APIs Ninja de sessão; preservam validações dos ModelForms Django.
-Tratamentos, calendário de doses e contagens regressivas continuam planejados nas
-features 002/003/004; relatórios permanecem na interface clássica para etapa posterior.
+Tratamentos, calendário de doses/eventos e contagens regressivas reutilizáveis
+estão disponíveis nas features 002/003/004; relatórios permanecem na interface
+clássica para etapa posterior. Notas aceitam múltiplos anexos, com limite de 10 MB
+por arquivo e 90 MB por envio.
 A auditoria completa de paridade segue em andamento na feature 009.
 
 ## Ambiente preparado
@@ -34,7 +36,7 @@ no ambiente local. Alterações locais não são enviadas à VM.
 Na raiz do repositório, iniciar o backend:
 
 ```bash
-uv run --no-project --with-requirements requirements.txt python manage.py runserver 127.0.0.1:8001 --settings=babybuddy.settings.sandbox
+uv run manage.py runserver 127.0.0.1:8001 --settings=babybuddy.settings.sandbox
 ```
 
 Em outro terminal, dentro de `frontend/`:
@@ -52,7 +54,7 @@ acima usam Node 24 sem substituir a versão do sistema.
 Para definir outra senha do usuário **local**, na raiz do repositório:
 
 ```bash
-uv run --no-project --with-requirements requirements.txt python manage.py changepassword local --settings=babybuddy.settings.sandbox
+uv run manage.py changepassword local --settings=babybuddy.settings.sandbox
 ```
 
 Não usar `sandbox` em produção. Essa configuração fixa SQLite, armazenamento em
@@ -70,15 +72,15 @@ Não utilizar opções que apaguem a base para contornar essa proteção.
 Na raiz do repositório, com o destino vazio:
 
 ```bash
-uv run --no-project --with-requirements requirements.txt python manage.py migrate --settings=babybuddy.settings.sandbox
-uv run --no-project --with-requirements requirements.txt python manage.py createsuperuser --username local --settings=babybuddy.settings.sandbox
+uv run manage.py migrate --settings=babybuddy.settings.sandbox
+uv run manage.py createsuperuser --username local --settings=babybuddy.settings.sandbox
 ```
 
 Copiar os arquivos de `media/` da exportação para `data/local-sandbox/media/`,
 mantendo os caminhos relativos. Em seguida:
 
 ```bash
-uv run --no-project --with-requirements requirements.txt python manage.py restore_local_snapshot data/local-sandbox/exports/20261129T170839Z/snapshot.json --user local --settings=babybuddy.settings.sandbox
+uv run manage.py restore_local_snapshot data/local-sandbox/exports/20261129T170839Z/snapshot.json --user local --settings=babybuddy.settings.sandbox
 ```
 
 A importação valida os hashes da mídia e grava relacionamentos/etiquetas em uma
