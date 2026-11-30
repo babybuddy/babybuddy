@@ -86,4 +86,4 @@ scope may be recorded as `draft`, with explicit open questions.
 | 035 | [Feeding Measurement Units](035-feeding-measurement-units/spec.md) | completed locally | Profile preferences, litres/grams storage and combined input |
 | 036 | [Food Catalog](036-food-catalog/spec.md) | completed locally | Reusable foods with individual quantities and units |
 | 037 | [Activity Card Details](037-activity-card-details/spec.md) | completed locally | Latest record per activity and individual child selection |
-| 038 | [Curl Release Webhook](038-curl-release-webhook/spec.md) | in progress | Tested curl deploy trigger and production release |
+| 038 | [Curl Release Webhook](038-curl-release-webhook/spec.md) | completed | Tested curl deploy trigger and production release |
