@@ -50,3 +50,13 @@ passaram, linhas totais 99,32%; noteUploads 100%, NoteAttachments 100%, editor
 A alteração visual limita-se ao texto de ajuda; não modifica layout nem tokens.
 Não inspecionamos o plano/limite configurado na zona Cloudflare. Sem implantação
 nem publicação de imagem. Fonte oficial registrada na spec.
+
+## Individual file limit — 2026-11-30
+
+Limite reduzido para 10 MB decimais por arquivo no backend e no editor, mantendo
+90 MB por envio. Ajuda e erros em inglês/pt_BR atualizados. Regressões cobrem
+10 MB exatos, um byte acima, arquivo vazio, imagem legada e soma multipart.
+Validação com os mesmos comandos: 37 unidades backend e 14 integrações passaram;
+402/403 linhas no escopo backend (99,75%), serviço de anexos 100%.
+Frontend: 90 testes passaram, linhas globais 99,32%, noteUploads 100% de linhas
+e ramos. Typecheck e compilação pt_BR passaram. Nenhuma implantação realizada.

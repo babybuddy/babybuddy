@@ -28,12 +28,14 @@ class NoteAttachmentUnitTests(SimpleTestCase):
                 service.validate_uploads([Mock()])
 
     def test_total_upload_limit_includes_legacy_photo(self):
-        files = [SimpleNamespace(size=22_500_000)] * 4
+        files = [SimpleNamespace(size=10_000_000)] * 9
         service.validate_uploads(files)
+        with self.assertRaisesMessage(ValidationError, "10 MB"):
+            service.validate_uploads([], [SimpleNamespace(size=10_000_001)])
         with self.assertRaisesMessage(ValidationError, "90 MB"):
             service.validate_uploads(files, [SimpleNamespace(size=1)])
         with self.assertRaisesMessage(ValidationError, "90 MB"):
-            service.validate_uploads([SimpleNamespace(size=22_500_001)] * 4)
+            service.validate_uploads([SimpleNamespace(size=10_000_000)] * 10)
 
     def test_identifies_verified_images_and_rewinds_all_files(self):
         image = BytesIO()

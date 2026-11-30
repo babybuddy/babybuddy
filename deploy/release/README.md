@@ -76,7 +76,7 @@ na imagem 1.0.6. Preserve o volume `/config` completo nos backups: anexos novos
 ficam em `/config/note-attachments`, fora da mídia pública, e dependem dos registros
 no banco para download autenticado. As imagens antigas de notas continuam em
 `/config/media`. Fora do container, o diretório de anexos é irmão de `MEDIA_ROOT`.
-O envio aceita até 20 arquivos por requisição, com 25 MiB por arquivo e 90 MB decimais no total, incluindo a imagem legada
+O envio aceita até 20 arquivos por requisição, com 10 MB por arquivo e 90 MB decimais no total, incluindo a imagem legada
 enviada junto. O navegador também reserva espaço para os campos multipart.
 Esse orçamento fica abaixo dos 100 MB por requisição do Cloudflare Free/Pro;
 um limite personalizado menor na zona ou em outro proxy ainda se aplica.

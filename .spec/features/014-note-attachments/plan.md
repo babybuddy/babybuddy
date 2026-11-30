@@ -16,3 +16,7 @@ O orçamento agregado é validado por `noteUploads.ts` antes do envio de FormDat
 sem ler/copiar o conteúdo dos arquivos para memória; usa File.size, UTF-8 dos
 campos e reserva de cabeçalhos multipart. A validação de domínio inclui anexos e
 substituição da imagem legada. Nenhum contrato de Nginx ou Cloudflare é alterado.
+
+Limite individual ajustado por solicitação do usuário para 10.000.000 bytes
+(10 MB decimais), inclusive substituição da imagem legada. O editor bloqueia
+arquivos vazios ou maiores antes de chamar a API; o backend repete a validação.

@@ -3987,8 +3987,8 @@ msgstr "Anexos"
 msgid "Add files or photos"
 msgstr "Adicionar arquivos ou fotos"
 
-msgid "Up to 20 files per upload, 25 MB each, 90 MB total."
-msgstr "Até 20 arquivos por envio, com até 25 MB cada e 90 MB no total."
+msgid "Up to 20 files per upload, 10 MB each, 90 MB total."
+msgstr "Até 20 arquivos por envio, com até 10 MB cada e 90 MB no total."
 
 msgid "Download attachment"
 msgstr "Baixar anexo"
@@ -4008,8 +4008,8 @@ msgstr "KB"
 msgid "Upload at most 20 files at a time."
 msgstr "Envie no máximo 20 arquivos por vez."
 
-msgid "Each file must be nonempty and no larger than 25 MB."
-msgstr "Cada arquivo deve ter conteúdo e no máximo 25 MB."
+msgid "Each file must be nonempty and no larger than 10 MB."
+msgstr "Cada arquivo deve ter conteúdo e no máximo 10 MB."
 
 msgid "An attachment does not belong to this note."
 msgstr "Um dos anexos não pertence a esta nota."

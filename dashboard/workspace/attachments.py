@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 from PIL import Image, UnidentifiedImageError
 from core.note_attachments import NoteAttachment, delete_stored_file
 
-MAX_FILE_SIZE = 25 * 1024 * 1024
+MAX_FILE_SIZE = 10_000_000
 MAX_UPLOADS = 20
 MAX_TOTAL_SIZE = 90_000_000
 IMAGE_TYPES = {
@@ -20,6 +20,7 @@ IMAGE_TYPES = {
 
 
 def validate_uploads(uploads, other_files=()):
+    other_files = list(other_files)
     if uploads and not settings.BABY_BUDDY["ALLOW_UPLOADS"]:
         raise PermissionDenied
     if len(uploads) > MAX_UPLOADS:
@@ -34,12 +35,12 @@ def validate_uploads(uploads, other_files=()):
                 ]
             }
         )
-    for upload in uploads:
+    for upload in [*uploads, *other_files]:
         if not upload.size or upload.size > MAX_FILE_SIZE:
             raise ValidationError(
                 {
                     "attachments": [
-                        _("Each file must be nonempty and no larger than 25 MB.")
+                        _("Each file must be nonempty and no larger than 10 MB.")
                     ]
                 }
             )
