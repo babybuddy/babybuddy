@@ -1,258 +1,258 @@
-# 004 — Plano técnico
+# 004 — Technical Plan
 
-Referência: [Medication Calendar](spec.md).
+Reference: [Medication Calendar](spec.md).
 
-## Solução e responsabilidades
+## Solution and responsibilities
 
-O calendário é uma apresentação e consulta do domínio de medicação da
-[feature 002](../002-medication-treatment-tracking/plan.md). Não persistir cópias de doses ou de seus estados em um modelo de calendário.
-Eventos próprios usam uma entidade separada conforme ampliação abaixo. Uma projeção de
-leitura monta eventos a partir de `MedicationDose` e administrações avulsas.
+The calendar presents and queries the medication domain from
+[feature 002](../002-medication-treatment-tracking/plan.md). Do not persist copies of doses or their states in a calendar model.
+User-created events use a separate entity as described in the extension below. A read
+projection assembles events from `MedicationDose` and standalone administrations.
 
-| Camada | Responsabilidade proposta |
+| Layer | Proposed responsibility |
 | --- | --- |
-| `core/medications/domain/` | Agenda e regras de desfecho existentes no plano 002; janela e conversão de instantes testáveis |
-| `core/medications/application/` | Consulta autorizada, materialização limitada e confirmação compartilhada |
-| `core/medications/infrastructure/` | Queries ORM, filtros, paginação, joins e exclusão de avulsos já vinculados |
-| `api_v2/medication_calendar.py` e schemas | Projeção tipada do calendário em `/api/v2/` |
-| Views/templates de medicação | Página protegida, filtros, detalhes e formulários |
-| `core/static_src/` | Renderização do calendário/agenda, navegação e submissão dos desfechos |
+| `core/medications/domain/` | Schedule and outcome rules already in plan 002; testable windows and instant conversions |
+| `core/medications/application/` | Authorized queries, bounded materialization and shared confirmation |
+| `core/medications/infrastructure/` | ORM queries, filters, pagination, joins and exclusion of already-linked standalone records |
+| `api_v2/medication_calendar.py` and schemas | Typed calendar projection under `/api/v2/` |
+| Medication views/templates | Protected page, filters, details and forms |
+| `core/static_src/` | Calendar/agenda rendering, navigation and outcome submission |
 
-Dependências: views/routers → casos de uso → regras; adaptadores de ORM e relógio
-nas fronteiras explícitas. A biblioteca visual, se usada, só recebe eventos e
-devolve intenções; não calcula prescrições nem determina o horário salvo.
+Dependencies: views/routers → use cases → rules; ORM and clock adapters
+at explicit boundaries. The visual library, if used, only receives events and
+returns intentions; it does not calculate prescriptions or determine the saved time.
 
-## Consulta e consistência
+## Queries and consistency
 
-Receber janela `[from, to)`, fuso IANA de exibição, criança, tratamento, situação
-e cursor. Propor limite inicial de 62 dias por requisição para cobrir grades mensais;
-validar limite antes de consultar/gerar e permitir navegar sem limitar a duração
-total do tratamento. Rejeitar janela invertida, fuso inválido e filtros não autorizados.
+Accept window `[from, to)`, IANA display time zone, child, treatment, status
+and cursor. Propose an initial limit of 62 days per request to cover monthly grids;
+validate the limit before querying/generating and allow navigation without limiting the total
+treatment duration. Reject inverted windows, invalid time zones and unauthorized filters.
 
-Converter os limites de dias locais para instantes UTC separadamente; um dia não
-é obrigatoriamente um bloco de 24 horas. Ordenar de forma estável por instante e
-identidade do evento. Não considerar apenas o número do dia ou hora sem data/fuso.
+Convert local day boundaries to UTC instants separately; a day is not
+necessarily a 24-hour block. Sort stably by instant and
+event identity. Do not consider only the day number or time without date/time zone.
 
-Garantir materialização idempotente das ocorrências na janela através da 002 após
-autorizar o acesso. A operação interna usa gerador e constraints compartilhados;
-não registra tomada nem envia push por alguém navegar. Em indisponibilidade, retornar
-erro claro; não responder mês vazio como se a agenda não existisse. A leitura deve
-refletir uma revisão coerente; mudança concorrente exige refresh/retry controlado.
+Ensure idempotent materialization of occurrences in the window through 002 after
+authorizing access. The internal operation uses the shared generator and constraints;
+it does not record administration or send push notifications when someone browses. If unavailable, return
+a clear error; do not return an empty month as if the schedule did not exist. Reads must
+reflect a coherent revision; concurrent changes require controlled refresh/retry.
 
-Projetar cada dose pelo horário previsto. Incluir snapshots do tratamento/revisão,
-status derivado, horário real da administração vinculada, auditoria e versão.
-Projeções de avulsos têm tipo e ID distintos e somente horário real. Excluir da
-consulta de avulsos todo `Medication` já vinculado a uma ocorrência, mesmo se o
-horário real cair em outra janela. O histórico existente continua sendo a visão
-completa por data de administração; o calendário organiza doses pela previsão.
+Project each dose by its scheduled time. Include treatment/revision snapshots,
+derived status, actual time of the linked administration, audit and version.
+Standalone projections have a distinct type and ID and only the actual time. Exclude every
+`Medication` already linked to an occurrence from standalone queries, even if the
+actual time falls in another window. Existing history remains the complete view
+by administration date; the calendar organizes doses by their scheduled time.
 
-Paginar sem truncar silenciosamente. Um mês pode carregar resumos diários e buscar
-lista de um dia ao abrir; informar explicitamente paginação e completude. Totais
-devem usar os mesmos filtros e critérios de status, sem ocultar registros não
-carregados. Se o conjunto mudar durante a paginação, reiniciar a leitura em vez de
-misturar revisões como uma captura consistente. Não usar cache como fonte de verdade.
+Paginate without silent truncation. A month may load daily summaries and fetch
+a day's list when opened; explicitly indicate pagination and completeness. Totals
+must use the same filters and status criteria, without hiding unloaded
+records. If the set changes during pagination, restart the read instead of
+mixing revisions as though they were a consistent snapshot. Do not use cache as the source of truth.
 
-## Contrato Ninja proposto
+## Proposed Ninja contract
 
-Composição em `api_v2/api.py`, prefixo `/api/v2/`, namespace `api-v2` e sessão Django.
-Todos os endpoints de dados exigem autenticação, permissão de leitura de medicação
-e acesso não vencido. Preservar rotas DRF em `/api/`.
+Composition in `api_v2/api.py`, `/api/v2/` prefix, `api-v2` namespace and Django session.
+All data endpoints require authentication, medication read permission
+and unexpired access. Preserve DRF routes under `/api/`.
 
-| Método e caminho relativo | Responsabilidade |
+| Method and relative path | Responsibility |
 | --- | --- |
-| `GET medication-calendar/` | Eventos e contagens da janela, filtros, cursor, fuso e `server_now` |
-| `GET medication-doses/{id}/` | Detalhe da ocorrência, reutilizado da 002 |
-| `PUT medication-doses/{id}/outcome/` | Confirmar/corrigir desfecho, reutilizado da 002 |
+| `GET medication-calendar/` | Window events and counts, filters, cursor, time zone and `server_now` |
+| `GET medication-doses/{id}/` | Occurrence detail, reused from 002 |
+| `PUT medication-doses/{id}/outcome/` | Confirm/correct outcome, reused from 002 |
 
-Evento de leitura proposto: `id` tipado (`dose:<id>` ou `administration:<id>`),
-`kind`, criança, tratamento/revisão quando existentes, `scheduled_at`, `taken_at`,
-`recorded_at`, nome, quantidade/unidade, forma/via, orientações, status, responsável,
-versão e ações permitidas. Expor somente o necessário; autorização real permanece
-no backend, mesmo que a UI esconda ações. Não retornar credenciais ou dados de push.
+Proposed read event: typed `id` (`dose:<id>` or `administration:<id>`),
+`kind`, child, treatment/revision when present, `scheduled_at`, `taken_at`,
+`recorded_at`, name, amount/unit, form/route, instructions, status, responsible person,
+version and allowed actions. Expose only what is necessary; actual authorization stays
+in the backend, even if the UI hides actions. Do not return credentials or push data.
 
-Responder com datas ISO 8601 e offsets; cliente não fornece o ator ou `recorded_at`.
-Erros 401/403/404/409/422 seguem o domínio. Cancelar ocorrência pela revisão de
-tratamento é diferente de marcar não dada; manter as operações separadas.
+Respond with ISO 8601 dates and offsets; the client does not supply the actor or `recorded_at`.
+Errors 401/403/404/409/422 follow the domain. Canceling an occurrence through a treatment
+revision differs from marking it not given; keep the operations separate.
 
-## Confirmar sem duplicar
+## Confirm without duplication
 
-Ao abrir detalhe, buscar estado atual e versão. Na ação **Dei agora**, enviar
-`outcome=taken`, `time_mode=now`, chave de idempotência e versão; nenhum horário
-do relógio do navegador determina o registro. **Já dei antes** envia
-`time_mode=explicit` e datetime com offset. Confirmação de associação a ocorrência
-futura, quando aplicável, deve ser explícita e validada também no caso de uso.
+When opening details, fetch current state and version. For **Given now**, send
+`outcome=taken`, `time_mode=now`, idempotency key and version; no browser-clock
+time determines the record. **Given earlier** sends
+`time_mode=explicit` and a datetime with an offset. Confirmation of association with a future
+occurrence, when applicable, must be explicit and also validated in the use case.
 
-Usar o mesmo serviço de confirmação da 002: uma transação cria `Medication`,
-vincula ocorrência e registra auditoria. Retry com mesma chave retorna o horário
-original. Ações diferentes concorrentes exigem reavaliar a versão atual, sem
-sobrescrever silenciosamente o horário de outro cuidador.
+Use the same confirmation service as 002: one transaction creates `Medication`,
+links the occurrence and records the audit. A retry with the same key returns the original
+time. Different concurrent actions require reassessing the current version, without
+silently overwriting another caregiver's time.
 
-O frontend conserva a chave em retry enquanto não sabe o resultado. Somente a
-resposta persistida atualiza o evento para dada. Um 409 recarrega o detalhe; um
-erro de rede oferece consulta/retry, sem confirmar offline. Nunca refazer “Dei
-agora” automaticamente com outra chave após timeout. Não alterar as doses seguintes.
+The frontend retains the key on retry while the result is unknown. Only the
+persisted response updates the event to given. A 409 reloads the detail; a
+network error offers lookup/retry, without offline confirmation. Never automatically repeat
+“Given now” with another key after a timeout. Do not change subsequent doses.
 
-Atualizações por Hoje, legado/admin/importação e calendário devem passar pela
-consistência prevista na 002. Recarregar janela e detalhe após mutação; ao voltar
-ao foco e em polling moderado, buscar versões atuais. Tratar respostas antigas
-com cancelamento/identificador de consulta, preservando os filtros vigentes.
+Updates through Today, legacy/admin/import and calendar must follow the
+consistency defined in 002. Reload the window and detail after mutation; on returning
+to focus and through moderate polling, fetch current versions. Handle old responses
+with cancellation/query identifiers, preserving current filters.
 
-## UI, integração e biblioteca
+## UI, integration and library
 
-Adicionar rota web e entrada Calendário na seção de medicação. Integrar o botão
-Ver no calendário ao cadastro de tratamento. Preservar formulário avulso e sua
-rota; não obrigar converter histórico antigo para usar o calendário.
+Add a web route and Calendar entry in the medication section. Integrate the
+View in calendar button with treatment creation. Preserve the standalone form and its
+route; do not require converting old history to use the calendar.
 
-Escolher biblioteca somente após verificar compatibilidade com JS/Bootstrap,
-licença, suporte a mês/semana/dia, teclado, celular e i18n. Alternativa simples
-de agenda deve funcionar mesmo quando a grade não for adequada. Não escolher
-dependência paga nem instalar pacote nesta etapa documental.
+Choose a library only after checking JS/Bootstrap compatibility,
+license, month/week/day, keyboard, mobile and i18n support. A simple agenda
+alternative must work even when the grid is unsuitable. Do not select
+a paid dependency or install a package during this documentation stage.
 
-O componente visual consome timestamps tipados e labels traduzidos; todos os
-textos de origem em inglês, com pt-BR nos catálogos. Mensagens de status não
-dependem só de cor. Foco retorna ao evento ao fechar detalhe; confirmação e erros
-são anunciados sem tornar toda a grade uma região viva ruidosa. Desabilitar drag
-e resize para não reprogramar tratamentos acidentalmente.
+The visual component consumes typed timestamps and translated labels; all
+source text in English, with pt-BR in catalogs. Status messages do not
+depend on color alone. Focus returns to the event when closing details; confirmation and errors
+are announced without turning the entire grid into a noisy live region. Disable dragging
+and resizing to avoid accidentally rescheduling treatments.
 
-Respeitar `SUB_PATH`, usar URLs resolvidas pelo Django e manter CSRF nas mutações.
-Não guardar respostas de medicação em cache público/service worker. Lembretes
-continuam sob a 002 e infraestrutura compartilhada com 003; navegar no calendário
-não cria outro worker ou mecanismo de notificações.
+Respect `SUB_PATH`, use Django-resolved URLs and retain CSRF for mutations.
+Do not store medication responses in public/service-worker cache. Reminders
+remain under 002 and infrastructure shared with 003; browsing the calendar
+does not create another worker or notification mechanism.
 
-## Impactos e sequência
+## Impact and sequence
 
-1. Entregar contratos de tratamento, ocorrência e confirmação da 002, com os três
-   horários e idempotência; preservar os registros atuais.
-2. Implementar query/projeção do calendário e unitários com fake de repositório/relógio.
-3. Criar endpoint Ninja e testes de autenticação/permissões/contrato.
-4. Implementar navegação, visões, filtros e detalhe, com testes JS determinísticos.
-5. Integrar confirmação/correção compartilhadas e cenários concorrentes.
-6. Localizar, validar celular/teclado, reconstruir estáticos e rodar regressões.
+1. Deliver treatment, occurrence and confirmation contracts from 002, with all three
+   times and idempotency; preserve current records.
+2. Implement calendar query/projection and unit tests with repository/clock fakes.
+3. Create a Ninja endpoint and authentication/permission/contract tests.
+4. Implement navigation, views, filters and detail, with deterministic JS tests.
+5. Integrate shared confirmation/correction and concurrent scenarios.
+6. Localize, validate mobile/keyboard, rebuild static files and run regressions.
 
-Não há nova tabela de eventos nesta proposta. Índices/consultas adicionais devem
-ser justificados e migrados se necessários. Históricos, relatórios e exportação
-legados continuam lendo `Medication`; a projeção não cria exportação nem webhooks
-novos. Desativar a página permite reversão da apresentação sem apagar tratamentos.
+There is no new events table in this proposal. Additional indexes/queries must
+be justified and migrated if necessary. Legacy history, reports and exports
+continue reading `Medication`; the projection does not create new exports or
+webhooks. Disabling the page allows reverting presentation without deleting treatments.
 
-## Validação e cobertura
+## Validation and coverage
 
-Unitários Python: gerador real com relógio fixo, fakes nas fronteiras de banco;
-limites/fusos, filtros, paginação, snapshots, status, joins projetados e deduplicação
-de avulsos/vinculados. Testar routers/schemas leves, autorização e mapeamento de erros
-sem substituir as regras sob teste. Testes com ORM real ficam na suíte de integração.
+Python unit tests: actual generator with a fixed clock, fakes at database boundaries;
+boundaries/time zones, filters, pagination, snapshots, status, projected joins and deduplication
+of standalone/linked records. Test lightweight routers/schemas, authorization and error mapping
+without replacing the rules under test. Tests with the real ORM belong in the integration suite.
 
-Unitários JS: DOM, rede, relógio e biblioteca visual substituídos nas fronteiras;
-validar navegação, filtros, janela local, resumo/listagem completa, três horários,
-submissão e retry da mesma chave, conflito, offline, respostas fora de ordem e foco.
-Cobrir explicitamente o formulário que rejeita futuro e o modo agora sem horário do cliente.
+JS unit tests: DOM, network, clock and visual library replaced at boundaries;
+validate navigation, filters, local window, summary/full listing, three times,
+submission and retry with the same key, conflict, offline, out-of-order responses and focus.
+Explicitly cover the form that rejects future times and now mode without client time.
 
-Ampliar `.coveragerc.unit` e o escopo JS: todos os arquivos novos e linhas alteradas,
-inclusive código não importado pelos testes. Python e JS devem atingir 95% de
-cobertura unitária de linhas separadamente. Registrar comandos reais via `uv run`,
-percentuais, arquivos e exclusões em `tasks.md`; não usar testes de integração/E2E
-ou a cobertura da base Ninja para cumprir a meta desta feature.
+Expand `.coveragerc.unit` and JS scope: all new files and changed lines,
+including code not imported by tests. Python and JS must each reach 95%
+unit line coverage. Record actual commands through `uv run`,
+percentages, files and exclusions in `tasks.md`; do not use integration/E2E tests
+or Ninja foundation coverage to meet this feature's target.
 
-Integração: transação/constraints de confirmação, múltiplos cuidadores, UTC/local,
-revisões de agenda, geração da janela, Django sessão/CSRF/acesso vencido e ausência
-de duplicação em `Medication`. Testar SQLite e PostgreSQL no conjunto da 002/004.
-Regressões: formulário/DRF legado, dashboard, relatórios, timeline e base Ninja.
+Integration: confirmation transaction/constraints, multiple caregivers, UTC/local,
+schedule revisions, window generation, Django session/CSRF/expired access and no
+duplication in `Medication`. Test SQLite and PostgreSQL across 002/004.
+Regressions: legacy form/DRF, dashboard, reports, timeline and Ninja foundation.
 
-Validação manual/E2E: tratamento em ambiente de teste, ver mês/semana/dia/agenda,
-confirmar agora e registrar administração passada, conferir horário real no
-histórico, trocar fuso, retomar foco e testar teclado/celular. Não é necessário
-novo transporte push para concluir a apresentação, mas o fluxo completo de
-tratamento mantém os critérios de push da 002.
+Manual/E2E validation: treatment in a test environment, view month/week/day/agenda,
+confirm now and record a past administration, check actual time in
+history, switch time zones, regain focus and test keyboard/mobile. No new
+push transport is required to finish presentation, but the complete treatment
+workflow retains the push criteria from 002.
 
-## Riscos e pendências
+## Risks and outstanding items
 
-- A 002 ainda é planejamento: não apresentar o calendário como utilizável antes
-  da entrega dos contratos de agenda e confirmação.
-- Validar escolha da biblioteca e licença durante a implementação.
-- Confirmar limites de consulta, volume máximo e atualização em segundo plano.
-- Testar a informação de horário real atravessando dias e fusos diferentes.
-- Não implementar mudança de frequência clínica a partir de atraso registrado.
+- 002 is still in planning: do not present the calendar as usable before
+  delivering schedule and confirmation contracts.
+- Validate library choice and license during implementation.
+- Confirm query limits, maximum volume and background refresh.
+- Test actual-time information across different days and time zones.
+- Do not implement clinical frequency changes based on recorded lateness.
 
 
-## Atualização: frontend Nuxt
+## Update: Nuxt frontend
 
-A migração 009 deve projetar Medicações para Hoje, Calendário, Tratamentos e
-Histórico, com componentes Vue reutilizáveis e contratos Ninja. Essa direção
-substitui as propostas de templates Django/Bootstrap acima. Registro avulso é
-preservado como ação secundária; não será a única tela de medicação. O usuário
-autorizou iniciar a evolução da medicação durante a migração em 29/11/2026.
+Migration 009 must design Medications around Today, Calendar, Treatments and
+History, with reusable Vue components and Ninja contracts. This direction
+supersedes the Django/Bootstrap template proposals above. Standalone recording is
+preserved as a secondary action; it will not be the only medication screen. The user
+authorized starting medication improvements during the migration on 2026-11-29.
 
 ## Calendar event integration
 
-Acrescentar `CalendarEvent` para compromissos próprios: criança, título, início,
-término opcional, fuso IANA, local, notas, cancelamento, criador, datas de auditoria
-e versão de edição. Migration aditiva, sem converter registros antigos. Constraint
-para término posterior ao início; validações de campos/fuso no caso de uso.
+Add `CalendarEvent` for user-created appointments: child, title, start,
+optional end, IANA time zone, location, notes, cancellation, creator, audit dates
+and edit version. Additive migration, without converting old records. Constraint
+requiring end after start; field/time-zone validation in the use case.
 
-Regras independentes de HTTP/ORM em domínio; casos de uso coordenam autorização,
-validação e escrita transacional. Usar versão para rejeitar edição concorrente
-com 409. Django ORM persiste eventos; routers Ninja tipados sob `/api/v2/calendar-events/`
-expõem listagem/criação, detalhe/edição e cancelamento com sessão/CSRF. Endpoints
-legados permanecem intactos. Permissões próprias e acesso não vencido são exigidos.
+HTTP/ORM-independent rules in the domain; use cases coordinate authorization,
+validation and transactional writes. Use version to reject concurrent edits
+with 409. Django ORM persists events; typed Ninja routers under `/api/v2/calendar-events/`
+expose list/create, detail/edit and cancellation with session/CSRF. Legacy
+endpoints remain intact. Dedicated permissions and unexpired access are required.
 
-A projeção conjunta do calendário combina três origens com IDs discriminados:
-`dose:<id>`, `administration:<id>` e `event:<id>`. Cada origem mantém seus próprios
-casos de uso e permissões. A consulta de eventos considera interseção de intervalos
-com a janela e trata início sem término como ponto. Aplicar filtros e paginação
-sem ocultar resultados; nunca expor doses por possuir somente permissão de eventos.
+The combined calendar projection merges three sources with discriminated IDs:
+`dose:<id>`, `administration:<id>` and `event:<id>`. Each source retains its own
+use cases and permissions. Event queries consider interval intersection
+with the window and treat a start without an end as a point. Apply filters and pagination
+without hiding results; never expose doses based only on event permission.
 
-Reutilizar navegação de período, cartões, detalhe e campos de data/hora no Nuxt;
-separar formulário de compromisso e confirmação de dose. Fontes de dados são
-adaptadas a uma união tipada de apresentação. Cancelar evento não chama serviço
-que encerra tratamentos. Não implementar drag-and-drop sem definição específica.
+Reuse period navigation, cards, detail and date/time fields in Nuxt;
+separate the appointment form from dose confirmation. Data sources are
+adapted to a typed presentation union. Canceling an event does not call the service
+that ends treatments. Do not implement drag-and-drop without a specific definition.
 
-Testar unidades de validação, interseção, filtros, discriminação, autorização e
-concorrência com fronteiras mockadas, além de integração ORM/constraints/CSRF e
-interface desktop/móvel claro/escuro. Exigir >=95% de linhas de todo código novo
-Python/TypeScript; registrar comandos via uv run e evidências quando implementado.
-
-
-## Implementação incremental de Upcoming care
-
-Aplicativo Django aditivo `careplans` guarda CalendarEvent e MedicationTreatment.
-O catálogo compartilhado fornece os formulários e CRUD autenticado Ninja em
-`/api/v2/workspace/resources/events/` e `treatments/`. Exige permissões próprias
-de cada ação e leitura de criança. Não modifica endpoints DRF nem tabelas antigas.
-
-`careplans.queries.upcoming` aplica janela de 72 horas, autorização e filtros;
-reutiliza o gerador puro de horários de `core.medications.domain.schedule`.
-Leitura de doses também exige core.view_medication. Cancelamentos são filtrados.
-Erros de agenda/fuso retornam validação traduzida, sem inventar horários.
-`GET /api/v2/upcoming/` possui schema Ninja tipado e sessão Django.
-`UpcomingCare.vue` reutiliza AsyncState, useResource, useAutoRefresh e ActivityIcon;
-CareOverview integra o componente sem acoplar renderização às regras de agenda.
-Migrações novas são aditivas; implantação somente em babybuddy-test após backup.
+Test validation, intersection, filters, discrimination, authorization and
+concurrency units with mocked boundaries, plus ORM/constraints/CSRF integration and
+desktop/mobile light/dark interfaces. Require >=95% line coverage for all new
+Python/TypeScript code; record uv run commands and evidence when implemented.
 
 
-## Calendar and dose confirmation — implementação
+## Incremental Upcoming care implementation
 
-careplans.queries reutiliza a projeção autorizada para montar 42 dias no fuso
-Django ativo; GET /api/v2/calendar/ aceita ano/mês/criança. GET /upcoming/ mantém
-eventos em 72h e limita doses ao dia local; dose_days=3 serve à página Medicações.
-Confirmados são projetados a partir de Medication, independentemente da revisão
-atual ou encerramento do tratamento.
+The additive Django app `careplans` stores CalendarEvent and MedicationTreatment.
+The shared catalog provides forms and authenticated Ninja CRUD at
+`/api/v2/workspace/resources/events/` and `treatments/`. Requires dedicated permissions
+for each action and child reading. Does not modify DRF endpoints or old tables.
 
-DoseAdministration é uma tabela aditiva com ocorrência prevista única por
-tratamento/horário, chave UUID única, vínculo protegido com Medication, ator e
-instante de gravação. confirm_dose é transacional, bloqueia tratamento, valida
-permissões, assinatura da prescrição, pertencimento à agenda e horário efetivo,
-cria Medication e vínculo juntos. A assinatura normaliza quantidade; mudanças
-de criança, dose, instruções ou agenda invalidam a projeção antiga. Retentativa
-com mesma chave/ator/modo/horário retorna o registro original. Conflitos retornam
-409; validação retorna 422. POST /treatments/{id}/confirm/ usa Ninja, sessão e CSRF.
+`careplans.queries.upcoming` applies a 72-hour window, authorization and filters;
+reuses the pure schedule generator in `core.medications.domain.schedule`.
+Reading doses also requires core.view_medication. Cancellations are filtered out.
+Schedule/time-zone errors return translated validation, without inventing times.
+`GET /api/v2/upcoming/` has a typed Ninja schema and Django session.
+`UpcomingCare.vue` reuses AsyncState, useResource, useAutoRefresh and ActivityIcon;
+CareOverview integrates the component without coupling rendering to schedule rules.
+New migrations are additive; deployment only to babybuddy-test after backup.
 
-Nuxt: CalendarWorkspace coordena a consulta; CalendarMonthGrid renderiza dias;
-AgendaEntry e DoseConfirmation são reutilizados nas três superfícies. Datas,
-permissões e estado vêm do backend. Mutation mantém UUID durante retry, não
-confirma offline; polling pausa durante o formulário. MedicationWorkspace separa
-agenda e histórico sem novo cadastro avulso. ChildSelector e ChildIdentity
-compartilham foto/nome/nascimento e usam controles nativos de disclosure/botões,
-Escape, clique externo e foco de retorno. Estilos usam tokens semânticos.
 
-SQLite valida integração local; a garantia transacional e constraints é exercitada
-com ORM, enquanto testes unitários isolam fronteiras. Não afirmar teste concorrente
-em PostgreSQL: essa plataforma não foi executada nesta rodada.
+## Calendar and dose confirmation — implementation
+
+careplans.queries reuses the authorized projection to assemble 42 days in the active
+Django time zone; GET /api/v2/calendar/ accepts year/month/child. GET /upcoming/ retains
+events within 72h and limits doses to the local day; dose_days=3 serves the Medications page.
+Confirmed doses are projected from Medication, regardless of the current revision
+or treatment termination.
+
+DoseAdministration is an additive table with a unique scheduled occurrence per
+treatment/time, unique UUID key, protected link to Medication, actor and
+recording instant. confirm_dose is transactional, locks the treatment, validates
+permissions, prescription signature, schedule membership and actual time,
+creates Medication and the link together. The signature normalizes amount; changes
+to child, dose, instructions or schedule invalidate the old projection. A retry
+with the same key/actor/mode/time returns the original record. Conflicts return
+409; validation returns 422. POST /treatments/{id}/confirm/ uses Ninja, session and CSRF.
+
+Nuxt: CalendarWorkspace coordinates the query; CalendarMonthGrid renders days;
+AgendaEntry and DoseConfirmation are reused across all three surfaces. Dates,
+permissions and state come from the backend. Mutation retains the UUID during retry, does not
+confirm offline; polling pauses while the form is open. MedicationWorkspace separates
+agenda and history without new standalone record creation. ChildSelector and ChildIdentity
+share photo/name/birth date and use native disclosure/button controls,
+Escape, outside click and returning focus. Styles use semantic tokens.
+
+SQLite validates local integration; transactional guarantees and constraints are exercised
+with the ORM, while unit tests isolate boundaries. Do not claim concurrent testing
+on PostgreSQL: that platform was not run in this round.

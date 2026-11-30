@@ -1,12 +1,12 @@
 # Tag Categories — Plan
 
-Modelo core.TagCategory com nome único e JSON de identificadores de formulários;
-lista vazia representa todos. FK opcional em Tag usa SET_NULL. Migration aditiva.
-Formulário Django valida escolhas e reutiliza a projeção de formulários Ninja.
-A projeção filtra sugestões pelo modelo do formulário; regra de elegibilidade
-independente do transporte. Sugestões ganham campos opcionais de categoria.
-Frontend reutiliza CRUD, navegação e novo componente de múltipla escolha; TagPicker
-agrupa sugestões sem esconder etiquetas selecionadas. Catálogo Django traduz textos.
+core.TagCategory model with a unique name and JSON form identifiers;
+an empty list represents all forms. Optional FK on Tag uses SET_NULL. Additive migration.
+The Django form validates choices and reuses the Ninja form projection.
+The projection filters suggestions by form model; the eligibility rule is
+transport-independent. Suggestions gain optional category fields.
+The frontend reuses CRUD, navigation and a new multiple-choice component; TagPicker
+groups suggestions without hiding selected tags. The Django catalog translates text.
 
-Testar regras/formulários com ORM mockado, componente Vue com callbacks controlados,
-integração real de CRUD, permissões e delete. Medir cobertura unitária separada.
+Test rules/forms with mocked ORM, the Vue component with controlled callbacks,
+and actual CRUD, permissions and deletion integration. Measure unit coverage separately.

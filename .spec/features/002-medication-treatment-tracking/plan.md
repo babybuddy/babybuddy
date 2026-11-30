@@ -1,301 +1,301 @@
-# 002 — Plano técnico
+# 002 — Technical Plan
 
-Referência: [Medication Treatment Tracking](spec.md).
+Reference: [Medication Treatment Tracking](spec.md).
 
-## Evolução do módulo existente
+## Evolution of the existing module
 
-Manter `core.Medication` como registro canônico de administração. Acrescentar
-tratamento, revisões de agenda e ocorrências previstas ao domínio existente.
-Reutilizar templates, navegação, permissões Django e relatórios do Baby Buddy.
-Não criar um aplicativo independente com outro histórico de medicações.
+Keep `core.Medication` as the canonical administration record. Add treatment,
+schedule revisions and scheduled occurrences to the existing domain. Reuse Baby
+Buddy templates, navigation, Django permissions and reports. Do not create an
+independent application with a separate medication history.
 
-Organização sugerida, a validar durante a implementação:
+Suggested organization, to validate during implementation:
 
-| Local | Responsabilidade |
+| Location | Responsibility |
 | --- | --- |
-| `core/models.py` e migrations | Novas entidades ORM e vínculo com `Medication` |
-| `core/medications/domain/` | Cálculo puro de agenda, estados e progresso, sem HTTP/ORM |
-| `core/medications/application/` | Casos de uso, autorização e coordenação transacional |
-| `core/medications/infrastructure/` | Queries, persistência, fila de lembretes e adaptador Web Push |
-| `api_v2/medications.py` e schemas | Routers Ninja tipados chamando os casos de uso |
-| `core/forms.py`, views e templates | Interface integrada ao módulo existente |
-| `core/management/commands/` | Comando de geração e despacho periódico |
-| `babybuddy/static_src/` e arquivos coletados | Inscrição push, service worker e interação da interface |
+| `core/models.py` and migrations | New ORM entities and link to `Medication` |
+| `core/medications/domain/` | Pure schedule, state and progress calculations, without HTTP/ORM |
+| `core/medications/application/` | Use cases, authorization and transaction coordination |
+| `core/medications/infrastructure/` | Queries, persistence, reminder queue and Web Push adapter |
+| `api_v2/medications.py` and schemas | Typed Ninja routers calling the use cases |
+| `core/forms.py`, views and templates | Interface integrated into the existing module |
+| `core/management/commands/` | Periodic generation and dispatch command |
+| `babybuddy/static_src/` and collected files | Push subscription, service worker and interface interaction |
 
-Dependência principal: apresentação → aplicação → regras de domínio. Infraestrutura
-implementa os pontos de acesso exigidos pelos casos de uso. Usar ORM e transações
-Django onde necessários, sem wrappers genéricos ou interfaces sem utilidade real.
-Não executar envio de rede em `save()` ou sinais de modelo.
+Main dependency: presentation → application → domain rules. Infrastructure
+implements the access points required by the use cases. Use Django ORM and
+transactions where needed, without generic wrappers or interfaces with no practical
+purpose. Do not perform network delivery in `save()` or model signals.
 
-## Modelo de dados proposto
+## Proposed data model
 
-| Entidade | Dados e invariantes |
+| Entity | Data and invariants |
 | --- | --- |
-| `MedicationTreatment` | Criança, situação, criador e datas de auditoria; identidade estável do tratamento |
-| `MedicationScheduleRevision` | Nome, dosagem informada, quantidade decimal/unidade, via, instruções, frequência, horários, início/término, fuso e vigência; preservar revisões usadas no histórico |
-| `MedicationDose` | Tratamento/revisão, horário previsto, desfecho explícito e vínculo opcional único com `Medication`; unicidade da ocorrência |
-| `MedicationDoseEvent` | Correções e transições com usuário, instante e valores anteriores/novos; histórico de auditoria |
-| `PushSubscription` | Usuário, endpoint, chaves públicas de assinatura, dispositivo e estado; nunca expor a inscrição de outro usuário |
-| `MedicationReminderPreference` | Opt-in por usuário, tratamento e dispositivo |
-| `MedicationReminderDelivery` | Ocorrência, inscrição, tentativas, vencimento, estado e lease; unicidade lógica por dose/dispositivo/tipo de lembrete |
+| `MedicationTreatment` | Child, status, creator and audit dates; stable treatment identity |
+| `MedicationScheduleRevision` | Name, supplied dosage, decimal quantity/unit, route, instructions, frequency, times, start/end, time zone and effective period; preserve revisions used in history |
+| `MedicationDose` | Treatment/revision, scheduled time, explicit outcome and optional unique link to `Medication`; occurrence uniqueness |
+| `MedicationDoseEvent` | Corrections and transitions with user, timestamp and previous/new values; audit history |
+| `PushSubscription` | User, endpoint, public subscription keys, device and state; never expose another user's subscription |
+| `MedicationReminderPreference` | Opt-in per user, treatment and device |
+| `MedicationReminderDelivery` | Occurrence, subscription, attempts, expiration, state and lease; logical uniqueness per dose/device/reminder type |
 
-`PushSubscription` e o transporte/fila devem ser reconciliados com o app
-`notifications` proposto na [feature 003](../003-countdown-activities/plan.md).
-São componentes compartilhados, não tabelas ou service workers duplicados por
-feature. O domínio de medicação mantém somente agenda, preferências e regras próprias.
+Reconcile `PushSubscription` and the transport/queue with the `notifications` app
+proposed in [feature 003](../003-countdown-activities/plan.md). These are shared
+components, not duplicate tables or service workers per feature. The medication
+domain retains only its own schedule, preferences and rules.
 
-Usar `Decimal` na agenda; o `Medication.dosage` legado é `FloatField`. Antes de
-implementar, definir e testar a ponte de representação sem migração silenciosa do
-contrato DRF. Não ampliar a lista de unidades nem converter unidades implicitamente.
+Use `Decimal` in the schedule; legacy `Medication.dosage` is a `FloatField`.
+Before implementation, define and test the representation bridge without silently
+migrating the DRF contract. Do not expand the unit list or implicitly convert units.
 
-Para evitar duas fontes de verdade, a condição tomada é derivada da administração
-vinculada. Sem vínculo, a ocorrência é pendente ou explicitamente não tomada.
-Atraso é calculado a partir do relógio e do horário previsto, não persistido como
-um estado que exige reescrita contínua.
+To avoid two sources of truth, taken status is derived from the linked
+administration. Without a link, an occurrence is pending or explicitly not taken.
+Lateness is calculated from the clock and scheduled time, not persisted as a
+state requiring continuous rewrites.
 
-Histórico legado permanece sem tratamento associado. Migrations aditivas não
-inventam prescrições, usuários responsáveis ou horários futuros para registros antigos.
+Legacy history remains without an associated treatment. Additive migrations do
+not invent prescriptions, responsible users or future times for old records.
 
-## Agenda
+## Schedule
 
-Implementar função pura que recebe revisão, janela temporal e fuso e devolve
-ocorrências previstas. Relógio é argumento/dependência injetada. Validar frequência,
-extremos da janela, duração finita e lista de horários antes de persistir.
+Implement a pure function receiving a revision, time window and time zone and
+returning scheduled occurrences. The clock is an argument/injected dependency.
+Validate frequency, window boundaries, finite duration and time list before persistence.
 
-Usar horizonte configurável e consultas paginadas para não materializar uso contínuo
-infinitamente. No cadastro, materializar a janela inicial em transação; um comando
-periódico estende o horizonte. Consultas podem reconciliar lacunas, mas lembretes
-não dependem de alguém abrir a página. Contagens totais de tratamentos finitos vêm
-da regra de agenda, não somente da janela já materializada.
+Use a configurable horizon and paginated queries to avoid materializing ongoing
+use infinitely. Materialize the initial window in a transaction on registration;
+a periodic command extends the horizon. Queries may reconcile gaps, but reminders
+do not depend on somebody opening the page. Finite-treatment totals come from
+the scheduling rule, not only the materialized window.
 
-`UniqueConstraint` protege contra geração repetida. Revisões aplicam-se a um ponto
-futuro explícito, cancelando apenas ocorrências futuras substituíveis e preservando
-as já resolvidas. Distinguir fim temporal, encerramento manual e resolução das doses.
+`UniqueConstraint` protects against repeated generation. Revisions apply at an
+explicit future point, canceling only replaceable future occurrences and preserving
+resolved ones. Distinguish the temporal end, manual termination and dose resolution.
 
-## Administração e compatibilidade
+## Administration and compatibility
 
-O caso de uso de confirmar dose verifica permissões, revisão da ocorrência e
-estado atual dentro de `transaction.atomic()`. Grava o `Medication`, vincula-o à
-dose e registra a ação. Usar idempotência e atualização condicional compatíveis
-com SQLite e PostgreSQL; não depender apenas de `select_for_update()` no SQLite.
+The dose-confirmation use case checks permissions, occurrence revision and current
+state inside `transaction.atomic()`. It writes `Medication`, links it to the dose
+and records the action. Use idempotency and conditional updates compatible with
+SQLite and PostgreSQL; do not rely only on `select_for_update()` in SQLite.
 
-Escritas equivalentes repetidas retornam o resultado existente; decisões conflitantes
-retornam 409 com o estado atual para atualização da tela. Falha em qualquer etapa
-reverte todas as alterações. O frontend não marca sucesso antes da resposta.
+Repeated equivalent writes return the existing result; conflicting decisions
+return 409 with the current state for refreshing the screen. Failure at any step
+rolls back all changes. The frontend does not mark success before the response.
 
-### Horário real e contrato de confirmação
+### Actual time and confirmation contract
 
-`scheduled_at` permanece na ocorrência; `taken_at` na leitura é um alias de
-`Medication.time`; `recorded_at` e ator pertencem ao evento de auditoria da ação.
-Adicionar `request_id` único por usuário/ação e versão da ocorrência no caso de uso.
-Resolver o horário de “agora” uma única vez, com relógio injetado, e persistir o
-resultado na mesma transação do vínculo. Retry com a mesma chave e payload retorna
-o resultado original; payload divergente ou versão concorrente retorna 409.
+`scheduled_at` remains on the occurrence; `taken_at` in reads is an alias for
+`Medication.time`; `recorded_at` and actor belong to the action's audit event.
+Add a unique `request_id` per user/action and an occurrence version to the use
+case. Resolve “now” only once using an injected clock and persist the result in
+the same transaction as the link. A retry with the same key and payload returns
+the original result; a different payload or concurrent version returns 409.
 
-Schema de escrita de tomada distingue `time_mode=now` e `time_mode=explicit`.
-`now` não aceita horário fornecido; `explicit` exige datetime com offset e rejeita
-valor futuro. `not_taken` não aceita `taken_at`. Corrigir resultado é ação explícita
-com nova chave/versão; nunca transformar um retry em correção. Retornar ID da
-administração, versão e todos os horários persistidos para a UI.
+The taken write schema distinguishes `time_mode=now` and `time_mode=explicit`.
+`now` does not accept a supplied time; `explicit` requires an offset datetime and
+rejects a future value. `not_taken` does not accept `taken_at`. Correcting an
+outcome is an explicit action with a new key/version; never turn a retry into a
+correction. Return administration ID, version and all persisted times to the UI.
 
-Quando `taken_at < scheduled_at`, exigir reconhecimento explícito de que a
-administração corresponde à ocorrência futura selecionada, validado no caso de
-uso e na API. Isso registra a associação escolhida sem recomendar antecipação.
+When `taken_at < scheduled_at`, require explicit acknowledgment that the
+administration corresponds to the selected future occurrence, validated in the
+use case and API. This records the chosen association without recommending early dosing.
 
-O calendário e Hoje chamam esse mesmo caso de uso, pela mesma rota de outcome.
-Não adicionar endpoint de “marcar evento” que atualize um segundo estado de tomada.
+The calendar and Today call the same use case through the same outcome route.
+Do not add a “mark event” endpoint that updates a second taken state.
 
-Inventariar e cobrir as escritas existentes: formulário, DRF, admin, importação,
-exclusões em lote e cascata. Mudanças de `time`/`dosage` na administração vinculada
-refletem o registro real, nunca a prescrição. A desvinculação por exclusão retira a
-condição de tomada e gera auditoria. Preservar a integridade também fora da nova API.
-Sinais podem registrar a invalidação/auditoria, sem executar casos de uso recursivos
-ou I/O externo. Restringir `QuerySet.update()` em dados vinculados quando contornar
-essas invariantes; documentar e testar os caminhos de importação.
+Inventory and cover existing writes: forms, DRF, admin, import, bulk and cascade
+deletions. Changes to a linked administration's `time`/`dosage` reflect the actual
+record, never the prescription. Unlinking through deletion removes taken status
+and produces an audit entry. Preserve integrity outside the new API as well.
+Signals may record invalidation/auditing without recursive use cases or external
+I/O. Restrict `QuerySet.update()` on linked data where it bypasses these invariants;
+document and test import paths.
 
-Atualizar o cartão de medicação para obter o próximo horário da agenda quando há
-vínculo; registros avulsos mantêm o cálculo atual. Administração agendada cria
-apenas um evento de medicação existente e aparece uma única vez nos relatórios.
-Qualquer novo tipo público de webhook precisa de contrato e teste próprios.
+Update the medication card to get the next time from the schedule when a link
+exists; standalone records retain the current calculation. Scheduled administration
+creates only one existing medication event and appears once in reports. Any new
+public webhook type needs its own contract and test.
 
-## API Ninja proposta
+## Proposed Ninja API
 
-Todas as rotas abaixo são novas e ficam sob `/api/v2/`. Os nomes são propostas
-de contrato; não foram implementados.
+All routes below are new and live under `/api/v2/`. Names are contract proposals;
+they have not been implemented.
 
-| Método e caminho relativo | Finalidade |
+| Method and relative path | Purpose |
 | --- | --- |
-| `POST medication-treatments/preview/` | Validar e visualizar agenda sem persistir |
-| `GET/POST medication-treatments/` | Listar por criança e criar tratamento |
-| `GET medication-treatments/{id}/` | Dados, revisão atual e resumo |
-| `POST medication-treatments/{id}/revisions/` | Alterar orientações/agenda com vigência explícita |
-| `POST medication-treatments/{id}/end/` | Encerrar sem apagar histórico |
-| `GET medication-doses/` | Agenda por criança, período e situação, paginada |
-| `GET medication-doses/{id}/` | Ocorrência e instruções históricas |
-| `PUT medication-doses/{id}/outcome/` | Registrar ou corrigir tomada/não tomada, com controle de versão |
-| `GET/PUT medication-treatments/{id}/reminders/` | Preferência do próprio usuário para o tratamento |
-| `GET push/public-key/` | Chave pública VAPID para usuário autenticado |
-| `POST push/subscriptions/` | Inscrever dispositivo do usuário autenticado |
-| `DELETE push/subscriptions/{id}/` | Revogar inscrição própria |
+| `POST medication-treatments/preview/` | Validate and preview the schedule without persisting |
+| `GET/POST medication-treatments/` | List by child and create a treatment |
+| `GET medication-treatments/{id}/` | Data, current revision and summary |
+| `POST medication-treatments/{id}/revisions/` | Change instructions/schedule with an explicit effective period |
+| `POST medication-treatments/{id}/end/` | End without deleting history |
+| `GET medication-doses/` | Paginated schedule by child, period and status |
+| `GET medication-doses/{id}/` | Occurrence and historical instructions |
+| `PUT medication-doses/{id}/outcome/` | Record or correct taken/not taken, with version control |
+| `GET/PUT medication-treatments/{id}/reminders/` | Current user's preference for the treatment |
+| `GET push/public-key/` | Public VAPID key for an authenticated user |
+| `POST push/subscriptions/` | Subscribe the authenticated user's device |
+| `DELETE push/subscriptions/{id}/` | Revoke an owned subscription |
 
-Definir schemas de leitura/escrita separados; usar datas ISO 8601 com offset,
-erros de campo, 401/403, 404 e 409 documentados. Limitar tamanho das consultas e
-inscrições. Sessão Django, CSRF e expiração de acesso precisam de testes efetivos;
-nenhum endpoint clínico será público. O cliente não escolhe o dono da inscrição.
+Define separate read/write schemas; use ISO 8601 dates with offsets, field errors,
+and documented 401/403, 404 and 409 responses. Limit query and subscription sizes.
+Django session, CSRF and access expiry require effective tests; no clinical endpoint
+will be public. The client does not choose the subscription owner.
 
-Ampliar os testes de schema da base Ninja: o teste atual espera somente health.
-Preservar suas verificações de independência do DRF ao acrescentar novos paths.
+Extend Ninja foundation schema tests: the current test expects only health.
+Preserve its DRF independence checks when adding paths.
 
-## Integração com Medication Calendar
+## Medication Calendar integration
 
-A [feature 004](../004-medication-calendar/plan.md) apresenta as ocorrências desta
-feature em mês, semana, dia e agenda. A agenda e a confirmação continuam sob a
-responsabilidade de medicação; o calendário não é um segundo agendador.
+[Feature 004](../004-medication-calendar/plan.md) presents this feature's occurrences
+in month, week, day and agenda views. Scheduling and confirmation remain the
+medication domain's responsibility; the calendar is not a second scheduler.
 
-Expor consulta de janela limitada com criança, tratamento, situação e fuso de
-exibição. Antes de responder, a aplicação garante a materialização idempotente das
-ocorrências da janela usando o gerador desta feature; essa reconciliação interna
-não confirma doses nem dispara lembretes. GET de calendário exige autorização antes
-de materializar. Grandes consultas são paginadas/limitadas, nunca truncadas silenciosamente.
+Expose a bounded-window query with child, treatment, status and display time zone.
+Before responding, the application ensures idempotent materialization of the
+window's occurrences using this feature's generator; this internal reconciliation
+does not confirm doses or dispatch reminders. Calendar GET requires authorization
+before materialization. Large queries are paginated/limited, never silently truncated.
 
-O horizonte periódico dos lembretes não limita o mês que o usuário pode consultar.
-Uso contínuo gera somente a janela solicitada, nunca todas as doses futuras.
-Manter IDs estáveis para a mesma ocorrência e cancelar explicitamente as substituídas
-por revisões. A consulta inclui os snapshots de orientações usados por cada dose.
+The reminders' periodic horizon does not limit which month the user may query.
+Ongoing use generates only the requested window, never all future doses. Keep
+stable IDs for the same occurrence and explicitly cancel those replaced by
+revisions. The query includes instruction snapshots used by each dose.
 
-Em leitura, derivar `taken_at` da administração vinculada e `recorded_at` do evento
-de confirmação/correção vigente. Expor versão para detecção de alterações simultâneas.
-Remoções ou alterações pelas entradas legadas invalidam essa projeção imediatamente;
-não manter cache do calendário como fonte de verdade.
+In reads, derive `taken_at` from the linked administration and `recorded_at` from
+the current confirmation/correction event. Expose a version to detect simultaneous
+changes. Removals or changes through legacy entry points invalidate this projection
+immediately; do not use a calendar cache as the source of truth.
 
-## Web Push e processo periódico
+## Web Push and periodic process
 
-Usar Web Push padrão com VAPID, service worker e inscrição por dispositivo.
-Selecionar a biblioteca Python compatível e mantida durante a implementação;
-registrar a dependência via uv. Guardar chave privada em configuração de ambiente,
-nunca na especificação, bundle, resposta HTTP ou repositório.
+Use standard Web Push with VAPID, a service worker and per-device subscription.
+Select a compatible, maintained Python library during implementation; register
+the dependency through uv. Store the private key in environment configuration,
+never in the specification, bundle, HTTP response or repository.
 
-O comando proposto é `uv run python manage.py dispatch_medication_reminders`;
-um modo contínuo pode acrescentar `--every`. Ele deve gerar ocorrências necessárias,
-reconciliar a fila e despachar os lembretes vencidos. A gestão desse processo pelo
-ambiente de implantação é parte da entrega operacional, não um timer no navegador.
-Não reutilizar a fila de webhooks como se ela já fosse um agendador de doses.
+The proposed command is `uv run python manage.py dispatch_medication_reminders`;
+a continuous mode may add `--every`. It must generate required occurrences,
+reconcile the queue and dispatch due reminders. Managing this process in the
+deployment environment is part of operational delivery, not a browser timer.
+Do not reuse the webhook queue as though it were already a dose scheduler.
 
-Fluxo planejado:
+Planned flow:
 
 ```mermaid
 flowchart LR
-    Treatment[Tratamento e revisão] --> Schedule[Gerar ocorrências]
-    Schedule --> Queue[Fila persistente]
-    Queue --> Worker[Processo de envio]
-    Worker --> Provider[Serviço Web Push]
+    Treatment[Treatment and revision] --> Schedule[Generate occurrences]
+    Schedule --> Queue[Persistent queue]
+    Queue --> Worker[Delivery process]
+    Worker --> Provider[Web Push service]
     Provider --> SW[Service worker]
-    SW --> Notification[Notificação no dispositivo]
-    Notification --> Dose[Tela da dose com autenticação]
+    SW --> Notification[Device notification]
+    Notification --> Dose[Dose screen with authentication]
 ```
 
-Reivindicar entregas por lease/atualização condicional com recuperação após crash,
-compatível com SQLite. Não manter transação aberta durante a chamada de rede.
-Revalidar permissões, opt-in e estado imediatamente antes do envio. Uma confirmação
-simultânea pode ocorrer após essa verificação; a mensagem é genérica e sua abertura
-sempre consulta o estado atual, sem afirmar que a dose continua pendente.
+Claim deliveries using leases/conditional updates with crash recovery compatible
+with SQLite. Do not hold a transaction open during a network call. Revalidate
+permissions, opt-in and state immediately before sending. A simultaneous
+confirmation may occur after this check; the message is generic and opening it
+always queries current state, without asserting that the dose is still pending.
 
-Persistir tentativas e backoff limitado; tratar 404/410 do provedor desativando a
-inscrição, e 429/5xx como falhas temporárias conforme resposta e vencimento. Usar
-identificador estável/tag por ocorrência para reduzir repetição visual. Timeout
-após aceitação pelo provedor pode causar repetição; não prometer exactly-once.
+Persist attempts and bounded backoff; handle provider 404/410 by deactivating the
+subscription, and 429/5xx as temporary failures according to response and expiry.
+Use a stable identifier/tag per occurrence to reduce visual duplication. A timeout
+after provider acceptance may cause repetition; do not promise exactly-once delivery.
 
-Janela inicial sugerida para revisão: validade até o menor valor entre próximo
-horário previsto e `scheduled_at + 1 hora`. Isso controla apenas notificação antiga,
-nunca o prazo para tomar medicamento. Não ativar repetição periódica de alertas por padrão.
-Mostrar falhas e última execução do processo, sem conteúdo clínico nos logs.
+Suggested initial window for review: validity until the earlier of the next
+scheduled time and `scheduled_at + 1 hour`. This controls only stale notifications,
+never the deadline for taking medication. Do not enable periodic alert repetition
+by default. Show failures and the process's last run, without clinical content in logs.
 
-O service worker deve ser servido no escopo correto da instalação, inclusive com
-`SUB_PATH`, com tipo de conteúdo adequado e atualização de cache controlada.
-Preservar o manifest existente e não armazenar respostas autenticadas em cache
-offline. Validar destinos push aceitos para impedir chamadas a endereços internos
-ou URLs arbitrárias e não seguir redirecionamentos de envio.
+Serve the service worker at the correct installation scope, including `SUB_PATH`,
+with the appropriate content type and controlled cache updates. Preserve the
+existing manifest and do not cache authenticated responses offline. Validate
+accepted push destinations to prevent calls to internal addresses or arbitrary
+URLs, and do not follow delivery redirects.
 
-## Compatibilidade do navegador
+## Browser compatibility
 
-Detectar APIs disponíveis e permissão em tempo de execução. Solicitar consentimento
-por botão; oferecer instrução específica para instalar na tela inicial em iOS/iPadOS
-quando necessário. Sem suporte/permissão, a agenda continua funcionando e informa
-que os lembretes daquele dispositivo não estão ativos.
+Detect available APIs and permission at runtime. Request consent through a button;
+provide specific home-screen installation instructions on iOS/iPadOS when required.
+Without support/permission, the schedule continues to work and states that
+reminders for that device are inactive.
 
-Fontes técnicas consultadas em 2026-11-29:
+Technical sources consulted on 2026-11-29:
 
-- [MDN — Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API): recebimento por service worker sem página ativa.
-- [MDN — push event](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/push_event): contexto seguro e evento de recebimento.
-- [WebKit — Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/): fluxo na tela inicial e solicitação por interação do usuário.
-- [MDN — applicationServerKey](https://developer.mozilla.org/en-US/docs/Web/API/PushSubscriptionOptions/applicationServerKey): chave pública da aplicação na inscrição.
+- [MDN — Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API): service-worker receipt without an active page.
+- [MDN — push event](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/push_event): secure context and receipt event.
+- [WebKit — Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/): home-screen flow and request through user interaction.
+- [MDN — applicationServerKey](https://developer.mozilla.org/en-US/docs/Web/API/PushSubscriptionOptions/applicationServerKey): application public key in the subscription.
 
-Essas fontes orientam a implementação; o suporte nos dispositivos reais precisa
-de teste com página fechada. Não confundir API de notificação em primeiro plano
-com entrega Web Push em segundo plano.
+These sources guide implementation; support on actual devices requires testing
+with the page closed. Do not confuse a foreground notification API with
+background Web Push delivery.
 
-## Validação e cobertura
+## Validation and coverage
 
-Testes unitários com relógio fixo, repositórios/fila fake e transporte push mockado:
-agenda por intervalo e horários, meia-noite, fim exclusivo, fusos/DST, estados,
-progresso, revisão, autorização, idempotência, montagem da mensagem e retries.
-Testar JavaScript com mocks de `Notification`, `PushManager`, service worker e rede.
+Unit tests with a fixed clock, fake repositories/queue and mocked push transport:
+interval and fixed-time schedules, midnight, exclusive end, time zones/DST,
+states, progress, revision, authorization, idempotency, message construction and
+retries. Test JavaScript with mocked `Notification`, `PushManager`, service worker
+and network.
 
-Cobrir “agora” com relógio injetado, horário explícito anterior, rejeição de futuro,
-retry após timeout sem mudança do horário, ações concorrentes de cuidadores e
-confirmação através do calendário. Verificar os três horários e troca de dia/fuso.
+Cover “now” with an injected clock, earlier explicit time, future-time rejection,
+retry after timeout without changing time, concurrent caregiver actions and
+confirmation through the calendar. Check all three times and day/time-zone changes.
 
-Medir cobertura unitária de pelo menos 95% do código novo/alterado, incluindo
-frontend quando houver lógica executável. Ampliar `.coveragerc.unit` para os módulos
-Python acrescentados e configurar medição separada para JavaScript. Incluir arquivos
-não executados; não usar resultados de integração para preencher a meta unitária.
+Measure unit coverage of at least 95% of new/changed code, including frontend
+executable logic. Extend `.coveragerc.unit` for added Python modules and configure
+separate JavaScript measurement. Include unexecuted files; do not use integration
+results to fill the unit target.
 
-Integrações separadas verificam migrations, constraints, transações/concorrência,
-registros vinculados, autorização real/CSRF, DRF legado, admin/importação e filas.
-Usar banco de teste e transporte push fake. Regressões cobrem dashboard, relatórios,
-API e a funcionalidade de medicação existente.
+Separate integrations verify migrations, constraints, transactions/concurrency,
+linked records, real authorization/CSRF, legacy DRF, admin/import and queues.
+Use a test database and fake push transport. Regressions cover dashboard, reports,
+API and existing medication functionality.
 
-Validação em navegador verifica celular/desktop, teclado, tradução, permissão
-negada, inscrição revogada, página fechada, clique com sessão vencida e retorno
-da rede. Usar ambiente de teste controlado e dispositivos definidos para entrega.
+Browser validation checks mobile/desktop, keyboard, translation, denied permission,
+revoked subscription, closed page, click with an expired session and network
+recovery. Use a controlled test environment and the devices defined for delivery.
 
-## Ordem de implementação e operação
+## Implementation and operation sequence
 
-1. Resolver definições operacionais e preparar dependências/comandos uv.
-2. Implementar regras puras com testes, modelos e migrations aditivas.
-3. Implementar casos de uso e integração com a administração existente.
-4. Criar API Ninja e testes de contratos/permissões.
-5. Evoluir as telas existentes e corrigir traduções de medicação; entregar os
-   contratos de consulta/confirmação usados pela feature 004.
-6. Implementar inscrições, service worker, outbox e processo de lembretes.
-7. Validar cobertura, regressões, navegação e Web Push em dispositivo real.
-8. Documentar variáveis, HTTPS, processo supervisionado, recuperação e limites.
+1. Resolve operational definitions and prepare uv dependencies/commands.
+2. Implement pure rules with tests, models and additive migrations.
+3. Implement use cases and integration with existing administration.
+4. Create the Ninja API and contract/permission tests.
+5. Evolve existing screens and correct medication translations; deliver the
+   query/confirmation contracts used by feature 004.
+6. Implement subscriptions, service worker, outbox and reminder process.
+7. Validate coverage, regressions, navigation and Web Push on an actual device.
+8. Document variables, HTTPS, supervised process, recovery and limitations.
 
-Antes da implantação, preparar backup e estratégia de retorno que preserve os
-novos dados. Desligar o worker e o opt-in interrompe os lembretes sem apagar
-tratamentos ou histórico. Não usar rollback destrutivo de migrations como rotina.
+Before deployment, prepare a backup and a rollback strategy that preserves new
+data. Turning off the worker and opt-in stops reminders without deleting
+treatments or history. Do not use destructive migration rollback routinely.
 
-O contêiner atual da VM não tem uv, conforme informado pelo usuário. Comandos de
-desenvolvimento e testes permanecem via uv; o guia operacional da imagem deve usar
-`python manage.py ...` com o ambiente Django/banco do serviço, sem exigir instalação
-implícita de uv na VM.
+The VM's current container has no uv, as reported by the user. Development and
+test commands remain through uv; the image's operational guide must use
+`python manage.py ...` with the service's Django/database environment, without
+implicitly requiring uv installation on the VM.
 
+## Update: Nuxt frontend
 
-## Atualização: frontend Nuxt
+Migration 009 must design Medications around Today, Calendar, Treatments and
+History, with reusable Vue components and Ninja contracts. This direction
+supersedes the Django/Bootstrap template proposals above. Standalone recording
+remains a secondary action; it will not be the only medication screen. The user
+authorized starting medication evolution during the migration on 29/11/2026.
 
-A migração 009 deve projetar Medicações para Hoje, Calendário, Tratamentos e
-Histórico, com componentes Vue reutilizáveis e contratos Ninja. Essa direção
-substitui as propostas de templates Django/Bootstrap acima. Registro avulso é
-preservado como ação secundária; não será a única tela de medicação. O usuário
-autorizou iniciar a evolução da medicação durante a migração em 29/11/2026.
+## Interval units — implementation
 
-## Interval units — implementação
-
-MedicationTreatmentForm expõe interval_value (decimal) e interval_unit (radio),
-reutilizando FormField e os controles de escolha do frontend. O formulário converte
-para interval_minutes antes da validação de agenda e persistência. Exige minutos
-inteiros positivos, dentro do limite do IntegerField. Campo legado permanece aceito
-para consumidores anteriores, mas oculto na projeção; campos novos têm precedência
-quando enviados. Nenhuma alteração no modelo, API de horários ou frontend executável.
-Catálogo gettext traduz rótulos, opções e erros. Testes isolam ORM; integração cobre
-criação/edição, leitura do formulário, validação e persistência de horas/minutos.
+MedicationTreatmentForm exposes interval_value (decimal) and interval_unit
+(radio), reusing FormField and frontend choice controls. The form converts to
+interval_minutes before schedule validation and persistence. It requires positive
+whole minutes within the IntegerField limit. The legacy field remains accepted
+for earlier consumers but is hidden in the projection; new fields take precedence
+when submitted. No model, scheduling API or executable frontend change.
+The gettext catalog translates labels, options and errors. Tests isolate the ORM;
+integration covers creation/editing, form reads, validation and persistence of hours/minutes.

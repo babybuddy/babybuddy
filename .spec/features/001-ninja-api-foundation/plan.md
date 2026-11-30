@@ -1,42 +1,42 @@
-# 001 — Plano técnico
+# 001 — Technical Plan
 
-## Composição e dependências
+## Composition and dependencies
 
-`api_v2/api.py` compõe o `NinjaAPI` com namespace próprio e autenticação Django
-por sessão. `api_v2/health.py` contém o router e o schema tipado de liveness.
-O URLconf principal monta essa composição em `/api/v2/` antes da API DRF.
+`api_v2/api.py` composes `NinjaAPI` with its own namespace and Django session
+authentication. `api_v2/health.py` contains the liveness router and typed schema.
+The main URLconf mounts this composition at `/api/v2/` before the DRF API.
 
-Não há modelo, persistência, migration ou regra de negócio nesta entrega. A camada
-HTTP retorna uma resposta estática. A organização permite acrescentar routers
-que chamem casos de uso independentes de HTTP nas próximas features.
+This delivery includes no model, persistence, migration or business rule. The HTTP
+layer returns a static response. The organization allows future features to add
+routers that call use cases independent of HTTP.
 
-Adicionar Django Ninja 1.8.0 ao `Pipfile` e `requirements.txt` para manter compatibilidade
-com a instalação existente. Executar comandos com `uv run --with-requirements
-requirements.txt`, sem invocar Pipenv. Não substituir os gerenciadores e o CI
-legados nesta feature.
+Add Django Ninja 1.8.0 to `Pipfile` and `requirements.txt` to retain compatibility
+with the existing installation. Run commands with `uv run --with-requirements
+requirements.txt`, without invoking Pipenv. Do not replace the legacy package
+managers and CI in this feature.
 
-## Validação
+## Validation
 
-- Testes unitários do handler com request mockado, contrato de resposta, rejeição
-  de escritas, configuração de autenticação e montagem independente das APIs.
-- Testes de integração de roteamento com cliente Django: URLconf e middleware reais,
-  docs, schema, health, 404 para rota v2 inexistente e resolução das rotas DRF.
-- Suíte existente para detectar regressões da montagem no URLconf compartilhado.
-- `.coveragerc.unit` mede somente a suíte unitária, cobrindo `api_v2` e o URLconf
-  alterado, com limite mínimo de 95%. Os testes são excluídos do denominador;
-  código de produção não executado permanece incluído. A configuração deve ser
-  ampliada conforme futuras features acrescentarem módulos.
-- Incluir `api_v2` na configuração geral de cobertura existente.
+- Handler unit tests with a mocked request, response contract, rejected writes,
+  authentication configuration and independent API mounting.
+- Routing integration tests with the Django client: real URLconf and middleware,
+  docs, schema, health, 404 for a nonexistent v2 route and DRF route resolution.
+- Existing suite to detect regressions in the shared URLconf mounting.
+- `.coveragerc.unit` measures only the unit suite, covering `api_v2` and the changed
+  URLconf, with a minimum threshold of 95%. Tests are excluded from the denominator;
+  unexecuted production code remains included. Extend the configuration as future
+  features add modules.
+- Include `api_v2` in the existing overall coverage configuration.
 
-## Referências
+## References
 
-- [Versionamento no Django Ninja](https://django-ninja.dev/guide/versioning/).
-- [Testes no Django Ninja](https://django-ninja.dev/guide/testing/).
-- [Autenticação no Django Ninja](https://django-ninja.dev/guide/authentication/).
+- [Django Ninja versioning](https://django-ninja.dev/guide/versioning/).
+- [Django Ninja testing](https://django-ninja.dev/guide/testing/).
+- [Django Ninja authentication](https://django-ninja.dev/guide/authentication/).
 
-## Limites
+## Limitations
 
-O DRF continua sendo responsável pela API atual. Autenticação por sessão no Ninja
-não substitui as regras de permissão por modelo do DRF. Health não verifica
-disponibilidade de dependências. O bloqueio unitário é executado localmente;
-a integração da nova medição ao CI permanece pendente.
+DRF remains responsible for the current API. Session authentication in Ninja does
+not replace DRF's model permission rules. Health does not check dependency
+availability. The unit-test gate runs locally; integrating the new measurement
+into CI remains pending.

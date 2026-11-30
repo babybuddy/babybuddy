@@ -1,44 +1,44 @@
-# 007 — Plano técnico
+# 007 — Technical Plan
 
-Referências: [spec](spec.md), [tarefas](tasks.md).
+References: [spec](spec.md), [tasks](tasks.md).
 
-Nova projeção de leitura em dashboard/activity_charts.py: validação de período
-(até 31 dias), permissão por criança/modelo, interseção dos intervalos e timers
-ativos associados à criança. Router Ninja separado em /api/v2/activity-charts/.
-Sem alterar tabelas, migrations ou contratos DRF; endpoint anterior preservado.
-Metadados de tipos/cores vêm do backend, com override de settings.
+New read projection in dashboard/activity_charts.py: period validation
+(up to 31 days), child/model permissions, interval intersection and active timers
+associated with the child. Separate Ninja router at /api/v2/activity-charts/.
+No changes to tables, migrations or DRF contracts; the previous endpoint is preserved.
+Type/color metadata comes from the backend, with settings overrides.
 
-Frontend: funções puras em lib/activityCharts.ts para limites locais, recorte,
-empilhamento, varredura de intervalos e geometria SVG. Tipos e metadados separados.
-Composable gerencia HTTP, relógio e concorrência de respostas. Componentes de
-renderização recebem projeções por props, sem conhecer API ou modelos Django.
-ChartFrame, ChartLegend, ChartTooltip, DateNavigation, ActivityIcon e ThemeToggle
-compartilhados; quatro gráficos independentes e ActivityCharts como composição.
-SVG e CSS nativos, sem biblioteca de gráficos ou serviço externo.
+Frontend: pure functions in lib/activityCharts.ts for local boundaries, clipping,
+stacking, interval sweeping and SVG geometry. Separate types and metadata.
+A composable manages HTTP, the clock and response concurrency. Rendering components
+receive projections through props, without knowledge of the API or Django models.
+Shared ChartFrame, ChartLegend, ChartTooltip, DateNavigation, ActivityIcon and
+ThemeToggle; four independent charts composed by ActivityCharts.
+Native SVG and CSS, without a chart library or external service.
 
-Testes puros com intervalos reais, limites, soma de percentuais e meias-noites;
-unitários ORM com mocks, integrações de autorização/filtros/contrato. Vitest cobre
-componentes reais, interação, tema, relógio e respostas fora de ordem. Medir todos
-os arquivos em .coveragerc.unit e vitest.config.ts, separadamente de integração.
-Build/testes pesados no Docker remoto do Jatobá. Deploy por digest com backup online
-do SQLite do k3s; manter PVC e verificar contagens antes/depois.
+Pure tests with real intervals, boundaries, percentage totals and midnights;
+ORM unit tests with mocks, authorization/filter/contract integrations. Vitest covers
+real components, interaction, theme, clock and out-of-order responses. Measure all
+files in .coveragerc.unit and vitest.config.ts, separately from integration.
+Heavy builds/tests on Jatobá's remote Docker. Deploy by digest with an online
+backup of k3s SQLite; retain the PVC and verify counts before/after.
 
-## Revisão visual e localização — somente planejada
+## Visual and localization revision — planned only
 
-Usar a referência preservada na spec para ajustar TimelinePlot e seus wrappers
-diário/semanal, compartilhando escala, espaçamento, barras e marcadores. Preservar
-o processamento puro de recorte e sobreposição; alterar apenas a geometria que
-for necessária e cobrir suas mudanças com testes. Cores e ordenação ficam na
-projeção de metadados, com o mesmo contrato para todos os gráficos.
+Use the reference preserved in the spec to adjust TimelinePlot and its daily/weekly
+wrappers, sharing scale, spacing, bars and markers. Preserve the pure clipping and
+overlap processing; change only the geometry required and cover its changes with
+tests. Colors and ordering remain in the metadata projection, with the same
+contract for all charts.
 
-Auditar as strings e formatações de todo o frontend, inclusive componentes SVG,
-menus e estados. Usar os catálogos Django existentes e transportar mensagens no
-contrato de sessão; idioma/fuso ativos devem chegar aos formatadores compartilhados
-e às requisições. Manter cálculo de duração separado de sua apresentação traduzida.
-Sem traduções ad hoc ou um segundo dicionário português dentro dos componentes.
+Audit strings and formatting across the frontend, including SVG components,
+menus and states. Use existing Django catalogs and carry messages in the session
+contract; the active language/time zone must reach shared formatters and requests.
+Keep duration calculation separate from its translated presentation.
+No ad hoc translations or second Portuguese dictionary inside components.
 
-Testar pt-BR e inglês com relógio e sessão controlados, incluindo interpolação,
-plurais, unidades, percentuais e textos acessíveis. Conferir a referência no
-navegador com dados reais em desktop/celular e todos os temas expostos. Os testes
-da entrega inicial não substituem essa validação da revisão. Nenhum novo endpoint
-ou alteração de persistência está definido por esta revisão documental.
+Test pt-BR and English with a controlled clock and session, including interpolation,
+plurals, units, percentages and accessible text. Check the reference in a browser
+with real data on desktop/mobile and all exposed themes. Tests from the initial
+delivery do not replace this revision's validation. This documentation revision
+defines no new endpoint or persistence change.

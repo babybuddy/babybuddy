@@ -1,61 +1,61 @@
 # NNN — English Feature Name
 
-- Estado: rascunho
-- Criada em: AAAA-MM-DD
-- Atualizada em: AAAA-MM-DD
-- Prioridade: a definir
-- Referência de código: branch/commit analisado
+- Status: draft
+- Created: YYYY-MM-DD
+- Updated: YYYY-MM-DD
+- Priority: to be defined
+- Code reference: inspected branch/commit
 
-Manter o título e o nome da pasta da feature em inglês. A descrição pode ser
-escrita em português brasileiro.
+Keep the feature title and folder name in English. The description may be in
+Brazilian Portuguese.
 
-Documentos relacionados: [plano técnico](plan.md) e [tarefas](tasks.md).
+Related documents: [technical plan](plan.md) and [tasks](tasks.md).
 
-## Problema e objetivo
+## Problem and objective
 
-Descrever o problema observado, quem é afetado e qual resultado se espera.
-Incluir um exemplo concreto do fluxo atual e do fluxo desejado.
+Describe the observed problem, who is affected and the expected outcome.
+Include a concrete example of the current and desired workflows.
 
-## Escopo
+## Scope
 
-- Incluído: preencher.
-- Fora do escopo: preencher quando necessário para evitar ambiguidade.
+- Included: fill in.
+- Out of scope: fill in where necessary to avoid ambiguity.
 
-## Comportamento atual e fontes
+## Current behavior and sources
 
-Indicar arquivos, rotas, modelos e documentação consultados. Distinguir observação
-do código, comportamento reproduzido e hipótese ainda não verificada.
+List the files, routes, models and documentation consulted. Distinguish code
+observations, reproduced behavior and hypotheses that have not yet been verified.
 
-## Requisitos
+## Requirements
 
-| ID | Comportamento esperado |
+| ID | Expected behavior |
 | --- | --- |
-| RF-01 | Substituir por um requisito concreto e verificável. |
+| RF-01 | Replace with a concrete, verifiable requirement. |
 
-Descrever permissões, dados de entrada, validações, erros e casos de borda
-relevantes. Registrar requisitos de desempenho ou usabilidade apenas quando houver
-uma necessidade e uma forma de verificação definidas.
+Describe relevant permissions, inputs, validations, errors and edge cases.
+Record performance or usability requirements only where there is a need and a
+specified way to verify them.
 
-## Critérios de aceite
+## Acceptance criteria
 
-- [ ] CA-01 (RF-01): dado um contexto específico, quando uma ação ocorrer, então
-      um resultado observável deve acontecer.
-- [ ] Acrescentar cenários de erro, acesso negado e regressão conforme a mudança.
-- [ ] Todo comportamento executável criado ou alterado possui testes unitários,
-      com mocks ou fakes nas dependências pertinentes.
-- [ ] A cobertura de linhas do código de produção novo ou alterado é de pelo
-      menos 95%, medida exclusivamente pela suíte unitária.
-- [ ] Testes unitários e verificações de regressão aplicáveis passam via `uv run`,
-      com comandos, escopo e resultados registrados em `tasks.md`.
+- [ ] CA-01 (RF-01): given a specific context, when an action occurs, an
+      observable outcome follows.
+- [ ] Add error, access-denied and regression scenarios as appropriate to the change.
+- [ ] Every new or changed executable behavior has unit tests, with mocks or
+      fakes at relevant dependency boundaries.
+- [ ] Line coverage of new or changed production code is at least 95%, measured
+      exclusively with the unit suite.
+- [ ] Applicable unit tests and regression checks pass through `uv run`, with
+      commands, scope and results recorded in `tasks.md`.
 
-## Decisões e dúvidas
+## Decisions and open questions
 
-| Data | Decisão ou dúvida | Justificativa / situação |
+| Date | Decision or open question | Rationale / status |
 | --- | --- | --- |
-| AAAA-MM-DD | Preencher | Pendente ou decisão tomada e seu motivo |
+| YYYY-MM-DD | Fill in | Pending or decision made and its reason |
 
-## Resultado
+## Outcome
 
-Preencher ao finalizar: comportamento entregue, arquivos principais, limitações
-restantes e referências a commits ou PRs, se existirem. Marcar como concluída
-somente quando os critérios aplicáveis tiverem sido atendidos.
+Fill in on completion: delivered behavior, main files, remaining limitations and
+references to commits or PRs, if any. Mark as complete only when the applicable
+criteria have been met.

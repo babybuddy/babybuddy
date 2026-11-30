@@ -1,26 +1,26 @@
 # Release Deploy Webhook — Tasks
 
-- [x] Tags versão/latest e job dependente usando ambiente prod.
-- [x] Secret referenciado, sem valor persistido no código.
-- [x] Helper HTTPS com timeout, logs sem URL e bloqueio de redirects.
-- [x] 5 testes unitários passando; cobertura 41/41 linhas (100%).
-- [x] YAML validado e contratos needs/environment/tags conferidos.
-- [ ] Confirmar build/push no GitHub Actions e resposta do webhook.
-- [ ] Confirmar saúde da instalação após implantação.
+- [x] Version/latest tags and dependent job using the prod environment.
+- [x] Secret referenced, without persisting its value in code.
+- [x] HTTPS helper with timeout, logs without URL and blocked redirects.
+- [x] 5 unit tests passing; coverage 41/41 lines (100%).
+- [x] YAML validated and needs/environment/tags contracts checked.
+- [ ] Confirm build/push in GitHub Actions and webhook response.
+- [ ] Confirm installation health after deployment.
 
-Comandos: uv run coverage run --rcfile=.coveragerc.deploy -m unittest babybuddy.tests.test_release_deploy_unit;
-uv run coverage report --rcfile=.coveragerc.deploy. HTTP e ambiente mockados,
-sucesso, erro HTTP, erro de rede, timeout (OSError) e URL inválida exercitados.
+Commands: uv run coverage run --rcfile=.coveragerc.deploy -m unittest babybuddy.tests.test_release_deploy_unit;
+uv run coverage report --rcfile=.coveragerc.deploy. HTTP and environment mocked,
+success, HTTP error, network error, timeout (OSError) and invalid URL exercised.
 
-Correção de diagnóstico em 30/11/2026:
-- [x] Status visível para respostas não 2xx e HTTPError, incluindo redirects.
-- [x] Categorias seguras para DNS, timeout, TLS/certificado e conexão.
-- [x] Regressões verificam ausência do token nos logs, fechamento da resposta
-  de erro e uma única chamada HTTP, com dependências mockadas.
-- [x] Comandos de cobertura acima repetidos: 100% do helper, sem exclusões.
+Diagnostic correction on 30/11/2026:
+- [x] Visible status for non-2xx responses and HTTPError, including redirects.
+- [x] Safe categories for DNS, timeout, TLS/certificate and connection.
+- [x] Regressions verify absence of the token in logs, closing the error response
+  and a single HTTP call, with mocked dependencies.
+- [x] Coverage commands above repeated: 100% of the helper, without exclusions.
 - [x] `uv run black --check babybuddy/release_deploy.py babybuddy/tests/test_release_deploy_unit.py`.
 
-O log de CI fornecido contém apenas `deploy_webhook_request_failed`; não permite
-determinar a causa original. Nenhum webhook real foi chamado nesta correção.
-Após publicar o helper atualizado, a próxima execução poderá distinguir status
-HTTP de problemas de transporte. Deploy e saúde continuam pendentes.
+The provided CI log contains only `deploy_webhook_request_failed`; it does not
+allow the original cause to be determined. No real webhook was called in this correction.
+After publishing the updated helper, the next run will be able to distinguish
+HTTP status from transport problems. Deployment and health checks remain pending.

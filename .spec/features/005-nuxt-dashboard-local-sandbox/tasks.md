@@ -1,58 +1,58 @@
-# 005 — Tarefas
+# 005 — Tasks
 
-- [x] Inspecionar o checkout, instruções e template solicitado.
-- [x] Registrar escopo e plano técnico.
-- [x] Implementar configurações locais e importação protegida.
-- [x] Salvar snapshot atual da VM e restaurar em SQLite, conferindo dados/mídia.
-- [x] Implementar API Ninja de sessão e dashboard com autorização.
-- [x] Implementar frontend Nuxt/shadcn conectado ao backend local.
-- [x] Testar Python e frontend, com 95% de cobertura unitária em cada escopo.
-- [x] Executar integrações, regressões, typecheck e build.
-- [x] Conferir interface em navegador, documentar comandos e resultado.
+- [x] Inspect the checkout, instructions and requested template.
+- [x] Record scope and technical plan.
+- [x] Implement local settings and protected import.
+- [x] Save the current VM snapshot and restore it into SQLite, checking data/media.
+- [x] Implement the authorized Ninja session and dashboard API.
+- [x] Implement the Nuxt/shadcn frontend connected to the local backend.
+- [x] Test Python and frontend with 95% unit coverage in each scope.
+- [x] Run integrations, regressions, type checking and build.
+- [x] Check the interface in a browser and document commands and results.
 
-## Evidências
+## Evidence
 
-Verificações realizadas em 29/11/2026, com dependências Python via uv e Node 24
-obtido por npm exec, sem alterar o Python/Node do sistema.
+Checks performed on 29/11/2026, with Python dependencies through uv and Node 24
+obtained through npm exec, without changing the system Python/Node.
 
-| Verificação | Resultado |
+| Check | Result |
 | --- | --- |
-| Cópia da VM, somente GET | 88 registros: 1 criança, 49 alimentações, 16 trocas, 4 sonos, 3 pesos, 1 altura, 1 tummy time, 13 etiquetas; foto validada por SHA-256 |
-| Conferência local | Valores serializados, relações, etiquetas, durações e datas equivalentes; `last_used` das etiquetas restaurado após vincular atividades |
-| Unitários Python | 22 passaram; 100% de linhas, 239/239, em cada arquivo medido |
-| API/integração + unitários | 31 testes passaram; após ajuste de datas de etiquetas, os 3 testes de integração foram executados novamente e passaram |
-| Regressões Django | 578 testes passaram em 124,444 s; inclui os 7 testes unitários novos do importador |
-| Unitários frontend | 16 passaram; 99,61% de linhas, 259/260; menor arquivo: CareDashboard.vue, 99,46%; demais arquivos executáveis: 100% |
-| Frontend | typecheck e build Nuxt passaram; npm audit sem vulnerabilidades conhecidas no lockfile verificado |
-| Sandbox Django | system checks sem problemas; arquivos CSS/JS clássicos servidos do diretório versionado |
-| Catálogo pt-BR | msgfmt --check passou; advertências apenas de metadados preexistentes do cabeçalho |
-| Formatação Python | Black --check passou nos 9 arquivos novos/alterados desta entrega |
-| Documentação | 25 documentos e 150 referências locais validados; git diff --check passou |
-| Navegador | Login, resumo, histórico (74 atividades), filtro/busca por anotação, medicação vazia, menu móvel e link local conferidos; layouts de 390 e 1440 px inspecionados |
+| VM copy, GET only | 88 records: 1 child, 49 feedings, 16 changes, 4 sleeps, 3 weights, 1 height, 1 tummy time, 13 tags; photo validated by SHA-256 |
+| Local comparison | Equivalent serialized values, relationships, tags, durations and dates; tag `last_used` restored after linking activities |
+| Python unit tests | 22 passed; 100% line coverage, 239/239, in every measured file |
+| API/integration + unit tests | 31 tests passed; after the tag-date adjustment, the 3 integration tests were rerun and passed |
+| Django regressions | 578 tests passed in 124.444 s; includes the importer's 7 new unit tests |
+| Frontend unit tests | 16 passed; 99.61% line coverage, 259/260; lowest file: CareDashboard.vue, 99.46%; other executable files: 100% |
+| Frontend | Type checking and Nuxt build passed; npm audit found no known vulnerabilities in the checked lockfile |
+| Django sandbox | System checks found no issues; classic CSS/JS files served from the versioned directory |
+| pt-BR catalog | msgfmt --check passed; warnings only about preexisting header metadata |
+| Python formatting | Black --check passed for the 9 new/changed files in this delivery |
+| Documentation | 25 documents and 150 local references validated; git diff --check passed |
+| Browser | Login, summary, history (74 activities), note filtering/search, empty medication state, mobile menu and local link checked; 390 and 1440 px layouts inspected |
 
-Capturas locais: `data/local-sandbox/dashboard-desktop.jpg` e
-`data/local-sandbox/dashboard-mobile.jpg`. Corrigidos durante a inspeção: largura
-da tabela móvel, posicionamento do menu de registros, padding da busca e bordas.
+Local screenshots: `data/local-sandbox/dashboard-desktop.jpg` and
+`data/local-sandbox/dashboard-mobile.jpg`. Fixed during inspection: mobile table
+width, record-menu positioning, search padding and borders.
 
-## Escopo de cobertura
+## Coverage scope
 
-Python: `api_v2` sem testes, `babybuddy.urls`, `dashboard.read_model`,
-`babybuddy.local_snapshot`, `babybuddy.settings.sandbox` e
+Python: `api_v2` excluding tests, `babybuddy.urls`, `dashboard.read_model`,
+`babybuddy.local_snapshot`, `babybuddy.settings.sandbox` and
 `babybuddy.management.commands.restore_local_snapshot`. `.coveragerc.unit`
-inclui arquivos não executados. Medição somente com SimpleTestCase, mocks das
-fronteiras ORM/filesystem e cliente Ninja leve. Integração ORM/CSRF/transações
-e a suíte legada foram executadas separadamente e não contam para a cobertura.
+includes unexecuted files. Measured only with SimpleTestCase, mocks at
+ORM/filesystem boundaries and the lightweight Ninja client. ORM/CSRF/transaction
+integration and the legacy suite ran separately and do not count toward coverage.
 
-Frontend: todos os `.ts`/`.vue` em `frontend/app/` e `frontend/nuxt.config.ts`,
-inclusive componentes shadcn incluídos no bundle. Vitest com Vue Test Utils,
-mocks nas fronteiras fetch/composable e testes independentes dos componentes e
-do composable real. CSS é validado pelo build e pela inspeção visual.
-Relatórios locais: `data/local-sandbox/unit-coverage.json` e
-`frontend/coverage/coverage-summary.json` (ignorados pelo Git).
+Frontend: all `.ts`/`.vue` files in `frontend/app/` and `frontend/nuxt.config.ts`,
+including shadcn components included in the bundle. Vitest with Vue Test Utils,
+mocks at fetch/composable boundaries and independent tests of the components and
+the real composable. CSS is validated by the build and visual inspection.
+Local reports: `data/local-sandbox/unit-coverage.json` and
+`frontend/coverage/coverage-summary.json` (ignored by Git).
 
-## Comandos executados
+## Commands executed
 
-Na raiz:
+At the root:
 
 ```bash
 uv run --no-project --with-requirements requirements.txt --with coverage python -m coverage run --rcfile=.coveragerc.unit manage.py test api_v2.tests.test_unit api_v2.tests.test_dashboard_unit babybuddy.tests.test_local_snapshot_unit --settings=babybuddy.settings.test --verbosity=0
@@ -67,7 +67,7 @@ msgfmt --check -o locale/pt_BR/LC_MESSAGES/django.mo locale/pt_BR/LC_MESSAGES/dj
 git diff --check
 ```
 
-Dentro de `frontend/`:
+Inside `frontend/`:
 
 ```bash
 uv run npm exec --yes --package=node@24 --package=npm@11 -- npm run test:coverage
@@ -76,15 +76,15 @@ uv run npm exec --yes --package=node@24 --package=npm@11 -- npm run build
 uv run npm exec --yes --package=node@24 --package=npm@11 -- npm audit --json
 ```
 
-## Dados e limitações
+## Data and limitations
 
-Snapshot bruto, mídia, conferência e backups ficam em
-`data/local-sandbox/exports/20261129T170839Z/`, com acesso local restrito.
-O backup `verified-local.sqlite3` preserva a base após conferência de timestamps.
-O importador recusa sobrescrever dados existentes e qualquer outro destino.
-Nenhuma escrita na VM, conta remota importada ou publicação foi realizada.
+The raw snapshot, media, comparison and backups are stored in
+`data/local-sandbox/exports/20261129T170839Z/`, with restricted local access.
+The `verified-local.sqlite3` backup preserves the database after timestamp checks.
+The importer refuses to overwrite existing data or use any other destination.
+No VM writes, remote account imports or publication were performed.
 
-Implementado o dashboard local; edição ainda usa formulários clássicos locais.
-O limite de 500 registros por categoria gera aviso de projeção incompleta na UI.
-As features 002/003/004 continuam planejadas. A migração integral do tooling para
-pyproject/uv.lock e o bloqueio de cobertura no CI permanecem pendentes.
+The local dashboard is implemented; editing still uses local classic forms.
+The limit of 500 records per category produces an incomplete-projection warning in the UI.
+Features 002/003/004 remain planned. Full tooling migration to pyproject/uv.lock
+and the CI coverage gate remain pending.

@@ -1,14 +1,14 @@
 # Features
 
-As features abaixo registram o planejamento, a execução e a validação das melhorias.
+The features below record the planning, implementation and validation of improvements.
 
-Cada feature terá uma subpasta própria, com nome no formato `NNN-english-feature-name`.
-Começar por `001` e usar nomes em inglês, em minúsculas e separados por hífens,
-por exemplo `001-feeding-reminders`. Esse exemplo não é uma feature já planejada.
-O título da feature também deve estar em inglês; a descrição pode ser em português
-brasileiro. O código-fonte deve seguir as convenções do [AGENTS.md](../../AGENTS.md).
+Each feature has its own subfolder named `NNN-english-feature-name`.
+Start at `001` and use lowercase English words separated by hyphens, for example
+`001-feeding-reminders`. This example is not an already planned feature.
+The feature title must also be in English; the description may be in Brazilian
+Portuguese. Source code must follow the conventions in [AGENTS.md](../../AGENTS.md).
 
-Copiar a pasta `_template` ao iniciar um planejamento:
+Copy the `_template` folder when starting a plan:
 
 ```text
 .spec/features/
@@ -19,34 +19,30 @@ Copiar a pasta `_template` ao iniciar um planejamento:
     └── tasks.md
 ```
 
-- [spec.md](_template/spec.md): problema, requisitos, critérios de aceite e decisões.
-- [plan.md](_template/plan.md): solução técnica, impactos e estratégia de validação.
-- [tasks.md](_template/tasks.md): etapas de execução e evidências de conclusão.
+- [spec.md](_template/spec.md): problem, requirements, acceptance criteria and decisions.
+- [plan.md](_template/plan.md): technical solution, impacts and validation strategy.
+- [tasks.md](_template/tasks.md): execution steps and completion evidence.
 
-`_template` é apenas a estrutura reutilizável; não representa uma feature planejada.
-Ao criar uma feature, adicionar abaixo um link para seu `spec.md`.
+`_template` is only a reusable structure; it does not represent a planned feature.
+When creating a feature, add a link to its `spec.md` below.
 
-| ID | Feature / especificação | Estado | Prioridade |
+| ID | Feature / specification | Status | Priority |
 | --- | --- | --- | --- |
-| 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | concluída | Não definida |
-| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | em implementação | Tratamentos, agenda e confirmação; push pendente |
-| 003 | [Countdown Activities](003-countdown-activities/spec.md) | em validação | Implementada em babybuddy-test; push real no Android pendente |
-| 004 | [Medication Calendar and Events](004-medication-calendar/spec.md) | em implementação | Calendário mensal e confirmação; demais visões pendentes |
-| 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | concluída | Entrega atual: frontend e cópia local dos dados |
-| 006 | [K3s Test Environment](006-k3s-test-environment/spec.md) | concluída | Execução dos testes no Jatobá |
-| 007 | [Activity Timelines](007-activity-timelines/spec.md) | especificada — revisão pendente | Base implementada; referência visual e tradução integral pendentes |
-| 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md) | em implementação | Integrada à migração 009 |
-| 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md) | em implementação | Foco atual: fluxos no Nuxt, exceto relatórios (adiados) |
-| 010 | [Container Release](010-container-release/spec.md) | concluída | Release 1.0.3 distroless publicada no GHCR |
-| 011 | [Distroless Nginx Runtime](011-distroless-nginx-runtime/spec.md) | publicada 1.0.4 | Nginx restaurado no distroless, HTTPS de proxies 10.0.0.0/8, 21 testes e HTTP na imagem publicada; implantação pública pendente |
+| 001 | [Ninja API Foundation](001-ninja-api-foundation/spec.md) | completed | Not defined |
+| 002 | [Medication Treatment Tracking](002-medication-treatment-tracking/spec.md) | in progress | Treatments, schedule and confirmation; push pending |
+| 003 | [Countdown Activities](003-countdown-activities/spec.md) | under validation | Implemented in babybuddy-test; actual Android push delivery pending |
+| 004 | [Medication Calendar and Events](004-medication-calendar/spec.md) | in progress | Monthly calendar and confirmation; other views pending |
+| 005 | [Nuxt Dashboard and Local Sandbox](005-nuxt-dashboard-local-sandbox/spec.md) | completed | Current delivery: frontend and local data copy |
+| 006 | [K3s Test Environment](006-k3s-test-environment/spec.md) | completed | Test execution on Jatobá |
+| 007 | [Activity Timelines](007-activity-timelines/spec.md) | specified — review pending | Foundation implemented; visual reference and complete translation pending |
+| 008 | [Sidebar Navigation](008-sidebar-navigation/spec.md) | in progress | Integrated with migration 009 |
+| 009 | [Nuxt Workspace Migration](009-nuxt-workspace-migration/spec.md) | in progress | Current focus: Nuxt workflows, except reports (deferred) |
+| 010 | [Container Release](010-container-release/spec.md) | completed | Distroless release 1.0.3 published to GHCR |
+| 011 | [Distroless Nginx Runtime](011-distroless-nginx-runtime/spec.md) | published 1.0.4 | Nginx restored in distroless, HTTPS from 10.0.0.0/8 proxies, 21 tests and HTTP checks on the published image; public deployment pending |
+| 012 | [Stable Countdown Sync](012-stable-countdown-sync/spec.md) | published 1.0.6 | Preserve countdowns and controls during synchronization without changing the runtime |
+| 013 | [Tag Categories](013-tag-categories/spec.md) | implemented locally | Configurable categories and form selection; deployment pending |
+| 014 | [Note Attachments](014-note-attachments/spec.md) | implemented locally | Multiple private files and photos per note; deployment pending |
+| 015 | [Release Deploy Webhook](015-release-deploy-webhook/spec.md) | implemented; publication pending | Version/latest tags and HTTPS deployment through the prod environment |
 
-Usar prioridades somente quando definidas no contexto do projeto. Ideias ainda
-sem escopo podem ser registradas como `rascunho`, com as dúvidas explícitas.
-
-| 012 | [Stable Countdown Sync](012-stable-countdown-sync/spec.md) | publicada 1.0.6 | Preservar contagens e controles durante sincronização, sem mudar o runtime |
-
-| 013 | [Tag Categories](013-tag-categories/spec.md) | implementada localmente | Categorias cadastráveis e seleção dos formulários; implantação pendente |
-
-| 014 | [Note Attachments](014-note-attachments/spec.md) | implementada localmente | Múltiplos arquivos e fotos privados por nota; implantação pendente |
-
-| 015 | [Release Deploy Webhook](015-release-deploy-webhook/spec.md) | implementada; publicação pendente | Tags versão/latest e deploy HTTPS pelo ambiente prod |
+Use priorities only when defined in the project context. Ideas without an agreed
+scope may be recorded as `draft`, with explicit open questions.

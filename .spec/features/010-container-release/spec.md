@@ -1,20 +1,20 @@
 # Container Release
 
-- Estado: concluída; imagem 1.0.3 publicada e manifest verificado no GHCR.
-- Criada em: 2026-11-29.
+- Status: completed; image 1.0.3 published and manifest verified on GHCR.
+- Created on: 2026-11-29.
 
-Imagem `ghcr.io/jairomr/babybuddy:1.0.3` com frontend Nuxt compilado, Django e
-worker de timers. Runtime distroless, sem uv, Node, shell, gerenciador de pacotes,
-Nginx, Supervisor ou compilador. uv é ferramenta de build: pyproject.toml e uv.lock
-são a fonte das dependências, instaladas com uv sync --frozen.
+Image `ghcr.io/jairomr/babybuddy:1.0.3` with compiled Nuxt frontend, Django and
+timer worker. Distroless runtime, without uv, Node, shell, package manager,
+Nginx, Supervisor or compiler. uv is a build tool: pyproject.toml and uv.lock
+are the dependency source, installed with uv sync --frozen.
 
-Preservar /config, /app/www/public, chave persistente, mídia e banco existente,
-seja SQLite ou PostgreSQL. Não converter nem substituir banco automaticamente.
-Migrations na inicialização, antes dos serviços, executadas sem root depois da
-preparação das permissões. Driver psycopg2 compilado contra libpq do sistema.
-LinuxServer é referência de compatibilidade, sem herdar sua imagem.
+Preserve /config, /app/www/public, the persistent key, media and existing database,
+whether SQLite or PostgreSQL. Do not automatically convert or replace the database.
+Run migrations at startup, before services, without root after preparing
+permissions. Compile the psycopg2 driver against system libpq.
+LinuxServer is a compatibility reference, without inheriting its image.
 
-Aceite validado: testes unitários, cobertura 100% nos cinco módulos de runtime,
-imagem com SQLite antigo clonado e PostgreSQL isolado, persistência e reinício,
-HTTP/frontend/API/mídia, push Git/tag e publicação GHCR. Produção não foi alterada.
-Histórico das versões anteriores e comandos de validação em tasks.md.
+Validated acceptance: unit tests, 100% coverage in the five runtime modules,
+image with cloned old SQLite and isolated PostgreSQL, persistence and restart,
+HTTP/frontend/API/media, Git/tag push and GHCR publication. Production was not changed.
+Previous version history and validation commands are in tasks.md.

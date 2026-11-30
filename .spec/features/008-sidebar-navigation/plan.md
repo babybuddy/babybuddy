@@ -1,37 +1,38 @@
 # 008 — Technical Plan
 
-Referência: [especificação](spec.md).
+Reference: [specification](spec.md).
 
-## Solução proposta
+## Proposed solution
 
-Extrair a definição de navegação de CareDashboard para uma estrutura compartilhada
-de itens e grupos, na ordem da spec. Separar a seleção de itens permitidos da
-renderização. Componentes reutilizáveis de lateral, grupo e item devem atender
-desktop e celular; CareDashboard permanece responsável pela composição da tela.
+Extract the navigation definition from CareDashboard into a shared item/group
+structure in the order specified. Separate selection of permitted items from
+rendering. Reusable sidebar, group and item components must support desktop and
+mobile; CareDashboard remains responsible for composing the screen.
 
-Antes de implementar, mapear submenus, destinos e permissões nas rotas existentes.
-Registrar quais destinos pertencem ao Nuxt e quais dependem de migração. Não
-confundir reorganização dos menus com entrega dos fluxos planejados.
+Before implementation, map submenus, destinations and permissions in existing
+routes. Record which destinations belong to Nuxt and which still need migration.
+Do not confuse menu reorganization with delivery of the planned flows.
 
-## Responsabilidades e contratos
+## Responsibilities and contracts
 
-A apresentação consome metadados e permissões, sem incorporar regras de negócio
-dos cuidados. A autorização continua exigida no servidor: ocultar um item não
-substitui a verificação Django. Caso faltem metadados na API, definir contrato
-tipado em Django Ninja sob `/api/v2/` antes de implementá-lo. Preservar rotas DRF
-e modelos existentes. Nenhuma migration é prevista para organizar a lateral.
+Presentation consumes metadata and permissions without incorporating care business
+rules. Authorization is still required on the server: hiding an item does not
+replace Django checks. If API metadata is missing, define a typed Django Ninja
+contract under `/api/v2/` before implementing it. Preserve DRF routes and existing
+models. No migration is planned for sidebar organization.
 
-Rótulos de origem em inglês e traduções nos catálogos Django. Reutilizar ícones,
-tokens de tema e componentes; evitar menus duplicados por dispositivo ou tema.
+Source labels in English and translations in Django catalogs. Reuse icons,
+theme tokens and components; avoid duplicate menus per device or theme.
 
-## Validação futura
+## Future validation
 
-Testes unitários determinísticos para ordem, permissões, grupos vazios, seleção
-e expansão. Medir todos os módulos/componentes novos ou alterados, incluindo
-código não executado, com mínimo de 95% de linhas via `uv run`. Usar mocks nas
-fronteiras HTTP/sessão, mantendo real a lógica de navegação.
+Deterministic unit tests for order, permissions, empty groups, selection and
+expansion. Measure all new/changed modules/components, including unexecuted code,
+with at least 95% line coverage through `uv run`. Use mocks at HTTP/session
+boundaries, keeping navigation logic real.
 
-Se houver mudança de contrato, adicionar integração Django de autenticação,
-autorização e compatibilidade. Conferir visualmente todas as telas afetadas,
-desktop/celular, temas, foco, hover e estados ativos. Registrar evidências em
-[tasks.md](tasks.md). A etapa inicial validou documentos; implementação e verificações posteriores estão vinculadas à 009.
+If a contract changes, add Django integration tests for authentication,
+authorization and compatibility. Visually check all affected screens,
+desktop/mobile, themes, focus, hover and active states. Record evidence in
+[tasks.md](tasks.md). The initial stage validated documents; subsequent implementation
+and verification are linked to 009.

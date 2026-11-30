@@ -1,94 +1,96 @@
 # 007 — Activity Timelines
 
-- Estado: especificada — revisão visual pendente; base inicial implementada.
-- Criada em: 2026-11-29.
+- Status: specified — visual revision pending; initial foundation implemented.
+- Created on: 2026-11-29.
 
-Referências: [plano](plan.md), [tarefas](tasks.md).
+References: [plan](plan.md), [tasks](tasks.md).
 
-## Objetivo
+## Goal
 
-Substituir o gráfico simples de contagens por Daily Timeline, Weekly Timeline,
-Radial Timeline e Time Distribution. Usar dados reais e componentes reutilizáveis
-como base da migração dos demais fluxos para o frontend Nuxt.
+Replace the simple count chart with Daily Timeline, Weekly Timeline,
+Radial Timeline and Time Distribution. Use real data and reusable components
+as the foundation for migrating the other flows to the Nuxt frontend.
 
-## Requisitos
+## Requirements
 
-- Quatro componentes independentes: barras/marcadores por tipo e por dia, anéis
-  concêntricos e rosca com duração/percentual e tempo não registrado.
-- Datas e navegação semanal, cores dinâmicas consistentes, legenda e tooltip
-  reutilizáveis; acessíveis por mouse, foco de teclado e toque.
-- Sobreposições empilhadas nas linhas/aneis; na rosca contar cada instante uma vez
-  e atribuir sobreposição (inclusive do mesmo tipo) à categoria simultânea.
-- Recortar atividades na meia-noite local; timers ativos usam horário atual do
-  servidor, sem inferir tipo pelo nome. Pontuais não contribuem para duração.
-- Não atribuir horário fictício a pesos/alturas e outras medições sem horário;
-  mostrar essas medições em lista separada.
-- Buscar todos os registros do período autorizado; não usar o limite de 500 do
-  histórico geral para cálculos. Um bebê por análise para não misturar tempos.
-- Temas claro/escuro/sistema, layout responsivo e ícone de fralda reutilizável.
-- Testes unitários >=95% por arquivo novo/alterado e verificação no k3s.
+- Four independent components: bars/markers by type and day, concentric rings
+  and a donut with duration/percentage and unrecorded time.
+- Dates and weekly navigation, consistent dynamic colors, reusable legend and
+  tooltip; accessible through mouse, keyboard focus and touch.
+- Stack overlaps in rows/rings; in the donut, count each instant once and assign
+  overlap (including within the same type) to the simultaneous category.
+- Clip activities at local midnight; active timers use the current server time,
+  without inferring type from the name. Point events do not contribute to duration.
+- Do not assign fabricated times to weights/heights or other date-only measurements;
+  show these measurements in a separate list.
+- Fetch all records in the authorized period; do not use the general history's
+  500-record limit for calculations. One baby per analysis to avoid mixing times.
+- Light/dark/system themes, responsive layout and a reusable diaper icon.
+- Unit tests with >=95% coverage per new/changed file and k3s verification.
 
-## Decisões
+## Decisions
 
-Semana de segunda a domingo. Dias comuns têm 24h; em mudanças de horário de verão
-considerar o tempo real do dia (23/25h), com indicação explícita, sem fabricar horas.
-O relógio segue os instantes do dia em sentido horário; ticks refletem o fuso local.
-A migração completa de formulários fica como direção das próximas entregas; esta
-feature implementa os gráficos e componentes compartilhados no frontend novo.
+Weeks run Monday through Sunday. Ordinary days have 24h; during daylight saving
+time transitions, account for the day's actual elapsed time (23/25h), with an explicit
+indication rather than fabricated hours. The clock follows the day's instants
+clockwise; ticks reflect the local time zone. Full form migration is the direction
+for subsequent deliveries; this feature implements charts and shared components
+in the new frontend.
 
-## Visual reference — revisão de 29/11/2026
+## Visual reference — revision of 29/11/2026
 
-![Referência fornecida para as timelines diária e semanal](references/daily-weekly-reference.png)
+![Provided reference for daily and weekly timelines](references/daily-weekly-reference.png)
 
-A imagem define a composição esperada, substituindo o visual inicial como alvo
-de aceite. Esta revisão é somente documental; ainda não foi aplicada no frontend.
+The image defines the expected composition, replacing the initial appearance as
+the acceptance target. This revision is documentation only; it has not yet been
+applied to the frontend.
 
-- Cards de cantos arredondados, título e data contextual, com área do gráfico
-  compacta e pouco espaço vazio entre as linhas.
-- Eixo de horários no topo, com divisões regulares de quatro horas em dias comuns:
-  00h, 04h, 08h, 12h, 16h, 20h e 24h na apresentação em português.
-- Diária: nome de cada atividade à esquerda, faixas horizontais neutras e barras
-  arredondadas, mais espessas e legíveis, posicionadas pelo início e término reais.
-  Eventos pontuais usam pequenos traços verticais arredondados.
-- Semanal: uma linha por dia, nomes abreviados à esquerda, barras coloridas na
-  mesma escala de horários e pontos para eventos pontuais, como na referência.
-  Usar subfaixas apenas quando necessário para não ocultar eventos simultâneos;
-  não copiar sobreposições visuais que impeçam selecionar uma atividade.
-- Paleta de referência: sono violeta, mamada verde, fralda amarelo/laranja,
-  banho azul e remédio rosa. Definir cores e ordem nos metadados compartilhados,
-  nunca dentro de cada componente; manter consistência entre os quatro gráficos.
-- Os tipos e registros da imagem são ilustrativos. Não criar registros fictícios,
-  inventar durações nem adicionar um modelo de banho apenas para reproduzi-la.
-  Exibir os tipos realmente disponíveis e autorizados no sistema.
-- Preservar tooltip, ícone de fralda, navegação semanal, recorte na meia-noite,
-  timers em andamento e tratamento de dias sem dados. As regras de horário de
-  verão continuam válidas, sem forçar um dia de 23/25h a ter 24h de duração.
-- A referência escura orienta a geometria; não determina tema escuro obrigatório.
-  Os temas disponibilizados devem cobrir toda a interface, conforme AGENTS.md.
-- No celular, manter rótulos e marcas legíveis, sem overflow da página. A área
-  temporal pode ter rolagem interna quando necessária.
+- Rounded cards, a title and contextual date, with a compact chart area and
+  little empty space between rows.
+- Time axis at the top, with regular four-hour divisions on ordinary days:
+  00h, 04h, 08h, 12h, 16h, 20h and 24h in the Portuguese presentation.
+- Daily: activity names on the left, neutral horizontal bands and thicker,
+  readable rounded bars positioned by actual start and end times.
+  Point events use small rounded vertical strokes.
+- Weekly: one row per day, abbreviated names on the left, colored bars on the
+  same time scale and dots for point events, as in the reference.
+  Use sublanes only when necessary to avoid hiding simultaneous events;
+  do not copy visual overlaps that prevent selecting an activity.
+- Reference palette: violet sleep, green feeding, yellow/orange diapers,
+  blue bathing and pink medication. Define colors and order in shared metadata,
+  never within each component; maintain consistency across all four charts.
+- The types and records in the image are illustrative. Do not create fictional
+  records, invent durations or add a bathing model just to reproduce it.
+  Show the types actually available and authorized in the system.
+- Preserve tooltips, the diaper icon, weekly navigation, midnight clipping,
+  ongoing timers and handling of days without data. Daylight saving rules
+  still apply, without forcing a 23/25h day to have a 24h duration.
+- The dark reference guides geometry; it does not mandate a dark theme.
+  Available themes must cover the entire interface, according to AGENTS.md.
+- On mobile, keep labels and marks readable without page overflow. The time
+  area may scroll internally when necessary.
 
-## Internationalization — requisito transversal
+## Internationalization — cross-cutting requirement
 
-Todos os textos devem passar pelo sistema de tradução existente: títulos, menus,
-nomes de atividades, legendas, tooltips, botões, campos, avisos, erros, estados
-vazios e rótulos de acessibilidade. Chaves de origem em inglês, traduções nos
-catálogos Django e consumo pelo frontend; sem textos portugueses fixos no código.
+All text must go through the existing translation system: titles, menus,
+activity names, legends, tooltips, buttons, fields, notices, errors, empty states
+and accessibility labels. Source keys in English, translations in Django
+catalogs and consumption by the frontend; no hard-coded Portuguese text in code.
 
-Datas, dias da semana, horas, durações, números e percentuais usam o idioma ativo
-e o fuso da sessão. Traduzir unidades, plurais e frases com interpolação, sem
-montar frases pela concatenação de fragmentos. Não fixar pt-BR em requisições,
-en-GB nos eixos ou abreviações como h/m fora da estratégia de localização.
-Notas e nomes livres cadastrados pelo usuário permanecem como foram escritos.
+Dates, weekdays, times, durations, numbers and percentages use the active language
+and session time zone. Translate units, plurals and phrases through interpolation,
+without assembling sentences by concatenating fragments. Do not hard-code pt-BR
+in requests, en-GB on axes, or abbreviations such as h/m outside the localization
+strategy. User-entered notes and free-text names remain as written.
 
-## Aceite da revisão — pendente
+## Revision acceptance — pending
 
-- [ ] Diária e semanal reproduzem a composição compacta e as marcas da referência
-      usando os dados reais, sem perder duração, interação ou simultaneidade.
-- [ ] Cores e ordenação vêm de metadados, reutilizados entre os quatro gráficos.
-- [ ] Não há textos de interface fora do sistema de tradução, inclusive em SVG,
-      tooltips, mensagens e atributos acessíveis.
-- [ ] Verificar português brasileiro e inglês, incluindo mudança de idioma,
-      datas, dias da semana, durações, plurais e percentuais.
-- [ ] Comparação visual desktop/celular e revisão de todos os temas disponibilizados
-      registradas separadamente dos testes unitários; cobertura do código alterado >=95%.
+- [ ] Daily and weekly views reproduce the reference's compact composition and
+      marks using real data, without losing duration, interaction or simultaneity.
+- [ ] Colors and ordering come from metadata reused across all four charts.
+- [ ] No UI text remains outside the translation system, including SVG,
+      tooltips, messages and accessible attributes.
+- [ ] Verify Brazilian Portuguese and English, including language switching,
+      dates, weekdays, durations, plurals and percentages.
+- [ ] Record desktop/mobile visual comparison and review of all available themes
+      separately from unit tests; changed-code coverage >=95%.

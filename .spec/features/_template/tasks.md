@@ -1,45 +1,45 @@
-# NNN — Tarefas
+# NNN — Tasks
 
-Referências: [especificação](spec.md) e [plano técnico](plan.md).
+References: [specification](spec.md) and [technical plan](plan.md).
 
-Substituir os itens abaixo por tarefas concretas conforme o escopo da feature.
+Replace the items below with concrete tasks matching the feature's scope.
 
-## Planejamento
+## Planning
 
-- [ ] Definir requisitos e critérios de aceite.
-- [ ] Conferir o código afetado e registrar a solução técnica.
-- [ ] Conferir nomes em inglês, padrões Django e separação de responsabilidades.
-- [ ] Resolver as dúvidas que impedem a implementação.
+- [ ] Define requirements and acceptance criteria.
+- [ ] Inspect affected code and record the solution.
+- [ ] Check English naming, Django conventions and separation of responsibilities.
+- [ ] Resolve questions that block implementation.
 
-## Implementação
+## Implementation
 
-- [ ] Implementar as mudanças descritas no plano.
-- [ ] Criar testes unitários para todo comportamento novo ou alterado, isolando
-      dependências com mocks ou fakes sem substituir a unidade testada.
-- [ ] Executar os testes via `uv run` e verificar cobertura unitária de linhas
-      mínima de 95% do código de produção novo ou alterado.
-- [ ] Validar os critérios de aceite e as regressões pertinentes.
-- [ ] Atualizar a documentação afetada.
+- [ ] Implement the changes described in the plan.
+- [ ] Write unit tests for every new or changed executable behavior, isolating
+      dependencies with mocks or fakes without replacing the unit under test.
+- [ ] Run tests through `uv run` and verify at least 95% unit line coverage of
+      the feature's new or changed production code.
+- [ ] Validate acceptance criteria and applicable regressions.
+- [ ] Update affected documentation.
 
-## Evidências de validação
+## Validation evidence
 
-| Critério | Verificação / comando | Resultado |
+| Criterion | Check / command | Result |
 | --- | --- | --- |
-| CA-01 | Preencher | Não executado |
+| CA-01 | Fill in | Not run |
 
-### Cobertura unitária
+### Unit coverage
 
-- Código medido (arquivos e linhas novos ou alterados): preencher.
-- Suíte unitária e dependências mockadas: preencher.
-- Comando via `uv run`: preencher.
-- Relatório e cobertura obtida: não executado; mínimo exigido de 95%.
-- Verificações de integração e regressão, registradas separadamente: preencher.
+- Code measured (new or changed files and lines): fill in.
+- Unit suite and mocked dependencies: fill in.
+- Command through `uv run`: fill in.
+- Report and measured coverage: not run; minimum requirement is 95%.
+- Integration and regression checks, recorded separately: fill in.
 
-## Encerramento
+## Completion
 
-- [ ] Registrar resultado e limitações em `spec.md`.
-- [ ] Confirmar testes passando e evidência de cobertura unitária mínima de 95%.
-- [ ] Atualizar o estado da feature no índice e na especificação.
+- [ ] Record the outcome and limitations in `spec.md`.
+- [ ] Confirm passing tests and evidence of at least 95% unit coverage.
+- [ ] Update feature status in the index and specification.
 
-Marcar a feature como concluída somente quando os critérios aplicáveis tiverem
-sido atendidos. Registrar impedimentos e verificações não executadas explicitamente.
+Mark the feature as complete only when the applicable criteria have been met.
+Explicitly record blockers and checks that were not performed.
