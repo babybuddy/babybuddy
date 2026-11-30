@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MultiChoice from "./MultiChoice.vue";
 import ToggleChoice from "./ToggleChoice.vue";
 import ChoiceButtons from "./ChoiceButtons.vue";
 import DateTimeField from "./DateTimeField.vue";
@@ -33,6 +34,11 @@ function inputValue(event: Event) {
       :field="field"
       :model-value="modelValue"
       :invalid="!!errors?.length"
+      @update:model-value="$emit('update:modelValue', $event)"
+    />
+    <MultiChoice
+      v-else-if="field.type === 'multi-choice'"
+      :field="field" :model-value="modelValue" :invalid="!!errors?.length"
       @update:model-value="$emit('update:modelValue', $event)"
     />
     <ChoiceButtons

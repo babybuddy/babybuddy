@@ -5,6 +5,7 @@ from django.utils.translation import gettext as _
 
 def messages():
     return {
+        "General tags": _("General tags"),
         "All": _("All"),
         "Status": _("Status"),
         'Countdowns': _('Countdowns'),

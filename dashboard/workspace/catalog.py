@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from babybuddy import forms as account_forms
 from babybuddy.models import access_expired
 from core import forms, models
+from core.tag_category_forms import TagCategoryForm
 from careplans.models import CalendarEvent, MedicationTreatment
 from careplans.forms import CalendarEventForm, MedicationTreatmentForm
 
@@ -77,6 +78,14 @@ RESOURCES = (
         "children",
         "birth_date",
         ("first_name", "last_name"),
+    ),
+    Resource(
+        "tag-categories",
+        models.TagCategory,
+        TagCategoryForm,
+        "tags",
+        "created_at",
+        ("name",),
     ),
     Resource("tags", models.Tag, forms.TagAdminForm, "tags", "last_used", ("name",)),
     Resource(

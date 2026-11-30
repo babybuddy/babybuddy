@@ -3950,3 +3950,33 @@ msgstr "Situação"
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Intervalos refeição</b>"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Tag category"
+msgstr "Categoria de etiqueta"
+
+msgid "Tag categories"
+msgstr "Categorias de etiquetas"
+
+msgid "Use in forms"
+msgstr "Usar nos formulários"
+
+msgid "All forms"
+msgstr "Todos os formulários"
+
+msgid "General tags"
+msgstr "Etiquetas gerais"
+
+msgid "Choose the forms where this category's tags are suggested."
+msgstr "Escolha os formulários onde as etiquetas desta categoria serão sugeridas."
+
+msgid "Select valid forms for this category."
+msgstr "Selecione formulários válidos para esta categoria."
+
+msgid "Tummy time"
+msgstr "Tempo de bruços"
+
+msgid "Head circumference"
+msgstr "Perímetro cefálico"

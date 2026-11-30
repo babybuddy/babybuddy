@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   CalendarDays,
+  FolderTree,
   Hourglass,
   Activity,
   Milk,
@@ -39,6 +40,7 @@ const icons = {
   notes: StickyNote,
   children: Baby,
   tags: Tags,
+  "tag-categories": FolderTree,
   users: Users,
   all: Activity,
 };

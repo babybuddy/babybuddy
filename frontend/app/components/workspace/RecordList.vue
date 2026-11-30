@@ -97,7 +97,7 @@ watch(
         <option
           v-for="item in resources.filter(
             (item) =>
-              !['children', 'users', 'tags', 'timers'].includes(item.kind) &&
+              !['children', 'users', 'tags', 'tag-categories', 'timers'].includes(item.kind) &&
               item.can_view,
           )"
           :key="item.kind"

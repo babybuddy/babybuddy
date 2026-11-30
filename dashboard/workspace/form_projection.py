@@ -10,6 +10,7 @@ from taggit.forms import TagField
 from taggit.utils import edit_string_for_tags
 from core.widgets import TagsEditor, ChildRadioSelect
 from core import models
+from core.tag_categories import applies_to
 
 
 def value_data(value):
@@ -31,6 +32,8 @@ def value_data(value):
 
 
 def field_type(field):
+    if isinstance(field, forms.MultipleChoiceField):
+        return "multi-choice"
     if isinstance(field.widget, forms.RadioSelect):
         return "child-choice" if isinstance(field.widget, ChildRadioSelect) else "radio"
     if isinstance(field, forms.FileField):
@@ -97,7 +100,7 @@ def project_form(form):
                 {"value": "false", "label": str(_("No"))},
             ]
             value = "" if value is None else str(value).lower()
-        elif kind in ("select", "radio", "child-choice"):
+        elif kind in ("select", "radio", "child-choice", "multi-choice"):
             for key, label in field.choices:
                 if isinstance(label, (list, tuple)):
                     options.extend(
@@ -113,11 +116,24 @@ def project_form(form):
                     options.append(option)
         suggestions = []
         if kind == "tags":
-            suggestions = list(
-                models.Tag.objects.order_by("-last_used", "name").values(
-                    "name", "color"
+            model = getattr(getattr(form, "_meta", None), "model", None)
+            model_name = model._meta.model_name if model else None
+            suggestions = [
+                {
+                    "name": item["name"],
+                    "color": item["color"],
+                    "category": item.get("category__name") or "",
+                    "category_id": item.get("category_id"),
+                }
+                for item in models.Tag.objects.order_by("-last_used", "name").values(
+                    "name",
+                    "color",
+                    "category__name",
+                    "category_id",
+                    "category__form_types",
                 )
-            )
+                if applies_to(item.get("category__form_types"), model_name)
+            ]
         file_url = value.url if kind == "file" and value else None
         result.append(
             {

@@ -17,6 +17,7 @@ from taggit.managers import TaggableManager as TaggitTaggableManager
 from taggit.models import GenericTaggedItemBase, TagBase
 
 from babybuddy.site_settings import NapSettings, FeedingSettings
+from core.tag_categories import TagCategory
 from core.utils import random_color, timezone_aware_duration
 
 
@@ -101,6 +102,10 @@ def validate_time(time, field_name):
 
 
 class Tag(TagBase):
+    category = models.ForeignKey(
+        TagCategory, verbose_name=_("Category"), null=True, blank=True,
+        on_delete=models.SET_NULL, related_name="tags",
+    )
     model_name = "tag"
     DARK_COLOR = "#101010"
     LIGHT_COLOR = "#EFEFEF"

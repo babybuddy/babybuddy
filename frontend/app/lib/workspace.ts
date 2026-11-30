@@ -13,7 +13,7 @@ export interface FormField {
   group?: string | null;
   min?: string | null;
   max?: string | null;
-  suggestions?: { name: string; color: string }[];
+  suggestions?: { name: string; color: string; category?: string; category_id?: number | null }[];
   file_url: string | null;
   max_length: number | null;
   step: string;

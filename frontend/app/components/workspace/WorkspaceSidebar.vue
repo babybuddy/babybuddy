@@ -14,6 +14,7 @@ import {
   Settings,
   Users,
 } from "lucide-vue-next";
+import ActivityIcon from "../ActivityIcon.vue";
 import { Button } from "../ui/button";
 import type { Workspace, Translate } from "../../lib/workspace";
 const props = defineProps<{
@@ -79,14 +80,14 @@ const groups = computed(() =>
       <nav :aria-label="t('Account and settings')">
         <a
           v-for="item in workspace.resources.filter(
-            (item) => item.kind === 'tags',
+            (item) => ['tags', 'tag-categories'].includes(item.kind),
           )"
           :key="item.kind"
-          :href="item.can_view ? '#/resources/tags' : '#/entries/tags/new'"
+          :href="item.can_view ? '#/resources/' + item.kind : '#/entries/' + item.kind + '/new'"
           class="nav-item"
-          :class="{ active: active === 'tags' }"
+          :class="{ active: active === item.kind }"
           @click="$emit('close')"
-          >{{ item.label }}</a
+          ><ActivityIcon :kind="item.kind" :size="19" />{{ item.label }}</a
         >
         <a
           href="#/account/profile"

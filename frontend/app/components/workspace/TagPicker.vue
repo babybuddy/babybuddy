@@ -17,6 +17,15 @@ const recent = computed(() =>
     (item) => !selected.value.includes(item.name),
   ),
 );
+const groups = computed(() => {
+  const result = new Map<string | number, { id: string | number; name: string; items: typeof recent.value }>();
+  for (const item of recent.value) {
+    const key = item.category_id ?? item.category ?? "";
+    if (!result.has(key)) result.set(key, { id: key, name: item.category || props.t("General tags"), items: [] });
+    result.get(key)!.items.push(item);
+  }
+  return [...result.values()];
+});
 function add(name: string) {
   const value = name.trim();
   if (!value) return;
@@ -70,9 +79,9 @@ function remove(name: string) {
         :value="item.name"
       />
     </datalist>
-    <div v-if="recent.length" class="tag-chips">
-      <span class="workspace-muted">{{ t("Recently used") }}</span><button
-        v-for="item in recent"
+    <div v-for="group in groups" :key="group.id" class="tag-chips">
+      <span class="workspace-muted">{{ group.name }}</span><button
+        v-for="item in group.items"
         :key="item.name"
         type="button"
         :disabled="field.disabled"

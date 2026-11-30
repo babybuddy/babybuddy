@@ -529,14 +529,14 @@ class SleepForm(CoreModelForm, TaggableModelForm):
 class TagAdminForm(CoreModelForm):
     fieldsets = [
         {
-            "fields": ["name", "color"],
+            "fields": ["name", "color", "category"],
             "layout": "required",
         }
     ]
 
     class Meta:
         model = models.Tag
-        fields = ["name", "color"]
+        fields = ["name", "color", "category"]
         readonly_fields = ["slug"]
         widgets = {
             "color": widgets.TextInput(

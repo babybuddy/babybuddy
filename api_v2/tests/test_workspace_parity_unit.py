@@ -26,7 +26,10 @@ class InteractionProjectionTests(SimpleTestCase):
             tags = projection.TagField(widget=TagsEditor, required=False)
 
         field = projection.project_form(Example())[0]
-        self.assertEqual(field["suggestions"], suggestions)
+        self.assertEqual(
+            field["suggestions"],
+            [dict(item, category="", category_id=None) for item in suggestions],
+        )
 
     @patch.object(models.Tag.objects, "order_by")
     def test_preserves_radio_child_photos_advanced_fields_and_recent_tags(self, tags):

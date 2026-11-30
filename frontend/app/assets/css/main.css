@@ -586,3 +586,5 @@ input[type="date"] {
 .push-preferences p { margin:12px 0; }
 .countdown-filters { margin:16px 0; }
 .countdown-filters label { flex:1; min-width:180px; }
+
+.tag-chips button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }

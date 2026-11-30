@@ -64,6 +64,8 @@ class OptionOutput(Schema):
 class TagSuggestionOutput(Schema):
     name: str
     color: str
+    category: str = ""
+    category_id: int | None = None
 
 
 class FieldOutput(Schema):
