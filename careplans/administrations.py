@@ -50,7 +50,10 @@ def signature(treatment):
 def result(outcome):
     return {
         "medication_id": outcome.medication_id,
-        "taken_at": outcome.medication.time.isoformat(),
+        "taken_at": (
+            outcome.medication.time.isoformat() if outcome.medication_id else None
+        ),
+        "status": outcome.status,
         "recorded_at": outcome.recorded_at.isoformat(),
     }
 
@@ -65,8 +68,12 @@ def confirm_dose(
     time_mode,
     taken_at=None,
     confirm_early=False,
+    *,
+    status="given",
 ):
     require_active(user)
+    if status not in ("given", "skipped"):
+        raise ValidationError(_("Choose a valid dose status."))
     if not all(
         user.has_perm(name)
         for name in (
@@ -83,6 +90,8 @@ def confirm_dose(
         explicit = datetime.fromisoformat(taken_at) if taken_at else None
         if explicit is not None and timezone.is_naive(explicit):
             explicit = local_instant(explicit, timezone.get_current_timezone())
+        if status == "skipped" and (time_mode != "now" or taken_at is not None):
+            raise ValueError
         if time_mode not in ("now", "explicit") or (time_mode == "explicit") != (
             explicit is not None
         ):
@@ -98,7 +107,8 @@ def confirm_dose(
     )
     if existing:
         if (
-            existing.request_key != request_key
+            existing.status != status
+            or existing.request_key != request_key
             or existing.recorded_by_id != user.pk
             or existing.time_mode != time_mode
             or (explicit is not None and explicit != existing.medication.time)
@@ -113,7 +123,9 @@ def confirm_dose(
         raise DoseConflict(_("The treatment changed. Refresh the calendar."))
     now = timezone.now()
     actual = explicit if explicit is not None else now
-    if actual > now or (scheduled_at > now and not confirm_early):
+    if status == "given" and (
+        actual > now or (scheduled_at > now and not confirm_early)
+    ):
         raise ValidationError(
             _("Check the actual time and explicitly confirm an early administration.")
         )
@@ -128,13 +140,17 @@ def confirm_dose(
         raise ValidationError(
             _("This time is not part of the treatment schedule.")
         ) from error
-    medication = Medication.objects.create(
-        child_id=treatment.child_id,
-        name=treatment.name,
-        dosage=treatment.dosage,
-        dosage_unit=treatment.dosage_unit,
-        notes=treatment.instructions,
-        time=actual,
+    medication = (
+        Medication.objects.create(
+            child_id=treatment.child_id,
+            name=treatment.name,
+            dosage=treatment.dosage,
+            dosage_unit=treatment.dosage_unit,
+            notes=treatment.instructions,
+            time=actual,
+        )
+        if status == "given"
+        else None
     )
     outcome = DoseAdministration.objects.create(
         treatment=treatment,
@@ -143,5 +159,6 @@ def confirm_dose(
         recorded_by=user,
         request_key=request_key,
         time_mode=time_mode,
+        status=status,
     )
     return result(outcome)

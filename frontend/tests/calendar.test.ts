@@ -145,6 +145,11 @@ it("confirms now and explicit times, retaining the retry key and showing recorde
   expect(w.get("a").attributes("href")).toBe("#/entries/medication/5");
   await w.setProps({ item: { ...item, can_confirm: false } });
   expect(w.text()).toContain("Scheduled dose");
+  await w.setProps({
+    item: { ...item, status: "skipped", can_confirm: false },
+  });
+  expect(w.text()).toContain("Not given");
+  expect(w.text()).not.toContain("Scheduled dose");
   expect(w.find("button").exists()).toBe(false);
 });
 it("renders event ranges and medication actions in reusable agenda entries", async () => {

@@ -75,7 +75,7 @@ def upcoming(
                 scheduled_at__gte=dose_begin,
                 scheduled_at__lt=dose_end,
                 **({"treatment__child_id": child_id} if child_id else {}),
-            ).select_related("medication", "medication__child")
+            ).select_related("medication", "medication__child", "treatment__child")
         }
         for treatment in MedicationTreatment.objects.filter(
             cancelled=False, start__lt=dose_end, **filters
@@ -127,32 +127,42 @@ def upcoming(
                         "taken_at": None,
                         "medication_id": None,
                         "can_confirm": user.has_perm("core.add_medication"),
+                        "can_skip": user.has_perm("core.add_medication"),
+                        "status": "pending",
                         "is_future": at > now,
                     }
                 )
         for outcome in confirmed.values():
             medication = outcome.medication
+            skipped = outcome.status == "skipped"
+            record = outcome.treatment if skipped else medication
             doses.append(
                 {
                     "id": f"{outcome.treatment_id}:{outcome.scheduled_at.isoformat()}",
-                    "title": medication.name,
-                    "child": str(medication.child),
+                    "title": record.name,
+                    "child": str(record.child),
                     "at": outcome.scheduled_at.isoformat(),
-                    "taken_at": medication.time.isoformat(),
-                    "medication_id": medication.pk,
+                    "taken_at": None if skipped else medication.time.isoformat(),
+                    "medication_id": None if skipped else medication.pk,
                     "treatment_id": outcome.treatment_id,
                     "signature": "",
+                    "status": outcome.status,
+                    "skipped_at": outcome.recorded_at.isoformat() if skipped else None,
                     "can_confirm": False,
                     "detail": " · ".join(
                         filter(
                             None,
                             (
-                                f"{formats.number_format(medication.dosage)} {medication.get_dosage_unit_display()}",
-                                medication.notes,
+                                f"{formats.number_format(record.dosage)} {record.get_dosage_unit_display()}",
+                                record.instructions if skipped else medication.notes,
                             ),
                         )
                     ),
-                    "href": f"#/entries/medication/{medication.pk}",
+                    "href": (
+                        f"#/calendar?date={timezone.localdate(outcome.scheduled_at).isoformat()}"
+                        if skipped
+                        else f"#/entries/medication/{medication.pk}"
+                    ),
                 }
             )
     doses.sort(key=lambda item: (item["at"], item["id"]))

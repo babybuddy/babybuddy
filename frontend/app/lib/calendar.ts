@@ -9,6 +9,7 @@ export interface AgendaItem {
   treatment_id?: number | null;
   signature?: string;
   taken_at?: string | null;
+  status?: "pending" | "given" | "skipped";
   medication_id?: number | null;
   can_confirm?: boolean;
   is_future?: boolean;

@@ -54,6 +54,9 @@ async function confirm() {
         t("View record")
       }}</a>
     </p>
+    <p v-else-if="item.status === 'skipped'" class="workspace-muted">
+      {{ t("Not given") }}
+    </p>
     <template v-else-if="item.can_confirm">
       <div v-if="!mode" class="workspace-actions">
         <Button @click="open('now')">{{ t("Given now") }}</Button>

@@ -26,6 +26,9 @@ class AgendaItem(Schema):
     taken_at: str | None = None
     medication_id: int | None = None
     can_confirm: bool = False
+    can_skip: bool = False
+    status: Literal["pending", "given", "skipped"] = "pending"
+    skipped_at: str | None = None
     is_future: bool = False
 
 
@@ -83,5 +86,32 @@ def calendar_view(request, year: int, month: int, child_id: int | None = None):
 def confirmation_view(request, treatment_id: int, payload: ConfirmationInput):
     try:
         return confirm_dose(request.user, treatment_id, **payload.model_dump())
+    except DoseConflict as error:
+        raise HttpError(409, str(error)) from error
+
+
+class SkipInput(Schema):
+    scheduled_at: datetime
+    expected_signature: str
+    request_key: UUID
+
+
+class SkipOutput(Schema):
+    status: Literal["skipped"]
+    recorded_at: str
+
+
+@router.post("/treatments/{treatment_id}/skip/", response=SkipOutput)
+@csrf_protect
+@errors
+def skip_view(request, treatment_id: int, payload: SkipInput):
+    try:
+        return confirm_dose(
+            request.user,
+            treatment_id,
+            **payload.model_dump(),
+            time_mode="now",
+            status="skipped",
+        )
     except DoseConflict as error:
         raise HttpError(409, str(error)) from error

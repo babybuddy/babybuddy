@@ -96,7 +96,14 @@ class MedicationTreatment(models.Model):
 class DoseAdministration(models.Model):
     treatment = models.ForeignKey(MedicationTreatment, on_delete=models.PROTECT)
     scheduled_at = models.DateTimeField()
-    medication = models.OneToOneField("core.Medication", on_delete=models.PROTECT)
+    medication = models.OneToOneField(
+        "core.Medication", on_delete=models.PROTECT, null=True, blank=True
+    )
+    status = models.CharField(
+        max_length=8,
+        choices=[("given", _("Given")), ("skipped", _("Not given"))],
+        default="given",
+    )
     recorded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
     )
@@ -109,5 +116,12 @@ class DoseAdministration(models.Model):
             models.UniqueConstraint(
                 fields=["treatment", "scheduled_at"],
                 name="unique_treatment_administration",
-            )
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(status="given", medication__isnull=False)
+                    | models.Q(status="skipped", medication__isnull=True)
+                ),
+                name="dose_status_matches_medication",
+            ),
         ]

@@ -517,6 +517,7 @@ def messages():
         "Given earlier": _("Given earlier"),
         "Confirm administration": _("Confirm administration"),
         "Taken": _("Taken"),
+        "Not given": _("Not given"),
         "View record": _("View record"),
         "Record the administration time using the server clock.": _(
             "Record the administration time using the server clock."

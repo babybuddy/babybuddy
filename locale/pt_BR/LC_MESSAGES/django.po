@@ -5591,3 +5591,6 @@ msgstr "Nenhum alimento encontrado. Use Adicionar alimento para cadastrá-lo."
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Intervalos refeição</b>"
+
+msgid "Not given"
+msgstr "Não dada"

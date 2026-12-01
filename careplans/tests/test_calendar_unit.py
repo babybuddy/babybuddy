@@ -56,6 +56,7 @@ class ConfirmationUnits(SimpleTestCase):
         self.medication = SimpleNamespace(pk=9, time=NOW)
         self.medications.return_value = self.medication
         self.outcome = SimpleNamespace(
+            status="given",
             medication_id=9,
             medication=self.medication,
             recorded_at=NOW,
@@ -212,7 +213,7 @@ class CalendarUnits(SimpleTestCase):
             notes="",
         )
         outcome = SimpleNamespace(
-            treatment_id=1, scheduled_at=NOW, medication=medication
+            status="given", treatment_id=1, scheduled_at=NOW, medication=medication
         )
         outcomes.return_value.select_related.return_value = [outcome]
         treatments.return_value.select_related.return_value = [treatment]
