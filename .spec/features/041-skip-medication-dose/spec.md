@@ -1,6 +1,6 @@
 # 041 — Skip Medication Dose
 
-Status: implemented and validated; API deployment pending. Autorizado em 01/12/2026, incluindo API.
+Status: published as API 1.0.12; device validation pending. Autorizado em 01/12/2026, incluindo API.
 
 Pular registra uma ocorrência como Não dada, sem criar Medication nem afirmar administração.
 O card sai de Alertas apenas após resposta confirmada; permanece no calendário/Remédios.

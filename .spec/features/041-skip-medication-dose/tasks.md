@@ -119,3 +119,24 @@ local do hook deve ser desativada para respeitar a regra de não rodar ferrament
 de validação neste computador. Logs no checkout Android: release-final.log,
 release-lint.log e release-frontend.log. Publicação via tagv1.0.12, pipeline
 Container Release existente.
+
+### Publicação verificada
+
+Tagv1.0.12 e branch feature/skip-medication-dose-1.0.12 enviadas atomicamente;
+commit b787a7e3476f025663f6a8d8f5edb30f2b07d44d conferido no remoto.
+Workflow https://github.com/jairomr/babybuddy/actions/runs/46641422829 concluiu
+imagem e deploy com sucesso. API pública passou a documentar
+/api/v2/treatments/{treatment_id}/skip/. Frontend trocou buildId de
+24d9d038-2d8d-4856-8609-6bd4ade386fd para
+19bf994d-92ac-4c8f-b514-68b34b906def, bundle D0QLnUTt.js com skipped/Not given.
+O primeiro GET após o webhook ainda mostrou a versão anterior; nova leitura
+com query de release confirmou a troca. Sem gravações de cuidados em produção.
+Inicialização da imagem executa migrate com check=True antes de servir a API;
+não foi feita consulta direta ao banco nem teste físico do botão.
+
+### Versão principal3 — pedido adicional
+
+Em01/12/2026 o usuário pediu versão3.0.0 e confirmou manter /api/v2/.
+Alteração somente nos metadados de versão; contratos e comportamento da1.0.12
+preservados. A regressão de999 testes/223 frontend continua aplicável ao mesmo
+código. Verificar lockfile no Docker e publicar pelo pipeline existente.
