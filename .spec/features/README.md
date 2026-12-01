@@ -88,3 +88,4 @@ scope may be recorded as `draft`, with explicit open questions.
 | 037 | [Activity Card Details](037-activity-card-details/spec.md) | completed locally | Latest record per activity and individual child selection |
 | 038 | [Curl Release Webhook](038-curl-release-webhook/spec.md) | completed | Tested curl deploy trigger and production release |
 | 039 | [Care Reporting Summary](039-care-reporting-summary/spec.md) | in progress: mobile visual verification pending | Shared food statistics, preference highlights and PDF tables |
+| 040 | [BMI WHO Reference](040-bmi-who-reference/spec.md) | completed locally | WHO percentile curves in the BMI report |

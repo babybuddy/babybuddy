@@ -14,6 +14,7 @@ from .catalog import REPORTS
 from .medication_care import report_medications
 from .event_history import intervals, pattern
 from .feeding_summary_queries import feeding_summary
+from .bmi_reference import add_reference
 
 
 def allowed(user, report):
@@ -114,11 +115,12 @@ def report_data(user, child_id, report_id, reference="auto", grouping="type"):
         return insights.temperature(instances, preferred_unit(user, "temperature"))
     if report_id == "bmi":
         can_calculate = user.has_perms(("core.view_weight", "core.view_height"))
-        return insights.bmi(
+        result = insights.bmi(
             instances,
             models.Weight.objects.filter(child=child) if can_calculate else [],
             models.Height.objects.filter(child=child) if can_calculate else [],
         )
+        return add_reference(result, child, reference)
     if report_id == "pumping-duration":
         return insights.pumping_duration(instances)
     if report_id == "feeding-amounts":

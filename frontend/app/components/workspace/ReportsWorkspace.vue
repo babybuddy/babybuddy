@@ -42,7 +42,9 @@ const medicationReport = computed(
   () => selected.value?.id.startsWith("medication-") ?? false,
 );
 const growthReport = computed(() =>
-  ["weight", "height", "head-circumference"].includes(selected.value?.id ?? ""),
+  ["weight", "height", "head-circumference", "bmi"].includes(
+    selected.value?.id ?? "",
+  ),
 );
 const {
   data: catalog,

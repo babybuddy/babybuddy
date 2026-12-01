@@ -254,6 +254,12 @@ describe("reports workspace", () => {
     expect(wrapper.text()).toContain(
       "Calculated from weight and height measured up to five days apart",
     );
+    expect(wrapper.text()).toContain("WHO reference curves");
+    await button("Use child profile").trigger("click");
+    await flushPromises();
+    expect(request).toHaveBeenLastCalledWith(
+      "reports/bmi?child_id=1&reference=auto&grouping=type",
+    );
     wrapper.unmount();
   });
   it("uses the child profile and explains missing references", async () => {
