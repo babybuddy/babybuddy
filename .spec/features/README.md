@@ -91,10 +91,10 @@ scope may be recorded as `draft`, with explicit open questions.
 | 040 | [BMI WHO Reference](040-bmi-who-reference/spec.md) | completed locally | WHO percentile curves in the BMI report |
 
 | 041 | [Skip Medication Dose](041-skip-medication-dose/spec.md) | completed locally | Explicit not-given outcome, Android action and calendar status |
-| 042 | [Connected Apps](042-connected-apps/spec.md) | completed locally | Multiple connections per user with independent credentials, token copy and compatible QR pairing |
-| 043 | [Mobile App Pairing](043-mobile-app-pairing/spec.md) | implemented; deployment pending | QR/token exchange into revocable app sessions for Flutter |
+| 042 | [Connected Apps](042-connected-apps/spec.md) | shipped in 3.1.0 | Multiple connections per user with independent credentials, token copy and compatible QR pairing |
+| 043 | [Mobile App Pairing](043-mobile-app-pairing/spec.md) | shipped in 3.1.0 | QR/token exchange into revocable app sessions for Flutter |
 | 047 | [System Release](047-system-release/spec.md) | in progress | Publish the complete server and mobile application, version 3.1.0 |
-| 044 | [Audit Trail](044-audit-trail/spec.md) | completed locally | Data changes and access events with administrator-only history |
+| 044 | [Audit Trail](044-audit-trail/spec.md) | shipped in 3.1.0 | Data changes and access events with administrator-only history |
 | 045 | [English User Documentation](045-english-user-documentation/spec.md) | completed locally | Current web/app guide, fresh screenshots, units compatibility and changelog |
 
 - [046 — Care Event Stream](046-care-event-stream/spec.md): SSE autenticado de invalidação para widgets; cliente relê REST.
