@@ -6,6 +6,57 @@ from core.milestones.messages import messages as milestone_messages
 
 def messages():
     return {
+        "User": _("User"),
+        "Resource": _("Resource"),
+        "All resources": _("All resources"),
+        "connected app": _("connected app"),
+        "name": _("name"),
+        "created at": _("created at"),
+        "revoked at": _("revoked at"),
+        "user": _("user"),
+        "Audit trail": _("Audit trail"),
+        "Changes and access events recorded since auditing was enabled.": _(
+            "Changes and access events recorded since auditing was enabled."
+        ),
+        "Action": _("Action"),
+        "All actions": _("All actions"),
+        "From date": _("From date"),
+        "Until date": _("Until date"),
+        "Resource identifier": _("Resource identifier"),
+        "For example: core.feeding": _("For example: core.feeding"),
+        "Record ID": _("Record ID"),
+        "Child ID": _("Child ID"),
+        "Apply filters": _("Apply filters"),
+        "The end date must be on or after the start date.": _(
+            "The end date must be on or after the start date."
+        ),
+        "No audit events match these filters.": _(
+            "No audit events match these filters."
+        ),
+        "System or unauthenticated access": _("System or unauthenticated access"),
+        "System": _("System"),
+        "Web interface": _("Web interface"),
+        "Connected app": _("Connected app"),
+        "View changes": _("View changes"),
+        "Before": _("Before"),
+        "After": _("After"),
+        "Audit pagination": _("Audit pagination"),
+        "Page %(page)s of %(pages)s": _("Page %(page)s of %(pages)s"),
+        "Only the selected child": _("Only the selected child"),
+        "Relationships changed": _("Relationships changed"),
+        "Signed in": _("Signed in"),
+        "Signed out": _("Signed out"),
+        "Sign-in failed": _("Sign-in failed"),
+        "App connected": _("App connected"),
+        "App token replaced": _("App token replaced"),
+        "App access revoked": _("App access revoked"),
+        "Password changed": _("Password changed"),
+        "Credential changed": _("Credential changed"),
+        "Private value changed": _("Private value changed"),
+        "Relationships": _("Relationships"),
+        "Invalid audit filters.": _("Invalid audit filters."),
+        "Deleted": _("Deleted"),
+        "Updated": _("Updated"),
         "Foods and preferences": _("Foods and preferences"),
         "Food item": _("Food item"),
         "%(days)s days": _("%(days)s days"),
@@ -656,6 +707,45 @@ def messages():
             "Saving the activity finishes this timer."
         ),
         "Changes saved.": _("Changes saved."),
+        "Save changes": _("Save changes"),
+        "Created": _("Created"),
+        "Active": _("Active"),
+        "Confirm": _("Confirm"),
+        "Connected apps": _("Connected apps"),
+        "Give each app or device its own connection. Disconnect one without affecting the others.": _(
+            "Give each app or device its own connection. Disconnect one without affecting the others."
+        ),
+        "Connection name": _("Connection name"),
+        "For example, my phone": _("For example, my phone"),
+        "Connect app": _("Connect app"),
+        "Copy the token or scan this QR code in your app. They will only be shown now.": _(
+            "Copy the token or scan this QR code in your app. They will only be shown now."
+        ),
+        "Copy token": _("Copy token"),
+        "Token copied.": _("Token copied."),
+        "Unable to copy. Select the token and copy it manually.": _(
+            "Unable to copy. Select the token and copy it manually."
+        ),
+        "No connected apps yet.": _("No connected apps yet."),
+        "Revoked": _("Revoked"),
+        "Last used": _("Last used"),
+        "Not used yet": _("Not used yet"),
+        "Rename": _("Rename"),
+        "Replace token": _("Replace token"),
+        "Revoke access": _("Revoke access"),
+        "Replace the token for {name}? Its current token will stop working.": _(
+            "Replace the token for {name}? Its current token will stop working."
+        ),
+        "Revoke access for {name}? This connection will stop working.": _(
+            "Revoke access for {name}? This connection will stop working."
+        ),
+        "Last use is updated at most every five minutes.": _(
+            "Last use is updated at most every five minutes."
+        ),
+        "Enter a name with 1 to 100 characters.": _(
+            "Enter a name with 1 to 100 characters."
+        ),
+        "This connection has been revoked.": _("This connection has been revoked."),
         "API and devices": _("API and devices"),
         "Keep this key private. It grants access to your account.": _(
             "Keep this key private. It grants access to your account."

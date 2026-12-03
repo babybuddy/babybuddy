@@ -96,6 +96,9 @@ class CoreConfig(AppConfig):
     name = "core"
 
     def ready(self):
+        from .care_changes import connect
+
+        connect()
         # The read only group receiver deliberately has no `sender` filter.
         # `post_migrate` is emitted once per application, in `INSTALLED_APPS`
         # order, and both of the things this receiver depends on are only in

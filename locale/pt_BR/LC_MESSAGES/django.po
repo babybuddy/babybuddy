@@ -5594,3 +5594,386 @@ msgstr "Nenhum alimento encontrado. Use Adicionar alimento para cadastrá-lo."
 
 msgid "Not given"
 msgstr "Não dada"
+
+msgid "Connected apps"
+msgstr "Aplicativos conectados"
+
+msgid "Give each app or device its own connection. Disconnect one without affecting the others."
+msgstr "Crie uma conexão para cada aplicativo ou dispositivo. Desconecte um sem afetar os outros."
+
+msgid "Connection name"
+msgstr "Nome da conexão"
+
+msgid "For example, my phone"
+msgstr "Por exemplo, meu celular"
+
+msgid "Connect app"
+msgstr "Conectar aplicativo"
+
+msgid "Copy the token or scan this QR code in your app. They will only be shown now."
+msgstr "Copie o token ou leia este QR code no aplicativo. Eles serão exibidos apenas agora."
+
+msgid "Copy token"
+msgstr "Copiar token"
+
+msgid "Token copied."
+msgstr "Token copiado."
+
+msgid "Unable to copy. Select the token and copy it manually."
+msgstr "Não foi possível copiar. Selecione o token e copie manualmente."
+
+msgid "No connected apps yet."
+msgstr "Nenhum aplicativo conectado ainda."
+
+msgid "Revoked"
+msgstr "Revogado"
+
+msgid "Not used yet"
+msgstr "Ainda não utilizado"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "Replace token"
+msgstr "Substituir token"
+
+msgid "Revoke access"
+msgstr "Revogar acesso"
+
+msgid "Replace the token for {name}? Its current token will stop working."
+msgstr "Substituir o token de {name}? O token atual deixará de funcionar."
+
+msgid "Revoke access for {name}? This connection will stop working."
+msgstr "Revogar o acesso de {name}? Esta conexão deixará de funcionar."
+
+msgid "Last use is updated at most every five minutes."
+msgstr "O último uso é atualizado no máximo a cada cinco minutos."
+
+msgid "Enter a name with 1 to 100 characters."
+msgstr "Informe um nome com 1 a 100 caracteres."
+
+msgid "This connection has been revoked."
+msgstr "Esta conexão foi revogada."
+
+msgid "Save changes"
+msgstr "Salvar alterações"
+
+msgid "Created"
+msgstr "Criado em"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+# Audit trail
+
+msgid "Audit trail"
+msgstr "Auditoria"
+
+msgid "Changes and access events recorded since auditing was enabled."
+msgstr "Alterações e eventos de acesso registrados desde a ativação da auditoria."
+
+msgid "Action"
+msgstr "Ação"
+
+msgid "All actions"
+msgstr "Todas as ações"
+
+msgid "From date"
+msgstr "Data inicial"
+
+msgid "Until date"
+msgstr "Data final"
+
+msgid "Resource identifier"
+msgstr "Identificador do recurso"
+
+msgid "For example: core.feeding"
+msgstr "Por exemplo: core.feeding"
+
+msgid "Record ID"
+msgstr "ID do registro"
+
+msgid "Child ID"
+msgstr "ID da criança"
+
+msgid "Apply filters"
+msgstr "Aplicar filtros"
+
+msgid "The end date must be on or after the start date."
+msgstr "A data final deve ser igual ou posterior à data inicial."
+
+msgid "No audit events match these filters."
+msgstr "Nenhum evento de auditoria corresponde a estes filtros."
+
+msgid "System or unauthenticated access"
+msgstr "Sistema ou acesso não autenticado"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Web interface"
+msgstr "Interface web"
+
+msgid "Connected app"
+msgstr "Aplicativo conectado"
+
+msgid "View changes"
+msgstr "Ver alterações"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "After"
+msgstr "Depois"
+
+msgid "Audit pagination"
+msgstr "Paginação da auditoria"
+
+msgid "Page %(page)s of %(pages)s"
+msgstr "Página %(page)s de %(pages)s"
+
+msgid "Only the selected child"
+msgstr "Somente a criança selecionada"
+
+msgid "Relationships changed"
+msgstr "Relacionamentos alterados"
+
+msgid "Signed in"
+msgstr "Entrada na conta"
+
+msgid "Signed out"
+msgstr "Saída da conta"
+
+msgid "Sign-in failed"
+msgstr "Falha ao entrar"
+
+msgid "App connected"
+msgstr "Aplicativo conectado"
+
+msgid "App token replaced"
+msgstr "Token do aplicativo substituído"
+
+msgid "App access revoked"
+msgstr "Acesso do aplicativo revogado"
+
+msgid "Password changed"
+msgstr "Senha alterada"
+
+msgid "Credential changed"
+msgstr "Credencial alterada"
+
+msgid "Private value changed"
+msgstr "Valor privado alterado"
+
+msgid "Relationships"
+msgstr "Relacionamentos"
+
+msgid "Invalid audit filters."
+msgstr "Filtros de auditoria inválidos."
+
+msgid "Deleted"
+msgstr "Excluído"
+
+msgid "Updated"
+msgstr "Atualizado"
+
+msgid "Resource"
+msgstr "Recurso"
+
+msgid "All resources"
+msgstr "Todos os recursos"
+
+msgid "connected app"
+msgstr "aplicativo conectado"
+
+msgid "name"
+msgstr "nome"
+
+msgid "created at"
+msgstr "criação"
+
+msgid "revoked at"
+msgstr "revogação"
+
+msgid "user"
+msgstr "usuário"
+
+msgid "Access expires"
+msgstr "Acesso expira em"
+
+msgid "App"
+msgstr "Aplicativo"
+
+msgid "App data"
+msgstr "Dados do aplicativo"
+
+msgid "Rating"
+msgstr "Avaliação"
+
+msgid "activity category"
+msgstr "categoria de atividade"
+
+msgid "activity definition"
+msgstr "definição de atividade"
+
+msgid "activity entry"
+msgstr "registro de atividade"
+
+msgid "activity revision"
+msgstr "revisão de atividade"
+
+msgid "amount"
+msgstr "quantidade"
+
+msgid "amount kind"
+msgstr "tipo de quantidade"
+
+msgid "answers"
+msgstr "respostas"
+
+msgid "archived"
+msgstr "arquivado"
+
+msgid "area snapshot"
+msgstr "áreas registradas"
+
+msgid "attribute name"
+msgstr "nome do atributo"
+
+msgid "cancelled by"
+msgstr "cancelado por"
+
+msgid "category"
+msgstr "categoria"
+
+msgid "category name"
+msgstr "nome da categoria"
+
+msgid "child"
+msgstr "criança"
+
+msgid "class name"
+msgstr "nome da classe"
+
+msgid "code"
+msgstr "código"
+
+msgid "countdown activity"
+msgstr "contagem regressiva"
+
+msgid "countdown preset"
+msgstr "predefinição de contagem regressiva"
+
+msgid "created by"
+msgstr "criado por"
+
+msgid "definition"
+msgstr "definição"
+
+msgid "development area"
+msgstr "área de desenvolvimento"
+
+msgid "dose administration"
+msgstr "registro de dose"
+
+msgid "due at"
+msgstr "prazo"
+
+msgid "duration seconds"
+msgstr "duração em segundos"
+
+msgid "ended at"
+msgstr "término"
+
+msgid "feeding"
+msgstr "alimentação"
+
+msgid "feeding food"
+msgstr "alimento da alimentação"
+
+msgid "fields"
+msgstr "campos"
+
+msgid "file"
+msgstr "arquivo"
+
+msgid "finalized at"
+msgstr "finalização"
+
+msgid "food"
+msgstr "alimento"
+
+msgid "guidance"
+msgstr "orientações"
+
+msgid "medication"
+msgstr "medicação"
+
+msgid "module name"
+msgstr "nome do módulo"
+
+msgid "name key"
+msgstr "chave do nome"
+
+msgid "normalized name"
+msgstr "nome normalizado"
+
+msgid "note"
+msgstr "anotação"
+
+msgid "notes"
+msgstr "observações"
+
+msgid "notes at"
+msgstr "data da observação"
+
+msgid "notes by"
+msgstr "observações por"
+
+msgid "notification status"
+msgstr "situação da notificação"
+
+msgid "number"
+msgstr "número"
+
+msgid "preset"
+msgstr "predefinição"
+
+msgid "reason"
+msgstr "motivo"
+
+msgid "recorded at"
+msgstr "data do registro"
+
+msgid "recorded by"
+msgstr "registrado por"
+
+msgid "revision"
+msgstr "revisão"
+
+msgid "scheduled at"
+msgstr "data agendada"
+
+msgid "seed name"
+msgstr "nome original"
+
+msgid "setting"
+msgstr "configuração"
+
+msgid "settings"
+msgstr "configurações"
+
+msgid "started at"
+msgstr "início"
+
+msgid "status"
+msgstr "situação"
+
+msgid "time mode"
+msgstr "modo de horário"
+
+msgid "treatment"
+msgstr "tratamento"
+
+msgid "Record created"
+msgstr "Registro criado"

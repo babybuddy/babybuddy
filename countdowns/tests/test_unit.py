@@ -15,6 +15,10 @@ NOW = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 
 class CountdownUnitTests(SimpleTestCase):
     def setUp(self):
+        patch(
+            "countdowns.services.audited_update",
+            side_effect=lambda query, **values: query.update(**values),
+        ).start()
         self.user = Mock(pk=1, is_active=True)
         self.user.has_perm.return_value = True
         self.user.get_username.return_value = "caregiver"

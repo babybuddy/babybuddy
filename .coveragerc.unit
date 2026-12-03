@@ -1,5 +1,14 @@
 [run]
 source =
+    core.care_changes
+    core.change_models
+    core.migrations.0057_carechangerevision
+    audit
+    babybuddy.connected_apps
+    babybuddy.connected_sessions
+    babybuddy.connected_app_models
+    babybuddy.migrations.0040_connectedapp
+    api.authentication
     reports.milestones
     core.milestones
     core.milestone_models
@@ -66,6 +75,7 @@ source =
     babybuddy.settings.k3s_test
     babybuddy.management.commands.restore_local_snapshot
 omit =
+    audit/tests/*
     custom_activities/tests/*
     api_v2/tests/*
     countdowns/tests/*

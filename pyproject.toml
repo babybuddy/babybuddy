@@ -1,6 +1,6 @@
 [project]
 name = "babybuddy"
-version = "3.0.0"
+version = "3.1.0"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "annotated-types==0.8.0; python_version >= '3.10'",
@@ -93,4 +93,4 @@ no-binary-package = ["psycopg2"]
 
 [tool.djlint]
 use_gitignore = true
-extend_exclude = "data,tmp,output"
+extend_exclude = "data,tmp,output,documentation/site"

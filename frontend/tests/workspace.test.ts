@@ -618,34 +618,7 @@ describe("account and authentication workflows", () => {
     wrapper.getComponent(DataForm).vm.$emit("cancel");
     expect(location.hash).toBe("#/overview");
   });
-  it("reveals, hides and explicitly replaces a key", async () => {
-    const request = vi.fn().mockResolvedValue({
-      key: "unit-key",
-      device: "device",
-      qr: "data:image/svg+xml,qr",
-    });
-    const wrapper = render(CredentialPanel, { props: { request, t } });
-    expect(request).not.toHaveBeenCalled();
-    await findButton(wrapper, "Show API key").trigger("click");
-    await flushPromises();
-    expect(wrapper.get("input").element.value).toBe("unit-key");
-    await findButton(wrapper, "Replace API key").trigger("click");
-    expect(request).toHaveBeenCalledTimes(1);
-    await findButton(wrapper, "Cancel").trigger("click");
-    await findButton(wrapper, "Replace API key").trigger("click");
-    await findButton(wrapper, "Confirm replacement").trigger("click");
-    await flushPromises();
-    expect(request).toHaveBeenLastCalledWith(
-      "workspace/credentials?regenerate=true",
-      {},
-    );
-    await findButton(wrapper, "Hide").trigger("click");
-    expect(wrapper.find("input").exists()).toBe(false);
-    request.mockRejectedValueOnce(new Error("network"));
-    await findButton(wrapper, "Show API key").trigger("click");
-    await flushPromises();
-    expect(wrapper.text()).toContain("Unable to save.");
-  });
+
   it("requests reset email and confirms a new password with explicit outcomes", async () => {
     const request = vi.fn().mockResolvedValue({ fields: [field()] });
     const wrapper = render(PasswordReset, { props: { request, t } });

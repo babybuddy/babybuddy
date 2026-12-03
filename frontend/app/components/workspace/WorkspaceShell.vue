@@ -20,6 +20,7 @@ import TimerDetail from "./TimerDetail.vue";
 import RecordEditor from "./RecordEditor.vue";
 import AccountPanel from "./AccountPanel.vue";
 import CredentialPanel from "./CredentialPanel.vue";
+import AuditWorkspace from "./AuditWorkspace.vue";
 import { useResource } from "../../composables/useResource";
 import { useAutoRefresh } from "../../composables/useAutoRefresh";
 import ActivityResourceCards from "./ActivityResourceCards.vue";
@@ -71,6 +72,7 @@ const group = computed(() =>
 );
 const title = computed(
   () =>
+    (section.value === "audit" ? props.t("Audit trail") : undefined) ??
     (section.value === "milestones"
       ? props.t("Developmental milestones")
       : undefined) ??
@@ -92,7 +94,7 @@ const accountSection = computed(() => props.route.parts[1] ?? "profile");
 const tabs = [
   { id: "profile", label: "Profile" },
   { id: "password", label: "Password" },
-  { id: "credentials", label: "API and devices" },
+  { id: "credentials", label: "Connected apps" },
 ];
 
 watch(
@@ -177,6 +179,15 @@ function refresh() {
             :t="t"
             :language="session.language"
             :time-zone="session.time_zone"
+          />
+          <AuditWorkspace
+            v-else-if="section === 'audit' && workspace.can_administer"
+            :request="request"
+            :t="t"
+            :language="session.language"
+            :time-zone="session.time_zone"
+            :child-id="childId"
+            :refresh-key="refreshKey"
           />
           <CustomActivitiesWorkspace
             v-else-if="section === 'custom-activities'"
@@ -337,6 +348,8 @@ function refresh() {
               <CredentialPanel
                 v-if="accountSection === 'credentials'"
                 :request="request"
+                :language="session.language"
+                :time-zone="session.time_zone"
                 :t="t" /><AccountPanel
                 v-else
                 :key="accountSection"

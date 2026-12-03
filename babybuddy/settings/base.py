@@ -35,6 +35,7 @@ DEBUG = bool(strtobool(os.environ.get("DEBUG") or "False"))
 INSTALLED_APPS = [
     "api",
     "babybuddy.apps.BabyBuddyConfig",
+    "audit.apps.AuditConfig",
     "core.apps.CoreConfig",
     "corsheaders",
     "dashboard",
@@ -74,6 +75,8 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "babybuddy.middleware.RollingSessionMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "audit.middleware.AuditMiddleware",
+    "babybuddy.connected_sessions.ConnectedAppSessionMiddleware",
     "babybuddy.middleware.UserTimezoneMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "babybuddy.middleware.UserLanguageMiddleware",

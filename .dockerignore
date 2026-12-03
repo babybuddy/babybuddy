@@ -6,6 +6,8 @@
 !api/**
 !api_v2/
 !api_v2/**
+!audit/
+!audit/**
 !babybuddy/
 !babybuddy/**
 !core/

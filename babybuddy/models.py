@@ -219,3 +219,6 @@ def create_user_settings(sender, instance, created, **kwargs):
 @receiver(post_save, sender=get_user_model())
 def save_user_settings(sender, instance, **kwargs):
     instance.settings.save()
+
+
+from .connected_app_models import ConnectedApp  # noqa: E402,F401

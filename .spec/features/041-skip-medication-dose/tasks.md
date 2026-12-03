@@ -140,3 +140,11 @@ Em01/12/2026 o usuário pediu versão3.0.0 e confirmou manter /api/v2/.
 Alteração somente nos metadados de versão; contratos e comportamento da1.0.12
 preservados. A regressão de999 testes/223 frontend continua aplicável ao mesmo
 código. Verificar lockfile no Docker e publicar pelo pipeline existente.
+
+Versão3.0.0 publicada: commit edcc091ede4f989e31bb47a723848c0c66adcf53,
+tag v3.0.0 e branch feature/release-3.0.0. uv lock --check aprovado no Docker.
+Workflow https://github.com/jairomr/babybuddy/actions/runs/46642952784:
+imagem e deploy concluídos com sucesso. Leitura pública confirmou novo buildId
+bebb8f64-6044-44c9-8192-0b523e05ac21, bundle com skipped/Not given e rota skip
+no OpenAPI. Contrato permanece API v2 (info.version 2.0.0), como solicitado;
+3.0.0 é a versão da aplicação. Nenhuma gravação de cuidados em produção.

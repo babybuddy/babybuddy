@@ -18,6 +18,10 @@ class ActivityServiceTests(SimpleTestCase):
         self.user.has_perm.return_value = True
         self.now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
         self.patches = [
+            patch(
+                "audit.recording.audited_update",
+                side_effect=lambda query, **values: query.update(**values),
+            ),
             patch.object(s, "require_active"),
             patch.object(s.transaction, "atomic", side_effect=lambda: nullcontext()),
             patch.object(s.timezone, "now", return_value=self.now),

@@ -119,6 +119,15 @@ const customActivitiesAnchor = computed(
     <div class="sidebar-footer">
       <nav :aria-label="t('Account and settings')">
         <a
+          v-if="workspace.can_administer"
+          href="#/audit"
+          class="nav-item"
+          :class="{ active: active === 'audit' }"
+          :aria-current="active === 'audit' ? 'page' : undefined"
+          @click="$emit('close')"
+          ><ActivityIcon kind="audit" :size="19" />{{ t("Audit trail") }}</a
+        >
+        <a
           v-for="item in workspace.resources.filter((item) =>
             ['tags', 'tag-categories'].includes(item.kind),
           )"

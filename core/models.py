@@ -1171,3 +1171,6 @@ class AppData(models.Model):
                     )
                 }
             )
+
+
+from core.change_models import CareChangeRevision

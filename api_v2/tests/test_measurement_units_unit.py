@@ -247,6 +247,11 @@ class MeasurementUnitsUnitTests(SimpleTestCase):
                 side_effect=lambda **kwargs: nullcontext(),
             ) as atomic,
             patch.object(conversion, "write_backup") as backup,
+            patch.object(
+                conversion,
+                "audited_update",
+                side_effect=lambda query, **values: query.update(**values),
+            ),
         ):
             counts = conversion.convert_database(registry)
             self.assertEqual(counts, dict.fromkeys(queries, 1))

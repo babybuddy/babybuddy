@@ -125,8 +125,10 @@ def catalog(user):
 
 
 def _update(model, row, version, values):
-    if not model.objects.filter(pk=row.pk, version=version).update(
-        **values, version=version + 1
+    from audit.recording import audited_update
+
+    if not audited_update(
+        model.objects.filter(pk=row.pk, version=version), **values, version=version + 1
     ):
         raise ActivityConflict("This record changed. Reload before saving.")
     row.refresh_from_db()

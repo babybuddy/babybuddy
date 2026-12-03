@@ -60,3 +60,19 @@ api.add_router("", latest_activity_cards_router)
 from .feeding_summary import router as feeding_summary_router
 
 api.add_router("", feeding_summary_router)
+
+from .connected_apps import router as connected_apps_router
+
+api.add_router("", connected_apps_router)
+
+from .app_pairing import router as app_pairing_router
+
+api.add_router("", app_pairing_router)
+
+from .audit import router as audit_router
+
+api.add_router("", audit_router)
+
+from .care_events import router as care_events_router
+
+api.add_router("", care_events_router)

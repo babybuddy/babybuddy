@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  ShieldCheck,
   Flag,
   Bath,
   ClipboardPlus,
@@ -37,6 +38,7 @@ import {
 } from "lucide-vue-next";
 withDefaults(defineProps<{ kind: string; size?: number }>(), { size: 18 });
 const icons = {
+  audit: ShieldCheck,
   milestones: Flag,
   baths: Bath,
   incidents: ClipboardPlus,

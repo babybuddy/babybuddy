@@ -37,6 +37,7 @@ class LanguageInput(Schema):
 
 
 class SessionOutput(Schema):
+    care_events_supported: bool = True
     languages: list[LanguageOption] = []
     username: str | None
     csrf_token: str

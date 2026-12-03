@@ -9,6 +9,7 @@ from core.models import Child
 from dashboard.workspace.catalog import require_active
 from .models import CountdownPreset, CountdownActivity
 from .domain import preset_values, deadline, terminal_values
+from audit.recording import audited_update
 
 
 class Conflict(Exception):
@@ -35,8 +36,12 @@ def save_preset(user, reason, minutes, active=True, pk=None, version=None):
         return CountdownPreset.objects.create(
             reason=reason, duration_seconds=seconds, active=active, created_by=user
         )
-    changed = CountdownPreset.objects.filter(pk=pk, version=version).update(
-        reason=reason, duration_seconds=seconds, active=active, version=F("version") + 1
+    changed = audited_update(
+        CountdownPreset.objects.filter(pk=pk, version=version),
+        reason=reason,
+        duration_seconds=seconds,
+        active=active,
+        version=F("version") + 1,
     )
     if not changed:
         raise Conflict(_("This item changed. Refresh and try again."))
@@ -98,8 +103,10 @@ def finalize(pk, now, cancel_user=None):
     if values["status"] == "cancelled":
         values["cancelled_by"] = cancel_user
         values["notification_status"] = "cancelled"
-    changed = CountdownActivity.objects.filter(pk=pk, status="running").update(
-        **values, version=F("version") + 1
+    changed = audited_update(
+        CountdownActivity.objects.filter(pk=pk, status="running"),
+        **values,
+        version=F("version") + 1,
     )
     activity.refresh_from_db()
     if changed and activity.status == "completed":
@@ -120,15 +127,14 @@ def save_notes(user, pk, notes, version):
     authorize(user, "change_countdownactivity")
     if len(notes) > 10000:
         raise ValidationError(_("Notes must contain at most 10000 characters."))
-    changed = (
-        CountdownActivity.objects.filter(pk=pk, version=version)
-        .exclude(status="running")
-        .update(
-            notes=notes,
-            notes_by=user,
-            notes_at=timezone.now(),
-            version=F("version") + 1,
-        )
+    changed = audited_update(
+        CountdownActivity.objects.filter(pk=pk, version=version).exclude(
+            status="running"
+        ),
+        notes=notes,
+        notes_by=user,
+        notes_at=timezone.now(),
+        version=F("version") + 1,
     )
     if not changed:
         raise Conflict(

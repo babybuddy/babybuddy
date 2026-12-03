@@ -4,6 +4,7 @@ import json
 import os
 from contextlib import closing
 from django.db import transaction
+from audit.recording import audited_update
 from .measurement_units import convert, CANONICAL, DEFAULTS
 
 RESOURCES = (
@@ -57,7 +58,8 @@ def convert_database(
             for name, rows in plans.items():
                 model = registry.get_model("core", name)
                 for row in rows:
-                    model.objects.using(database).filter(pk=row["id"]).update(
-                        **{key: value for key, value in row.items() if key != "id"}
+                    audited_update(
+                        model.objects.using(database).filter(pk=row["id"]),
+                        **{key: value for key, value in row.items() if key != "id"},
                     )
         return {name: len(rows) for name, rows in plans.items()}

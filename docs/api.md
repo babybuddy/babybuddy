@@ -1,5 +1,19 @@
 # API
 
+### Connected app sessions
+
+`POST /api/v2/session/connect/` accepts `{"key": "<individual app token>"}` and
+returns the existing session response with `Cache-Control: no-store`. Bootstrap
+CSRF using `GET /api/v2/session/` and send its cookie and `X-CSRFToken` header.
+An invalid, revoked, or inactive account token returns 401. Legacy shared tokens
+are not accepted by this endpoint.
+
+The resulting Django session is bound to the connected app and checked on each
+request. Revocation, token replacement, account expiry, or deactivation invalidates
+it. These sessions can use permitted care endpoints under `/api/v2/` and media;
+they cannot manage connected apps, credentials, accounts, users, or password
+recovery. Normal web sessions and existing API routes retain their behavior.
+
 Baby Buddy's existing API under `/api/` uses the
 [Django REST Framework](https://www.django-rest-framework.org/) (DRF).
 New endpoints use [Django Ninja](https://django-ninja.dev/) under `/api/v2/`.
@@ -64,9 +78,15 @@ made.
 :exclamation: **In a production environment, token authentication should only
 be used for API calls to an `https` endpoint.** :exclamation:
 
-Each user has an API key that can be used for token authentication. This key can
-be found on the User Settings page for the logged in the user. To use a key for
-an API request, set the request `Authorization` header to `Token <user-key>`. E.g.
+Open **Account and settings → Connected apps** in the new interface to create
+a named connection. Each connection has its own token, available by copying or
+[scanning a QR code](login-qr-code.md). Tokens are shown only when created or
+replaced; only their hashes are stored. Revoking one connection does not revoke
+other connections. Connections inherit the current permissions and access expiry
+of their owner. Existing shared keys remain accepted by the existing endpoints.
+
+To use a connection token with the existing data API, set the request
+`Authorization` header to `Token <connection-token>`. E.g.
 
     Authorization: Token 2h23807gd72h7hop382p98hd823dw3g665g56
 
@@ -483,3 +503,76 @@ Password-reset form/request/confirmation endpoints are deliberately public and
 protect POST requests with CSRF. Email delivery depends on the configured mail
 backend; exposing the Nuxt screens alone does not establish delivery in a test
 environment. Existing DRF and classic routes remain available.
+
+## Connected app management
+
+The new interface manages independent connections through Django Ninja. These
+endpoints require an active owner's Django session; POST requests also require
+CSRF protection. A connection token cannot create or manage other credentials.
+All successful responses use `Cache-Control: no-store`.
+
+| Method | Path                                       | Result                                                                                                |
+| ------ | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| GET    | `/api/v2/connected-apps/`                  | Own connections: ID, name, creation, last use and revocation dates; no secrets.                       |
+| POST   | `/api/v2/connected-apps/`                  | Create with `{"name":"My phone"}`; return `app`, `key`, `device` and `qr` once.                       |
+| POST   | `/api/v2/connected-apps/{app_id}/rename/`  | Update own connection name with the same name payload.                                                |
+| POST   | `/api/v2/connected-apps/{app_id}/replace/` | Invalidate its previous token and return new pairing data; revoked connections cannot be reactivated. |
+| POST   | `/api/v2/connected-apps/{app_id}/revoke/`  | Revoke one connection; repeated revocation is idempotent.                                             |
+
+Names are trimmed and must contain 1–100 characters. Missing or foreign IDs
+return 404. Invalid names and replacing a revoked connection return 422.
+Last use is recorded at most once every five minutes, at authentication time,
+including authenticated requests subsequently refused by endpoint permissions.
+Replacing a token resets last use. No new per-connection expiry or permission
+scopes are introduced. Token authentication is not enabled globally on v2.
+
+## Audit trail
+
+`GET /api/v2/audit/` requires an active, unexpired administrator (`is_staff`)
+Django web session. Connected-app sessions and tokens cannot read audit history.
+There are no mutation endpoints. Responses use `Cache-Control: no-store`.
+
+Optional query parameters: `page` (one-based, 25 entries per page), `actor`
+(case-insensitive historical username match), `child_id`, `action`, `resource`
+(model label, such as `core.note`), `object_id`, and inclusive `since`/`until`
+calendar dates (`YYYY-MM-DD`) in the active time zone. Invalid action, page or
+date ranges return 422; unauthenticated requests return 401 and unauthorized
+sessions return 403.
+
+The response contains `count`, `page`, `pages`, available `actions`/`resources`
+(with translated labels), and `events`. Each event includes `occurred_at`, actor,
+source, app identity when present, action, resource, record/child IDs and a list
+of field changes. Each change has `field`, translated `label`, Django field
+`type`, `before` and `after`; choice fields may additionally have translated
+`before_label`/`after_label`. Historical stored values remain unchanged.
+
+Actions: `created`, `updated`, `deleted`, `relations.changed`, `login`, `logout`,
+`login.failed`, `app.connected`, `app.token_replaced`, `app.revoked`.
+See [Audit Trail](user-guide/audit-trail.md) for capture and retention limits.
+
+### Care event stream
+
+`GET /api/v2/care-events/` uses the existing session cookie. The session response
+advertises `care_events_supported: true`. This read-only SSE endpoint invalidates
+child profiles, feedings, diaper changes and timers; clients reload existing REST
+resources rather than using the event as a care record.
+
+Frames use `event: change`, an opaque `id`, and `data: {"changed": true}`.
+Reconnect with `Last-Event-ID`; an unchanged revision produces `event: ready`.
+No event history is retained. A new client or different revision must reconcile
+its data. Heartbeats are comments; `auth-expired` closes revoked/expired sessions.
+The stream rechecks access every two seconds and closes after a 20-second lease.
+Clients should reconnect with bounded backoff and stop on HTTP401/403.
+
+Migration `core.0057` adds invalidation markers; existing records are unchanged.
+ORM saves/deletes invalidate after commit across classic, v1 and v2 entry points.
+Direct SQL/bulk updates bypass these signals. No names, notes, cookies or care
+record values are included in the stream. Markers reflect only visible resources.
+
+The release runtime uses two Gunicorn workers with four threads each. Admission
+is limited to two streams per process (HTTP429 when full), leaving REST capacity.
+Retain threaded workers and honor `X-Accel-Buffering: no` and `Cache-Control:
+no-store, no-transform` through proxies. This bounded WSGI implementation is for
+small installations; long-lived connections consume worker threads. It does not
+make an Android process immune to suspension; mobile background recovery is
+independent of SSE and can be delayed by Android.

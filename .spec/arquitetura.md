@@ -104,3 +104,12 @@ presentation in `components/charts/`. The four charts share components,
 metadata, theme and icons. This composition guides the next screens in the
 Nuxt migration. No schema or persistence changes. See
 [Activity Timelines](features/007-activity-timelines/spec.md).
+
+## Audit Trail (044)
+
+O app `audit` mantém eventos com identidades históricas sem cascata. Comparação
+pura de snapshots, contexto de execução, adapter ORM, sinais e consultas têm
+responsabilidades separadas. A captura usa uma lista explícita de campos e
+adapters para atualizações condicionais. A consulta administrativa fica em
+`/api/v2/audit/` e na tela Nuxt `#/audit`. Contratos, limites e evidências:
+[Audit Trail](features/044-audit-trail/spec.md).

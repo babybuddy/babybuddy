@@ -68,6 +68,7 @@ class WebhookSignalTestCase(TestCase):
 
         watched = set(signals.WATCHED)
         excluded = {
+            models.CareChangeRevision,
             models.Tag,
             models.Tagged,
             models.TagCategory,
@@ -78,6 +79,7 @@ class WebhookSignalTestCase(TestCase):
         }
         # Categories organize tags; attachments belong to a note. Neither is
         # an independent care record with its own webhook event contract.
+        # Revision markers are internal invalidation metadata, not care records.
         self.assertFalse(watched & excluded)
         for candidate in apps.get_app_config("core").get_models():
             if not issubclass(candidate, Model):

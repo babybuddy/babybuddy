@@ -51,6 +51,7 @@ COPY --from=runtime-dependencies /runtime/etc/nginx/mime.types /app/nginx/mime.t
 COPY deploy/release/nginx/ /app/nginx/
 COPY api api/
 COPY api_v2 api_v2/
+COPY audit audit/
 COPY babybuddy babybuddy/
 COPY core core/
 COPY custom_activities custom_activities/
