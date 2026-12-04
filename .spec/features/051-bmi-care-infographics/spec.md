@@ -1,6 +1,6 @@
 # 051 — BMI Care Infographics
 
-Status: in progress. Created: 2026-12-04.
+Status: released; physical-device verification unavailable. Created: 2026-12-04.
 
 Adicionar card de IMC estimado ao resumo, relatório IMC e PDF, web/Android.
 Reutilizar cálculo existente: peso kg / (comprimento ou altura m)², arredondado

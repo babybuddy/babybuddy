@@ -102,4 +102,4 @@ scope may be recorded as `draft`, with explicit open questions.
 
 - [049 — Care Infographics and WHO Reference](049-care-infographics-and-who-reference/spec.md): released 3.1.4; device verification unavailable.
 
-- [051 — BMI Care Infographics](051-bmi-care-infographics/spec.md): in progress.
+- [051 — BMI Care Infographics](051-bmi-care-infographics/spec.md): released; server3.1.6 / Android3.1.5.

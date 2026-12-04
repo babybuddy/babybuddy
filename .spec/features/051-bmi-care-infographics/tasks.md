@@ -3,7 +3,7 @@
 - [x] Inspecionar regras existentes e fonte OMS.
 - [x] Implementar proveniência, card e integração.
 - [x] Validar unidades/cobertura >=95%, integrações e apresentação.
-- [ ] Publicar e verificar site/APK; registrar limites reais.
+- [x] Publicar e verificar site/APK; registrar limites reais.
 
 Validation2026-12-04: unit suite97 tests passed; six complete production modules
 in .coveragerc.bmi-care,400/400 lines100%. Unit-only JSON data/bmi-care-unit.json.
@@ -37,3 +37,11 @@ Android3.1.5+37 is unchanged by the server-only link correction.16 targeted test
 passed, analyze clean, release build90.8s. Versioned download fully verified:
 SHA25617b371c273f925e14d1eb6a440345735d5b0904987169dd28ec39f7bed76fbfd.
 Android sourcebc74786 pushed. No physical device/authenticated family flow tested.
+
+Final publication confirmed2026-12-04: server3.1.6 workflow47359362171,
+image/deploy success; public site HTTP200 with new build
+ca16c511-4c83-445c-8b05-6ae379a1c9de (previous3.1.5 build
+56caae25-6817-4054-bbff-5974e8085e2c). Android3.1.5+37 versioned file and
+babybuddy.apk alias on Jatobá verified by full download and SHA256
+17b371c273f925e14d1eb6a440345735d5b0904987169dd28ec39f7bed76fbfd.
+Server patch changes only the WHO link; no APK source behavior changed.
