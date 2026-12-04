@@ -101,3 +101,5 @@ scope may be recorded as `draft`, with explicit open questions.
   | 048 | [Growth and Feeding Analysis](048-growth-and-feeding-analysis/spec.md) | published 3.1.2; visual checks pending | Shared growth changes, projections and recent breastfeeding percentile on web, Android and PDF |
 
 - [049 — Care Infographics and WHO Reference](049-care-infographics-and-who-reference/spec.md): released 3.1.4; device verification unavailable.
+
+- [051 — BMI Care Infographics](051-bmi-care-infographics/spec.md): in progress.

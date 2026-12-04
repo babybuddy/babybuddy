@@ -58,7 +58,7 @@ class CareAnalysisIntegrationTests(TestCase):
             )
             self.assertEqual(response.status_code, 200)
             sections = response.json()["sections"]
-            self.assertEqual(len(sections), 3)
+            self.assertEqual(len(sections), 4)
             self.assertIn("100", sections[2]["paragraphs"][2])
             self.assertIn("17", sections[2]["paragraphs"][2])
             report = self.client.get(

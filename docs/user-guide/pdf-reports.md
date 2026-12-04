@@ -104,3 +104,11 @@ The 7-day window is a product choice. WHO recommends responsive breastfeeding
 on demand and does not define this duration statistic. Statistical methodology:
 [NIST box plots and fences](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm)
 and [inclusive type-7 quantiles](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html).
+
+The estimated BMI card shows weight divided by length/height squared, in kg/m²,
+with the two source measurements and their dates. It uses the existing application
+window of up to five days, not a WHO-recommended matching interval. The WHO
+BMI-for-age P3–P97 band is descriptive, depends on age and sex, and is not a
+nutritional diagnosis. Measurement posture is not recorded, so no automatic
+standing/lying correction is applied. Both weight and height permissions are
+required; records after the report cutoff are excluded.

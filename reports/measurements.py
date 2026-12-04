@@ -55,7 +55,7 @@ def _nearest(index, child_id, day):
     return None
 
 
-def calculated_bmi(weights, heights):
+def bmi_observations(weights, heights):
     """Derive BMI on measurement dates using same-child values within five days.
 
     Preserve every valid weight. On dates without a valid weight, emit one
@@ -72,15 +72,28 @@ def calculated_bmi(weights, heights):
         value = normalized(weight.weight, weight.unit, weight=True)
         match = _nearest(height_index, getattr(weight, "child_id", None), weight.date)
         if value is not None and match is not None:
-            result.append(
-                (measurement_date(weight), round(value / (match[1] / 100) ** 2, 2))
-            )
+            result.append(_bmi_observation(weight, value, match[0], match[1], weight))
     for key, (height, value) in height_index.items():
         if key in weight_index:
             continue
         match = _nearest(weight_index, *key)
         if match is not None:
-            result.append(
-                (measurement_date(height), round(match[1] / (value / 100) ** 2, 2))
-            )
-    return sorted(result, key=lambda item: item[0])
+            result.append(_bmi_observation(match[0], match[1], height, value, height))
+    return sorted(result, key=lambda item: item["at"])
+
+
+def _bmi_observation(weight, kilograms, height, centimeters, anchor):
+    return dict(
+        at=measurement_date(anchor),
+        value=round(kilograms / (centimeters / 100) ** 2, 2),
+        weight=kilograms,
+        height=centimeters,
+        weight_at=measurement_date(weight),
+        height_at=measurement_date(height),
+        days_apart=abs((weight.date - height.date).days),
+    )
+
+
+def calculated_bmi(weights, heights):
+    """Preserve the chart contract while sharing source-aware BMI calculations."""
+    return [(row["at"], row["value"]) for row in bmi_observations(weights, heights)]

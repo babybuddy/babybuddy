@@ -200,9 +200,10 @@ class CareAnalysisTests(SimpleTestCase):
                 queries, "growth_insight", return_value={"kind": "weight"}
             ) as growth,
             patch.object(queries, "breast_insight", return_value={"kind": "feeding"}),
+            patch.object(queries, "bmi_insight", return_value={"kind": "bmi"}),
             patch.object(queries.timezone, "localdate", return_value=NOW.date()),
         ):
-            self.assertEqual(len(queries.care_insights(user, 7, date(2027, 1, 1))), 3)
+            self.assertEqual(len(queries.care_insights(user, 7, date(2027, 1, 1))), 4)
             self.assertEqual(growth.call_args.args[-1], NOW.date())
             get.assert_called_once_with(pk=7)
             user.has_perm.side_effect = lambda p: p == "core.view_child"
@@ -245,7 +246,7 @@ class CareAnalysisTests(SimpleTestCase):
 
         sections = [
             dict(kind=kind, title=kind, paragraphs=["Historical analysis"])
-            for kind in ("weight", "height", "feeding")
+            for kind in ("weight", "height", "feeding", "bmi")
         ]
         user = MagicMock()
         user.has_perm.return_value = False

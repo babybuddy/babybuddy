@@ -16,6 +16,7 @@ from .event_history import intervals, pattern
 from .feeding_summary_queries import feeding_summary
 from .bmi_reference import add_reference
 from .care_analysis_queries import growth_insight
+from .bmi_care_insights import bmi_insight
 
 
 def allowed(user, report):
@@ -125,6 +126,8 @@ def report_data(user, child_id, report_id, reference="auto", grouping="type"):
             models.Weight.objects.filter(child=child) if can_calculate else [],
             models.Height.objects.filter(child=child) if can_calculate else [],
         )
+        if can_calculate:
+            result["insights"] = [bmi_insight(user, child, timezone.localdate())]
         return add_reference(result, child, reference)
     if report_id == "pumping-duration":
         return insights.pumping_duration(instances)

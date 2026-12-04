@@ -246,6 +246,7 @@ class InsightUnitTests(SimpleTestCase):
             patch.object(services, "access_expired", return_value=False),
             patch.object(models.Child.objects, "get"),
             patch.object(models.BMI.objects, "filter", return_value=[]),
+            patch.object(services, "bmi_insight", return_value={"kind": "bmi"}) as card,
             patch.object(
                 models.Weight.objects, "filter", return_value=[weight()]
             ) as weights,
@@ -257,9 +258,11 @@ class InsightUnitTests(SimpleTestCase):
             self.assertEqual(services.report_data(user, 1, "bmi")["data"], [])
             weights.assert_not_called()
             heights.assert_not_called()
+            card.assert_not_called()
             user.has_perms.side_effect = None
             user.has_perms.return_value = True
             self.assertEqual(services.report_data(user, 1, "bmi")["data"][0]["y"], [16])
+            card.assert_called_once()
             with patch.object(models.Pumping.objects, "filter", return_value=[]):
                 self.assertEqual(
                     services.report_data(user, 1, "pumping-duration")["data"], []

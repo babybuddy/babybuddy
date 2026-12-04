@@ -203,9 +203,14 @@ def snapshot(user, child, days, end, zone):
     with timezone.override(zone):
         result["insights"] = care_insights(user, child.pk, end)
     for section in result["insights"]:
-        permission = f"core.view_{section['kind']}"
-        if permission not in permissions:
-            permissions.append(permission)
+        required = (
+            ["core.view_weight", "core.view_height"]
+            if section["kind"] == "bmi"
+            else [f"core.view_{section['kind']}"]
+        )
+        for permission in required:
+            if permission not in permissions:
+                permissions.append(permission)
     append_snapshot(user, child, start, end, result, permissions)
     result["records"].sort(key=lambda row: (row["day"], row["hour"]))
     result["growth"] = {}

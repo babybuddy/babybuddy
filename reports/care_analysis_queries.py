@@ -14,6 +14,7 @@ from .care_analysis import growth_change, feeding_comparison
 from .care_analysis_presentation import growth_section, feeding_section
 from .care_infographics import growth_metrics, feeding_visual
 from .who_comparison_queries import comparison
+from .bmi_care_insights import bmi_insight
 from django.utils.translation import gettext as _
 
 
@@ -84,4 +85,6 @@ def care_insights(user, child_id, end_date=None):
             sections.append(growth_insight(user, child, kind, cutoff))
     if user.has_perm("core.view_feeding"):
         sections.append(breast_insight(child, cutoff))
+    if user.has_perm("core.view_weight") and user.has_perm("core.view_height"):
+        sections.append(bmi_insight(user, child, cutoff))
     return sections

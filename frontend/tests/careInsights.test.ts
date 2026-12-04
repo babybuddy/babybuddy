@@ -178,3 +178,33 @@ it("renders a weekly filtered duration band without interpreting it as WHO", () 
   expect(w.get("a").attributes("href")).toContain("nist.gov");
   w.unmount();
 });
+
+it("renders BMI with both source measurements alongside the other care cards", () => {
+  const bmi = {
+    kind: "bmi",
+    title: "Estimated BMI",
+    paragraphs: ["BMI = kg / m²", "Pairing is not a WHO recommendation"],
+    metrics: [
+      { label: "Estimated BMI", value: "16.00 kg/m²", detail: "25/11/2026" },
+      { label: "Weight used", value: "4 kg", detail: "20/11/2026" },
+      { label: "Length/height used", value: "50 cm", detail: "25/11/2026" },
+    ],
+    details_label: "How to read these numbers",
+  };
+  const w = mount(CareInsightSections, {
+    props: {
+      sections: [
+        ...sections,
+        { ...sections[0], kind: "height" },
+        { ...sections[0], kind: "feeding" },
+        bmi,
+      ],
+    },
+  });
+  expect(w.findAll("section")).toHaveLength(4);
+  expect(w.text()).toContain("16.00 kg/m²");
+  expect(w.text()).toContain("Weight used");
+  expect(w.text()).toContain("25/11/2026");
+  expect(w.findAll("details")).toHaveLength(1);
+  w.unmount();
+});
