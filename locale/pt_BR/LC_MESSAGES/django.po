@@ -6489,3 +6489,75 @@ msgstr "Este tratamento não tem doses agendadas."
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Intervalos refeição</b>"
+
+msgid "App updates"
+msgstr "Atualizações do aplicativo"
+
+msgid "Upload an APK, review its version and publish it for connected Android devices."
+msgstr "Envie um APK, confira a versão e publique para os dispositivos Android conectados."
+
+msgid "APK file"
+msgstr "Arquivo APK"
+
+msgid "Maximum size: 200 MB. Uploads are saved as drafts."
+msgstr "Tamanho máximo: 200 MB. Os envios são salvos como rascunhos."
+
+msgid "What's new"
+msgstr "Novidades"
+
+msgid "Upload draft"
+msgstr "Enviar rascunho"
+
+msgid "No app releases yet."
+msgstr "Nenhuma versão do aplicativo enviada."
+
+msgid "Published"
+msgstr "Publicada"
+
+msgid "Withdrawn"
+msgstr "Retirada"
+
+msgid "Draft"
+msgstr "Rascunho"
+
+msgid "File details"
+msgstr "Detalhes do arquivo"
+
+msgid "Signing certificate"
+msgstr "Certificado de assinatura"
+
+msgid "Publish"
+msgstr "Publicar"
+
+msgid "Withdraw"
+msgstr "Retirar"
+
+msgid "Select an APK up to 200 MB."
+msgstr "Selecione um APK de até 200 MB."
+
+msgid "Unable to upload APK. Check the file, version and signing certificate."
+msgstr "Não foi possível enviar o APK. Confira o arquivo, a versão e o certificado de assinatura."
+
+msgid "Unable to publish or withdraw this version. Check its version and signing certificate."
+msgstr "Não foi possível publicar ou retirar esta versão. Confira a versão e o certificado de assinatura."
+
+msgid "Withdrawing a release stops new downloads. It does not revert installed apps."
+msgstr "Retirar uma versão impede novos downloads. Isso não reverte aplicativos já instalados."
+
+msgid "Invalid APK or unsupported application."
+msgstr "APK inválido ou aplicativo não compatível."
+
+msgid "Release notes are too long."
+msgstr "O texto das novidades é longo demais."
+
+msgid "This version has already been uploaded."
+msgstr "Esta versão já foi enviada."
+
+msgid "Invalid release status."
+msgstr "Estado de publicação inválido."
+
+msgid "Publish a newer APK with the same signing certificate."
+msgstr "Publique um APK mais recente com o mesmo certificado de assinatura."
+
+msgid "Loading…"
+msgstr "Carregando…"

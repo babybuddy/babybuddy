@@ -222,3 +222,4 @@ def save_user_settings(sender, instance, **kwargs):
 
 
 from .connected_app_models import ConnectedApp  # noqa: E402,F401
+from .app_release_models import AppRelease  # noqa: E402,F401

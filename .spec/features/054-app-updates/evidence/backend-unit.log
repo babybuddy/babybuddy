@@ -1,0 +1,15 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.205s
+
+OK
+Found 8 test(s).
+System check identified no issues (0 silenced).
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+api_v2/app_releases.py                 65      0   100%
+babybuddy/app_release_messages.py       3      0   100%
+babybuddy/app_release_models.py        23      0   100%
+babybuddy/app_releases.py              82      0   100%
+-----------------------------------------------------------------
+TOTAL                                 173      0   100%

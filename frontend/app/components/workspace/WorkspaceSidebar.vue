@@ -15,6 +15,7 @@ import {
   Timer,
   Settings,
   Users,
+  Download,
 } from "lucide-vue-next";
 import ActivityIcon from "../ActivityIcon.vue";
 import { Button } from "../ui/button";
@@ -118,6 +119,15 @@ const customActivitiesAnchor = computed(
     </nav>
     <div class="sidebar-footer">
       <nav :aria-label="t('Account and settings')">
+        <a
+          v-if="workspace.can_administer"
+          href="#/app-updates"
+          class="nav-item"
+          :class="{ active: active === 'app-updates' }"
+          :aria-current="active === 'app-updates' ? 'page' : undefined"
+          @click="$emit('close')"
+          ><Download :size="19" />{{ t("App updates") }}</a
+        >
         <a
           v-if="workspace.can_administer"
           href="#/audit"

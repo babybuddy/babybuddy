@@ -2,10 +2,12 @@
 
 from django.utils.translation import gettext as _
 from core.milestones.messages import messages as milestone_messages
+from babybuddy.app_release_messages import messages as app_release_messages
 
 
 def messages():
     return {
+        **app_release_messages(),
         "As-needed reminder": _("As-needed reminder"),
         "As needed with reminders": _("As needed with reminders"),
         "Record only, without reminders": _("Record only, without reminders"),

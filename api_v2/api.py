@@ -88,3 +88,7 @@ api.add_router("", care_insights_router)
 from .diaper_inventory import router as diaper_inventory_router
 
 api.add_router("", diaper_inventory_router)
+
+from .app_releases import router as app_releases_router
+
+api.add_router("", app_releases_router)

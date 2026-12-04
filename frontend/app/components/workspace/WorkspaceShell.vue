@@ -21,6 +21,7 @@ import RecordEditor from "./RecordEditor.vue";
 import AccountPanel from "./AccountPanel.vue";
 import CredentialPanel from "./CredentialPanel.vue";
 import AuditWorkspace from "./AuditWorkspace.vue";
+import AppUpdates from "./AppUpdates.vue";
 import { useResource } from "../../composables/useResource";
 import { useAutoRefresh } from "../../composables/useAutoRefresh";
 import ActivityResourceCards from "./ActivityResourceCards.vue";
@@ -72,6 +73,7 @@ const group = computed(() =>
 );
 const title = computed(
   () =>
+    (section.value === "app-updates" ? props.t("App updates") : undefined) ??
     (section.value === "audit" ? props.t("Audit trail") : undefined) ??
     (section.value === "milestones"
       ? props.t("Developmental milestones")
@@ -179,6 +181,11 @@ function refresh() {
             :t="t"
             :language="session.language"
             :time-zone="session.time_zone"
+          />
+          <AppUpdates
+            v-else-if="section === 'app-updates' && workspace.can_administer"
+            :request="request"
+            :t="t"
           />
           <AuditWorkspace
             v-else-if="section === 'audit' && workspace.can_administer"

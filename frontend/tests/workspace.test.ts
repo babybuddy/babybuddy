@@ -957,3 +957,37 @@ it("routes developmental milestones with the selected child and shared locale", 
     wrapper.getComponent({ name: "MilestoneEditor" }).props(),
   ).toMatchObject({ childId: "1", language: "en", timeZone: "UTC" });
 });
+
+it("exposes app publication only in the administrator workspace", async () => {
+  for (const canAdminister of [true, false]) {
+    const request = vi
+      .fn()
+      .mockImplementation(async (path: string) =>
+        path === "workspace"
+          ? { ...workspace, can_administer: canAdminister }
+          : { releases: [] },
+      );
+    const wrapper = render(WorkspaceShell, {
+      props: {
+        session,
+        data: dashboard,
+        request,
+        t,
+        busy: false,
+        route: { parts: ["app-updates"], query: new URLSearchParams() },
+      },
+    });
+    await flushPromises();
+    expect(wrapper.find('a[href="#/app-updates"]').exists()).toBe(
+      canAdminister,
+    );
+    expect(wrapper.findComponent({ name: "AppUpdates" }).exists()).toBe(
+      canAdminister,
+    );
+    if (canAdminister) {
+      expect(wrapper.get(".care-header").text()).toContain("App updates");
+      await wrapper.get('a[href="#/app-updates"]').trigger("click");
+    }
+    wrapper.unmount();
+  }
+});
