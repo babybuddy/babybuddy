@@ -17,9 +17,11 @@ NOW = datetime(2026, 12, 4, 12, tzinfo=timezone.utc)
 
 
 class ForecastTests(SimpleTestCase):
-    def test_all_states_and_exact_forecast(self):
-        times = [NOW - timedelta(days=day) for day in range(1, 16) for _ in range(8)]
-        for balance, status in [(24, "low"), (80, "ok"), (0, "empty"), (-4, "empty")]:
+    def test_seven_day_rate_and_stock(self):
+        times = [NOW - timedelta(days=10)] + [
+            NOW - timedelta(hours=h) for h in range(1, 169, 3)
+        ]
+        for balance, status in [(24, "low"), (47, "ok"), (0, "empty"), (-4, "empty")]:
             result = forecast(times, balance, NOW, timezone.utc, 3)
             self.assertEqual(result["status"], status)
             self.assertEqual(result["daily_average"], 8)
@@ -29,24 +31,47 @@ class ForecastTests(SimpleTestCase):
             (NOW + timedelta(days=3)).isoformat(),
         )
 
-    def test_insufficient_future_partial_and_empty_days(self):
-        for times in [[], [NOW], [NOW + timedelta(days=1)], [NOW - timedelta(days=1)]]:
-            self.assertIsNone(
-                forecast(times, 24, NOW, timezone.utc, 3)["days_remaining"]
-            )
-        times = [NOW - timedelta(days=4)] + [NOW - timedelta(days=2)] * 12
-        result = forecast(times, 24, NOW, timezone.utc, 3)
-        self.assertEqual(result["daily_average"], 4)
-        self.assertEqual(result["empty_days"], 2)
-        self.assertEqual(result["status"], "ok")
-        self.assertEqual(len(SIZE_IDS), 7)
+    def test_first_change_starts_estimate(self):
+        result = forecast([NOW], 47, NOW, timezone.utc, 3)
+        self.assertEqual(result["daily_average"], 1)
+        self.assertEqual(result["days_remaining"], 47)
+        self.assertTrue(result["sufficient_data"])
 
-    def test_timezone_uses_civil_days(self):
-        now = datetime(2026, 11, 2, 5, tzinfo=timezone.utc)
-        times = [now - timedelta(days=15)] + [now - timedelta(days=1)] * 14
-        self.assertEqual(
-            forecast(times, 14, now, ZoneInfo("America/New_York"), 3)["sample_days"], 14
-        )
+    def test_no_recent_data_and_future_records(self):
+        for times in [[], [NOW + timedelta(seconds=1)], [NOW - timedelta(days=8)]]:
+            result = forecast(times, 47, NOW, timezone.utc, 3)
+            self.assertIsNone(result["days_remaining"])
+            self.assertIsNone(result["estimated_end"])
+            self.assertEqual(result["status"], "insufficient")
+
+    def test_partial_history_and_exact_window_boundaries(self):
+        for hours, daily in [
+            (0, 2),
+            (24, 2),
+            (36, 2 / 1.5),
+            (48, 1),
+            (72, 2 / 3),
+            (168, 2 / 7),
+            (192, 1 / 7),
+        ]:
+            result = forecast(
+                [NOW - timedelta(hours=hours), NOW],
+                47,
+                NOW,
+                ZoneInfo("America/New_York"),
+                3,
+            )
+            self.assertEqual(result["daily_average"], daily)
+        times = [
+            NOW - timedelta(days=10),
+            NOW - timedelta(days=7),
+            NOW - timedelta(days=7, seconds=1),
+            NOW + timedelta(seconds=1),
+        ]
+        result = forecast(times, 47, NOW, timezone.utc, 3)
+        self.assertEqual(result["sample_records"], 1)
+        self.assertEqual(result["daily_average"], 1 / 7)
+        self.assertEqual(len(SIZE_IDS), 7)
 
 
 class ServiceTests(SimpleTestCase):

@@ -84,3 +84,11 @@ Android com Alertas de Hoje/notificações existentes e recuperação periódica
 widget obrigatório. Evidências e limites em tasks.md. SQLite e PostgreSQL 18,
 incluindo concorrência, validados. Produção, entrega física Android e Web Push
 externo ainda não validados.
+
+## Follow-up — 2026-12-04
+
+A [feature055](../055-early-diaper-forecast/spec.md) substitui a janela14dias e
+mínimo3dias/12registros: pedido final é usar até7dias disponíveis, começando na
+primeira troca. Média permanece global por criança, independente do tamanho;
+trocarP/M altera somente o saldo usado na autonomia. Implementação/validação da
+nova regra não equivalem à sua implantação em produção.

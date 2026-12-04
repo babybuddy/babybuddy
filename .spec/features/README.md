@@ -113,3 +113,7 @@ scope may be recorded as `draft`, with explicit open questions.
 - [051 — BMI Care Infographics](051-bmi-care-infographics/spec.md): released; server3.1.6 / Android3.1.5.
 
 - [054 — App Updates](054-app-updates/spec.md): in progress.
+
+- [055 — Early Diaper Forecast](055-early-diaper-forecast/spec.md): média de até7dias,
+  disponível desde a primeira troca e independente do tamanho; validada no Docker
+  Jatobá, implantação pendente.

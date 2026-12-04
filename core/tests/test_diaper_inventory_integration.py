@@ -82,7 +82,7 @@ class InventoryIntegrationTests(TestCase):
         self.assertEqual(self.balance(), 24)
         self.assertEqual(DiaperStock.objects.get(child=other).balance, -1)
 
-    def test_summary_uses_only_current_stock_and_full_days(self):
+    def test_summary_uses_only_current_stock_and_seven_day_window(self):
         for days in range(1, 15):
             for index in range(8):
                 self.change(time=self.now - timedelta(days=days, minutes=index))
@@ -90,8 +90,29 @@ class InventoryIntegrationTests(TestCase):
         state = summary(self.user, self.child.pk)
         self.assertEqual(state["available"], 24)
         self.assertIsNotNone(state["estimated_end"])
-        self.assertEqual(state["sample_days"], 13)
-        self.assertGreater(state["daily_average"], 8)
+        self.assertEqual(state["sample_days"], 7)
+        self.assertGreater(state["daily_average"], 0)
+        self.assertLessEqual(state["daily_average"], 8)
+
+    def test_size_switch_keeps_rate_and_other_stock_without_waiting(self):
+        adjust(self.user, self.child.pk, "size_03", 47, "set", "Existing stock")
+        adjust(self.user, self.child.pk, "size_04", 106, "set", "Existing stock")
+        before = summary(self.user, self.child.pk)
+        self.assertTrue(before["sufficient_data"])
+        configure(self.user, self.child.pk, "size_04", 3)
+        after = summary(self.user, self.child.pk)
+        self.assertAlmostEqual(
+            before["daily_average"], after["daily_average"], places=4
+        )
+        self.assertEqual(after["available"], 106)
+        self.assertEqual(self.balance("size_03"), 47)
+        self.assertAlmostEqual(after["days_remaining"], 106 / after["daily_average"])
+        entry = self.change()
+        self.assertEqual(self.balance("size_04"), 105)
+        self.assertEqual(self.balance("size_03"), 47)
+        entry.notes = "No second debit"
+        entry.save()
+        self.assertEqual(self.balance("size_04"), 105)
 
     def test_alert_episode_dedup_and_empty_transition(self):
         adjust(self.user, self.child.pk, "size_03", 0, "set", "Counted")
