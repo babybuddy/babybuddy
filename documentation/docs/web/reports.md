@@ -99,3 +99,25 @@ isolated fixture database; it does not validate production queue delivery.
 **Milestone dates, sources and food detail**
 
 ![PDF achievement details and food summaries](../assets/reports/pdf-food-milestones.png){ width="600" }
+
+### Growth changes and breastfeeding comparisons
+
+Weight and height reports, the overview and PDF reports explain the change
+between the latest two valid measurements on different dates. Values follow
+the profile's units. The estimate extends that daily rate for 30 days after
+the latest measurement; its date is explicit. It is a mathematical extrapolation,
+not a clinical prediction or a growth target. Unknown units and nonpositive
+measurements are excluded. With insufficient data, no estimate is shown.
+
+Breastfeeding analysis compares the latest completed breastfeeding session with
+up to 15 earlier sessions for the same child, ordered by completion time. It
+shows whether the duration is within their range, the actual sample size and
+its empirical percentile. Equal durations receive the midpoint rank. A
+percentile describes this child's recorded history, not milk intake or
+nutritional adequacy. Bottle feeds are excluded.
+
+The overview uses its selected date as the cutoff. PDF reports use the report's
+final date and may use earlier measurements or sessions outside the report
+period; the dates are displayed. The Android summary and measurement reports
+consume the same server-calculated narratives. Existing downloaded PDFs retain
+their original snapshot; generate a new report to include these analyses.

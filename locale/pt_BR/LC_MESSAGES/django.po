@@ -5977,3 +5977,109 @@ msgstr "tratamento"
 
 msgid "Record created"
 msgstr "Registro criado"
+
+#: reports/care_analysis_presentation.py:1
+msgid ""
+"At least two valid measurements on different dates are needed to describe "
+"change and estimate a future value."
+msgstr ""
+"São necessárias pelo menos duas medidas válidas em datas diferentes para "
+"descrever a variação e estimar um valor futuro."
+
+#: reports/care_analysis_presentation.py:1
+msgid "Increase"
+msgstr "Aumento"
+
+#: reports/care_analysis_presentation.py:1
+msgid "Decrease"
+msgstr "Redução"
+
+#: reports/care_analysis_presentation.py:1
+msgid "No change"
+msgstr "Sem variação"
+
+#: reports/care_analysis_presentation.py:1
+msgid ""
+"%(change)s: %(delta)s %(unit)s (%(percent)s%%), from %(before)s %(unit)s on "
+"%(previous)s to %(after)s %(unit)s on %(latest)s."
+msgstr ""
+"%(change)s: %(delta)s %(unit)s (%(percent)s%%), de %(before)s %(unit)s em "
+"%(previous)s para %(after)s %(unit)s em %(latest)s."
+
+#: reports/care_analysis_presentation.py:1
+msgid "Average change per day: %(value)s %(unit)s."
+msgstr "Variação média por dia: %(value)s %(unit)s."
+
+#: reports/care_analysis_presentation.py:1
+msgid ""
+"If this rate continued for 30 days after the latest measurement: %(value)s "
+"%(unit)s on %(date)s."
+msgstr ""
+"Se esse ritmo continuasse por 30 dias após a última medida: %(value)s "
+"%(unit)s em %(date)s."
+
+#: reports/care_analysis_presentation.py:1
+msgid "This rate does not produce a usable future estimate."
+msgstr "Esse ritmo não produz uma estimativa futura utilizável."
+
+#: reports/care_analysis_presentation.py:1
+msgid ""
+"This is a linear extrapolation of two recorded measurements, not a growth "
+"target or a clinical prediction. Measurement variation can affect the "
+"result."
+msgstr ""
+"Esta é uma extrapolação linear de duas medidas registradas, não uma meta de "
+"crescimento nem uma previsão clínica. Variações na medição podem afetar o "
+"resultado."
+
+#: reports/care_analysis_presentation.py:1
+msgid "No completed breastfeeding recorded."
+msgstr "Nenhuma mamada no peito concluída foi registrada."
+
+#: reports/care_analysis_presentation.py:1
+msgid "Latest breastfeeding: %(minutes)s min on %(date)s."
+msgstr "Última mamada no peito: %(minutes)s min em %(date)s."
+
+#: reports/care_analysis_presentation.py:1
+msgid "Previous durations ranged from %(minimum)s to %(maximum)s min."
+msgstr "As durações anteriores variaram de %(minimum)s a %(maximum)s min."
+
+#: reports/care_analysis_presentation.py:1
+msgid ""
+"The comparison uses up to 15 previous sessions, excluding the latest. Equal "
+"durations receive the midpoint rank. This describes the child's history, not"
+" milk intake or nutritional adequacy."
+msgstr ""
+"A comparação usa até 15 mamadas anteriores, sem incluir a última. Durações "
+"iguais recebem a posição média. Isso descreve o histórico da criança, não a "
+"quantidade de leite ingerida nem a adequação nutricional."
+
+#: reports/care_analysis_presentation.py:1
+msgid "No earlier breastfeeding sessions are available for comparison."
+msgstr "Não há mamadas anteriores no peito disponíveis para comparação."
+
+#: reports/care_analysis_presentation.py:1
+msgid ""
+"Duration percentile: %(percentile)s, compared with %(count)s previous "
+"breastfeeding session."
+msgid_plural ""
+"Duration percentile: %(percentile)s, compared with %(count)s previous "
+"breastfeeding sessions."
+msgstr[0] ""
+"Percentil da duração: %(percentile)s, em comparação com %(count)s mamada "
+"anterior no peito."
+msgstr[1] ""
+"Percentil da duração: %(percentile)s, em comparação com %(count)s mamadas "
+"anteriores no peito."
+
+#: reports/care_analysis_presentation.py:1
+msgid "The latest duration is below the range of previous sessions."
+msgstr "A duração da última mamada está abaixo do intervalo das anteriores."
+
+#: reports/care_analysis_presentation.py:1
+msgid "The latest duration is above the range of previous sessions."
+msgstr "A duração da última mamada está acima do intervalo das anteriores."
+
+#: reports/care_analysis_presentation.py:1
+msgid "The latest duration is within the range of previous sessions."
+msgstr "A duração da última mamada está dentro do intervalo das anteriores."

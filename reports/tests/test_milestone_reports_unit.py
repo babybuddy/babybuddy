@@ -134,7 +134,10 @@ class MilestoneReportTests(SimpleTestCase):
             report.assert_called_once_with(user, 7)
         user.has_perm.return_value = False
         user.has_perms.return_value = False
-        with patch.object(queries, "append_snapshot") as append:
+        with (
+            patch.object(queries, "care_insights", return_value=[]),
+            patch.object(queries, "append_snapshot") as append,
+        ):
             queries.snapshot(user, NS(pk=7), 7, date(2026, 11, 30), "UTC")
             self.assertEqual(
                 append.call_args.args[2:4], (date(2026, 11, 24), date(2026, 11, 30))

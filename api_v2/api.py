@@ -76,3 +76,7 @@ api.add_router("", audit_router)
 from .care_events import router as care_events_router
 
 api.add_router("", care_events_router)
+
+from .care_insights import router as care_insights_router
+
+api.add_router("", care_insights_router)

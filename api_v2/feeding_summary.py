@@ -8,6 +8,8 @@ from ninja.errors import HttpError
 from core.models import Child
 from reports.feeding_summary_queries import feeding_summary
 
+from .care_insights import InsightOutput
+
 router = Router(tags=["Reports"])
 
 
@@ -28,6 +30,7 @@ class FoodSummaryOutput(Schema):
 
 
 class FeedingSummaryOutput(Schema):
+    insights: list[InsightOutput] = []
     start: str
     end: str
     count: int

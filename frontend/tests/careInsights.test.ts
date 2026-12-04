@@ -1,0 +1,82 @@
+import { expect, it, vi } from "vitest";
+import { mount, flushPromises } from "@vue/test-utils";
+import CareInsights from "../app/components/workspace/CareInsights.vue";
+import CareInsightSections from "../app/components/workspace/CareInsightSections.vue";
+const sections = [
+  {
+    kind: "weight",
+    title: "Weight",
+    paragraphs: ["Increase: 1 kg", "<script>test</script>"],
+  },
+];
+const props = {
+  childId: "1",
+  day: "2026-12-04",
+  language: "en",
+  refreshKey: "now",
+  t: (s: string) => s,
+};
+it("renders server text safely and supports empty sections", () => {
+  const w = mount(CareInsightSections, { props: { sections } });
+  expect(w.text()).toContain("Increase: 1 kg");
+  expect(w.find("script").exists()).toBe(false);
+  expect(w.html()).toContain("&lt;script&gt;");
+  w.unmount();
+  const empty = mount(CareInsightSections, { props: { sections: [] } });
+  expect(empty.find("section").exists()).toBe(false);
+  empty.unmount();
+});
+it("loads the selected child/date, refreshes and retries errors", async () => {
+  const request = vi.fn().mockResolvedValue({ sections });
+  const w = mount(CareInsights, { props: { ...props, request } });
+  expect(w.text()).toContain("Loading");
+  await flushPromises();
+  expect(request).toHaveBeenCalledWith(
+    "care-insights?child_id=1&end_date=2026-12-04",
+  );
+  expect(w.text()).toContain("Increase");
+  request.mockRejectedValueOnce(new Error("offline"));
+  await w.setProps({
+    childId: "2",
+    day: "2026-12-03",
+    language: "pt-br",
+    refreshKey: "next",
+  });
+  await flushPromises();
+  expect(w.find('[role="alert"]').exists()).toBe(true);
+  await w.get("button").trigger("click");
+  await flushPromises();
+  expect(w.text()).toContain("Increase");
+  await w.setProps({ childId: "" });
+  await flushPromises();
+  expect(w.find("section").exists()).toBe(false);
+  w.unmount();
+});
+
+it("shows the shared analysis in growth reports even without chart points", async () => {
+  const { default: ReportsWorkspace } =
+    await import("../app/components/workspace/ReportsWorkspace.vue");
+  const request = vi.fn(async (path: string) =>
+    path === "reports"
+      ? [{ id: "weight", label: "Weight" }]
+      : path.startsWith("pdf-reports")
+        ? { enabled: false, reports: [], languages: [], today: "2026-12-04" }
+        : { data: [], layout: {}, insights: sections },
+  );
+  const w = mount(ReportsWorkspace, {
+    props: {
+      request: request as any,
+      childId: "1",
+      reportId: "weight",
+      language: "en",
+      refreshKey: 1,
+      t: props.t,
+    },
+  });
+  await flushPromises();
+  expect(w.text()).toContain("Increase: 1 kg");
+  await w.setProps({ childId: "" });
+  await flushPromises();
+  expect(w.text()).not.toContain("Increase: 1 kg");
+  w.unmount();
+});

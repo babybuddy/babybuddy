@@ -204,6 +204,7 @@ class FeedingSummaryTests(SimpleTestCase):
             patch.object(
                 queries.timezone, "localdate", return_value=date(2026, 11, 30)
             ),
+            patch.object(queries, "breast_insight", return_value={"kind": "feeding"}),
             queries.timezone.override("UTC"),
         ):
             result = queries.feeding_summary(user, 12)
@@ -284,6 +285,7 @@ class FeedingSummaryTests(SimpleTestCase):
         with (
             patch.object(pdf_queries, "SOURCES", ()),
             patch.object(pdf_queries, "feeding_summary", return_value=data) as summary,
+            patch.object(pdf_queries, "care_insights", return_value=[]),
             patch.object(pdf_queries, "append_snapshot"),
         ):
             result, permissions = pdf_queries.snapshot(

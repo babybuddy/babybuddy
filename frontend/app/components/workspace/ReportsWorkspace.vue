@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { downloadReport } from "../../lib/reportExport";
 import PdfReports from "./PdfReports.vue";
+import CareInsightSections from "./CareInsightSections.vue";
 import FeedingSummary from "./FeedingSummary.vue";
 import ActivityIcon from "../ActivityIcon.vue";
 import DataSeriesReport from "../charts/DataSeriesReport.vue";
@@ -337,6 +338,10 @@ const description = computed(() =>
               >{{ t("Export all data") }}</Button
             >
           </div>
+          <CareInsightSections
+            v-if="figure?.insights?.length"
+            :sections="figure.insights"
+          />
           <MilestoneReport
             v-if="selected.id === 'milestones-achieved' && figure"
             :records="figure.milestones ?? []"

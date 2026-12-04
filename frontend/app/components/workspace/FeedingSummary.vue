@@ -3,6 +3,9 @@ import { computed, ref } from "vue";
 import { useResource } from "../../composables/useResource";
 import { formatDuration } from "../../lib/activityCharts";
 import { localDate, type Request, type Translate } from "../../lib/workspace";
+import CareInsightSections, {
+  type CareInsight,
+} from "./CareInsightSections.vue";
 import ActivityIcon from "../ActivityIcon.vue";
 import AsyncState from "./AsyncState.vue";
 interface Quantity {
@@ -20,6 +23,7 @@ interface Food {
   weight: Quantity | null;
 }
 interface Summary {
+  insights?: CareInsight[];
   start: string;
   end: string;
   count: number;
@@ -98,6 +102,10 @@ const leaderValue = (food: Food, metric: string) =>
       : quantity(food[metric as "volume" | "weight"]);
 </script>
 <template>
+  <CareInsightSections
+    v-if="!compact && data?.insights?.length"
+    :sections="data.insights"
+  />
   <section
     class="workspace-panel feeding-summary"
     :aria-label="t('Food and feeding summary')"

@@ -216,6 +216,9 @@ class InsightUnitTests(SimpleTestCase):
                     patch.object(
                         model.objects, "filter", return_value=records
                     ) as query,
+                    patch.object(
+                        services, "growth_insight", return_value={"kind": "weight"}
+                    ),
                     patch.object(models.WeightPercentile.objects, "filter") as wr,
                     patch.object(models.HeightPercentile.objects, "filter") as hr,
                     patch.object(

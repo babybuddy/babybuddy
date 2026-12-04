@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { childInterval } from "../../lib/activityRecency";
+import CareInsights from "./CareInsights.vue";
 import BreastfeedingSummary from "./BreastfeedingSummary.vue";
 import ActivityRecency from "./ActivityRecency.vue";
 import CountdownWorkspace from "./CountdownWorkspace.vue";
@@ -94,6 +95,15 @@ watch(
       />
     </div>
   </div>
+  <CareInsights
+    v-if="request"
+    :request="request"
+    :child-id="childId"
+    :day="day"
+    :language="language"
+    :refresh-key="data.server_now"
+    :t="t"
+  />
   <div class="stat-grid">
     <section
       v-for="stat in stats.filter(

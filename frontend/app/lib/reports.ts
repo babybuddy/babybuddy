@@ -38,6 +38,7 @@ export interface MilestoneAchievement {
   detail: string;
 }
 export interface ReportFigure {
+  insights?: { kind: string; title: string; paragraphs: string[] }[];
   milestones?: MilestoneAchievement[];
   blocks?: PatternBlock[];
   medications?: MedicationGroup[];

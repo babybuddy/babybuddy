@@ -147,6 +147,7 @@ class QueryTests(SimpleTestCase):
         with (
             patch.object(queries, "models") as models,
             patch.object(queries, "ActivityEntry") as activities,
+            patch.object(queries, "care_insights", return_value=[]),
             patch.object(queries, "append_snapshot"),
             patch("core.food_display.food_details", return_value=["Apple: 80 g"]),
         ):
@@ -187,6 +188,7 @@ class QueryTests(SimpleTestCase):
             self.assertEqual(result["records"], [])
         with (
             patch.object(queries, "models") as models,
+            patch.object(queries, "care_insights", return_value=[]),
             patch.object(queries, "SOURCES", (("Weight", "date", "Weight"),)),
         ):
             user.has_perm.side_effect = lambda p: p == "core.view_weight"
@@ -559,8 +561,11 @@ class BmiTests(SimpleTestCase):
     def test_bmi_snapshot_is_permission_checked_and_labeled(self):
         user = MagicMock(is_active=True)
         user.has_perm.return_value = False
-        with patch.object(
-            queries, "estimates", return_value=[{"at": "2026-11-30", "value": 16}]
+        with (
+            patch.object(queries, "care_insights", return_value=[]),
+            patch.object(
+                queries, "estimates", return_value=[{"at": "2026-11-30", "value": 16}]
+            ),
         ):
             data, permissions = queries.snapshot(user, NS(pk=1), 7, NOW.date(), "UTC")
             self.assertEqual(data["records"][0]["kind"], "Estimated BMI")

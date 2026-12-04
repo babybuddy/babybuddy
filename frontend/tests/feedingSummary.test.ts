@@ -39,6 +39,13 @@ const foods = [
   },
 ];
 const summary = {
+  insights: [
+    {
+      kind: "feeding",
+      title: "Breastfeeding",
+      paragraphs: ["Duration percentile: 50"],
+    },
+  ],
   start: "2026-11-01",
   end: "2026-11-30",
   count: 5,
@@ -64,6 +71,7 @@ it("shows separate quantities, rating samples, period filters, and empty/error s
   wrappers.push(w);
   await flushPromises();
   expect(request).toHaveBeenCalledWith("feeding-summary?child_id=1&days=30");
+  expect(w.text()).toContain("Duration percentile: 50");
   expect(w.text()).toContain("200 g");
   expect(w.text()).toContain("120 mL");
   expect(w.text()).toContain("4.5/5");

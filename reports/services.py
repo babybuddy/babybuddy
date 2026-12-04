@@ -15,6 +15,7 @@ from .medication_care import report_medications
 from .event_history import intervals, pattern
 from .feeding_summary_queries import feeding_summary
 from .bmi_reference import add_reference
+from .care_analysis_queries import growth_insight
 
 
 def allowed(user, report):
@@ -102,6 +103,10 @@ def report_data(user, child_id, report_id, reference="auto", grouping="type"):
             references,
             preferred_unit(user, "weight" if field == "weight" else "length"),
         )
+        if field in ("weight", "height"):
+            result["insights"] = [
+                growth_insight(user, child, field, timezone.localdate())
+            ]
         result["reference_sex"] = sex or ""
         result["reference_missing"] = reference == "auto" and not sex
         return result

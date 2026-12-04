@@ -50,3 +50,18 @@ The overview shows pending milestones with a link to tracking and achievement
 history. Android limits its overview to unachieved milestones currently within
 their expected period. The web achievement report supports 7, 30, 90 days or all
 records; these windows end at the latest achievement, as with other reports.
+
+## Growth and breastfeeding context
+
+New reports include weight and height changes (absolute, percentage and daily
+rate), the dates compared, and a linear estimate 30 days after the last valid
+measurement. This is a descriptive extrapolation, not a clinical growth target.
+
+The latest completed breastfeeding is compared with up to 15 previous sessions
+of the same child. The report shows the sample size, duration range and midpoint
+percentile, excluding the latest session from the comparison sample. These are
+historical duration statistics, not an assessment of milk intake.
+
+Historical comparisons stop at the report's final date, can use records before
+the selected period, and obey the corresponding view permissions. Previously
+generated PDFs are unchanged; generate a new report for the added information.

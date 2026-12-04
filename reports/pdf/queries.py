@@ -18,6 +18,7 @@ from reports.growth import KINDS, curves
 from .domain import period
 from reports.milestones import append_snapshot
 from reports.feeding_summary_queries import feeding_summary
+from reports.care_analysis_queries import care_insights
 
 SOURCES = (
     ("Feeding", "start", "Feeding"),
@@ -199,6 +200,12 @@ def snapshot(user, child, days, end, zone):
             result["feeding_summary"] = food_summary
             if "core.view_feeding" not in permissions:
                 permissions.append("core.view_feeding")
+    with timezone.override(zone):
+        result["insights"] = care_insights(user, child.pk, end)
+    for section in result["insights"]:
+        permission = f"core.view_{section['kind']}"
+        if permission not in permissions:
+            permissions.append(permission)
     append_snapshot(user, child, start, end, result, permissions)
     result["records"].sort(key=lambda row: (row["day"], row["hour"]))
     result["growth"] = {}

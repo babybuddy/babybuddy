@@ -9,6 +9,7 @@ from core.models import Child, Feeding
 from core.food_models import FeedingFood
 from core.feeding_quantities import CANONICAL, LABELS, convert, preferred_unit
 from .feeding_summary import BREAST_METHODS, summarize_feedings
+from .care_analysis_queries import breast_insight
 
 
 def feeding_summary(user, child_id, days=30, end_date=None):
@@ -62,6 +63,7 @@ def feeding_summary(user, child_id, days=30, end_date=None):
         for row in rows
     ]
     result = summarize_feedings(normalized, lower, upper)
+    result["insights"] = [breast_insight(child, min(end_date, timezone.localdate()))]
     for item in [result, *result["foods"]]:
         for kind in ("volume", "weight"):
             amount = item[kind]

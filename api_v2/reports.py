@@ -8,6 +8,7 @@ from ninja.errors import HttpError
 from core.models import Child
 from reports.services import report_catalog, report_data
 from .feeding_summary import FeedingSummaryOutput
+from .care_insights import InsightOutput
 
 router = Router(tags=["Reports"])
 
@@ -56,6 +57,7 @@ class MilestoneAchievementOutput(Schema):
 
 
 class FigureOutput(Schema):
+    insights: list[InsightOutput] = []
     feeding_summary: FeedingSummaryOutput | None = None
     milestones: list[MilestoneAchievementOutput] = []
     blocks: list[PatternBlockOutput] = []

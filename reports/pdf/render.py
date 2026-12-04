@@ -6,6 +6,7 @@ from django.utils import translation
 from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
 from .feeding import feeding_html, feeding_metrics
+from .care_insights import insights_html
 
 STYLE = """
 @page { size: A4; margin: 16mm 17mm; @bottom-right { content: counter(page); color: #51686e; font-size: 8pt; } }
@@ -19,6 +20,7 @@ p { margin: 0 0 9pt; color: #51686e; overflow-wrap: anywhere; }
 .hero { background: #eaf3f1; border-radius: 10pt; padding: 16pt; margin: 18pt 0; break-inside: avoid; }
 .metric { font-size: 19pt; color: #237f86; font-weight: bold; }
 section { margin-top: 20pt; } .summary { break-inside: avoid; break-after: avoid; }
+.care-insight { break-inside: avoid; }
 .moment { border-inline-start: 2pt solid #b8d9d4; padding-inline-start: 10pt; break-inside: avoid; }
 .chart { direction: ltr; display: flex; align-items: end; height: 110pt; gap: 4pt; margin-top: 8pt; }
 .column { flex: 1; text-align: center; font-size: 7pt; color: #183e47; }
@@ -156,6 +158,7 @@ def report_html(snapshot, summary):
         "</div>",
     ]
     parts.append(feeding_metrics(snapshot.get("feeding_summary")))
+    parts.append(insights_html(snapshot.get("insights", [])))
     for section in summary["sections"]:
         parts.extend(
             [
