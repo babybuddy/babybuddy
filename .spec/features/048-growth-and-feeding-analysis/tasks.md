@@ -96,3 +96,8 @@ Documentação MkDocs strict aprovada. Publicação será conferida pelo workflo
 novo bundle público, rota protegida e download integral do APK com SHA256.
 Estado anterior: buildId 37577529-7f20-4e45-ac5d-9ebe82a12ac3; endpoint
 /api/v2/care-insights/ respondeu404 antes da publicação.
+
+A suíte completa identificou uma única expectativa desatualizada no inventário
+OpenAPI: test_routing exigia a lista exata de rotas sem care-insights. Inventário
+atualizado com a rota aditiva; testes de roteamento repetidos e suíte completa
+reiniciada antes de publicar a tag. Nenhuma rota legada alterada.

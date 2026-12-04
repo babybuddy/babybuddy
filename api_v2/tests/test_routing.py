@@ -67,6 +67,7 @@ class APIRoutingTests(SimpleTestCase):
                 "/api/v2/treatments/{treatment_id}/confirm/",
                 "/api/v2/treatments/{treatment_id}/skip/",
                 "/api/v2/feeding-summary/",
+                "/api/v2/care-insights/",
                 "/api/v2/session/",
                 "/api/v2/session/language/",
                 "/api/v2/overview/latest-activities/",
