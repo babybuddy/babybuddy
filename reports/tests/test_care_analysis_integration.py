@@ -124,3 +124,23 @@ class CareAnalysisIntegrationTests(TestCase):
             ).status_code,
             401,
         )
+
+    def test_who_reference_for_single_measurement_uses_measurement_age(self):
+        from core.models import WeightPercentile
+
+        self.child.sex = "boy"
+        self.child.save(update_fields=["sex"])
+        response = self.client.get(
+            "/api/v2/care-insights/",
+            {"child_id": self.child.pk, "end_date": "2026-11-01"},
+        )
+        section = response.json()["sections"][0]
+        self.assertEqual(len(section["metrics"]), 1)
+        age = (date(2026, 11, 1) - date(2026, 1, 1)).days
+        reference = WeightPercentile.objects.get(
+            sex="boy", age_in_days=timedelta(days=age)
+        )
+        self.assertGreater(reference.p3_weight, 5)
+        self.assertEqual(section["comparison"]["status"], "below")
+        self.assertIn(str(age), section["comparison"]["description"])
+        self.assertIn("weight-for-age", section["comparison"]["source_url"])

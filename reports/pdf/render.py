@@ -20,7 +20,14 @@ p { margin: 0 0 9pt; color: #51686e; overflow-wrap: anywhere; }
 .hero { background: #eaf3f1; border-radius: 10pt; padding: 16pt; margin: 18pt 0; break-inside: avoid; }
 .metric { font-size: 19pt; color: #237f86; font-weight: bold; }
 section { margin-top: 20pt; } .summary { break-inside: avoid; break-after: avoid; }
-.care-insight { break-inside: avoid; }
+.care-insight { break-inside: avoid; border: 1pt solid #d9e5e2; border-top: 3pt solid #286c59; border-radius: 8pt; padding: 12pt; }
+.care-insight h3 { margin-top: 0; }
+.care-insight { font-size: 9pt; line-height: 1.35; }
+.care-insight .small { font-size: 7.5pt; margin-bottom: 5pt; }
+.care-insight .feeding-metric { padding: 7pt; }
+.care-insight .feeding-metric strong { font-size: 13pt; }
+.care-reference { background: #f2f6f4; border-radius: 6pt; padding: 10pt; margin-bottom: 10pt; }
+.care-gauge { height: 20pt; margin: 6pt 0; }
 .moment { border-inline-start: 2pt solid #b8d9d4; padding-inline-start: 10pt; break-inside: avoid; }
 .chart { direction: ltr; display: flex; align-items: end; height: 110pt; gap: 4pt; margin-top: 8pt; }
 .column { flex: 1; text-align: center; font-size: 7pt; color: #183e47; }

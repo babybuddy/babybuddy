@@ -56,3 +56,8 @@ def feeding_comparison(durations):
         minimum=min(previous) if previous else None,
         maximum=max(previous) if previous else None,
     )
+
+
+def band_position(value, lower, upper):
+    """Place reference bounds at 20% and 80%, clamping outlying observations."""
+    return max(0, min(100, 20 + 60 * (value - lower) / (upper - lower)))

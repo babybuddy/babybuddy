@@ -12,6 +12,9 @@ from reports.measurements import normalized, measurement_date
 from reports.feeding_summary import BREAST_METHODS
 from .care_analysis import growth_change, feeding_comparison
 from .care_analysis_presentation import growth_section, feeding_section
+from .care_infographics import growth_metrics, feeding_visual
+from .who_comparison_queries import comparison
+from django.utils.translation import gettext as _
 
 
 def growth_insight(user, child, kind, cutoff):
@@ -27,7 +30,17 @@ def growth_insight(user, child, kind, cutoff):
             points.append(
                 (measurement_date(row), convert(value, canonical, unit, quantity))
             )
-    return growth_section(kind, growth_change(points), unit)
+    analysis = growth_change(points)
+    section = growth_section(kind, analysis, unit)
+    section["metrics"] = growth_metrics(points, analysis, unit)
+    section["comparison"] = comparison(
+        child,
+        kind,
+        sorted(points, key=lambda point: point[0])[-1] if points else None,
+        unit,
+    )
+    section["details_label"] = _("How to read these numbers")
+    return section
 
 
 def breast_insight(child, cutoff):
@@ -41,12 +54,14 @@ def breast_insight(child, cutoff):
             end__gt=F("start"),
         ).order_by("-end", "-pk")[:16]
     )
-    comparison = feeding_comparison(
+    analysis = feeding_comparison(
         [(row.end - row.start).total_seconds() for row in rows]
     )
-    return feeding_section(
-        comparison, timezone.localtime(rows[0].end).date().isoformat() if rows else None
-    )
+    latest = timezone.localtime(rows[0].end).date().isoformat() if rows else None
+    section = feeding_section(analysis, latest)
+    section["metrics"], section["comparison"] = feeding_visual(analysis, latest)
+    section["details_label"] = _("How to read these numbers")
+    return section
 
 
 def care_insights(user, child_id, end_date=None):

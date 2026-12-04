@@ -11,10 +11,31 @@ from reports.care_analysis_queries import care_insights
 router = Router(tags=["Reports"])
 
 
+class InsightMetric(Schema):
+    label: str
+    value: str
+    detail: str = ""
+
+
+class InsightComparison(Schema):
+    title: str
+    status: str
+    label: str
+    lower: str
+    upper: str
+    position: float | None
+    description: str
+    source_label: str
+    source_url: str
+
+
 class InsightOutput(Schema):
     kind: str
     title: str
     paragraphs: list[str]
+    metrics: list[InsightMetric] = []
+    comparison: InsightComparison | None = None
+    details_label: str = ""
 
 
 class CareInsightsOutput(Schema):

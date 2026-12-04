@@ -80,3 +80,55 @@ it("shows the shared analysis in growth reports even without chart points", asyn
   expect(w.text()).not.toContain("Increase: 1 kg");
   w.unmount();
 });
+
+it("renders infographic metrics, WHO band and personal history accessibly", () => {
+  const comparison = {
+    title: "WHO · P3–P97",
+    status: "within",
+    label: "Within reference",
+    lower: "P3 · 3 kg",
+    upper: "P97 · 7 kg",
+    position: 50,
+    description: "Descriptive, not a diagnosis",
+    source_label: "WHO",
+    source_url: "https://www.who.int/tools/child-growth-standards",
+  };
+  const enhanced = {
+    ...sections[0],
+    metrics: [
+      { label: "Latest measurement", value: "5 kg", detail: "04/12/2026" },
+      { label: "Increase", value: "1 kg", detail: "30 days" },
+    ],
+    comparison,
+    details_label: "Details",
+  };
+  const w = mount(CareInsightSections, {
+    props: {
+      sections: [
+        enhanced,
+        {
+          ...enhanced,
+          kind: "feeding",
+          comparison: { ...comparison, status: "history", source_url: "" },
+        },
+        {
+          ...enhanced,
+          kind: "height",
+          metrics: [],
+          comparison: { ...comparison, status: "unavailable", position: null },
+        },
+      ],
+    },
+  });
+  expect(w.findAll("dl")).toHaveLength(2);
+  expect(w.get("dd").text()).toBe("5 kg");
+  expect(w.findAll(".insight-gauge")).toHaveLength(2);
+  expect(w.get(".insight-gauge").attributes("aria-hidden")).toBe("true");
+  expect(w.get(".insight-marker").attributes("style")).toContain("left: 50%");
+  expect(w.findAll("details")).toHaveLength(2);
+  expect(w.get("summary").text()).toBe("Details");
+  expect(w.get("a").attributes("rel")).toContain("noopener");
+  expect(w.text()).toContain("P97 · 7 kg");
+  expect(w.text()).toContain("Descriptive, not a diagnosis");
+  w.unmount();
+});

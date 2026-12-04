@@ -65,3 +65,29 @@ historical duration statistics, not an assessment of milk intake.
 Historical comparisons stop at the report's final date, can use records before
 the selected period, and obey the corresponding view permissions. Previously
 generated PDFs are unchanged; generate a new report for the added information.
+
+### Infographic cards and WHO references
+
+Weight and height cards highlight the latest measurement, change and 30-day
+estimate. A marker compares the latest recorded value with the **P3–P97** band
+from the WHO daily weight-for-age or length/height-for-age tables, using the
+child's recorded sex and age **at measurement**, in the selected units.
+This band is descriptive, not a diagnosis or a substitute for assessment.
+Weight-for-age alone does not classify overweight. P3/P97 are percentiles,
+not the −2/+2 z-score thresholds.
+
+The comparison follows the existing corrected-age convention when the due date
+is after birth. Height references assume recumbent length through day 730 and
+standing height from day 731; posture is not recorded, so no automatic posture
+correction is applied. Missing profile data, missing reference rows or ages
+outside 0–1856 days display an explicit unavailable state.
+
+The breastfeeding card uses the child's previous sessions only, not a WHO
+reference for feeding duration. Web and Android share the same server-localized
+metrics and provide expandable explanations; PDFs retain those explanations and
+source addresses. Existing snapshots and older clients remain compatible.
+
+Sources: [WHO weight-for-age](https://www.who.int/tools/child-growth-standards/standards/weight-for-age),
+[WHO length/height-for-age](https://www.who.int/tools/child-growth-standards/standards/length-height-for-age),
+[expanded-table instructions](https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/instructions-en.pdf),
+[Interpreting Growth Indicators](https://iris.who.int/bitstream/handle/10665/43601/9789241595070_C_eng.pdf).

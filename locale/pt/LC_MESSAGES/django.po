@@ -3267,3 +3267,136 @@ msgstr "Ainda não há registos."
 
 msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
 msgstr "Calculado a partir de peso e altura medidos com até cinco dias de diferença. Sem classificação clínica."
+
+msgid "Latest measurement"
+msgstr "Última medida"
+
+msgid "%(percent)s%% over %(days)s days"
+msgstr "%(percent)s%% em %(days)s dias"
+
+msgid "30-day estimate"
+msgstr "Estimativa em 30 dias"
+
+msgid "WHO reference · P3–P97"
+msgstr "Referência OMS · P3–P97"
+
+msgid "Reference unavailable"
+msgstr "Referência indisponível"
+
+msgid "WHO Child Growth Standards"
+msgstr "Padrões de crescimento infantil da OMS"
+
+msgid "Below the reference band"
+msgstr "Abaixo da faixa de referência"
+
+msgid "Above the reference band"
+msgstr "Acima da faixa de referência"
+
+msgid "Within the reference band"
+msgstr "Dentro da faixa de referência"
+
+msgid ""
+"%(sex)s · %(age)s days at measurement. The P3–P97 band is descriptive, not a"
+" diagnosis."
+msgstr ""
+"%(sex)s · %(age)s dias na medição. A faixa P3–P97 é descritiva, não um "
+"diagnóstico."
+
+msgid "Boys"
+msgstr "Meninos"
+
+msgid "Girls"
+msgstr "Meninas"
+
+msgid "Corrected age, using the due date."
+msgstr "Idade corrigida, usando a data prevista do parto."
+
+msgid "Weight-for-age alone does not assess overweight."
+msgstr "O peso por idade, sozinho, não avalia sobrepeso."
+
+msgid ""
+"Reference assumes recumbent length up to 730 days; measurement posture is "
+"not recorded."
+msgstr ""
+"A referência considera o comprimento deitado até 730 dias; a postura da "
+"medição não é registrada."
+
+msgid ""
+"Reference assumes standing height from 731 days; measurement posture is not "
+"recorded."
+msgstr ""
+"A referência considera a altura em pé a partir de 731 dias; a postura da "
+"medição não é registrada."
+
+msgid "Latest breastfeeding"
+msgstr "Última mamada no peito"
+
+msgid "%(value)s min"
+msgstr "%(value)s min"
+
+msgid "Duration percentile"
+msgstr "Percentil da duração"
+
+msgid "Personal history"
+msgstr "Histórico da criança"
+
+msgid "Previous sessions"
+msgstr "Mamadas anteriores"
+
+msgid "Latest session excluded"
+msgstr "Última mamada excluída"
+
+msgid "Personal history · not a WHO reference"
+msgstr "Histórico pessoal · não é referência OMS"
+
+msgid "Duration percentile: %(value)s"
+msgstr "Percentil da duração: %(value)s"
+
+msgid "Record a valid measurement to compare with WHO references."
+msgstr "Registre uma medida válida para comparar com as referências da OMS."
+
+msgid "Birth date and a boy/girl growth reference are required."
+msgstr ""
+"É necessário informar a data de nascimento e a referência de crescimento de "
+"menino ou menina."
+
+msgid "WHO reference unavailable for this age (supported: 0–1856 days)."
+msgstr ""
+"Referência OMS indisponível para esta idade (disponível: 0–1856 dias)."
+
+msgid "WHO reference data is unavailable for this measurement."
+msgstr "Os dados de referência da OMS estão indisponíveis para esta medida."
+
+msgid "How to read these numbers"
+msgstr "Como interpretar estes números"
+
+msgid ""
+"Compared with %(count)s previous session. Duration does not measure milk "
+"intake."
+msgid_plural ""
+"Compared with %(count)s previous sessions. Duration does not measure milk "
+"intake."
+msgstr[0] ""
+"Comparada com %(count)s mamada anterior. A duração não mede a ingestão de "
+"leite."
+msgstr[1] ""
+"Comparada com %(count)s mamadas anteriores. A duração não mede a ingestão de"
+" leite."
+
+msgid "%(percent)s%% over %(days)s day"
+msgid_plural "%(percent)s%% over %(days)s days"
+msgstr[0] "%(percent)s%% em %(days)s dia"
+msgstr[1] "%(percent)s%% em %(days)s dias"
+
+msgid ""
+"%(sex)s · %(age)s day at measurement. The P3–P97 band is descriptive, not a "
+"diagnosis."
+msgid_plural ""
+"%(sex)s · %(age)s days at measurement. The P3–P97 band is descriptive, not a"
+" diagnosis."
+msgstr[0] ""
+"%(sex)s · %(age)s dia na medição. A faixa P3–P97 é descritiva, não um "
+"diagnóstico."
+msgstr[1] ""
+"%(sex)s · %(age)s dias na medição. A faixa P3–P97 é descritiva, não um "
+"diagnóstico."
