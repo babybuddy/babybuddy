@@ -13,6 +13,8 @@ export interface AgendaItem {
   medication_id?: number | null;
   can_confirm?: boolean;
   is_future?: boolean;
+  as_needed?: boolean;
+  unscheduled?: boolean;
 }
 export interface CalendarDay {
   date: string;

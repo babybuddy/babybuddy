@@ -33,11 +33,11 @@ async function disable(id: number) {
 </script>
 <template>
   <details class="workspace-panel push-preferences">
-    <summary>{{ t("Countdown notifications") }}</summary>
+    <summary>{{ t("Device notifications") }}</summary>
     <p>
       {{
         t(
-          "Enable notifications on this device to receive the end alert with the page closed.",
+          "Enable notifications on this device to receive care alerts when the page is closed.",
         )
       }}
     </p>

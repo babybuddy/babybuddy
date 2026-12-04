@@ -64,6 +64,17 @@ class MedicationTreatment(models.Model):
         _("Time zone"), max_length=64, default=timezone.get_current_timezone_name
     )
     cancelled = models.BooleanField(_("Ended"), default=False)
+    schedule_mode = models.CharField(
+        _("Treatment mode"),
+        max_length=16,
+        default="scheduled",
+        choices=[
+            ("scheduled", _("Scheduled")),
+            ("when_needed", _("As needed with reminders")),
+            ("manual", _("Record only, without reminders")),
+        ],
+    )
+    alerts_started_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         verbose_name = _("Medication treatment")
@@ -79,13 +90,25 @@ class MedicationTreatment(models.Model):
             ),
             models.CheckConstraint(
                 condition=(
-                    models.Q(interval_minutes__gt=0, daily_times="")
+                    models.Q(
+                        schedule_mode="manual",
+                        interval_minutes__isnull=True,
+                        daily_times="",
+                    )
+                    | models.Q(
+                        schedule_mode__in=["scheduled", "when_needed"],
+                        interval_minutes__isnull=False,
+                        interval_minutes__gt=0,
+                        daily_times="",
+                    )
                     | (
-                        models.Q(interval_minutes__isnull=True)
+                        models.Q(
+                            schedule_mode="scheduled", interval_minutes__isnull=True
+                        )
                         & ~models.Q(daily_times="")
                     )
                 ),
-                name="treatment_one_frequency",
+                name="treatment_mode_frequency",
             ),
         ]
 
@@ -96,6 +119,7 @@ class MedicationTreatment(models.Model):
 class DoseAdministration(models.Model):
     treatment = models.ForeignKey(MedicationTreatment, on_delete=models.PROTECT)
     scheduled_at = models.DateTimeField()
+    unscheduled = models.BooleanField(default=False)
     medication = models.OneToOneField(
         "core.Medication", on_delete=models.PROTECT, null=True, blank=True
     )

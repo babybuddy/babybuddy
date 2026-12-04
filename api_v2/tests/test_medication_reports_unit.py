@@ -22,6 +22,21 @@ def medication(pk, hour, name="A", unit="mg"):
 
 
 class MedicationReportTests(SimpleTestCase):
+    def test_manual_administration_has_no_scheduled_time(self):
+        groups = medication_history(
+            [medication(1, 8)],
+            [
+                Row(
+                    medication_id=1,
+                    treatment_id=2,
+                    unscheduled=True,
+                    scheduled_at=datetime(2026, 1, 1, 8, tzinfo=dt_timezone.utc),
+                )
+            ],
+        )
+        self.assertIsNone(groups[0]["records"][0]["scheduled_at"])
+        self.assertEqual(groups[0]["treatment_id"], 2)
+
     def test_separates_treatments_drugs_and_units_and_links_actual_to_scheduled_time(
         self,
     ):

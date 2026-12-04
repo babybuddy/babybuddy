@@ -33,6 +33,13 @@ class APIRoutingTests(SimpleTestCase):
             set(schema["paths"]),
             {
                 "/api/v2/health/",
+                "/api/v2/children/{child_id}/diaper-inventory/",
+                "/api/v2/children/{child_id}/diaper-inventory/profile/",
+                "/api/v2/children/{child_id}/diaper-inventory/stock/",
+                "/api/v2/diaper-inventory/alerts/",
+                "/api/v2/treatments/",
+                "/api/v2/treatments/{treatment_id}/record/",
+                "/api/v2/treatments/{treatment_id}/activation/",
                 "/api/v2/care-events/",
                 "/api/v2/audit/",
                 "/api/v2/connected-apps/",

@@ -63,6 +63,7 @@ it.each([
     label: kind,
   });
   const w = mount(RecordEditor, {
+    global: { stubs: { DiaperInventory: true } },
     props: {
       kind,
       id: "new",
@@ -165,6 +166,7 @@ it.each([
       label: "Bath",
     });
     const w = mount(RecordEditor, {
+      global: { stubs: { DiaperInventory: true } },
       props: {
         kind: "baths",
         id,
@@ -194,6 +196,7 @@ it("lets unassigned timer conversions use header child", async () => {
     label: "Feeding",
   });
   const w = mount(RecordEditor, {
+    global: { stubs: { DiaperInventory: true } },
     props: {
       kind: "feedings",
       id: "new",

@@ -1,5 +1,15 @@
 [run]
 source =
+    careplans.treatment_management
+    api_v2.treatment_management
+    core.medications.domain.treatment_mode
+    dashboard.workspace.tag_usage
+    core.diaper_inventory
+    core.diaper_inventory_models
+    core.diaper_inventory_services
+    core.diaper_inventory_tracking
+    core.migrations.0058_diaperstock_diaperchange_inventory_stock_and_more
+    core.migrations.0059_diaperinventoryalert
     core.care_changes
     core.change_models
     core.migrations.0057_carechangerevision

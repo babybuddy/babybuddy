@@ -31,14 +31,23 @@ function close() {
 async function confirm() {
   await run(
     () =>
-      props.request("treatments/" + props.item.treatment_id + "/confirm", {
-        scheduled_at: props.item.at,
-        confirm_early: Boolean(props.item.is_future),
-        expected_signature: props.item.signature,
-        request_key: requestKey.value,
-        time_mode: mode.value,
-        taken_at: mode.value === "explicit" ? takenAt.value : null,
-      }),
+      props.request(
+        "treatments/" +
+          props.item.treatment_id +
+          (props.item.unscheduled ? "/record" : "/confirm"),
+        {
+          ...(props.item.unscheduled
+            ? {}
+            : {
+                scheduled_at: props.item.at,
+                confirm_early: Boolean(props.item.is_future),
+              }),
+          expected_signature: props.item.signature,
+          request_key: requestKey.value,
+          time_mode: mode.value,
+          taken_at: mode.value === "explicit" ? takenAt.value : null,
+        },
+      ),
     () => {
       close();
       emit("changed");

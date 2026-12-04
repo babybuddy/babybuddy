@@ -11,6 +11,7 @@ from taggit.utils import edit_string_for_tags
 from core.widgets import TagsEditor, ChildRadioSelect
 from core import models
 from core.tag_categories import applies_to
+from dashboard.workspace.tag_usage import diaper_tag_counts
 
 
 def value_data(value):
@@ -132,12 +133,18 @@ def project_form(form):
         if kind == "tags":
             model = getattr(getattr(form, "_meta", None), "model", None)
             model_name = model._meta.model_name if model else None
+            counts = diaper_tag_counts() if model_name == "diaperchange" else None
             suggestions = [
                 {
                     "name": item["name"],
                     "color": item["color"],
                     "category": item.get("category__name") or "",
                     "category_id": item.get("category_id"),
+                    **(
+                        {"usage_count": counts.get(item["name"], 0)}
+                        if counts is not None
+                        else {}
+                    ),
                 }
                 for item in models.Tag.objects.order_by("-last_used", "name").values(
                     "name",

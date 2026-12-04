@@ -17,6 +17,11 @@ NOW = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 
 
 class ConfirmationUnits(SimpleTestCase):
+    def test_manual_treatment_rejects_scheduled_confirmation(self):
+        self.treatment.schedule_mode = "manual"
+        with self.assertRaises(ValidationError):
+            self.confirm()
+
     def setUp(self):
         self.user = Mock(pk=1)
         self.user.has_perm.return_value = True
@@ -213,7 +218,12 @@ class CalendarUnits(SimpleTestCase):
             notes="",
         )
         outcome = SimpleNamespace(
-            status="given", treatment_id=1, scheduled_at=NOW, medication=medication
+            status="given",
+            treatment_id=1,
+            scheduled_at=NOW,
+            medication=medication,
+            treatment=treatment,
+            unscheduled=False,
         )
         outcomes.return_value.select_related.return_value = [outcome]
         treatments.return_value.select_related.return_value = [treatment]

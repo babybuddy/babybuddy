@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DiaperInventory from "./DiaperInventory.vue";
 import { computed, ref, watch } from "vue";
 import { breastFields } from "../../lib/breastSide";
 import { validateNoteUpload } from "../../lib/noteUploads";
@@ -141,6 +142,16 @@ async function action(name: string) {
 }
 </script>
 <template>
+  <DiaperInventory
+    :refresh-key="data"
+    v-if="
+      (kind === 'changes' && childId) || (kind === 'children' && id !== 'new')
+    "
+    :child-id="kind === 'children' ? id : childId!"
+    :request="request"
+    :t="t"
+    :language="language"
+  />
   <AsyncState :busy="busy" :error="error" :t="t" @retry="reload"
     ><section v-if="data" class="workspace-panel editor-panel">
       <div class="workspace-toolbar">

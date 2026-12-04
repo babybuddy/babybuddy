@@ -4,7 +4,10 @@ from datetime import time
 from decimal import Decimal
 from zoneinfo import ZoneInfoNotFoundError
 from core.medications.domain.schedule import Schedule
+from core.medications.domain.treatment_mode import validate_mode
+from zoneinfo import ZoneInfo
 from django import forms
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from babybuddy.widgets import DateTimeInput
 from core.widgets import ChildRadioSelect
@@ -47,6 +50,15 @@ def treatment_schedule(values):
 
 
 class MedicationTreatmentForm(forms.ModelForm):
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        if self.initial.get("cancelled") and not instance.cancelled:
+            instance.alerts_started_at = timezone.now()
+        if commit:
+            instance.save()
+            self.save_m2m()
+        return instance
+
     interval_value = forms.DecimalField(
         label=_("Interval"),
         required=False,
@@ -65,6 +77,15 @@ class MedicationTreatmentForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if self.is_bound and "schedule_mode" not in self.data:
+            self.data = self.data.copy()
+            self.data["schedule_mode"] = self.instance.schedule_mode
+        if (
+            self.data.get("schedule_mode")
+            if self.is_bound
+            else self.initial.get("schedule_mode")
+        ) == "manual":
+            self.fields["start"].required = False
         minutes = self.initial.get("interval_minutes")
         if minutes:
             whole_hours = minutes % 60 == 0
@@ -84,6 +105,7 @@ class MedicationTreatmentForm(forms.ModelForm):
             "dosage",
             "dosage_unit",
             "instructions",
+            "schedule_mode",
             "start",
             "end",
             "interval_minutes",
@@ -98,11 +120,14 @@ class MedicationTreatmentForm(forms.ModelForm):
             "start": DateTimeInput,
             "end": DateTimeInput,
             "dosage_unit": forms.RadioSelect,
+            "schedule_mode": forms.RadioSelect,
             "interval_minutes": forms.HiddenInput,
         }
 
     def clean(self):
         values = super().clean()
+        if values.get("schedule_mode") == "manual" and not values.get("start"):
+            values["start"] = timezone.now()
         if "interval_value" in self.data or "interval_unit" in self.data:
             amount = values.get("interval_value")
             unit = values.get("interval_unit")
@@ -128,7 +153,16 @@ class MedicationTreatmentForm(forms.ModelForm):
             self.add_error("dosage", _("Enter a positive dose."))
         if all(values.get(key) for key in ("start", "time_zone")):
             try:
-                treatment_schedule(values)
+                mode = values.get("schedule_mode", "scheduled")
+                validate_mode(
+                    mode, values.get("interval_minutes"), values.get("daily_times", "")
+                )
+                if mode == "manual":
+                    ZoneInfo(values["time_zone"])
+                    if values.get("end") and values["end"] <= values["start"]:
+                        raise ValueError
+                else:
+                    treatment_schedule(values)
             except (ValueError, ZoneInfoNotFoundError):
                 self.add_error(
                     None,

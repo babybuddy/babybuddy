@@ -1,5 +1,11 @@
 # Features
 
+- [053 — Ongoing Treatment Alerts](053-ongoing-treatment-alerts/spec.md): implemented locally; visual verification pending; open-ended treatments and activation-controlled recurring reminders.
+
+- [052 — Today Diaper Tags](052-today-diaper-tags/spec.md): implemented locally; five frequent tags and search, tests/APK passed, connected visual verification pending.
+
+- [051 — Automatic Care Timer Transitions](051-automatic-care-timer-transitions/spec.md): draft — planning only; automatic care transitions and optional simultaneous milk expression in mL, with passive/active methods.
+
 The features below record the planning, implementation and validation of improvements.
 
 Each feature has its own subfolder named `NNN-english-feature-name`.
@@ -101,5 +107,7 @@ scope may be recorded as `draft`, with explicit open questions.
   | 048 | [Growth and Feeding Analysis](048-growth-and-feeding-analysis/spec.md) | published 3.1.2; visual checks pending | Shared growth changes, projections and recent breastfeeding percentile on web, Android and PDF |
 
 - [049 — Care Infographics and WHO Reference](049-care-infographics-and-who-reference/spec.md): released 3.1.4; device verification unavailable.
+
+- [050 — Diaper Inventory and Forecast](050-diaper-inventory-and-forecast/spec.md): implemented locally; deployment and device validation pending.
 
 - [051 — BMI Care Infographics](051-bmi-care-infographics/spec.md): released; server3.1.6 / Android3.1.5.

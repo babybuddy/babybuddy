@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "format": 3,
+    "version": "7.18.0",
+    "timestamp": "2026-12-04T13:32:08.230656",
+    "branch_coverage": false,
+    "show_contexts": false
+  },
+  "files": {
+    "dashboard/workspace/form_projection.py": {
+      "executed_lines": [
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 23, 24,
+        25, 26, 27, 28, 29, 30, 31, 32, 35, 36, 38, 40, 41, 42, 43, 44, 45, 46,
+        47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64,
+        67, 68, 69, 75, 81, 91, 92, 93, 98, 99, 100, 101, 102, 103, 104, 108,
+        109, 114, 115, 116, 117, 118, 122, 123, 124, 125, 126, 127, 128, 129,
+        133, 134, 135, 136, 137, 158, 159, 191, 194, 195
+      ],
+      "summary": {
+        "covered_lines": 96,
+        "num_statements": 98,
+        "percent_covered": 97.95918367346938,
+        "percent_covered_display": "98",
+        "missing_lines": 2,
+        "excluded_lines": 0,
+        "percent_statements_covered": 97.95918367346938,
+        "percent_statements_covered_display": "98"
+      },
+      "missing_lines": [37, 39],
+      "excluded_lines": [],
+      "functions": {
+        "value_data": {
+          "executed_lines": [
+            18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
+          ],
+          "summary": {
+            "covered_lines": 15,
+            "num_statements": 15,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 17
+        },
+        "field_type": {
+          "executed_lines": [
+            36, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+            55, 56, 57, 58, 59, 60, 61, 62, 63, 64
+          ],
+          "summary": {
+            "covered_lines": 27,
+            "num_statements": 29,
+            "percent_covered": 93.10344827586206,
+            "percent_covered_display": "93",
+            "missing_lines": 2,
+            "excluded_lines": 0,
+            "percent_statements_covered": 93.10344827586206,
+            "percent_statements_covered_display": "93"
+          },
+          "missing_lines": [37, 39],
+          "excluded_lines": [],
+          "start_line": 35
+        },
+        "project_form": {
+          "executed_lines": [
+            68, 69, 75, 81, 91, 92, 93, 98, 99, 100, 101, 102, 103, 104, 108,
+            109, 114, 115, 116, 117, 118, 122, 123, 124, 125, 126, 127, 128,
+            129, 133, 134, 135, 136, 137, 158, 159, 191
+          ],
+          "summary": {
+            "covered_lines": 37,
+            "num_statements": 37,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 67
+        },
+        "form_errors": {
+          "executed_lines": [195],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 194
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 35, 67, 194
+          ],
+          "summary": {
+            "covered_lines": 16,
+            "num_statements": 16,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 23,
+            24, 25, 26, 27, 28, 29, 30, 31, 32, 35, 36, 38, 40, 41, 42, 43, 44,
+            45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61,
+            62, 63, 64, 67, 68, 69, 75, 81, 91, 92, 93, 98, 99, 100, 101, 102,
+            103, 104, 108, 109, 114, 115, 116, 117, 118, 122, 123, 124, 125,
+            126, 127, 128, 129, 133, 134, 135, 136, 137, 158, 159, 191, 194, 195
+          ],
+          "summary": {
+            "covered_lines": 96,
+            "num_statements": 98,
+            "percent_covered": 97.95918367346938,
+            "percent_covered_display": "98",
+            "missing_lines": 2,
+            "excluded_lines": 0,
+            "percent_statements_covered": 97.95918367346938,
+            "percent_statements_covered_display": "98"
+          },
+          "missing_lines": [37, 39],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "dashboard/workspace/tag_usage.py": {
+      "executed_lines": [3, 4, 7, 9, 16],
+      "summary": {
+        "covered_lines": 5,
+        "num_statements": 5,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "diaper_tag_counts": {
+          "executed_lines": [9, 16],
+          "summary": {
+            "covered_lines": 2,
+            "num_statements": 2,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 7
+        },
+        "": {
+          "executed_lines": [3, 4, 7],
+          "summary": {
+            "covered_lines": 3,
+            "num_statements": 3,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [3, 4, 7, 9, 16],
+          "summary": {
+            "covered_lines": 5,
+            "num_statements": 5,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    }
+  },
+  "totals": {
+    "covered_lines": 101,
+    "num_statements": 103,
+    "percent_covered": 98.05825242718447,
+    "percent_covered_display": "98",
+    "missing_lines": 2,
+    "excluded_lines": 0,
+    "percent_statements_covered": 98.05825242718447,
+    "percent_statements_covered_display": "98"
+  }
+}

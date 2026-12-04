@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DiaperInventory from "./DiaperInventory.vue";
 import { computed, ref, watch } from "vue";
 import CountdownWorkspace from "./CountdownWorkspace.vue";
 import AsyncState from "./AsyncState.vue";
@@ -83,6 +84,14 @@ watch(
 );
 </script>
 <template>
+  <DiaperInventory
+    :refresh-key="data"
+    v-if="resource?.kind === 'changes' && childId"
+    :child-id="childId"
+    :request="request"
+    :t="t"
+    :language="language"
+  />
   <CountdownWorkspace
     v-if="history && canCountdowns"
     history

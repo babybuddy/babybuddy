@@ -212,7 +212,13 @@ class CountdownUnitTests(SimpleTestCase):
     @patch("countdowns.management.commands.process_countdowns.close_old_connections")
     @patch("countdowns.management.commands.process_countdowns.dispatch")
     @patch("countdowns.management.commands.process_countdowns.finish_due")
-    def test_command_cycles_and_failure(self, finish, dispatch, close, sleep):
+    @patch(
+        "countdowns.management.commands.process_countdowns.enqueue_diaper_alerts",
+        return_value=None,
+    )
+    def test_command_cycles_and_failure(
+        self, diaper_alerts, finish, dispatch, close, sleep
+    ):
         cmd = Command()
         parser = Mock()
         cmd.add_arguments(parser)

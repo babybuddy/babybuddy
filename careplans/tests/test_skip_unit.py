@@ -61,6 +61,7 @@ class SkipUnits(ConfirmationUnits):
         self.treatment.child = Child(pk=1, first_name="Baby")
         outcome = SimpleNamespace(
             status="skipped",
+            unscheduled=False,
             treatment_id=1,
             treatment=self.treatment,
             scheduled_at=NOW,

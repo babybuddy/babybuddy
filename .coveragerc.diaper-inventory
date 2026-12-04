@@ -1,0 +1,18 @@
+[run]
+source =
+    core.diaper_inventory
+    core.diaper_inventory_models
+    core.diaper_inventory_services
+    core.diaper_inventory_tracking
+    core.migrations.0058_diaperstock_diaperchange_inventory_stock_and_more
+    core.migrations.0059_diaperinventoryalert
+    api_v2.diaper_inventory
+    notifications.diaper_alerts
+    notifications.services
+    notifications.models
+    notifications.migrations.0002_notificationdelivery_payload_and_more
+    countdowns.management.commands.process_countdowns
+data_file = data/.coverage.diaper-inventory
+[report]
+fail_under = 95
+show_missing = True

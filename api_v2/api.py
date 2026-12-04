@@ -21,6 +21,10 @@ api.add_router("", workspace_router)
 
 api.add_router("", upcoming_router)
 
+from .treatment_management import router as treatment_management_router
+
+api.add_router("", treatment_management_router)
+
 from .countdowns import router as countdown_router
 
 api.add_router("", countdown_router)
@@ -80,3 +84,7 @@ api.add_router("", care_events_router)
 from .care_insights import router as care_insights_router
 
 api.add_router("", care_insights_router)
+
+from .diaper_inventory import router as diaper_inventory_router
+
+api.add_router("", diaper_inventory_router)

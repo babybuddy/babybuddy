@@ -33,7 +33,7 @@ def medication_history(records, links):
                 "unit": str(record.get_dosage_unit_display()),
                 "scheduled_at": (
                     timezone.localtime(outcome.scheduled_at).isoformat()
-                    if outcome
+                    if outcome and not getattr(outcome, "unscheduled", False)
                     else None
                 ),
                 "interval_seconds": (

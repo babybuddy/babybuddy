@@ -137,7 +137,7 @@ class SkipUpgradeIntegration(TransactionTestCase):
         )
         executor = MigrationExecutor(connection)
         old = [("careplans", "0004_doseadministration")]
-        latest = [("careplans", "0005_doseadministration_status_and_more")]
+        latest = executor.loader.graph.leaf_nodes("careplans")
         executor.migrate(old)
         try:
             apps = executor.loader.project_state(old).apps

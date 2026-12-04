@@ -22,7 +22,17 @@ defineEmits<{ changed: []; editing: [value: boolean] }>();
       >
     </header>
     <p>
-      <span v-if="kind === 'doses'">{{ t("Scheduled time") }}: </span>
+      <span v-if="kind === 'doses'"
+        >{{
+          t(
+            item.unscheduled
+              ? "Time Taken"
+              : item.as_needed
+                ? "As-needed reminder"
+                : "Scheduled time",
+          )
+        }}:
+      </span>
       <time :datetime="item.at">{{
         localDate(item.at, language, timeZone)
       }}</time>

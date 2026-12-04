@@ -7,7 +7,7 @@ from django.utils import timezone, formats
 from django.utils.translation import gettext as _
 from dashboard.workspace.catalog import require_active
 from .models import CalendarEvent, MedicationTreatment, DoseAdministration
-from .administrations import signature
+from .administrations import signature, schedule_values
 from .forms import treatment_schedule
 from core.medications.domain.schedule import occurrences
 
@@ -80,16 +80,9 @@ def upcoming(
         for treatment in MedicationTreatment.objects.filter(
             cancelled=False, start__lt=dose_end, **filters
         ).select_related("child"):
-            values = {
-                key: getattr(treatment, key)
-                for key in (
-                    "start",
-                    "end",
-                    "time_zone",
-                    "interval_minutes",
-                    "daily_times",
-                )
-            }
+            if treatment.schedule_mode == "manual":
+                continue
+            values = schedule_values(treatment)
             try:
                 scheduled = occurrences(
                     treatment_schedule(values), dose_begin, dose_end
@@ -106,6 +99,11 @@ def upcoming(
                 outcome = confirmed.get((treatment.pk, at))
                 if outcome:
                     continue
+                if (
+                    treatment.schedule_mode == "when_needed"
+                    and at + timedelta(minutes=treatment.interval_minutes) <= now
+                ):
+                    continue
                 doses.append(
                     {
                         "id": f"{treatment.pk}:{at.isoformat()}",
@@ -116,6 +114,11 @@ def upcoming(
                             filter(
                                 None,
                                 (
+                                    (
+                                        _("As-needed reminder")
+                                        if treatment.schedule_mode == "when_needed"
+                                        else ""
+                                    ),
                                     f"{amount} {treatment.get_dosage_unit_display()}",
                                     treatment.instructions,
                                 ),
@@ -129,6 +132,7 @@ def upcoming(
                         "can_confirm": user.has_perm("core.add_medication"),
                         "can_skip": user.has_perm("core.add_medication"),
                         "status": "pending",
+                        "as_needed": treatment.schedule_mode == "when_needed",
                         "is_future": at > now,
                     }
                 )
@@ -147,6 +151,8 @@ def upcoming(
                     "treatment_id": outcome.treatment_id,
                     "signature": "",
                     "status": outcome.status,
+                    "as_needed": outcome.treatment.schedule_mode == "when_needed",
+                    "unscheduled": outcome.unscheduled,
                     "skipped_at": outcome.recorded_at.isoformat() if skipped else None,
                     "can_confirm": False,
                     "detail": " · ".join(

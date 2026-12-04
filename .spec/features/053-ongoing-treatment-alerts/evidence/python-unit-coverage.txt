@@ -1,0 +1,11 @@
+Name                                        Stmts   Miss  Cover
+---------------------------------------------------------------
+api_v2/treatment_management.py                 34      0   100%
+careplans/administrations.py                   67      0   100%
+careplans/forms.py                             82      0   100%
+careplans/queries.py                           74      0   100%
+careplans/treatment_management.py              69      0   100%
+core/medications/domain/treatment_mode.py       9      0   100%
+reports/medication_care.py                     20      0   100%
+---------------------------------------------------------------
+TOTAL                                         355      0   100%

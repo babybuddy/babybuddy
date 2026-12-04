@@ -119,6 +119,8 @@ class PushUnitTests(SimpleTestCase):
         query.order_by.return_value.values_list.return_value = [1]
         row = NS(
             subscription=self.sub,
+            permission="countdowns.view_countdownactivity",
+            payload={},
             activity_id=3,
             attempts=1,
             expires_at=NOW + timedelta(minutes=15),

@@ -1,4 +1,5 @@
 from core.food_models import Food, FeedingFood
+from core.diaper_inventory_tracking import DiaperInventoryTracking
 
 # -*- coding: utf-8 -*-
 import datetime
@@ -341,7 +342,15 @@ class Child(models.Model):
         return cache.get_or_set(cls.cache_key_count, Child.objects.count, None)
 
 
-class DiaperChange(models.Model):
+class DiaperChange(DiaperInventoryTracking, models.Model):
+    inventory_stock = models.ForeignKey(
+        "core.DiaperStock",
+        null=True,
+        blank=True,
+        editable=False,
+        on_delete=models.SET_NULL,
+        related_name="changes",
+    )
     model_name = "diaperchange"
     child = models.ForeignKey(
         "Child",
@@ -1174,3 +1183,11 @@ class AppData(models.Model):
 
 
 from core.change_models import CareChangeRevision
+
+from core.diaper_inventory_models import (
+    DiaperProfile,
+    DiaperSizeHistory,
+    DiaperStock,
+    DiaperStockMovement,
+    DiaperInventoryAlert,
+)

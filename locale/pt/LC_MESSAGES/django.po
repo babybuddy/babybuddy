@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Baby Buddy\n"
@@ -7,8 +8,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: POEditor.com\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: POEditor.com\n"
 
 #: babybuddy/admin.py:12 babybuddy/admin.py:13
 #: babybuddy/templates/babybuddy/nav-dropdown.html:345
@@ -242,9 +243,9 @@ msgid ""
 "The minimum default time that a sleep entry is consider a nap. If set the "
 "nap property will be preselected if the start time is within the bounds."
 msgstr ""
-"O tempo mínimo pré-definido que uma entrada de sono é considerada uma sesta. "
-"Se definido, a propriedade sesta será pré-seleccionada se o tempo de início "
-"estiver dentro do limite."
+"O tempo mínimo pré-definido que uma entrada de sono é considerada uma sesta."
+" Se definido, a propriedade sesta será pré-seleccionada se o tempo de início"
+" estiver dentro do limite."
 
 #: babybuddy/site_settings.py:33
 msgid "Default maximum nap start time"
@@ -255,9 +256,9 @@ msgid ""
 "The maximum default time that a sleep entry is consider a nap. If set the "
 "nap property will be preselected if the start time is within the bounds."
 msgstr ""
-"O tempo máximo pré-definido que uma entrada de sono é considerada uma sesta. "
-"Se definido, a propriedade sesta será pré-seleccionada se o tempo de início "
-"estiver dentro do limite."
+"O tempo máximo pré-definido que uma entrada de sono é considerada uma sesta."
+" Se definido, a propriedade sesta será pré-seleccionada se o tempo de início"
+" estiver dentro do limite."
 
 #: babybuddy/site_settings.py:49
 msgid "Time diff between feedings based on end"
@@ -365,8 +366,9 @@ msgstr "Nota"
 #: babybuddy/templates/babybuddy/welcome.html:47 core/models.py:567
 #: core/models.py:568 core/models.py:571
 #: core/templates/core/sleep_confirm_delete.html:8
-#: core/templates/core/sleep_form.html:12 core/templates/core/sleep_list.html:4
-#: core/templates/core/sleep_list.html:7 core/templates/core/sleep_list.html:11
+#: core/templates/core/sleep_form.html:12
+#: core/templates/core/sleep_list.html:4 core/templates/core/sleep_list.html:7
+#: core/templates/core/sleep_list.html:11
 #: core/templates/core/timer_detail.html:45
 msgid "Sleep"
 msgstr "Sono"
@@ -395,8 +397,9 @@ msgstr "Linha temporal"
 #: babybuddy/templates/babybuddy/nav-dropdown.html:133 core/models.py:215
 #: core/templates/core/child_confirm_delete.html:8
 #: core/templates/core/child_detail.html:6
-#: core/templates/core/child_form.html:12 core/templates/core/child_list.html:4
-#: core/templates/core/child_list.html:7 core/templates/core/child_list.html:11
+#: core/templates/core/child_form.html:12
+#: core/templates/core/child_list.html:4 core/templates/core/child_list.html:7
+#: core/templates/core/child_list.html:11
 #: dashboard/templates/dashboard/child.html:8
 #: reports/templates/reports/base.html:6
 msgid "Children"
@@ -891,8 +894,8 @@ msgstr "Bem-vindo ao Baby Buddy!"
 #: babybuddy/templates/babybuddy/welcome.html:14
 #, fuzzy
 #| msgid ""
-#| "Learn about and predict baby's needs without (<em>as much</em>) guess "
-#| "work by using Baby Buddy to track &mdash;"
+#| "Learn about and predict baby's needs without (<em>as much</em>) guess work "
+#| "by using Baby Buddy to track &mdash;"
 msgid ""
 "Learn about and predict baby's needs without (<em>as much</em>) guess work "
 "by using Baby Buddy to track —"
@@ -919,15 +922,16 @@ msgid ""
 "dads with 2AM feedings and changings. To get started, just click the button "
 "below to add your first (or second, third, etc.) child!"
 msgstr ""
-"À medida que o número de entradas aumenta, o Baby Buddy vai ajudar os pais e "
-"cuidadores a identificar pequenos padrões nos hábitos dos bebés, usando o "
-"painel e os gráficos. Baby Buddy é mobile-friendly e usa um tema escuro para "
-"ajudar mães e pais cansados com alimentações e mudanças de fralda às 2 da "
+"À medida que o número de entradas aumenta, o Baby Buddy vai ajudar os pais e"
+" cuidadores a identificar pequenos padrões nos hábitos dos bebés, usando o "
+"painel e os gráficos. Baby Buddy é mobile-friendly e usa um tema escuro para"
+" ajudar mães e pais cansados com alimentações e mudanças de fralda às 2 da "
 "manhã. Para começar, simplesmente clique no botão abaixo para adicionar a "
 "sua primeira (ou segunda, ou terceira, etc.) criança!"
 
 #: babybuddy/templates/babybuddy/welcome.html:76
-#: core/templates/core/child_form.html:7 core/templates/core/child_form.html:20
+#: core/templates/core/child_form.html:7
+#: core/templates/core/child_form.html:20
 #: core/templates/core/child_form.html:29
 msgid "Add a Child"
 msgstr "Adicionar uma Criança"
@@ -1059,8 +1063,8 @@ msgid ""
 "You're receiving this email because you requested a password reset for your "
 "user account at %(site_name)s."
 msgstr ""
-"Está a receber este e-mail porque solicitou uma alteração de password para o "
-"seu utilizador de %(site_name)s."
+"Está a receber este e-mail porque solicitou uma alteração de password para o"
+" seu utilizador de %(site_name)s."
 
 #: babybuddy/templates/registration/password_reset_email.html:4
 msgid "Please go to the following page and choose a new password:"
@@ -1080,11 +1084,11 @@ msgstr "Password Esquecida"
 
 #: babybuddy/templates/registration/password_reset_form.html:9
 msgid ""
-"Enter your account email address in the form below. If the address is valid, "
-"you will receive instructions for resetting your password."
+"Enter your account email address in the form below. If the address is valid,"
+" you will receive instructions for resetting your password."
 msgstr ""
-"Insira o seu e-mail no formulário abaixo. Se o endereço for válido, receberá "
-"instruções para o reset da sua password."
+"Insira o seu e-mail no formulário abaixo. Se o endereço for válido, receberá"
+" instruções para o reset da sua password."
 
 #: babybuddy/templatetags/babybuddy.py:94
 #, fuzzy, python-format
@@ -1220,11 +1224,13 @@ msgstr "Usado pela última vez"
 #: core/templates/core/weight_list.html:24 reports/graphs/bmi_change.py:28
 #: reports/graphs/diaperchange_amounts.py:37
 #: reports/graphs/diaperchange_intervals.py:67
-#: reports/graphs/diaperchange_types.py:49 reports/graphs/feeding_amounts.py:70
-#: reports/graphs/feeding_duration.py:58 reports/graphs/feeding_intervals.py:42
+#: reports/graphs/diaperchange_types.py:49
+#: reports/graphs/feeding_amounts.py:70 reports/graphs/feeding_duration.py:58
+#: reports/graphs/feeding_intervals.py:42
 #: reports/graphs/feeding_pattern.py:181
 #: reports/graphs/head_circumference_change.py:28
-#: reports/graphs/height_change.py:89 reports/graphs/medication_frequency.py:39
+#: reports/graphs/height_change.py:89
+#: reports/graphs/medication_frequency.py:39
 #: reports/graphs/medication_intervals.py:47
 #: reports/graphs/pumping_amounts.py:60 reports/graphs/sleep_pattern.py:168
 #: reports/graphs/sleep_totals.py:59 reports/graphs/tummytime_duration.py:51
@@ -1414,8 +1420,9 @@ msgstr "Temporizador"
 #: core/models.py:653 core/templates/core/timer_confirm_delete.html:8
 #: core/templates/core/timer_detail.html:7
 #: core/templates/core/timer_form.html:8 core/templates/core/timer_list.html:4
-#: core/templates/core/timer_list.html:7 core/templates/core/timer_list.html:11
-#: core/templates/core/timer_nav.html:9 core/templates/core/timer_nav.html:49
+#: core/templates/core/timer_list.html:7
+#: core/templates/core/timer_list.html:11 core/templates/core/timer_nav.html:9
+#: core/templates/core/timer_nav.html:49
 #: dashboard/templates/cards/timer_list.html:4
 msgid "Timers"
 msgstr "Temporizadores"
@@ -1558,8 +1565,8 @@ msgstr "Adicionar uma mudança de fralda"
 
 #: core/templates/core/diaperchange_form.html:17
 #: core/templates/core/feeding_form.html:19
-#: core/templates/core/note_form.html:17 core/templates/core/sleep_form.html:17
-#: core/templates/core/tag_form.html:20
+#: core/templates/core/note_form.html:17
+#: core/templates/core/sleep_form.html:17 core/templates/core/tag_form.html:20
 #: core/templates/core/tummytime_form.html:17
 #: core/templates/core/widget_tag_editor.html:35
 msgid "Add"
@@ -1752,7 +1759,8 @@ msgstr "Apagar uma entrada de Sono"
 msgid "Update a Sleep Entry"
 msgstr "Adicionar uma entrada de Sono"
 
-#: core/templates/core/sleep_form.html:7 core/templates/core/sleep_form.html:26
+#: core/templates/core/sleep_form.html:7
+#: core/templates/core/sleep_form.html:26
 msgid "Add a Sleep Entry"
 msgstr "Adicionar uma entrada de Sono"
 
@@ -1933,7 +1941,8 @@ msgid "Restart timer"
 msgstr "Reiniciar temporizador"
 
 #: core/templates/core/timer_form.html:25
-#: core/templates/core/timer_list.html:14 core/templates/core/timer_nav.html:14
+#: core/templates/core/timer_list.html:14
+#: core/templates/core/timer_nav.html:14
 msgid "Start Timer"
 msgstr "Iniciar Temporizador"
 
@@ -2477,7 +2486,8 @@ msgid "Change amount"
 msgstr "Quantidade de mudanças"
 
 #: reports/graphs/diaperchange_intervals.py:56
-#: reports/graphs/diaperchange_types.py:41 reports/graphs/feeding_amounts.py:58
+#: reports/graphs/diaperchange_types.py:41
+#: reports/graphs/feeding_amounts.py:58
 msgid "Total"
 msgstr "Total"
 
@@ -2742,378 +2752,12 @@ msgstr "Percentis OMS de peso para Meninos em kg"
 msgid "WHO Weight Percentiles for Girls in kg"
 msgstr "Percentis OMS de peso para Meninas em kg"
 
-#, python-format
-#~ msgid "Amount: %(amount).0f"
-#~ msgstr "Quantidade: %(amount).0f"
-
-#, python-format
-#~ msgid "Temperature: %(temperature).0f"
-#~ msgstr "Temperatura: %(temperature).0f"
-
-#~ msgid ""
-#~ "This setting will only be used when a browser does not support refresh on "
-#~ "focus."
-#~ msgstr ""
-#~ "Esta configuração só será usada quando o browser não suportar atualização "
-#~ "no foco."
-
-#~ msgid "1 min."
-#~ msgstr "1 min."
-
-#~ msgid "2 min."
-#~ msgstr "2 min."
-
-#~ msgid "3 min."
-#~ msgstr "3 min."
-
-#~ msgid "4 min."
-#~ msgstr "4 min."
-
-#~ msgid "5 min."
-#~ msgstr "5 min."
-
-#~ msgid "10 min."
-#~ msgstr "10 min."
-
-#~ msgid "15 min."
-#~ msgstr "15 min."
-
-#~ msgid "30 min."
-#~ msgstr "30 min."
-
-#~ msgid "English"
-#~ msgstr "Inglês"
-
-#~ msgid ""
-#~ "You do not have permission to access this resource.\n"
-#~ "        Contact a site administrator for assistance."
-#~ msgstr ""
-#~ "Não tem permissões para aceder ao recurso.\n"
-#~ "Contacte o administrador para apoio."
-
-#~ msgid "<strong>Error:</strong> %(error)s"
-#~ msgstr "<strong>Erro:</strong> %(error)s"
-
-#~ msgid ""
-#~ "<strong>Error:</strong> Some fields have errors. See below for details. "
-#~ msgstr ""
-#~ "<strong>Erro:</strong> Alguns campos têm erros. Veja detalhes abaixo. "
-
-#~ msgid "Backend Admin"
-#~ msgstr "Administração do sistema"
-
-#~ msgid ""
-#~ "<h1>Are you sure you want to delete <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
-#~ msgstr ""
-#~ "<h1>Tem a certeza que quer eliminar <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
-
-#~ msgid "<h1>Update <span class=\"text-info\">%(object)s</span></h1>"
-#~ msgstr "<h1>Actualizar <span class=\"text-info\">%(object)s</span></h1>"
-
-#~ msgid ""
-#~ "<strong>Error:</strong> Some fields have errors. See below for details."
-#~ msgstr ""
-#~ "<strong>Erro:</strong> Alguns campos têm erros. Veja abaixo, para "
-#~ "detalhes."
-
-#~ msgid ""
-#~ "Learn about and predict baby's needs without\n"
-#~ "            (<em>as much</em>) guess work by using Baby Buddy to track "
-#~ "&mdash;"
-#~ msgstr ""
-#~ "Aprenda e preveja as necessidades do bebé sem \n"
-#~ "(<em>muita</em>) advinhação usando o Baby Buddy para monitorizar  &mdash;"
-
-#~ msgid ""
-#~ "As the amount of entries grows, Baby Buddy will help\n"
-#~ "            parents and caregivers to identify small patterns in baby's "
-#~ "habits\n"
-#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly "
-#~ "and\n"
-#~ "            uses a dark theme to help weary moms and dads with 2AM "
-#~ "feedings and\n"
-#~ "            changings. To get started, just click the button below to add "
-#~ "your\n"
-#~ "            first (or second, third, etc.) child!"
-#~ msgstr ""
-#~ "À medida que o número de entradas cresce, Baby Buddy irá \n"
-#~ "ajudar pais e cuidadores a identificar pequenos padrões nos hábitos do "
-#~ "bebé \n"
-#~ "utilizando um painel de gráficos. Baby Buddy é compatível com telemóvel e "
-#~ "utiliza \n"
-#~ "um aspecto escuro para ajudar mães e pais cansados com refeições e "
-#~ "fraldas \n"
-#~ "às 2 da manhã. Para começar, pressione o botão abaixo \n"
-#~ "para acrescentar o seu primeiro (ou segundo, terceiro, etc.) filho!"
-
-#~ msgid ""
-#~ "<p class=\"mb-0\"><strong>Oh snap!</strong> The\n"
-#~ "                two passwords did not match. Please try again.</p>"
-#~ msgstr ""
-#~ "<p class=\"mb-0\"><strong>Oh snap!</strong> \n"
-#~ "As duas passwords não coincidem. Por favor tente nomvamente.</p>"
-
-#~ msgid ""
-#~ "<p>We've emailed you instructions for setting your\n"
-#~ "            password, if an account exists with the email you entered. "
-#~ "You\n"
-#~ "            should receive them shortly.</p>\n"
-#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure "
-#~ "you've\n"
-#~ "            entered the address you registered with, and check your spam\n"
-#~ "            folder.</p>"
-#~ msgstr ""
-#~ "<p>Enviámos para o seu e-mail instruções para definir a sua\n"
-#~ "            password, se uma conta existir com o endereço introduzido. \n"
-#~ "            Deverá recebê-las em breve.</p>\n"
-#~ "        <p class=\"mb-0\">Se não tiver recebido, por favor verifique o "
-#~ "endereço\n"
-#~ "            de e-mail introduzido é o de registo, e valide a pasta de \n"
-#~ "            spam.</p>"
-
-#~ msgid ""
-#~ "<p class=\"mb-0\">Enter your account email address in the\n"
-#~ "        form below. If the address is valid, you will receive "
-#~ "instructions for\n"
-#~ "        resetting your password.</p>"
-#~ msgstr ""
-#~ "<p class=\"mb-0\">Introduza o seu endereço de e-mail no\n"
-#~ "        formulário abaixo. Se o endereço for válido, irá receber "
-#~ "instruções para\n"
-#~ "        alterar a sua password.</p>"
-
-#~ msgid "Wet and/or solid is required."
-#~ msgstr "Molhado e/ou sólido é um campo obrigatório."
-
-#~ msgid "Only \"Bottle\" method is allowed with \"Formula\" type."
-#~ msgstr "Apenas um \"método\" é permitido por tipo de \"fórmula\"."
-
-#~ msgid "Add a Change"
-#~ msgstr "Adicionar uma mudança"
-
-#~ msgid "Stopped"
-#~ msgstr "Parado"
-
-#~ msgid "%(timer)s created by %(object.user)s"
-#~ msgstr "%(timer)s criado por %(object.user)s"
-
-#~ msgid "Active Timers"
-#~ msgstr "Temporizadores Activos"
-
-#~ msgid "%(child)s had a diaper change."
-#~ msgstr "%(child)s mudou a fralda."
-
-#~ msgid "%(timer)s stopped."
-#~ msgstr "%(timer)s parado."
-
-#~ msgid "%(time)s ago"
-#~ msgstr "%(time)s atrás"
-
-#~ msgid "%(key)s days ago"
-#~ msgstr "%(key)s dias atrás"
-
-#~ msgid "Today's Sleep"
-#~ msgstr "Sono de Hoje"
-
-#~ msgid "None yet today"
-#~ msgstr "Nenhum ainda hoje"
-
-#~ msgid "%(count)s sleep entries"
-#~ msgstr "%(count)s entradas de sono"
-
-#~ msgid "Last Slept"
-#~ msgstr "Último sono"
-
-#~ msgid "%(count)s nap%(plural)s"
-#~ msgstr "%(count)s sesta%(plural)s"
-
-#~ msgid "%(count)s active timer%(plural)s"
-#~ msgstr "%(count)s temporizadores ativos %(plural)s"
-
-#~ msgid "Started by %(instance.user)s at %(start)s"
-#~ msgstr "Iniciado por %(instance.user)s às %(start)s"
-
-#~ msgid "<b>Diaper Lifetimes</b>"
-#~ msgstr "<b>Tempo de Vida da Fralda</b>"
-
-#~ msgid "<b>Diaper Change Types</b>"
-#~ msgstr "<b>Tipos de Mudança de Fralda</b>"
-
-#~ msgid "<b>Average Feeding Durations</b>"
-#~ msgstr "<b>Média da Duração das Alimentações</b>"
-
-#~ msgid "<b>Sleep Pattern</b>"
-#~ msgstr "<b>Padrões de Sono</b>"
-
-#~ msgid "<b>Sleep Totals</b>"
-#~ msgstr "<b>Totais de Sono</b>"
-
-#~ msgid "<b>Weight</b>"
-#~ msgstr "<b>Peso</b>"
-
-#~ msgid "There is no enough data to generate this report."
-#~ msgstr "Não há dados suficientes para gerar o report."
-
-#~ msgid ""
-#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try "
-#~ "again."
-#~ msgstr ""
-#~ "<strong>Que chatice!</strong> As duas passwords não coincidem. Por favor "
-#~ "tente novamente."
-
-#~ msgid "Total feeding amount"
-#~ msgstr "Total de alimentação"
-
-#~ msgid "<b>Total Feeding Amounts</b>"
-#~ msgstr "<b>Total de Alimentações</b>"
-
-#~ msgid "Delete All Inactive Timers"
-#~ msgstr "Apagar todos os temporizadores inactivos"
-
-#~ msgid "Delete Inactive"
-#~ msgstr "Apagar inactivo"
-
-#~ msgid "Are you sure you want to delete %(number)s inactive timer%(plural)s?"
-#~ msgstr ""
-#~ "Tem a certeza que deseja eliminar %(number)s temporizadore%(plural)s "
-#~ "inactivo%(plural)s?"
-
-#~ msgid "Delete Inactive Timers"
-#~ msgstr "Apagar Temporizadores Inactivos"
-
-#~ msgid "All inactive timers deleted."
-#~ msgstr "Todos os temporizadores inactivos foram apagados."
-
-#~ msgid "No inactive timers exist."
-#~ msgstr "Não foram encontrados temporizadores activos."
-
-#~ msgid "%(n)s feeding%(plural)s ago"
-#~ msgstr "%(n)s alimentaçõe%(plural)s atrás"
-
-#~ msgid "<b>Diaper Change Amounts</b>"
-#~ msgstr "<b>Quantidade da Mudança de Fralda</b>"
-
-#~ msgid "1 day"
-#~ msgstr "1 dia"
-
-#~ msgid "2 days"
-#~ msgstr "2 dias"
-
-#~ msgid "3 days"
-#~ msgstr "3 dias"
-
-#~ msgid "1 week"
-#~ msgstr "1 semana"
-
-#~ msgid "4 weeks"
-#~ msgstr "4 semanas"
-
-#~ msgid "Delete timer"
-#~ msgstr "Apagar temporizador"
-
-#~ msgid "{}, {}"
-#~ msgstr "{}, {}"
-
-#~ msgid "0 days"
-#~ msgstr "0 dias"
-
-#~ msgid "Contents: %(contents)s"
-#~ msgstr "Conteúdo: %(contents)s"
-
-#~ msgid "<div>%(since)s ago</div> <small>%(time)s</small>"
-#~ msgstr "<div>%(since)s atrás</div> <small>%(time)s</small>"
-
-#~ msgid "Today's Feeding"
-#~ msgstr "Alimentações de Hoje"
-
-#~ msgid "%(count)s feeding entries"
-#~ msgstr "%(count)s entradas de alimentação"
-
-#~ msgid "<b>Total Tummy Time Durations</b>"
-#~ msgstr "<b>Duranção do tempo de barriga</b>"
-
-#~ msgid "Napping"
-#~ msgstr "Dormir"
-
-#~ msgid "<b>BMI</b>"
-#~ msgstr "<b>Índice de Massa Corporal</b>"
-
-#~ msgid "<b>Total Feeding Amount by Type</b>"
-#~ msgstr "<b>Total de feeds por tipo</b>"
-
-#~ msgid "<b>Head Circumference</b>"
-#~ msgstr "<b>Circunferência da Cabeça</b>"
-
-#~ msgid "<b>Height</b>"
-#~ msgstr "<b>Altura</b>"
-
-#~ msgid ""
-#~ "Add <samp>%(origin)s</samp> to the <code>CSRF_TRUSTED_ORIGINS</code> "
-#~ "environment variable. If multiple origins are required separate with "
-#~ "commas."
-#~ msgstr ""
-#~ "Adicionar <samp>%(origin)s</samp> à variável de ambiente "
-#~ "<code>CSRF_TRUSTED_ORIGINS</code>. Se várias origens são necessárias, "
-#~ "separar com vírgulas."
-
-#~ msgid "The path <code>%(request_path)s</code> does not exist."
-#~ msgstr "O caminho <code>%(request_path)s</code> não existe."
-
-#~ msgid "<div class=\"text-center small text-muted\"> %(since)s </div>"
-#~ msgstr "<div class=\"text-center small text-muted\"> %(since)s </div>"
-
-#~ msgid "<b>Total Pumping Amount</b>"
-#~ msgstr "<b>Quantidade total de extração de mama</b>"
-
-#~ msgid "Are you sure you want to delete %(number)s inactive timer?"
-#~ msgid_plural "Are you sure you want to delete %(number)s inactive timers?"
-#~ msgstr[0] ""
-#~ "Tem a certeza que deseja eliminar %(number)s temporizadore inactivo?"
-#~ msgstr[1] ""
-#~ "Tem a certeza que deseja eliminar %(number)s temporizadore inactivo?"
-
-#~ msgid "%(count)s active timer"
-#~ msgid_plural "%(count)s active timers"
-#~ msgstr[0] "%(count)s entradas de sono"
-#~ msgstr[1] "%(count)s entradas de sono"
-
-#~ msgid ""
-#~ "<h1>Are you sure you want to unlock <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
-#~ msgstr ""
-#~ "<h1>Tens a certeza que queres desbploquer <span class=\"text-info\">%"
-#~ "(object)s</span>?</h1>"
-
-#~ msgid " days ago"
-#~ msgstr "␣dias atrás"
-
-#~ msgid "<b>Temperature</b>"
-#~ msgstr "<b>Temperatura</b>"
-
-#~ msgid ""
-#~ "Nap start min. value %(min)s must be less than nap start min. value %"
-#~ "(max)s."
-#~ msgstr ""
-#~ "Valor min. de início de sesta %(min)s tem de ser menor que o valor max. "
-#~ "de início de sesta %(max)s."
-
-#~ msgid ""
-#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
-#~ msgstr ""
-#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
-
-#~ msgid "<b>Diaper Change Intervals</b>"
-#~ msgstr "<b>Intervalos mudança de fralda</b>"
-
-#~ msgid "<b>Feeding intervals</b>"
-#~ msgstr "<b>Intervalos refeição</b>"
-
 msgid "A story of care"
 msgstr "Uma história de cuidados"
 
-msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgid ""
+"Generate a visual PDF with the meaningful moments and patterns in your "
+"records."
 msgstr "Crie um PDF visual com os momentos e padrões presentes nos registos."
 
 msgid "PDF care reports"
@@ -3177,8 +2821,13 @@ msgstr "Ocorrências registadas: %(count)s"
 msgid "Records cover %(active)s of %(days)s days in this period."
 msgstr "Há registos em %(active)s dos %(days)s dias deste período."
 
-msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
-msgstr "Esta história reflete os cuidados registados. Dias sem registos não significam ausência de cuidados. Só são incluídos assuntos com dados utilizáveis."
+msgid ""
+"This story reflects recorded care. Days without records do not mean care did"
+" not happen. Only topics with usable data are included."
+msgstr ""
+"Esta história reflete os cuidados registados. Dias sem registos não "
+"significam ausência de cuidados. Só são incluídos assuntos com dados "
+"utilizáveis."
 
 #, python-format
 msgid "Records: %(count)s. Days with records: %(days)s."
@@ -3196,14 +2845,24 @@ msgstr "Duração registada: %(value)s %(unit)s."
 msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
 msgstr "Os valores registados passaram de %(first)s para %(last)s %(unit)s."
 
-msgid "Recorded events by day or week. A dash means no records in that interval."
-msgstr "Ocorrências por dia ou semana. Um traço indica ausência de registos nesse intervalo."
+msgid ""
+"Recorded events by day or week. A dash means no records in that interval."
+msgstr ""
+"Ocorrências por dia ou semana. Um traço indica ausência de registos nesse "
+"intervalo."
 
-msgid "Durations include records started in this period and are clipped at its end."
-msgstr "As durações incluem registos iniciados neste período e são limitadas ao seu fim."
+msgid ""
+"Durations include records started in this period and are clipped at its end."
+msgstr ""
+"As durações incluem registos iniciados neste período e são limitadas ao seu "
+"fim."
 
-msgid "Activity records describe opportunities to play and explore, not developmental milestones."
-msgstr "As atividades descrevem oportunidades para brincar e explorar, não marcos de desenvolvimento."
+msgid ""
+"Activity records describe opportunities to play and explore, not "
+"developmental milestones."
+msgstr ""
+"As atividades descrevem oportunidades para brincar e explorar, não marcos de"
+" desenvolvimento."
 
 msgid "Recent recorded moments"
 msgstr "Momentos registados mais recentes"
@@ -3235,8 +2894,12 @@ msgstr "90 dias"
 msgid "Estimated BMI"
 msgstr "IMC estimado"
 
-msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
-msgstr "Estimado a partir do peso e da última altura válida registada na mesma data. Sem classificação clínica."
+msgid ""
+"Estimated from weight and the last valid height recorded on the same date. "
+"No clinical classification."
+msgstr ""
+"Estimado a partir do peso e da última altura válida registada na mesma data."
+" Sem classificação clínica."
 
 msgid "Record weight and height on the same date to estimate BMI."
 msgstr "Registe peso e altura na mesma data para estimar o IMC."
@@ -3257,7 +2920,8 @@ msgid "WHO reference: boys, from the child profile."
 msgstr "Referência OMS: meninos, conforme o perfil da criança."
 
 msgid "Choose boy or girl in the child profile to show WHO reference curves."
-msgstr "Escolha menino ou menina no perfil da criança para mostrar as curvas da OMS."
+msgstr ""
+"Escolha menino ou menina no perfil da criança para mostrar as curvas da OMS."
 
 msgid "Percentiles plotted by corrected age"
 msgstr "Percentis apresentados pela idade corrigida"
@@ -3265,8 +2929,12 @@ msgstr "Percentis apresentados pela idade corrigida"
 msgid "No records yet."
 msgstr "Ainda não há registos."
 
-msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
-msgstr "Calculado a partir de peso e altura medidos com até cinco dias de diferença. Sem classificação clínica."
+msgid ""
+"Calculated from weight and height measured up to five days apart. No "
+"clinical classification."
+msgstr ""
+"Calculado a partir de peso e altura medidos com até cinco dias de diferença."
+" Sem classificação clínica."
 
 msgid "Latest measurement"
 msgstr "Última medida"
@@ -3476,6 +3144,119 @@ msgid_plural "%(count)s previous sessions"
 msgstr[0] "%(count)s mamada anterior"
 msgstr[1] "%(count)s mamadas anteriores"
 
+msgid "Diaper inventory"
+msgstr "Estoque de fraldas"
+
+msgid "Choose the current size to start tracking stock."
+msgstr "Escolha o tamanho atual para iniciar o controle de estoque."
+
+msgid "Diaper stock is empty."
+msgstr "Estoque de fraldas esgotado."
+
+msgid "Low diaper stock"
+msgstr "Estoque baixo"
+
+msgid "Current size"
+msgstr "Tamanho atual"
+
+msgid "Available diapers"
+msgstr "Fraldas disponíveis"
+
+msgid "Average daily consumption"
+msgstr "Consumo médio diário"
+
+msgid "Estimated stock duration"
+msgstr "Autonomia estimada"
+
+msgid "Estimated depletion date"
+msgstr "Previsão de término"
+
+msgid "Stock needs reconciliation."
+msgstr "Ajuste o estoque disponível."
+
+msgid "Book balance"
+msgstr "Saldo registrado"
+
+msgid "Stock by size"
+msgstr "Estoque por tamanho"
+
+msgid ""
+"Brazilian size labels. Fit and international equivalents vary by "
+"manufacturer."
+msgstr ""
+"Tamanhos brasileiros. O ajuste e as equivalências internacionais variam "
+"conforme o fabricante."
+
+msgid "Diaper size"
+msgstr "Tamanho da fralda"
+
+msgid "Stock operation"
+msgstr "Operação de estoque"
+
+msgid "Add diapers"
+msgstr "Adicionar fraldas"
+
+msgid "Correct stock total"
+msgstr "Corrigir quantidade total"
+
+msgid "Correction reason"
+msgstr "Motivo da correção"
+
+msgid "Save stock"
+msgstr "Salvar estoque"
+
+msgid "Diaper size and alerts"
+msgstr "Tamanho da fralda e alertas"
+
+msgid "Alert lead time (days)"
+msgstr "Antecedência do alerta (dias)"
+
+msgid "Save diaper preferences"
+msgstr "Salvar preferências de fraldas"
+
+msgid "Size history"
+msgstr "Histórico de tamanhos"
+
+msgid "Select a valid diaper size."
+msgstr "Selecione um tamanho de fralda válido."
+
+msgid "Alert days must be between 0 and 365."
+msgstr "A antecedência deve estar entre 0 e 365 dias."
+
+msgid "Enter a whole quantity between 0 and 1000000."
+msgstr "Informe uma quantidade inteira entre 0 e 1000000."
+
+msgid "Enter at least one diaper."
+msgstr "Informe pelo menos uma fralda."
+
+msgid "Explain the stock correction."
+msgstr "Informe o motivo da correção."
+
+msgid "Your diaper stock in size %(size)s is empty."
+msgstr "Seu estoque de fraldas tamanho %(size)s está esgotado."
+
+msgid "Device notifications"
+msgstr "Notificações do dispositivo"
+
+msgid ""
+"At the current rate, your size %(size)s diapers should last %(days)s more "
+"day."
+msgid_plural ""
+"At the current rate, your size %(size)s diapers should last %(days)s more "
+"days."
+msgstr[0] ""
+"No ritmo atual, seu estoque de fraldas tamanho %(size)s deve durar mais "
+"%(days)s dia."
+msgstr[1] ""
+"No ritmo atual, seu estoque de fraldas tamanho %(size)s deve durar mais "
+"%(days)s dias."
+
+msgid "Your diaper stock in size %(size)s is low."
+msgstr "Seu estoque de fraldas tamanho %(size)s está baixo."
+
+msgid "Quantity"
+msgstr "Quantidade"
+
 msgid "Weight used"
 msgstr "Peso utilizado"
 
@@ -3520,3 +3301,401 @@ msgstr ""
 "A postura da medição não é registrada, portanto não há correção automática "
 "de 0,7 cm entre medida em pé e deitada. A comparação com a referência é "
 "descritiva e não diagnostica o estado nutricional."
+
+msgid ""
+"Enable notifications on this device to receive care alerts when the page is "
+"closed."
+msgstr ""
+"Ative as notificações neste dispositivo para receber alertas de cuidados com"
+" a página fechada."
+
+msgid "Treatment mode"
+msgstr "Modo do tratamento"
+
+msgid "Scheduled"
+msgstr "Com horários definidos"
+
+msgid "As needed with reminders"
+msgstr "Se necessário, com alertas"
+
+msgid "Record only, without reminders"
+msgstr "Somente registro, sem alertas"
+
+msgid "As-needed reminder"
+msgstr "Lembrete: somente se necessário"
+
+msgid "No end date"
+msgstr "Sem data de término"
+
+msgid "Inactive"
+msgstr "Inativo"
+
+msgid "Activate"
+msgstr "Ativar"
+
+msgid "Deactivate"
+msgstr "Desativar"
+
+msgid "No treatments."
+msgstr "Nenhum tratamento."
+
+msgid "Could not save. Refresh and try again."
+msgstr "Não foi possível salvar. Atualize e tente novamente."
+
+msgid "The treatment changed. Refresh the list."
+msgstr "O tratamento mudou. Atualize a lista."
+
+msgid "Update the end date before activating this treatment."
+msgstr "Atualize a data de término antes de ativar este tratamento."
+
+msgid "This treatment has no scheduled doses."
+msgstr "Este tratamento não tem doses agendadas."
+
+#, python-format
+#~ msgid "Amount: %(amount).0f"
+#~ msgstr "Quantidade: %(amount).0f"
+
+#, python-format
+#~ msgid "Temperature: %(temperature).0f"
+#~ msgstr "Temperatura: %(temperature).0f"
+
+#~ msgid ""
+#~ "This setting will only be used when a browser does not support refresh on "
+#~ "focus."
+#~ msgstr ""
+#~ "Esta configuração só será usada quando o browser não suportar atualização no"
+#~ " foco."
+
+#~ msgid "1 min."
+#~ msgstr "1 min."
+
+#~ msgid "2 min."
+#~ msgstr "2 min."
+
+#~ msgid "3 min."
+#~ msgstr "3 min."
+
+#~ msgid "4 min."
+#~ msgstr "4 min."
+
+#~ msgid "5 min."
+#~ msgstr "5 min."
+
+#~ msgid "10 min."
+#~ msgstr "10 min."
+
+#~ msgid "15 min."
+#~ msgstr "15 min."
+
+#~ msgid "30 min."
+#~ msgstr "30 min."
+
+#~ msgid "English"
+#~ msgstr "Inglês"
+
+#~ msgid ""
+#~ "You do not have permission to access this resource.\n"
+#~ "        Contact a site administrator for assistance."
+#~ msgstr ""
+#~ "Não tem permissões para aceder ao recurso.\n"
+#~ "Contacte o administrador para apoio."
+
+#~ msgid "<strong>Error:</strong> %(error)s"
+#~ msgstr "<strong>Erro:</strong> %(error)s"
+
+#~ msgid ""
+#~ "<strong>Error:</strong> Some fields have errors. See below for details. "
+#~ msgstr ""
+#~ "<strong>Erro:</strong> Alguns campos têm erros. Veja detalhes abaixo. "
+
+#~ msgid "Backend Admin"
+#~ msgstr "Administração do sistema"
+
+#~ msgid ""
+#~ "<h1>Are you sure you want to delete <span class=\"text-"
+#~ "info\">%(object)s</span>?</h1>"
+#~ msgstr ""
+#~ "<h1>Tem a certeza que quer eliminar <span class=\"text-"
+#~ "info\">%(object)s</span>?</h1>"
+
+#~ msgid "<h1>Update <span class=\"text-info\">%(object)s</span></h1>"
+#~ msgstr "<h1>Actualizar <span class=\"text-info\">%(object)s</span></h1>"
+
+#~ msgid ""
+#~ "<strong>Error:</strong> Some fields have errors. See below for details."
+#~ msgstr ""
+#~ "<strong>Erro:</strong> Alguns campos têm erros. Veja abaixo, para detalhes."
+
+#~ msgid ""
+#~ "Learn about and predict baby's needs without\n"
+#~ "            (<em>as much</em>) guess work by using Baby Buddy to track &mdash;"
+#~ msgstr ""
+#~ "Aprenda e preveja as necessidades do bebé sem \n"
+#~ "(<em>muita</em>) advinhação usando o Baby Buddy para monitorizar  &mdash;"
+
+#~ msgid ""
+#~ "As the amount of entries grows, Baby Buddy will help\n"
+#~ "            parents and caregivers to identify small patterns in baby's habits\n"
+#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly and\n"
+#~ "            uses a dark theme to help weary moms and dads with 2AM feedings and\n"
+#~ "            changings. To get started, just click the button below to add your\n"
+#~ "            first (or second, third, etc.) child!"
+#~ msgstr ""
+#~ "À medida que o número de entradas cresce, Baby Buddy irá \n"
+#~ "ajudar pais e cuidadores a identificar pequenos padrões nos hábitos do bebé \n"
+#~ "utilizando um painel de gráficos. Baby Buddy é compatível com telemóvel e utiliza \n"
+#~ "um aspecto escuro para ajudar mães e pais cansados com refeições e fraldas \n"
+#~ "às 2 da manhã. Para começar, pressione o botão abaixo \n"
+#~ "para acrescentar o seu primeiro (ou segundo, terceiro, etc.) filho!"
+
+#~ msgid ""
+#~ "<p class=\"mb-0\"><strong>Oh snap!</strong> The\n"
+#~ "                two passwords did not match. Please try again.</p>"
+#~ msgstr ""
+#~ "<p class=\"mb-0\"><strong>Oh snap!</strong> \n"
+#~ "As duas passwords não coincidem. Por favor tente nomvamente.</p>"
+
+#~ msgid ""
+#~ "<p>We've emailed you instructions for setting your\n"
+#~ "            password, if an account exists with the email you entered. You\n"
+#~ "            should receive them shortly.</p>\n"
+#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure you've\n"
+#~ "            entered the address you registered with, and check your spam\n"
+#~ "            folder.</p>"
+#~ msgstr ""
+#~ "<p>Enviámos para o seu e-mail instruções para definir a sua\n"
+#~ "            password, se uma conta existir com o endereço introduzido. \n"
+#~ "            Deverá recebê-las em breve.</p>\n"
+#~ "        <p class=\"mb-0\">Se não tiver recebido, por favor verifique o endereço\n"
+#~ "            de e-mail introduzido é o de registo, e valide a pasta de \n"
+#~ "            spam.</p>"
+
+#~ msgid ""
+#~ "<p class=\"mb-0\">Enter your account email address in the\n"
+#~ "        form below. If the address is valid, you will receive instructions for\n"
+#~ "        resetting your password.</p>"
+#~ msgstr ""
+#~ "<p class=\"mb-0\">Introduza o seu endereço de e-mail no\n"
+#~ "        formulário abaixo. Se o endereço for válido, irá receber instruções para\n"
+#~ "        alterar a sua password.</p>"
+
+#~ msgid "Wet and/or solid is required."
+#~ msgstr "Molhado e/ou sólido é um campo obrigatório."
+
+#~ msgid "Only \"Bottle\" method is allowed with \"Formula\" type."
+#~ msgstr "Apenas um \"método\" é permitido por tipo de \"fórmula\"."
+
+#~ msgid "Add a Change"
+#~ msgstr "Adicionar uma mudança"
+
+#~ msgid "Stopped"
+#~ msgstr "Parado"
+
+#~ msgid "%(timer)s created by %(object.user)s"
+#~ msgstr "%(timer)s criado por %(object.user)s"
+
+#~ msgid "Active Timers"
+#~ msgstr "Temporizadores Activos"
+
+#~ msgid "%(child)s had a diaper change."
+#~ msgstr "%(child)s mudou a fralda."
+
+#~ msgid "%(timer)s stopped."
+#~ msgstr "%(timer)s parado."
+
+#~ msgid "%(time)s ago"
+#~ msgstr "%(time)s atrás"
+
+#~ msgid "%(key)s days ago"
+#~ msgstr "%(key)s dias atrás"
+
+#~ msgid "Today's Sleep"
+#~ msgstr "Sono de Hoje"
+
+#~ msgid "None yet today"
+#~ msgstr "Nenhum ainda hoje"
+
+#~ msgid "%(count)s sleep entries"
+#~ msgstr "%(count)s entradas de sono"
+
+#~ msgid "Last Slept"
+#~ msgstr "Último sono"
+
+#~ msgid "%(count)s nap%(plural)s"
+#~ msgstr "%(count)s sesta%(plural)s"
+
+#~ msgid "%(count)s active timer%(plural)s"
+#~ msgstr "%(count)s temporizadores ativos %(plural)s"
+
+#~ msgid "Started by %(instance.user)s at %(start)s"
+#~ msgstr "Iniciado por %(instance.user)s às %(start)s"
+
+#~ msgid "<b>Diaper Lifetimes</b>"
+#~ msgstr "<b>Tempo de Vida da Fralda</b>"
+
+#~ msgid "<b>Diaper Change Types</b>"
+#~ msgstr "<b>Tipos de Mudança de Fralda</b>"
+
+#~ msgid "<b>Average Feeding Durations</b>"
+#~ msgstr "<b>Média da Duração das Alimentações</b>"
+
+#~ msgid "<b>Sleep Pattern</b>"
+#~ msgstr "<b>Padrões de Sono</b>"
+
+#~ msgid "<b>Sleep Totals</b>"
+#~ msgstr "<b>Totais de Sono</b>"
+
+#~ msgid "<b>Weight</b>"
+#~ msgstr "<b>Peso</b>"
+
+#~ msgid "There is no enough data to generate this report."
+#~ msgstr "Não há dados suficientes para gerar o report."
+
+#~ msgid ""
+#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try again."
+#~ msgstr ""
+#~ "<strong>Que chatice!</strong> As duas passwords não coincidem. Por favor "
+#~ "tente novamente."
+
+#~ msgid "Total feeding amount"
+#~ msgstr "Total de alimentação"
+
+#~ msgid "<b>Total Feeding Amounts</b>"
+#~ msgstr "<b>Total de Alimentações</b>"
+
+#~ msgid "Delete All Inactive Timers"
+#~ msgstr "Apagar todos os temporizadores inactivos"
+
+#~ msgid "Delete Inactive"
+#~ msgstr "Apagar inactivo"
+
+#~ msgid "Are you sure you want to delete %(number)s inactive timer%(plural)s?"
+#~ msgstr ""
+#~ "Tem a certeza que deseja eliminar %(number)s temporizadore%(plural)s "
+#~ "inactivo%(plural)s?"
+
+#~ msgid "Delete Inactive Timers"
+#~ msgstr "Apagar Temporizadores Inactivos"
+
+#~ msgid "All inactive timers deleted."
+#~ msgstr "Todos os temporizadores inactivos foram apagados."
+
+#~ msgid "No inactive timers exist."
+#~ msgstr "Não foram encontrados temporizadores activos."
+
+#~ msgid "%(n)s feeding%(plural)s ago"
+#~ msgstr "%(n)s alimentaçõe%(plural)s atrás"
+
+#~ msgid "<b>Diaper Change Amounts</b>"
+#~ msgstr "<b>Quantidade da Mudança de Fralda</b>"
+
+#~ msgid "1 day"
+#~ msgstr "1 dia"
+
+#~ msgid "2 days"
+#~ msgstr "2 dias"
+
+#~ msgid "3 days"
+#~ msgstr "3 dias"
+
+#~ msgid "1 week"
+#~ msgstr "1 semana"
+
+#~ msgid "4 weeks"
+#~ msgstr "4 semanas"
+
+#~ msgid "Delete timer"
+#~ msgstr "Apagar temporizador"
+
+#~ msgid "{}, {}"
+#~ msgstr "{}, {}"
+
+#~ msgid "0 days"
+#~ msgstr "0 dias"
+
+#~ msgid "Contents: %(contents)s"
+#~ msgstr "Conteúdo: %(contents)s"
+
+#~ msgid "<div>%(since)s ago</div> <small>%(time)s</small>"
+#~ msgstr "<div>%(since)s atrás</div> <small>%(time)s</small>"
+
+#~ msgid "Today's Feeding"
+#~ msgstr "Alimentações de Hoje"
+
+#~ msgid "%(count)s feeding entries"
+#~ msgstr "%(count)s entradas de alimentação"
+
+#~ msgid "<b>Total Tummy Time Durations</b>"
+#~ msgstr "<b>Duranção do tempo de barriga</b>"
+
+#~ msgid "Napping"
+#~ msgstr "Dormir"
+
+#~ msgid "<b>BMI</b>"
+#~ msgstr "<b>Índice de Massa Corporal</b>"
+
+#~ msgid "<b>Total Feeding Amount by Type</b>"
+#~ msgstr "<b>Total de feeds por tipo</b>"
+
+#~ msgid "<b>Head Circumference</b>"
+#~ msgstr "<b>Circunferência da Cabeça</b>"
+
+#~ msgid "<b>Height</b>"
+#~ msgstr "<b>Altura</b>"
+
+#~ msgid ""
+#~ "Add <samp>%(origin)s</samp> to the <code>CSRF_TRUSTED_ORIGINS</code> "
+#~ "environment variable. If multiple origins are required separate with commas."
+#~ msgstr ""
+#~ "Adicionar <samp>%(origin)s</samp> à variável de ambiente "
+#~ "<code>CSRF_TRUSTED_ORIGINS</code>. Se várias origens são necessárias, "
+#~ "separar com vírgulas."
+
+#~ msgid "The path <code>%(request_path)s</code> does not exist."
+#~ msgstr "O caminho <code>%(request_path)s</code> não existe."
+
+#~ msgid "<div class=\"text-center small text-muted\"> %(since)s </div>"
+#~ msgstr "<div class=\"text-center small text-muted\"> %(since)s </div>"
+
+#~ msgid "<b>Total Pumping Amount</b>"
+#~ msgstr "<b>Quantidade total de extração de mama</b>"
+
+#~ msgid "Are you sure you want to delete %(number)s inactive timer?"
+#~ msgid_plural "Are you sure you want to delete %(number)s inactive timers?"
+#~ msgstr[0] ""
+#~ "Tem a certeza que deseja eliminar %(number)s temporizadore inactivo?"
+#~ msgstr[1] ""
+#~ "Tem a certeza que deseja eliminar %(number)s temporizadore inactivo?"
+
+#~ msgid "%(count)s active timer"
+#~ msgid_plural "%(count)s active timers"
+#~ msgstr[0] "%(count)s entradas de sono"
+#~ msgstr[1] "%(count)s entradas de sono"
+
+#~ msgid ""
+#~ "<h1>Are you sure you want to unlock <span class=\"text-"
+#~ "info\">%(object)s</span>?</h1>"
+#~ msgstr ""
+#~ "<h1>Tens a certeza que queres desbploquer <span class=\"text-"
+#~ "info\">%(object)s</span>?</h1>"
+
+#~ msgid " days ago"
+#~ msgstr "␣dias atrás"
+
+#~ msgid "<b>Temperature</b>"
+#~ msgstr "<b>Temperatura</b>"
+
+#~ msgid ""
+#~ "Nap start min. value %(min)s must be less than nap start min. value %(max)s."
+#~ msgstr ""
+#~ "Valor min. de início de sesta %(min)s tem de ser menor que o valor max. de "
+#~ "início de sesta %(max)s."
+
+#~ msgid "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+#~ msgstr "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+
+#~ msgid "<b>Diaper Change Intervals</b>"
+#~ msgstr "<b>Intervalos mudança de fralda</b>"
+
+#~ msgid "<b>Feeding intervals</b>"
+#~ msgstr "<b>Intervalos refeição</b>"

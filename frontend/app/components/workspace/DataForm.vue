@@ -8,6 +8,7 @@ import {
 import { changeMeasurementUnit } from "../../lib/measurementUnits";
 import { breastFields, breastValues } from "../../lib/breastSide";
 import { intervalFields, intervalValues } from "../../lib/activityRecency";
+import { treatmentFields, treatmentValues } from "../../lib/treatmentFields";
 import ToggleChoice from "./ToggleChoice.vue";
 import FormField from "./FormField.vue";
 import { Button } from "../ui/button";
@@ -55,7 +56,10 @@ const childField = computed(() =>
     : props.fields.find((field) => field.name === "child"),
 );
 const visibleFields = computed(() =>
-  props.fields.filter((field) => field !== childField.value),
+  treatmentFields(
+    props.fields.filter((field) => field !== childField.value),
+    values,
+  ),
 );
 const contextualChild = computed(() =>
   props.preserveChild ? (childField.value?.value ?? "") : (props.childId ?? ""),
@@ -170,7 +174,9 @@ function updateValue(name: string, value: string | boolean) {
 }
 function submit() {
   if (props.busy || missingChild.value) return;
-  emit("submit", intervalValues(breastValues(values)), { ...files });
+  emit("submit", treatmentValues(intervalValues(breastValues(values))), {
+    ...files,
+  });
 }
 </script>
 <template>

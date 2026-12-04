@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from core.models import Medication
 from core.medications.domain.schedule import occurrences, instant, local_instant
+from core.medications.domain.treatment_mode import alert_origin
 from dashboard.workspace.catalog import require_active
 from .forms import treatment_schedule
 from .models import MedicationTreatment, DoseAdministration
@@ -23,7 +24,7 @@ def schedule_values(treatment):
     return {
         name: getattr(treatment, name)
         for name in ("start", "end", "time_zone", "interval_minutes", "daily_times")
-    }
+    } | {"start": alert_origin(treatment.start, treatment.alerts_started_at)}
 
 
 def signature(treatment):
@@ -42,6 +43,8 @@ def signature(treatment):
         },
     }
     values["dosage"] = format(Decimal(treatment.dosage), ".4f")
+    if treatment.schedule_mode != "scheduled":
+        values["schedule_mode"] = treatment.schedule_mode
     return hashlib.sha256(
         json.dumps(values, sort_keys=True, default=str).encode()
     ).hexdigest()
@@ -121,6 +124,8 @@ def confirm_dose(
         raise DoseConflict(_("This confirmation belongs to another dose."))
     if treatment.cancelled or signature(treatment) != expected_signature:
         raise DoseConflict(_("The treatment changed. Refresh the calendar."))
+    if treatment.schedule_mode == "manual":
+        raise ValidationError(_("This treatment has no scheduled doses."))
     now = timezone.now()
     actual = explicit if explicit is not None else now
     if status == "given" and (

@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { Button } from "../ui/button";
 import UpcomingCare from "./UpcomingCare.vue";
 import RecordList from "./RecordList.vue";
+import TreatmentControls from "./TreatmentControls.vue";
 import type { Request, Translate, Resource } from "../../lib/workspace";
 const props = defineProps<{
   request: Request;
@@ -14,6 +15,7 @@ const props = defineProps<{
   refreshKey: string;
 }>();
 const tab = ref("upcoming");
+const revision = ref(0);
 const treatment = computed(() =>
   props.resources.find((item) => item.kind === "treatments"),
 );
@@ -30,6 +32,13 @@ const medication = computed(() =>
         </button>
         <button :aria-pressed="tab === 'history'" @click="tab = 'history'">
           {{ t("History") }}
+        </button>
+        <button
+          v-if="treatment?.can_view"
+          :aria-pressed="tab === 'treatments'"
+          @click="tab = 'treatments'"
+        >
+          {{ t("Treatments") }}
         </button>
       </div>
       <div class="workspace-actions">
@@ -58,7 +67,16 @@ const medication = computed(() =>
       :child-id="childId"
       :language="language"
       :time-zone="timeZone"
-      :refresh-key="refreshKey"
+      :refresh-key="refreshKey + revision"
+    />
+    <TreatmentControls
+      v-else-if="tab === 'treatments'"
+      :request="request"
+      :t="t"
+      :child-id="childId"
+      :language="language"
+      :time-zone="timeZone"
+      @changed="revision++"
     />
     <RecordList
       v-else-if="medication?.can_view"

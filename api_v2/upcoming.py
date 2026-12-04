@@ -30,6 +30,8 @@ class AgendaItem(Schema):
     status: Literal["pending", "given", "skipped"] = "pending"
     skipped_at: str | None = None
     is_future: bool = False
+    as_needed: bool = False
+    unscheduled: bool = False
 
 
 class UpcomingOutput(Schema):

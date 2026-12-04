@@ -6,6 +6,7 @@ from django.core.management.base import BaseCommand
 from django.db import close_old_connections
 from countdowns.services import finish_due
 from notifications.services import dispatch
+from notifications.diaper_alerts import enqueue_diaper_alerts
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +22,7 @@ class Command(BaseCommand):
             try:
                 close_old_connections()
                 completed = finish_due()
+                enqueue_diaper_alerts()
                 delivered = dispatch()
                 logger.info(
                     "countdown_cycle",

@@ -56,7 +56,13 @@ def validate_subscription(endpoint, keys):
 
 def subscribe(user, endpoint, keys, session_key):
     require_active(user)
-    if not user.has_perm("countdowns.view_countdownactivity") or not configured():
+    if (
+        not (
+            user.has_perm("countdowns.view_countdownactivity")
+            or user.has_perm("core.view_diaperchange")
+        )
+        or not configured()
+    ):
         raise PermissionDenied
     validate_subscription(endpoint, keys)
     subscription, _created = PushSubscription.objects.update_or_create(
@@ -72,7 +78,7 @@ def subscribe(user, endpoint, keys, session_key):
     return subscription
 
 
-def eligible(subscription):
+def eligible(subscription, permission="countdowns.view_countdownactivity"):
     user = subscription.user
     try:
         require_active(user)
@@ -83,7 +89,7 @@ def eligible(subscription):
     ).first()
     return bool(
         subscription.active
-        and user.has_perm("countdowns.view_countdownactivity")
+        and user.has_perm(permission)
         and user.has_perm("core.view_child")
         and session
         and session.get_decoded().get("_auth_user_id") == str(user.pk)
@@ -113,7 +119,7 @@ def enqueue(activity, now):
     return "queued" if count else "no_channel"
 
 
-def send(subscription, activity_id, ttl):
+def send(subscription, activity_id, ttl, payload=None):
     import requests
     from pywebpush import webpush
 
@@ -123,7 +129,7 @@ def send(subscription, activity_id, ttl):
 
     validate_subscription(subscription.endpoint, subscription.keys)
     with translation.override(subscription.language):
-        payload = {
+        payload = payload or {
             "title": _("Countdown finished"),
             "body": _("Your countdown has ended. Open it to add notes."),
             "activity_id": activity_id,
@@ -149,6 +155,8 @@ def dispatch(now=None):
     from pywebpush import WebPushException
     from requests import RequestException
 
+    from .diaper_alerts import current_delivery
+
     now = now or timezone.now()
     due = NotificationDelivery.objects.filter(
         status="pending", next_attempt_at__lte=now
@@ -163,7 +171,9 @@ def dispatch(now=None):
         ).get(pk=pk)
         sub = delivery.subscription
         state = "expired" if now >= delivery.expires_at else "pending"
-        if state == "pending" and not eligible(sub):
+        if state == "pending" and (
+            not eligible(sub, delivery.permission) or not current_delivery(delivery)
+        ):
             state = "revoked"
         if state == "pending" and configured():
             try:
@@ -171,6 +181,7 @@ def dispatch(now=None):
                     sub,
                     delivery.activity_id,
                     max(1, int((delivery.expires_at - now).total_seconds())),
+                    **({"payload": delivery.payload} if delivery.payload else {}),
                 )
             except WebPushException as error:
                 code = error.response.status_code if error.response is not None else 503

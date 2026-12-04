@@ -65,6 +65,7 @@ class OptionOutput(Schema):
 class TagSuggestionOutput(Schema):
     name: str
     color: str
+    usage_count: int = 0
     category: str = ""
     category_id: int | None = None
 

@@ -14,6 +14,10 @@ class PushSubscription(models.Model):
 
 
 class NotificationDelivery(models.Model):
+    payload = models.JSONField(default=dict, blank=True)
+    permission = models.CharField(
+        max_length=100, default="countdowns.view_countdownactivity"
+    )
     event_key = models.CharField(max_length=100)
     subscription = models.ForeignKey(PushSubscription, on_delete=models.CASCADE)
     activity_id = models.PositiveIntegerField()

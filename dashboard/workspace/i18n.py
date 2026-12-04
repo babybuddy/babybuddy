@@ -6,6 +6,61 @@ from core.milestones.messages import messages as milestone_messages
 
 def messages():
     return {
+        "As-needed reminder": _("As-needed reminder"),
+        "As needed with reminders": _("As needed with reminders"),
+        "Record only, without reminders": _("Record only, without reminders"),
+        "No end date": _("No end date"),
+        "Inactive": _("Inactive"),
+        "Activate": _("Activate"),
+        "Deactivate": _("Deactivate"),
+        "No treatments.": _("No treatments."),
+        "Could not save. Refresh and try again.": _(
+            "Could not save. Refresh and try again."
+        ),
+        "Enable notifications on this device to receive care alerts when the page is closed.": _(
+            "Enable notifications on this device to receive care alerts when the page is closed."
+        ),
+        "Quantity": _("Quantity"),
+        "Diaper inventory": _("Diaper inventory"),
+        "Choose the current size to start tracking stock.": _(
+            "Choose the current size to start tracking stock."
+        ),
+        "Diaper stock is empty.": _("Diaper stock is empty."),
+        "Low diaper stock": _("Low diaper stock"),
+        "Current size": _("Current size"),
+        "Available diapers": _("Available diapers"),
+        "Average daily consumption": _("Average daily consumption"),
+        "Estimated stock duration": _("Estimated stock duration"),
+        "Estimated depletion date": _("Estimated depletion date"),
+        "Stock needs reconciliation.": _("Stock needs reconciliation."),
+        "Book balance": _("Book balance"),
+        "Stock by size": _("Stock by size"),
+        "Brazilian size labels. Fit and international equivalents vary by manufacturer.": _(
+            "Brazilian size labels. Fit and international equivalents vary by manufacturer."
+        ),
+        "Diaper size": _("Diaper size"),
+        "Stock operation": _("Stock operation"),
+        "Add diapers": _("Add diapers"),
+        "Correct stock total": _("Correct stock total"),
+        "Correction reason": _("Correction reason"),
+        "Save stock": _("Save stock"),
+        "Diaper size and alerts": _("Diaper size and alerts"),
+        "Alert lead time (days)": _("Alert lead time (days)"),
+        "Save diaper preferences": _("Save diaper preferences"),
+        "Size history": _("Size history"),
+        "Select a valid diaper size.": _("Select a valid diaper size."),
+        "Alert days must be between 0 and 365.": _(
+            "Alert days must be between 0 and 365."
+        ),
+        "Enter a whole quantity between 0 and 1000000.": _(
+            "Enter a whole quantity between 0 and 1000000."
+        ),
+        "Enter at least one diaper.": _("Enter at least one diaper."),
+        "Explain the stock correction.": _("Explain the stock correction."),
+        "Your diaper stock in size %(size)s is empty.": _(
+            "Your diaper stock in size %(size)s is empty."
+        ),
+        "Device notifications": _("Device notifications"),
         "User": _("User"),
         "Resource": _("Resource"),
         "All resources": _("All resources"),
