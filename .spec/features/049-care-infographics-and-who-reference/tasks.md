@@ -4,7 +4,7 @@
 - [x] Implementar apresentação compartilhada e cards web/Android/PDF.
 - [x] Testes unitários e cobertura >=95%, integração e regressões.
 - [x] Renderizar PDF e verificar layouts disponíveis.
-- [ ] Registrar resultados e limitações.
+- [x] Registrar resultados e limitações.
 
 ## Validation — 2026-12-04
 
@@ -133,3 +133,10 @@ As falhas do grupo restante no checkout compartilhado envolveram somente código
 concorrente da feature050; a árvore isolada foi validada integralmente.
 Commit preparado a partir da árvore validada para preservar os arquivos e o índice
 concorrentes; esta anotação é a única diferença documental posterior à validação.
+
+Final release3.1.4: workflow47356150125 image/deploy succeeded. Site HTTP200,
+new build0574e73c-7e61-4150-9060-27e0c84cad15 verified. Versioned APK and
+babybuddy.apk alias on Jatobá verified by complete download, SHA256
+6b367a09163fdc3fc5132d5bffc51b0f229b134c7b1cbb73113118961204a5b0.
+Documentation strict build passed. Physical Android device and authenticated
+family flow were not available; synthetic browser/PDF and widget checks recorded above.

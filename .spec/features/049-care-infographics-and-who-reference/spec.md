@@ -1,6 +1,6 @@
 # 049 — Care Infographics and WHO Reference
 
-Status: in progress. Created: 2026-12-04.
+Status: released 3.1.4; physical-device validation unavailable. Created: 2026-12-04.
 
 Transformar cards de peso, altura e mamadas em infográficos no resumo, relatórios web, Android e PDF. Preservar narrativas e contratos anteriores. Destacar última medida, variação e extrapolação de 30 dias, e mediana, faixa central e percentil pessoal de mamadas nos 7 dias anteriores, com exclusões estatísticas explícitas.
 
