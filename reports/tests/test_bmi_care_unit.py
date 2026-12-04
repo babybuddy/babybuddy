@@ -76,7 +76,10 @@ class BmiCareTests(SimpleTestCase):
                     child, dict(at=DAY.isoformat(), value=value)
                 )
                 self.assertEqual(result["status"], status)
-                self.assertIn("body-mass-index", result["source_url"])
+                self.assertEqual(
+                    result["source_url"],
+                    "https://www.who.int/toolkits/child-growth-standards/standards/body-mass-index-for-age-bmi-for-age",
+                )
                 self.assertIn("recumbent", result["description"])
             result = cards.bmi_reference(
                 child, dict(at=(DAY + timedelta(days=731)).isoformat(), value=16)

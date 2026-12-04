@@ -60,7 +60,9 @@ def who_comparison(kind, value, bounds, age, corrected, sex, reason=""):
         position=None,
         description=reason,
         source_label=_("WHO Child Growth Standards"),
-        source_url="https://www.who.int/tools/child-growth-standards/standards/"
+        source_url="https://www.who.int/"
+        + ("toolkits" if kind == "bmi" else "tools")
+        + "/child-growth-standards/standards/"
         + {
             "weight": "weight-for-age",
             "height": "length-height-for-age",

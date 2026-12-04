@@ -2,7 +2,7 @@
 
 - [x] Inspecionar regras existentes e fonte OMS.
 - [x] Implementar proveniência, card e integração.
-- [ ] Validar unidades/cobertura >=95%, integrações e apresentação.
+- [x] Validar unidades/cobertura >=95%, integrações e apresentação.
 - [ ] Publicar e verificar site/APK; registrar limites reais.
 
 Validation2026-12-04: unit suite97 tests passed; six complete production modules
@@ -24,3 +24,16 @@ bmi-web-mobile.png under output/care-infographics. Full authenticated app unavai
 PDF: regenerated output/pdf/care-infographics-preview.pdf; all4 rendered pages
 inspected, BMI on page3 with source dates, WHO reference and method caveats.
 No physical Android device available. Source measurement/chart contracts preserved.
+
+Final source validation: isolated tree90b433a2ac9027a0222d74dc1f6be770ab5f523e,
+1092 tests passed (1 skipped),230.673s. `uv run npm exec -- gulp lint` and
+`uv run mkdocs build --strict` passed. Logs output/care-infographics/bmi-isolated-*
+and bmi-docs.log. Concurrent feature050 excluded using staged-tree validation.
+Source commit7b4dbb61, tag3.1.5. Final URL verification found the BMI WHO page uses
+/toolkits/, unlike the existing /tools/ prefix. Server patch3.1.6 corrects this
+link only;97 unit tests rerun successfully,400/400 lines100%, with exact URL
+regression assertion. PDF regenerated, changed page3 visually checked.
+Android3.1.5+37 is unchanged by the server-only link correction.16 targeted tests
+passed, analyze clean, release build90.8s. Versioned download fully verified:
+SHA25617b371c273f925e14d1eb6a440345735d5b0904987169dd28ec39f7bed76fbfd.
+Android sourcebc74786 pushed. No physical device/authenticated family flow tested.
