@@ -132,3 +132,49 @@ it("renders infographic metrics, WHO band and personal history accessibly", () =
   expect(w.text()).toContain("Descriptive, not a diagnosis");
   w.unmount();
 });
+
+it("renders a weekly filtered duration band without interpreting it as WHO", () => {
+  const w = mount(CareInsightSections, {
+    props: {
+      sections: [
+        {
+          kind: "feeding",
+          title: "Breastfeeding",
+          paragraphs: ["Duration percentile: 41.7"],
+          metrics: [
+            {
+              label: "Median · previous 7 days",
+              value: "10.5 min",
+              detail: "Latest excluded",
+            },
+            {
+              label: "Central 50%",
+              value: "9.2–11.8 min",
+              detail: "6 previous sessions",
+            },
+          ],
+          comparison: {
+            title: "Previous 7 days · personal history",
+            status: "history-band",
+            label: "Within the central range",
+            lower: "Q1 · 9.2 min",
+            upper: "Q3 · 11.8 min",
+            position: 35,
+            description: "6 sessions used; 2 outlier durations excluded",
+            source_label: "NIST",
+            source_url:
+              "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm",
+          },
+          details_label: "Details",
+        },
+      ],
+    },
+  });
+  expect(w.get('[data-status="history-band"]').text()).toContain(
+    "2 outlier durations excluded",
+  );
+  expect(w.text()).toContain("10.5 min");
+  expect(w.get(".insight-marker").attributes("style")).toContain("left: 35%");
+  expect(w.get("a").attributes("href")).toContain("nist.gov");
+  w.unmount();
+});

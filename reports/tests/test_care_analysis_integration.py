@@ -60,7 +60,7 @@ class CareAnalysisIntegrationTests(TestCase):
             sections = response.json()["sections"]
             self.assertEqual(len(sections), 3)
             self.assertIn("100", sections[2]["paragraphs"][2])
-            self.assertIn("15", sections[2]["paragraphs"][2])
+            self.assertIn("17", sections[2]["paragraphs"][2])
             report = self.client.get(
                 "/api/v2/reports/weight/", {"child_id": self.child.pk}
             )
@@ -144,3 +144,44 @@ class CareAnalysisIntegrationTests(TestCase):
         self.assertEqual(section["comparison"]["status"], "below")
         self.assertIn(str(age), section["comparison"]["description"])
         self.assertIn("weight-for-age", section["comparison"]["source_url"])
+
+    def test_prior_week_boundaries_and_outliers_preserve_records(self):
+        Feeding.objects.filter(child=self.child).delete()
+        values = [1, 480, 540, 600, 660, 720, 780, 10000]
+        for index, seconds in enumerate(values):
+            end = self.now - timedelta(hours=index + 1)
+            Feeding.objects.create(
+                child=self.child,
+                start=end - timedelta(seconds=seconds),
+                end=end,
+                type="breast milk",
+                method="left breast",
+            )
+        Feeding.objects.create(
+            child=self.child,
+            start=self.now - timedelta(seconds=10000),
+            end=self.now,
+            type="breast milk",
+            method="left breast",
+        )
+        boundary = self.now - timedelta(days=7)
+        for end in [boundary, boundary - timedelta(microseconds=1)]:
+            Feeding.objects.create(
+                child=self.child,
+                start=end - timedelta(seconds=630),
+                end=end,
+                type="breast milk",
+                method="right breast",
+            )
+        count = Feeding.objects.filter(child=self.child).count()
+        with patch("reports.care_analysis_queries.timezone.now", return_value=self.now):
+            section = self.client.get(
+                "/api/v2/care-insights/",
+                {"child_id": self.child.pk, "end_date": "2026-12-04"},
+            ).json()["sections"][2]
+        self.assertIn(
+            "7 sessions used; 2 outlier", section["comparison"]["description"]
+        )
+        self.assertIn("Above the central range", section["comparison"]["label"])
+        self.assertEqual(section["metrics"][1]["value"], "10.5 min")
+        self.assertEqual(Feeding.objects.filter(child=self.child).count(), count)

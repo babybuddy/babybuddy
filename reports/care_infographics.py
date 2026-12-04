@@ -116,33 +116,56 @@ def feeding_visual(analysis, latest):
         if analysis["count"]:
             metrics.append(
                 metric(
-                    _("Duration percentile"),
-                    number(analysis["percentile"], 1),
-                    _("Personal history"),
+                    _("Median · previous 7 days"),
+                    _("%(value)s min") % {"value": number(analysis["median"] / 60, 1)},
+                    _("Latest session excluded"),
                 )
             )
             metrics.append(
                 metric(
-                    _("Previous sessions"),
-                    number(analysis["count"]),
-                    _("Latest session excluded"),
+                    _("Central 50% of durations"),
+                    _("%(lower)s–%(upper)s min")
+                    % {
+                        "lower": number(analysis["q1"] / 60, 1),
+                        "upper": number(analysis["q3"] / 60, 1),
+                    },
+                    ngettext(
+                        "%(count)s previous session",
+                        "%(count)s previous sessions",
+                        analysis["count"],
+                    )
+                    % {"count": number(analysis["count"])},
+                )
+            )
+            lower, upper = analysis["q1"], analysis["q3"]
+            label = (
+                _("Below the central range")
+                if analysis["seconds"] < lower
+                else (
+                    _("Above the central range")
+                    if analysis["seconds"] > upper
+                    else _("Within the central range")
                 )
             )
             comparison = dict(
-                title=_("Personal history · not a WHO reference"),
-                status="history",
-                label=_("Duration percentile: %(value)s")
-                % {"value": number(analysis["percentile"], 1)},
-                lower="P0",
-                upper="P100",
-                position=analysis["percentile"],
-                description=ngettext(
-                    "Compared with %(count)s previous session. Duration does not measure milk intake.",
-                    "Compared with %(count)s previous sessions. Duration does not measure milk intake.",
-                    analysis["count"],
+                title=_("Previous 7 days · personal history"),
+                status="history-band",
+                label=label,
+                lower=_("Q1 · %(value)s min") % {"value": number(lower / 60, 1)},
+                upper=_("Q3 · %(value)s min") % {"value": number(upper / 60, 1)},
+                position=(
+                    band_position(analysis["seconds"], lower, upper)
+                    if upper > lower
+                    else None
+                ),
+                description=_(
+                    "%(used)s sessions used; %(excluded)s outlier durations excluded. This is the child's history, not a WHO reference or a measure of milk intake."
                 )
-                % {"count": number(analysis["count"])},
-                source_label="",
-                source_url="",
+                % {
+                    "used": number(analysis["count"]),
+                    "excluded": number(analysis["excluded_count"]),
+                },
+                source_label=_("Statistical method (NIST)"),
+                source_url="https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm",
             )
     return metrics, comparison

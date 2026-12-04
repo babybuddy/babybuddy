@@ -6210,3 +6210,78 @@ msgstr[0] ""
 msgstr[1] ""
 "%(sex)s · %(age)s dias na medição. A faixa P3–P97 é descritiva, não um "
 "diagnóstico."
+
+msgid ""
+"The comparison uses the 7 days before the latest session, excluding that "
+"session. Equal durations receive the midpoint rank. This describes the "
+"child's history, not milk intake or nutritional adequacy."
+msgstr ""
+"A comparação usa os 7 dias anteriores à última mamada, excluindo essa "
+"mamada. Durações iguais recebem a posição média. Isso descreve o histórico "
+"da criança, não a ingestão de leite nem a adequação nutricional."
+
+msgid ""
+"Outlier durations excluded from this comparison: %(count)s. Records remain "
+"in the history."
+msgstr ""
+"Durações fora da curva desconsideradas nesta comparação: %(count)s. Os "
+"registros permanecem no histórico."
+
+msgid ""
+"With at least four previous sessions and a nonzero interquartile range, "
+"durations below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR are excluded. "
+"Quartiles are then recalculated. Otherwise no outlier filtering is applied. "
+"The latest session is always assessed."
+msgstr ""
+"Com pelo menos quatro mamadas anteriores e um intervalo interquartil maior "
+"que zero, são desconsideradas durações abaixo de Q1 − 1,5 × IQR ou acima de "
+"Q3 + 1,5 × IQR. Os quartis são então recalculados. Nos demais casos, não se "
+"aplica o filtro. A última mamada é sempre avaliada."
+
+msgid ""
+"No earlier breastfeeding sessions in the preceding 7 days are available for "
+"comparison."
+msgstr "Não há mamadas anteriores nos 7 dias precedentes para comparação."
+
+msgid "Median · previous 7 days"
+msgstr "Mediana · 7 dias anteriores"
+
+msgid "Central 50% of durations"
+msgstr "Faixa central de 50%"
+
+msgid "%(lower)s–%(upper)s min"
+msgstr "%(lower)s–%(upper)s min"
+
+msgid "Below the central range"
+msgstr "Abaixo da faixa central"
+
+msgid "Above the central range"
+msgstr "Acima da faixa central"
+
+msgid "Within the central range"
+msgstr "Dentro da faixa central"
+
+msgid "Previous 7 days · personal history"
+msgstr "7 dias anteriores · histórico pessoal"
+
+msgid "Q1 · %(value)s min"
+msgstr "Q1 · %(value)s min"
+
+msgid "Q3 · %(value)s min"
+msgstr "Q3 · %(value)s min"
+
+msgid ""
+"%(used)s sessions used; %(excluded)s outlier durations excluded. This is the"
+" child's history, not a WHO reference or a measure of milk intake."
+msgstr ""
+"%(used)s mamadas na análise; %(excluded)s durações fora da curva "
+"desconsideradas. Este é o histórico da criança, não uma referência da OMS "
+"nem uma medida da ingestão de leite."
+
+msgid "Statistical method (NIST)"
+msgstr "Método estatístico (NIST)"
+
+msgid "%(count)s previous session"
+msgid_plural "%(count)s previous sessions"
+msgstr[0] "%(count)s mamada anterior"
+msgstr[1] "%(count)s mamadas anteriores"

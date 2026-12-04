@@ -32,15 +32,43 @@ def growth_change(points):
     )
 
 
+def quartile(values, fraction):
+    """Linearly interpolate an inclusive quantile of a nonempty sorted sample."""
+    position = (len(values) - 1) * fraction
+    lower = int(position)
+    upper = min(lower + 1, len(values) - 1)
+    return values[lower] + (values[upper] - values[lower]) * (position - lower)
+
+
 def feeding_comparison(durations):
-    """Input is newest first; compare the latest with up to 15 earlier feeds."""
-    valid = [value for value in durations if isfinite(value) and value > 0][:16]
+    """Compare the latest feed with its prior-week sample, excluding Tukey outliers.
+
+    The caller selects the time window. Never filter the latest observation.
+    Require four previous sessions and a positive IQR before filtering.
+    """
+    valid = [value for value in durations if isfinite(value) and value > 0]
     if not valid:
         return None
     latest, *previous = valid
+    previous.sort()
+    total = len(previous)
+    if total >= 4:
+        lower, upper = quartile(previous, 0.25), quartile(previous, 0.75)
+        spread = upper - lower
+        if spread > 0:
+            previous = [
+                value
+                for value in previous
+                if lower - 1.5 * spread <= value <= upper + 1.5 * spread
+            ]
     return dict(
         seconds=latest,
         count=len(previous),
+        excluded_count=total - len(previous),
+        sample_total=total,
+        median=quartile(previous, 0.5) if previous else None,
+        q1=quartile(previous, 0.25) if previous else None,
+        q3=quartile(previous, 0.75) if previous else None,
         percentile=(
             (
                 100

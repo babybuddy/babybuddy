@@ -68,10 +68,10 @@ class InfographicTests(SimpleTestCase):
                 metrics, band = feeding_visual(
                     feeding_comparison([60] * (count + 1)), "2026-11-01"
                 )
-            self.assertEqual(metrics[2]["value"], str(count))
-            self.assertEqual(band["position"], 50)
-            self.assertEqual(band["status"], "history")
-            self.assertIn("not a WHO reference", band["title"])
+            self.assertIn(str(count), metrics[2]["detail"])
+            self.assertIsNone(band["position"])
+            self.assertEqual(band["status"], "history-band")
+            self.assertIn("not a WHO reference", band["description"])
 
     def test_reference_query_missing_profile_dates_rows_and_units(self):
         child = NS(birth_date=date(2026, 1, 1), due_date=None, sex="boy")
@@ -138,7 +138,7 @@ class InfographicTests(SimpleTestCase):
         section["comparison"] = feeding_visual(
             feeding_comparison([60, 60]), "2026-01-01"
         )[1]
-        self.assertIn('width="480"', insights_html([section]))
+        self.assertNotIn("<svg", insights_html([section]))
         section["comparison"] = who_comparison(
             "weight", None, None, None, False, "", "Unavailable"
         )

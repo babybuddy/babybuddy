@@ -1,6 +1,7 @@
 [run]
 source =
     reports.care_analysis
+    reports.care_analysis_presentation
     reports.care_infographics
     reports.who_comparison_queries
     reports.care_analysis_queries

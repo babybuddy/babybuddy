@@ -57,9 +57,10 @@ New reports include weight and height changes (absolute, percentage and daily
 rate), the dates compared, and a linear estimate 30 days after the last valid
 measurement. This is a descriptive extrapolation, not a clinical growth target.
 
-The latest completed breastfeeding is compared with up to 15 previous sessions
-of the same child. The report shows the sample size, duration range and midpoint
-percentile, excluding the latest session from the comparison sample. These are
+The latest completed breastfeeding is compared with previous sessions in the preceding
+7 days (168 hours) of the same child, excluding the latest session itself. The
+report shows the median, central 50% range (Q1–Q3), retained sample size and
+excluded outlier count, with the midpoint percentile in the detailed explanation. These are
 historical duration statistics, not an assessment of milk intake.
 
 Historical comparisons stop at the report's final date, can use records before
@@ -91,3 +92,15 @@ Sources: [WHO weight-for-age](https://www.who.int/tools/child-growth-standards/s
 [WHO length/height-for-age](https://www.who.int/tools/child-growth-standards/standards/length-height-for-age),
 [expanded-table instructions](https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/instructions-en.pdf),
 [Interpreting Growth Indicators](https://iris.who.int/bitstream/handle/10665/43601/9789241595070_C_eng.pdf).
+
+Outlier filtering applies once to the historical comparison sample only, using
+Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. Values on the fences remain included.
+Quartiles and percentiles are recalculated after filtering; original records
+remain available. The current session is always assessed. With fewer than four
+previous sessions or zero IQR, no filtering is applied. These are explicit
+application safeguards, not WHO clinical sample-size recommendations.
+
+The 7-day window is a product choice. WHO recommends responsive breastfeeding
+on demand and does not define this duration statistic. Statistical methodology:
+[NIST box plots and fences](https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm)
+and [inclusive type-7 quantiles](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html).

@@ -45,15 +45,20 @@ def growth_insight(user, child, kind, cutoff):
 
 def breast_insight(child, cutoff):
     upper = timezone.make_aware(datetime.combine(cutoff + timedelta(days=1), time.min))
-    rows = list(
-        models.Feeding.objects.filter(
-            child=child,
-            method__in=BREAST_METHODS,
-            end__lt=upper,
-            end__lte=timezone.now(),
-            end__gt=F("start"),
-        ).order_by("-end", "-pk")[:16]
-    )
+    eligible = models.Feeding.objects.filter(
+        child=child,
+        method__in=BREAST_METHODS,
+        end__lt=upper,
+        end__lte=timezone.now(),
+        end__gt=F("start"),
+    ).order_by("-end", "-pk")
+    current = eligible.first()
+    rows = []
+    if current:
+        previous = eligible.filter(
+            end__gte=current.end - timedelta(days=7), end__lte=current.end
+        ).exclude(pk=current.pk)
+        rows = [current, *previous]
     analysis = feeding_comparison(
         [(row.end - row.start).total_seconds() for row in rows]
     )

@@ -51,14 +51,16 @@ class CareAnalysisTests(SimpleTestCase):
             )
             self.assertIn("0.60 kg (12.0%)", section["paragraphs"][0])
 
-    def test_percentile_excludes_current_limits_sample_and_handles_ties(self):
+    def test_percentile_excludes_current_and_handles_ties(self):
         self.assertIsNone(feeding_comparison([0, -1, float("inf")]))
         self.assertIsNone(feeding_comparison([60])["percentile"])
         self.assertEqual(feeding_comparison([60, 60, 60])["percentile"], 50)
         self.assertEqual(feeding_comparison([60, 30, 60, 90])["percentile"], 50)
         self.assertEqual(feeding_comparison([60, 90])["percentile"], 0)
-        self.assertEqual(feeding_comparison([60] + [30] * 15 + [90])["percentile"], 100)
-        self.assertEqual(feeding_comparison([60] * 30)["count"], 15)
+        self.assertEqual(
+            feeding_comparison([60] + [30] * 15 + [90])["percentile"], 93.75
+        )
+        self.assertEqual(feeding_comparison([60] * 30)["count"], 29)
 
     def test_localized_narratives_and_html_escaping(self):
         with override("en"):
@@ -136,26 +138,56 @@ class CareAnalysisTests(SimpleTestCase):
                 self.assertEqual(result["kind"], kind)
                 self.assertIn("6", result["paragraphs"][0])
 
-    def test_breast_query_orders_by_end_and_limits_to_sixteen(self):
+    def test_breast_query_selects_prior_week_and_excludes_current(self):
         with (
             patch.object(queries.models, "Feeding") as model,
             patch.object(queries.timezone, "now", return_value=NOW),
         ):
             ordered = model.objects.filter.return_value.order_by.return_value
-            ordered.__getitem__.return_value = [
-                NS(start=NOW - timedelta(minutes=10), end=NOW)
+            current = NS(pk=7, start=NOW - timedelta(minutes=10), end=NOW)
+            ordered.first.return_value = current
+            ordered.filter.return_value.exclude.return_value = [
+                NS(
+                    start=NOW - timedelta(hours=1, minutes=5),
+                    end=NOW - timedelta(hours=1),
+                )
             ]
             result = queries.breast_insight("child", NOW.date())
             self.assertEqual(result["kind"], "feeding")
             model.objects.filter.return_value.order_by.assert_called_once_with(
                 "-end", "-pk"
             )
-            ordered.__getitem__.assert_called_once_with(slice(None, 16))
+            ordered.filter.assert_called_once_with(
+                end__gte=NOW - timedelta(days=7), end__lte=NOW
+            )
+            ordered.filter.return_value.exclude.assert_called_once_with(pk=7)
             self.assertEqual(model.objects.filter.call_args.kwargs["end__lte"], NOW)
-            ordered.__getitem__.return_value = []
+            ordered.first.return_value = None
             self.assertEqual(
                 queries.breast_insight("child", NOW.date())["kind"], "feeding"
             )
+
+    def test_weekly_outliers_quartiles_and_degenerate_samples(self):
+        values = [1, 480, 540, 600, 660, 720, 780, 10000]
+        result = feeding_comparison([600, *values])
+        self.assertEqual(
+            (result["sample_total"], result["count"], result["excluded_count"]),
+            (8, 6, 2),
+        )
+        self.assertEqual(
+            (result["median"], result["q1"], result["q3"]), (630, 555, 705)
+        )
+        self.assertAlmostEqual(result["percentile"], 100 * 2.5 / 6)
+        for latest, percentile in [(1, 0), (10000, 100)]:
+            result = feeding_comparison([latest, *values])
+            self.assertEqual(result["seconds"], latest)
+            self.assertEqual(result["percentile"], percentile)
+            self.assertEqual(result["excluded_count"], 2)
+        self.assertEqual(feeding_comparison([60, 1, 2, 10000])["excluded_count"], 0)
+        self.assertEqual(
+            feeding_comparison([60, 10, 10, 10, 10, 10000])["excluded_count"], 0
+        )
+        self.assertEqual(feeding_comparison([60, 10])["median"], 10)
 
     def test_service_permissions_date_cutoff_and_child_boundary(self):
         user = MagicMock(is_active=True)

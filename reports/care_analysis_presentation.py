@@ -113,12 +113,25 @@ def feeding_section(analysis, latest=None):
             )
             paragraphs.append(
                 _(
-                    "The comparison uses up to 15 previous sessions, excluding the latest. Equal durations receive the midpoint rank. This describes the child's history, not milk intake or nutritional adequacy."
+                    "The comparison uses the 7 days before the latest session, excluding that session. Equal durations receive the midpoint rank. This describes the child's history, not milk intake or nutritional adequacy."
+                )
+            )
+            paragraphs.append(
+                _(
+                    "Outlier durations excluded from this comparison: %(count)s. Records remain in the history."
+                )
+                % {"count": number(analysis["excluded_count"])}
+            )
+            paragraphs.append(
+                _(
+                    "With at least four previous sessions and a nonzero interquartile range, durations below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR are excluded. Quartiles are then recalculated. Otherwise no outlier filtering is applied. The latest session is always assessed."
                 )
             )
         else:
             paragraphs.append(
-                _("No earlier breastfeeding sessions are available for comparison.")
+                _(
+                    "No earlier breastfeeding sessions in the preceding 7 days are available for comparison."
+                )
             )
     return dict(
         kind="feeding", title=_("Breastfeeding duration"), paragraphs=paragraphs
