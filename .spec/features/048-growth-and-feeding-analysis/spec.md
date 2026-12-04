@@ -1,6 +1,6 @@
 # 048 — Growth and Feeding Analysis
 
-Status: implemented; browser and connected-device verification pending. Created: 2026-12-04.
+Status: published as 3.1.2; browser and connected-device verification pending. Created: 2026-12-04.
 
 Site, Android e PDF devem explicar ganho/perda/estabilidade de peso e variação
 de altura, além da perspectiva futura. Comparar a duração da última mamada no
@@ -24,5 +24,5 @@ registrado separadamente. Sem publicação implícita.
 
 Cálculos e textos compartilhados entregues nos três destinos, com cobertura e
 integração registradas em tasks.md. PDF sintético de duas páginas inspecionado;
-APK de teste compilado. Sem publicação. Validação visual web e fluxo Android
+APK release universal 3.1.2+34 publicado no Jatobá; servidor v3.1.2 implantado e verificado. Validação visual web e fluxo Android
 conectado pendentes por indisponibilidade das superfícies nesta sessão.

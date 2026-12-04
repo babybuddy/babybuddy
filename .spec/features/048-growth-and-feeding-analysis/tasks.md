@@ -101,3 +101,42 @@ A suíte completa identificou uma única expectativa desatualizada no inventári
 OpenAPI: test_routing exigia a lista exata de rotas sem care-insights. Inventário
 atualizado com a rota aditiva; testes de roteamento repetidos e suíte completa
 reiniciada antes de publicar a tag. Nenhuma rota legada alterada.
+
+### Release validation and dispatch
+
+Suíte completa final: `DATABASE_URL=sqlite:///:memory: uv run manage.py test
+--settings=babybuddy.settings.test --noinput`: **1.079 testes, OK, um ignorado**,
+171,354s. Roteamento: seis testes OK. Hook completo `uv run npm exec -- gulp lint`
+aprovado. Commits servidor81f4e885 e299648e5; push da branch confirmado no
+SHA299648e56c68e81a230f5e5310c3989a54c43522. Tag v3.1.2 enviada para esse commit;
+workflow Container Release47345638003 iniciado. Implantação ainda em acompanhamento.
+
+APK release universal3.1.2+34 gerado em154,8s no Docker Jatobá. Pacote
+org.babybuddy.preview.babybuddy_mobile; SDKmínimo29; ARM64, ARMv7 e x86_64.
+Mesmo certificado SHA2566c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172
+verificado contra o APK3.1.1 servido anteriormente. Download versionado respondeu
+HTTP200 e arquivo completo tem o mesmo SHA256 do build:
+2ff81ff28f1450cd83181b6a844506239c939eeb9dc1c954fa8cd4a2abdc543a.
+URL: http://192.168.10.1:18765/Baby-Buddy-3.1.2.apk.
+Fonte móvel da feature publicada no commitc1f1c406997f6491396038aba6d23448f1b2f0b9.
+Branding previamente aprovado/distribuído foi mantido no APK; alterações locais
+preexistentes de branding continuam intactas, fora do commit desta feature.
+
+### Publication verified
+
+Workflow https://github.com/jairomr/babybuddy/actions/runs/47345638003:
+image e deploy concluídos com sucesso em 04/12/2026. Site público respondeu 200
+com buildId **1011b41b-0c29-4f15-8597-4f16f76e2ae9**. Health respondeu
+`{"status":"ok"}`. Rota care-insights agora responde 401 sem sessão (antes 404),
+preservando autenticação. OpenAPI público confirmou a rota e os campos insights
+em FigureOutput e FeedingSummaryOutput. Bundle `/_nuxt/Cv7M_RbI.js` contém
+`care-insights?child_id=`, confirmando o frontend novo servido.
+
+Download versionado e alias http://192.168.10.1:18765/babybuddy.apk verificados
+por leitura integral: ambos correspondem ao SHA256 do release validado acima.
+APK anterior preservado como Baby-Buddy-3.1.1.apk. Nenhuma exposição de rede
+alterada; download disponível na LAN do Jatobá. Evidências em output/release-3.1.2/.
+
+Publicação concluída. Conferência visual no navegador e uso em aparelho real
+continuam pendentes; verificações HTTP/bundle/build não substituem esses testes.
+Nenhum registro da família foi criado ou alterado para validar a publicação.

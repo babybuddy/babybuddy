@@ -98,4 +98,4 @@ scope may be recorded as `draft`, with explicit open questions.
 | 045 | [English User Documentation](045-english-user-documentation/spec.md) | completed locally | Current web/app guide, fresh screenshots, units compatibility and changelog |
 
 - [046 — Care Event Stream](046-care-event-stream/spec.md): SSE autenticado de invalidação para widgets; cliente relê REST.
-  | 048 | [Growth and Feeding Analysis](048-growth-and-feeding-analysis/spec.md) | implemented; visual checks pending | Shared growth changes, projections and recent breastfeeding percentile on web, Android and PDF |
+  | 048 | [Growth and Feeding Analysis](048-growth-and-feeding-analysis/spec.md) | published 3.1.2; visual checks pending | Shared growth changes, projections and recent breastfeeding percentile on web, Android and PDF |
