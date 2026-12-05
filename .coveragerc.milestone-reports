@@ -1,0 +1,13 @@
+[run]
+source =
+    api_v2.reports
+    reports.milestones
+    reports.catalog
+    reports.services
+    reports.pdf.domain
+    reports.pdf.queries
+    reports.pdf.render
+data_file = data/.coverage.milestone-reports
+[report]
+fail_under = 95
+show_missing = True

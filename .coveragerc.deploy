@@ -1,0 +1,6 @@
+[run]
+source = babybuddy.release_deploy
+data_file = data/.coverage.deploy
+[report]
+fail_under = 95
+show_missing = True

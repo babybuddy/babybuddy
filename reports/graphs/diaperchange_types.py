@@ -10,7 +10,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def diaperchange_types(changes):
+def diaperchange_types(changes, *, as_figure=False):
     """
     Create a graph showing types of totals for diaper changes.
     :param changes: a QuerySet of Diaper Change instances.
@@ -59,6 +59,8 @@ def diaperchange_types(changes):
             "layout": go.Layout(**layout_args),
         }
     )
+    if as_figure:
+        return fig
     output = plotly.plot(
         fig,
         output_type="div",

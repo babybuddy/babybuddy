@@ -3047,3 +3047,161 @@ msgstr ""
 
 #~ msgid "Tummy time frequency (past 3 days)"
 #~ msgstr "터미 타임 빈도 (최근 3일)"
+
+msgid "A story of care"
+msgstr "돌봄의 이야기"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "기록에 담긴 순간과 패턴을 시각적인 PDF로 만들어 보세요."
+
+msgid "PDF care reports"
+msgstr "PDF 돌봄 보고서"
+
+msgid "Report generation is disabled."
+msgstr "보고서 생성이 비활성화되어 있습니다."
+
+msgid "Requesting report…"
+msgstr "보고서 요청 중…"
+
+msgid "Generate PDF"
+msgstr "PDF 생성"
+
+msgid "Care report"
+msgstr "돌봄 보고서"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(date)s까지 %(days)s일"
+
+msgid "Download PDF"
+msgstr "PDF 다운로드"
+
+msgid "Your generated PDFs will appear here."
+msgstr "생성된 PDF가 여기에 표시됩니다."
+
+msgid "Queued"
+msgstr "대기 중"
+
+msgid "Analyzing records"
+msgstr "기록 분석 중"
+
+msgid "Building PDF"
+msgstr "PDF 생성 중"
+
+msgid "Ready to download"
+msgstr "다운로드 준비 완료"
+
+msgid "Report generation failed. Please try again."
+msgstr "보고서를 생성하지 못했습니다. 다시 시도해 주세요."
+
+msgid "Unable to generate the report."
+msgstr "보고서를 요청하지 못했습니다."
+
+msgid "PDF language"
+msgstr "PDF 언어"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s부터 %(end)s까지"
+
+msgid "The period at a glance"
+msgstr "기간 한눈에 보기"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "기록된 사건: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "이 기간의 %(days)s일 중 %(active)s일에 기록이 있습니다."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "이 이야기는 기록된 돌봄을 반영합니다. 기록이 없는 날은 돌봄이 없었다는 뜻이 아닙니다. 활용 가능한 데이터가 있는 주제만 포함합니다."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "기록: %(count)s. 기록이 있는 날: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "가장 많이 기록된 시간대는 %(window)s입니다."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "기록된 시간: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "기록된 값이 %(first)s에서 %(last)s %(unit)s로 변했습니다."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "일별 또는 주별 사건. 대시는 해당 구간에 기록이 없음을 뜻합니다."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "시간은 이 기간에 시작된 기록을 포함하며 기간 종료 시점까지만 계산합니다."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "활동 기록은 놀이와 탐색의 기회를 나타내며 발달 이정표를 평가하지 않습니다."
+
+msgid "Recent recorded moments"
+msgstr "최근 기록된 순간"
+
+msgid "Activities and discoveries"
+msgstr "활동과 발견"
+
+msgid "Unsupported report language."
+msgstr "지원하지 않는 보고서 언어입니다."
+
+msgid "The end date cannot be in the future."
+msgstr "종료일은 미래일 수 없습니다."
+
+msgid "The report is not ready."
+msgstr "보고서가 아직 준비되지 않았습니다."
+
+msgid "End date"
+msgstr "종료일"
+
+msgid "7 days"
+msgstr "7일"
+
+msgid "30 days"
+msgstr "30일"
+
+msgid "90 days"
+msgstr "90일"
+
+msgid "Estimated BMI"
+msgstr "추정 BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "같은 날짜의 체중과 마지막 유효한 키로 계산합니다. 임상 분류는 하지 않습니다."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "BMI를 추정하려면 같은 날짜에 체중과 키를 기록하세요."
+
+msgid "Baths"
+msgstr "목욕"
+
+msgid "Incidents"
+msgstr "특이 사항"
+
+msgid "WHO reference curves"
+msgstr "WHO 기준 곡선"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "WHO 기준: 아이 프로필에 따른 여아."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "WHO 기준: 아이 프로필에 따른 남아."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "WHO 곡선을 표시하려면 아이 프로필에서 남아 또는 여아를 선택하세요."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "교정 연령에 따른 백분위수"
+
+msgid "No records yet."
+msgstr "아직 기록이 없습니다."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "최대 5일 간격으로 측정한 체중과 키로 계산합니다. 임상적 분류는 제공하지 않습니다."

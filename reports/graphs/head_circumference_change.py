@@ -7,7 +7,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def head_circumference_change(objects):
+def head_circumference_change(objects, *, as_figure=False):
     """
     Create a graph showing head_circumference over time.
     :param objects: a QuerySet of Head Circumference instances.
@@ -30,5 +30,7 @@ def head_circumference_change(objects):
     layout_args["yaxis"]["title"] = _("Head Circumference")
 
     fig = go.Figure({"data": [trace], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

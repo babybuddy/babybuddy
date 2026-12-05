@@ -1,0 +1,997 @@
+{
+  "meta": {
+    "format": 3,
+    "version": "7.18.0",
+    "timestamp": "2026-12-04T15:32:07.173607",
+    "branch_coverage": false,
+    "show_contexts": false
+  },
+  "files": {
+    "api_v2/treatment_management.py": {
+      "executed_lines": [
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 32, 37, 42, 46, 49, 50, 51, 52, 53,
+        56, 57, 58, 59, 62, 63, 64, 65, 66, 69, 70, 71, 72, 73
+      ],
+      "summary": {
+        "covered_lines": 34,
+        "num_statements": 34,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "invoke": {
+          "executed_lines": [50, 51, 52, 53],
+          "summary": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 49
+        },
+        "list_view": {
+          "executed_lines": [59],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 58
+        },
+        "activation_view": {
+          "executed_lines": [66],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 65
+        },
+        "record_view": {
+          "executed_lines": [73],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 72
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 32, 37, 42, 46, 49, 56, 57, 58,
+            62, 63, 64, 65, 69, 70, 71, 72
+          ],
+          "summary": {
+            "covered_lines": 27,
+            "num_statements": 27,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "TreatmentOutput": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 16
+        },
+        "TreatmentList": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 32
+        },
+        "ActivationInput": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 37
+        },
+        "RecordInput": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 42
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 16, 32, 37, 42, 46, 49, 50, 51, 52,
+            53, 56, 57, 58, 59, 62, 63, 64, 65, 66, 69, 70, 71, 72, 73
+          ],
+          "summary": {
+            "covered_lines": 34,
+            "num_statements": 34,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "careplans/administrations.py": {
+      "executed_lines": [
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 23, 24, 30, 31, 45,
+        46, 47, 48, 53, 54, 64, 65, 77, 78, 79, 80, 89, 90, 91, 92, 93, 94, 95,
+        96, 97, 98, 101, 102, 103, 104, 111, 112, 119, 122, 123, 124, 125, 126,
+        127, 128, 129, 130, 131, 134, 137, 138, 143, 144, 145, 148, 160, 169
+      ],
+      "summary": {
+        "covered_lines": 67,
+        "num_statements": 67,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "schedule_values": {
+          "executed_lines": [24],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 23
+        },
+        "signature": {
+          "executed_lines": [31, 45, 46, 47, 48],
+          "summary": {
+            "covered_lines": 5,
+            "num_statements": 5,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 30
+        },
+        "result": {
+          "executed_lines": [54],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 53
+        },
+        "confirm_dose": {
+          "executed_lines": [
+            77, 78, 79, 80, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102,
+            103, 104, 111, 112, 119, 122, 123, 124, 125, 126, 127, 128, 129,
+            130, 131, 134, 137, 138, 143, 144, 145, 148, 160, 169
+          ],
+          "summary": {
+            "covered_lines": 40,
+            "num_statements": 40,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 65
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 23, 30, 53, 64,
+            65
+          ],
+          "summary": {
+            "covered_lines": 20,
+            "num_statements": 20,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "DoseConflict": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 19
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 23, 24, 30, 31,
+            45, 46, 47, 48, 53, 54, 64, 65, 77, 78, 79, 80, 89, 90, 91, 92, 93,
+            94, 95, 96, 97, 98, 101, 102, 103, 104, 111, 112, 119, 122, 123,
+            124, 125, 126, 127, 128, 129, 130, 131, 134, 137, 138, 143, 144,
+            145, 148, 160, 169
+          ],
+          "summary": {
+            "covered_lines": 67,
+            "num_statements": 67,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "careplans/forms.py": {
+      "executed_lines": [
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 27, 28, 29,
+        34, 35, 38, 39, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 70, 78, 79, 80,
+        81, 82, 83, 88, 89, 90, 91, 92, 93, 95, 96, 97, 98, 102, 118, 127, 128,
+        129, 130, 131, 132, 133, 134, 135, 136, 137, 139, 140, 144, 151, 152,
+        153, 154, 155, 156, 157, 160, 161, 162, 163, 165, 166, 167, 171
+      ],
+      "summary": {
+        "covered_lines": 82,
+        "num_statements": 82,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "CalendarEventForm.clean": {
+          "executed_lines": [28, 29, 34, 35],
+          "summary": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 27
+        },
+        "treatment_schedule": {
+          "executed_lines": [39],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 38
+        },
+        "MedicationTreatmentForm.save": {
+          "executed_lines": [54, 55, 56, 57, 58, 59, 60],
+          "summary": {
+            "covered_lines": 7,
+            "num_statements": 7,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 53
+        },
+        "MedicationTreatmentForm.__init__": {
+          "executed_lines": [79, 80, 81, 82, 83, 88, 89, 90, 91, 92, 93],
+          "summary": {
+            "covered_lines": 11,
+            "num_statements": 11,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 78
+        },
+        "MedicationTreatmentForm.clean": {
+          "executed_lines": [
+            128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 139, 140, 144,
+            151, 152, 153, 154, 155, 156, 157, 160, 161, 162, 163, 165, 166,
+            167, 171
+          ],
+          "summary": {
+            "covered_lines": 28,
+            "num_statements": 28,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 127
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 27, 38,
+            52, 53, 62, 70, 78, 95, 96, 97, 98, 102, 118, 127
+          ],
+          "summary": {
+            "covered_lines": 31,
+            "num_statements": 31,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "CalendarEventForm": {
+          "executed_lines": [28, 29, 34, 35],
+          "summary": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 17
+        },
+        "CalendarEventForm.Meta": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 18
+        },
+        "MedicationTreatmentForm": {
+          "executed_lines": [
+            54, 55, 56, 57, 58, 59, 60, 79, 80, 81, 82, 83, 88, 89, 90, 91, 92,
+            93, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 139, 140, 144,
+            151, 152, 153, 154, 155, 156, 157, 160, 161, 162, 163, 165, 166,
+            167, 171
+          ],
+          "summary": {
+            "covered_lines": 46,
+            "num_statements": 46,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 52
+        },
+        "MedicationTreatmentForm.Meta": {
+          "executed_lines": [],
+          "summary": {
+            "covered_lines": 0,
+            "num_statements": 0,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 95
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 27, 38,
+            39, 52, 53, 62, 70, 78, 95, 96, 97, 98, 102, 118, 127
+          ],
+          "summary": {
+            "covered_lines": 32,
+            "num_statements": 32,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "careplans/queries.py": {
+      "executed_lines": [
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+        38, 45, 46, 47, 48, 57, 58, 69, 72, 80, 83, 84, 85, 86, 87, 90, 91, 94,
+        97, 98, 99, 100, 101, 102, 106, 107, 139, 140, 141, 142, 143, 174, 175,
+        183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 195, 196, 197, 198,
+        199, 200, 201, 204, 214, 219, 227
+      ],
+      "summary": {
+        "covered_lines": 74,
+        "num_statements": 74,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "upcoming": {
+          "executed_lines": [
+            25, 26, 27, 28, 29, 30, 31, 32, 33, 38, 45, 46, 47, 48, 57, 58, 69,
+            72, 80, 83, 84, 85, 86, 87, 90, 91, 94, 97, 98, 99, 100, 101, 102,
+            106, 107, 139, 140, 141, 142, 143, 174, 175
+          ],
+          "summary": {
+            "covered_lines": 42,
+            "num_statements": 42,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 15
+        },
+        "calendar_month": {
+          "executed_lines": [
+            184, 185, 186, 187, 188, 189, 190, 191, 192, 195, 196, 197, 198,
+            199, 200, 201, 204, 214, 219, 227
+          ],
+          "summary": {
+            "covered_lines": 20,
+            "num_statements": 20,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 183
+        },
+        "": {
+          "executed_lines": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 183],
+          "summary": {
+            "covered_lines": 12,
+            "num_statements": 12,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 25, 26, 27, 28, 29, 30, 31, 32,
+            33, 38, 45, 46, 47, 48, 57, 58, 69, 72, 80, 83, 84, 85, 86, 87, 90,
+            91, 94, 97, 98, 99, 100, 101, 102, 106, 107, 139, 140, 141, 142,
+            143, 174, 175, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192,
+            195, 196, 197, 198, 199, 200, 201, 204, 214, 219, 227
+          ],
+          "summary": {
+            "covered_lines": 74,
+            "num_statements": 74,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "careplans/treatment_management.py": {
+      "executed_lines": [
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 24, 25, 53,
+        54, 55, 56, 57, 58, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 79, 80,
+        81, 82, 83, 86, 87, 90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103,
+        104, 109, 110, 117, 118, 119, 120, 121, 126, 127, 128, 129, 137, 147
+      ],
+      "summary": {
+        "covered_lines": 69,
+        "num_statements": 69,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "authorize": {
+          "executed_lines": [16, 17, 18, 19, 20, 21],
+          "summary": {
+            "covered_lines": 6,
+            "num_statements": 6,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 15
+        },
+        "describe": {
+          "executed_lines": [25],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 24
+        },
+        "treatments": {
+          "executed_lines": [54, 55, 56, 57, 58],
+          "summary": {
+            "covered_lines": 5,
+            "num_statements": 5,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 53
+        },
+        "activate": {
+          "executed_lines": [
+            68, 69, 70, 71, 72, 73, 74, 75, 76, 79, 80, 81, 82, 83
+          ],
+          "summary": {
+            "covered_lines": 14,
+            "num_statements": 14,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 67
+        },
+        "record": {
+          "executed_lines": [
+            90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 109, 110,
+            117, 118, 119, 120, 121, 126, 127, 128, 129, 137, 147
+          ],
+          "summary": {
+            "covered_lines": 26,
+            "num_statements": 26,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 87
+        },
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 24, 53, 66, 67, 86, 87
+          ],
+          "summary": {
+            "covered_lines": 17,
+            "num_statements": 17,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [
+            3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 24, 25,
+            53, 54, 55, 56, 57, 58, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76,
+            79, 80, 81, 82, 83, 86, 87, 90, 91, 92, 93, 94, 95, 96, 97, 98, 101,
+            102, 103, 104, 109, 110, 117, 118, 119, 120, 121, 126, 127, 128,
+            129, 137, 147
+          ],
+          "summary": {
+            "covered_lines": 69,
+            "num_statements": 69,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "core/medications/domain/treatment_mode.py": {
+      "executed_lines": [4, 5, 6, 7, 8, 9, 10, 13, 14],
+      "summary": {
+        "covered_lines": 9,
+        "num_statements": 9,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "validate_mode": {
+          "executed_lines": [5, 6, 7, 8, 9, 10],
+          "summary": {
+            "covered_lines": 6,
+            "num_statements": 6,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 4
+        },
+        "alert_origin": {
+          "executed_lines": [14],
+          "summary": {
+            "covered_lines": 1,
+            "num_statements": 1,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 13
+        },
+        "": {
+          "executed_lines": [4, 13],
+          "summary": {
+            "covered_lines": 2,
+            "num_statements": 2,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [4, 5, 6, 7, 8, 9, 10, 13, 14],
+          "summary": {
+            "covered_lines": 9,
+            "num_statements": 9,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    },
+    "reports/medication_care.py": {
+      "executed_lines": [
+        3, 4, 7, 9, 10, 11, 12, 13, 18, 27, 28, 48, 49, 50, 51, 54, 55, 56, 57,
+        64
+      ],
+      "summary": {
+        "covered_lines": 20,
+        "num_statements": 20,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "missing_lines": [],
+      "excluded_lines": [],
+      "functions": {
+        "medication_history": {
+          "executed_lines": [9, 10, 11, 12, 13, 18, 27, 28, 48, 49, 50, 51],
+          "summary": {
+            "covered_lines": 12,
+            "num_statements": 12,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 7
+        },
+        "report_medications": {
+          "executed_lines": [55, 56, 57, 64],
+          "summary": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 54
+        },
+        "": {
+          "executed_lines": [3, 4, 7, 54],
+          "summary": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      },
+      "classes": {
+        "": {
+          "executed_lines": [
+            3, 4, 7, 9, 10, 11, 12, 13, 18, 27, 28, 48, 49, 50, 51, 54, 55, 56,
+            57, 64
+          ],
+          "summary": {
+            "covered_lines": 20,
+            "num_statements": 20,
+            "percent_covered": 100.0,
+            "percent_covered_display": "100",
+            "missing_lines": 0,
+            "excluded_lines": 0,
+            "percent_statements_covered": 100.0,
+            "percent_statements_covered_display": "100"
+          },
+          "missing_lines": [],
+          "excluded_lines": [],
+          "start_line": 1
+        }
+      }
+    }
+  },
+  "totals": {
+    "covered_lines": 355,
+    "num_statements": 355,
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100"
+  }
+}

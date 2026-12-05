@@ -4,25 +4,20 @@ inputs:
   python-version:
     description: "What Python version to use."
     required: false
-    default: "3.x"
+    default: "3.13"
 runs:
   using: "composite"
   steps:
-    - name: Install Pipenv
-      shell: bash
-      run: pipx install pipenv
-    - uses: actions/setup-python@v6
-      id: setup-python
+    - uses: astral-sh/setup-uv@v7
       with:
         python-version: ${{ inputs.python-version }}
-        cache: "pipenv"
-        cache-dependency-path: "requirements.txt"
+        enable-cache: true
     - name: Install Python dependencies
       shell: bash
-      run: pipenv install --dev
-    - name: Print installed dependency versions
+      run: uv sync --frozen
+    - name: Show installed dependency versions
       shell: bash
-      run: pipenv graph
+      run: uv tree --locked
     - uses: actions/setup-node@v6
       with:
         node-version: 24

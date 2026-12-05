@@ -13,6 +13,8 @@ from django.utils import timezone
 
 from taggit.serializers import TagListSerializerField, TaggitSerializer
 
+from api.measurement_serializers import CanonicalMeasurementSerializer
+from api.simultaneous_pumping import protect_linked_update
 from core import models
 from babybuddy import models as babybuddy_models
 from webhooks import models as webhooks_models
@@ -165,6 +167,13 @@ class BMISerializer(CoreModelSerializer, TaggableSerializer):
 
 
 class PumpingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
+    def validate(self, attrs):
+        linked = protect_linked_update(self.instance, attrs)
+        # Legacy totals deliberately discard a breakdown they cannot describe.
+        if "amount" in attrs and not linked:
+            attrs.update(left_amount=None, right_amount=None)
+        return super().validate(attrs)
+
     class Meta(CoreModelWithDurationSerializer.Meta):
         model = models.Pumping
         fields = (
@@ -205,6 +214,7 @@ class DiaperChangeSerializer(CoreModelSerializer, TaggableSerializer):
             "time",
             "wet",
             "solid",
+            "rash_cream",
             "color",
             "amount",
             "notes",
@@ -213,6 +223,14 @@ class DiaperChangeSerializer(CoreModelSerializer, TaggableSerializer):
 
 
 class FeedingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
+    def validate(self, attrs):
+        protect_linked_update(self.instance, attrs)
+        if "method" in attrs and (
+            not self.instance or attrs["method"] != self.instance.method
+        ):
+            attrs["last_breast"] = None
+        return super().validate(attrs)
+
     class Meta(CoreModelWithDurationSerializer.Meta):
         model = models.Feeding
         fields = (
@@ -225,18 +243,29 @@ class FeedingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
             "type",
             "method",
             "amount",
+            "amount_kind",
             "notes",
             "tags",
         )
 
 
-class HeadCircumferenceSerializer(CoreModelSerializer, TaggableSerializer):
+class HeadCircumferenceSerializer(
+    CanonicalMeasurementSerializer, CoreModelSerializer, TaggableSerializer
+):
+    measurement_field = "head_circumference"
+    quantity = "length"
+
     class Meta:
         model = models.HeadCircumference
         fields = ("id", "child", "head_circumference", "date", "notes", "tags")
 
 
-class HeightSerializer(CoreModelSerializer, TaggableSerializer):
+class HeightSerializer(
+    CanonicalMeasurementSerializer, CoreModelSerializer, TaggableSerializer
+):
+    measurement_field = "height"
+    quantity = "length"
+
     class Meta:
         model = models.Height
         fields = ("id", "child", "height", "date", "notes", "tags")
@@ -293,7 +322,12 @@ class TagSerializer(serializers.HyperlinkedModelSerializer):
         }
 
 
-class TemperatureSerializer(CoreModelSerializer, TaggableSerializer):
+class TemperatureSerializer(
+    CanonicalMeasurementSerializer, CoreModelSerializer, TaggableSerializer
+):
+    measurement_field = "temperature"
+    quantity = "temperature"
+
     class Meta:
         model = models.Temperature
         fields = ("id", "child", "temperature", "time", "notes", "tags")
@@ -373,7 +407,12 @@ class TummyTimeSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
         )
 
 
-class WeightSerializer(CoreModelSerializer, TaggableSerializer):
+class WeightSerializer(
+    CanonicalMeasurementSerializer, CoreModelSerializer, TaggableSerializer
+):
+    measurement_field = "weight"
+    quantity = "weight"
+
     class Meta:
         model = models.Weight
         fields = ("id", "child", "weight", "date", "notes", "tags")

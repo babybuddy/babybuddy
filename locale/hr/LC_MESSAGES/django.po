@@ -3069,3 +3069,161 @@ msgstr "WHO postotak težine za djevojčice u kg"
 
 #~ msgid "<b>Feeding Pattern</b>"
 #~ msgstr "<b>Ritam hranjenja</b>"
+
+msgid "A story of care"
+msgstr "Priča o njezi"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Izradite vizualni PDF s trenucima i obrascima iz vaših zapisa."
+
+msgid "PDF care reports"
+msgstr "Izvješća o njezi u PDF-u"
+
+msgid "Report generation is disabled."
+msgstr "Izrada izvješća je isključena."
+
+msgid "Requesting report…"
+msgstr "Zahtjev za izvješće…"
+
+msgid "Generate PDF"
+msgstr "Izradi PDF"
+
+msgid "Care report"
+msgstr "Izvješće o njezi"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s dana do %(date)s"
+
+msgid "Download PDF"
+msgstr "Preuzmi PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Izrađeni PDF-ovi pojavit će se ovdje."
+
+msgid "Queued"
+msgstr "U redu čekanja"
+
+msgid "Analyzing records"
+msgstr "Analiza zapisa"
+
+msgid "Building PDF"
+msgstr "Izrada PDF-a"
+
+msgid "Ready to download"
+msgstr "Spremno za preuzimanje"
+
+msgid "Report generation failed. Please try again."
+msgstr "Izrada izvješća nije uspjela. Pokušajte ponovno."
+
+msgid "Unable to generate the report."
+msgstr "Nije moguće zatražiti izvješće."
+
+msgid "PDF language"
+msgstr "Jezik PDF-a"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "Od %(start)s do %(end)s"
+
+msgid "The period at a glance"
+msgstr "Pregled razdoblja"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Zabilježeni događaji: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Zapisi pokrivaju %(active)s od %(days)s dana razdoblja."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Priča odražava zabilježenu njegu. Dani bez zapisa ne znače da njege nije bilo. Uključene su samo teme s upotrebljivim podacima."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Zapisi: %(count)s. Dani sa zapisima: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "Najviše zapisa bilo je u razdoblju %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Zabilježeno trajanje: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Zabilježene vrijednosti promijenile su se s %(first)s na %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Događaji po danu ili tjednu. Crtica znači da nema zapisa u tom intervalu."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Trajanja uključuju zapise započete u razdoblju i ograničena su njegovim krajem."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Aktivnosti opisuju prilike za igru i istraživanje, a ne razvojne prekretnice."
+
+msgid "Recent recorded moments"
+msgstr "Nedavno zabilježeni trenuci"
+
+msgid "Activities and discoveries"
+msgstr "Aktivnosti i otkrića"
+
+msgid "Unsupported report language."
+msgstr "Nepodržan jezik izvješća."
+
+msgid "The end date cannot be in the future."
+msgstr "Završni datum ne može biti u budućnosti."
+
+msgid "The report is not ready."
+msgstr "Izvješće još nije spremno."
+
+msgid "End date"
+msgstr "Završni datum"
+
+msgid "7 days"
+msgstr "7 dana"
+
+msgid "30 days"
+msgstr "30 dana"
+
+msgid "90 days"
+msgstr "90 dana"
+
+msgid "Estimated BMI"
+msgstr "Procijenjeni BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Procijenjen iz težine i posljednje valjane visine istog datuma. Bez kliničke klasifikacije."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Zabilježite težinu i visinu istog datuma za procjenu BMI-ja."
+
+msgid "Baths"
+msgstr "Kupanja"
+
+msgid "Incidents"
+msgstr "Incidenti"
+
+msgid "WHO reference curves"
+msgstr "Referentne krivulje SZO-a"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "Referenca SZO-a: djevojčice, prema profilu djeteta."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "Referenca SZO-a: dječaci, prema profilu djeteta."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Odaberite dječaka ili djevojčicu u profilu za prikaz krivulja SZO-a."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentili prema korigiranoj dobi"
+
+msgid "No records yet."
+msgstr "Još nema zapisa."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Izračunato iz težine i visine izmjerenih u razmaku do pet dana. Bez kliničke klasifikacije."

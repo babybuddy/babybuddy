@@ -1,0 +1,14 @@
+[run]
+source =
+    reports.feeding_units
+    reports.graphs.feeding_amounts
+    core.breast_side_models
+    core.feeding_quantities
+    core.feeding_quantity_forms
+    core.feeding_quantity_display
+    dashboard.latest_activity_cards
+    api_v2.latest_activity_cards
+data_file = data/.coverage.feeding-units
+[report]
+fail_under = 95
+show_missing = True

@@ -103,6 +103,36 @@ class Settings(models.Model):
             ),
         ],
     )
+    length_unit = models.CharField(
+        max_length=2,
+        default="cm",
+        choices=[("cm", "cm"), ("in", "in")],
+        verbose_name=_("Preferred length unit"),
+    )
+    weight_unit = models.CharField(
+        max_length=2,
+        default="kg",
+        choices=[("kg", "kg"), ("g", "g"), ("lb", "lb")],
+        verbose_name=_("Preferred weight unit"),
+    )
+    feeding_volume_unit = models.CharField(
+        max_length=8,
+        default="ml",
+        choices=[("ml", "mL"), ("l", "L"), ("fl_oz", "fl oz (US)")],
+        verbose_name=_("Preferred feeding volume unit"),
+    )
+    feeding_weight_unit = models.CharField(
+        max_length=8,
+        default="g",
+        choices=[("g", "g"), ("kg", "kg"), ("oz", "oz")],
+        verbose_name=_("Preferred feeding weight unit"),
+    )
+    temperature_unit = models.CharField(
+        max_length=2,
+        default="C",
+        choices=[("C", "°C"), ("F", "°F"), ("K", "K")],
+        verbose_name=_("Preferred temperature unit"),
+    )
     language = models.CharField(
         choices=settings.LANGUAGES,
         default=settings.LANGUAGE_CODE,
@@ -189,3 +219,7 @@ def create_user_settings(sender, instance, created, **kwargs):
 @receiver(post_save, sender=get_user_model())
 def save_user_settings(sender, instance, **kwargs):
     instance.settings.save()
+
+
+from .connected_app_models import ConnectedApp  # noqa: E402,F401
+from .app_release_models import AppRelease  # noqa: E402,F401

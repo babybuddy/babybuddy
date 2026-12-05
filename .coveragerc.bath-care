@@ -1,0 +1,14 @@
+[run]
+source =
+    core.bath_models
+    core.bath_forms
+    core.diaper_care_forms
+    core.migrations.0050_diaperchange_rash_cream_bath
+    dashboard.bath_summary
+    api_v2.baths
+branch = True
+data_file = data/.coverage.bath
+
+[report]
+fail_under = 95
+show_missing = True

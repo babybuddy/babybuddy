@@ -1,0 +1,10 @@
+Creating test database for alias 'default'...
+........
+----------------------------------------------------------------------
+Ran 8 tests in 1.039s
+
+OK
+Destroying test database for alias 'default'...
+Found 8 test(s).
+Cache table 'cache_default' already exists.
+System check identified no issues (0 silenced).

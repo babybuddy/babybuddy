@@ -1,5 +1,5 @@
 {% extends "babybuddy/page.html" %}
-{% load i18n widget_tweaks %}
+{% load i18n widget_tweaks measurement_units %}
 {% block title %}
     {% trans "Weight" %}
 {% endblock %}
@@ -56,7 +56,7 @@
                                 <a href="{% url 'core:child' weight.child.slug %}">{{ weight.child }}</a>
                             </td>
                         {% endif %}
-                        <td>{{ weight.weight }}</td>
+                        <td>{{ weight|measurement:user }}</td>
                         <td>{% include "core/render_tag_list.html" with tags=weight.tags.all %}</td>
                     </tr>
                     {% if weight.notes %}

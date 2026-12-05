@@ -1,0 +1,14 @@
+[Unit]
+Description=Baby Buddy k3s test port-forward
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/kubectl --kubeconfig=%h/.kube/config --context=default --namespace=babybuddy-test port-forward --address=127.0.0.1 service/babybuddy 3000:3000 8001:8001
+Restart=always
+RestartSec=3
+MemoryMax=128M
+CPUQuota=10%
+
+[Install]
+WantedBy=default.target

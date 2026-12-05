@@ -2992,3 +2992,161 @@ msgstr "Percentils de pes de l'OMS per a nenes, en kg"
 
 #~ msgid "<b>Feeding Pattern</b>"
 #~ msgstr "<b>Patró d'alimentació</b>"
+
+msgid "A story of care"
+msgstr "Una història de cures"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Genera un PDF visual amb els moments i patrons presents als registres."
+
+msgid "PDF care reports"
+msgstr "Informes de cures en PDF"
+
+msgid "Report generation is disabled."
+msgstr "La generació d’informes està desactivada."
+
+msgid "Requesting report…"
+msgstr "Sol·licitant l’informe…"
+
+msgid "Generate PDF"
+msgstr "Genera PDF"
+
+msgid "Care report"
+msgstr "Informe de cures"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s dies fins al %(date)s"
+
+msgid "Download PDF"
+msgstr "Descarrega PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Els PDF generats apareixeran aquí."
+
+msgid "Queued"
+msgstr "A la cua"
+
+msgid "Analyzing records"
+msgstr "Analitzant registres"
+
+msgid "Building PDF"
+msgstr "Creant el PDF"
+
+msgid "Ready to download"
+msgstr "A punt per descarregar"
+
+msgid "Report generation failed. Please try again."
+msgstr "No s’ha pogut generar l’informe. Torna-ho a provar."
+
+msgid "Unable to generate the report."
+msgstr "No s’ha pogut sol·licitar l’informe."
+
+msgid "PDF language"
+msgstr "Idioma del PDF"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "Del %(start)s al %(end)s"
+
+msgid "The period at a glance"
+msgstr "El període d’un cop d’ull"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Esdeveniments registrats: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Hi ha registres en %(active)s dels %(days)s dies del període."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Aquesta història reflecteix les cures registrades. Els dies sense registres no impliquen absència de cures. Només s’inclouen temes amb dades utilitzables."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Registres: %(count)s. Dies amb registres: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "La franja horària amb més registres va ser %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Durada registrada: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Els valors registrats van passar de %(first)s a %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Esdeveniments per dia o setmana. Un guió indica que no hi ha registres en aquell interval."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Les durades inclouen registres iniciats en aquest període i es limiten al seu final."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Les activitats descriuen oportunitats de jugar i explorar, no fites del desenvolupament."
+
+msgid "Recent recorded moments"
+msgstr "Moments registrats més recents"
+
+msgid "Activities and discoveries"
+msgstr "Activitats i descobertes"
+
+msgid "Unsupported report language."
+msgstr "Idioma de l’informe no admès."
+
+msgid "The end date cannot be in the future."
+msgstr "La data final no pot ser futura."
+
+msgid "The report is not ready."
+msgstr "L’informe encara no està a punt."
+
+msgid "End date"
+msgstr "Data final"
+
+msgid "7 days"
+msgstr "7 dies"
+
+msgid "30 days"
+msgstr "30 dies"
+
+msgid "90 days"
+msgstr "90 dies"
+
+msgid "Estimated BMI"
+msgstr "IMC estimat"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Estimat amb el pes i l’última alçada vàlida de la mateixa data. Sense classificació clínica."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Registra pes i alçada a la mateixa data per estimar l’IMC."
+
+msgid "Baths"
+msgstr "Banys"
+
+msgid "Incidents"
+msgstr "Incidències"
+
+msgid "WHO reference curves"
+msgstr "Corbes de referència de l’OMS"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "Referència OMS: nenes, segons el perfil de l’infant."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "Referència OMS: nens, segons el perfil de l’infant."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Tria nen o nena al perfil per mostrar les corbes de l’OMS."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentils segons l’edat corregida"
+
+msgid "No records yet."
+msgstr "Encara no hi ha registres."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Calculat a partir del pes i l’alçada mesurats amb fins a cinc dies de diferència. Sense classificació clínica."

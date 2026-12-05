@@ -2966,3 +2966,161 @@ msgstr ""
 
 #~ msgid "<b>Temperature</b>"
 #~ msgstr "<b>體溫</b>"
+
+msgid "A story of care"
+msgstr "照護的故事"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "將記錄中的重要時刻和規律製作成視覺化PDF。"
+
+msgid "PDF care reports"
+msgstr "PDF照護報告"
+
+msgid "Report generation is disabled."
+msgstr "報告生成功能已關閉。"
+
+msgid "Requesting report…"
+msgstr "正在請求報告…"
+
+msgid "Generate PDF"
+msgstr "產生PDF"
+
+msgid "Care report"
+msgstr "照護報告"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "截至%(date)s的%(days)s天"
+
+msgid "Download PDF"
+msgstr "下載PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "產生的PDF將在此顯示。"
+
+msgid "Queued"
+msgstr "排隊中"
+
+msgid "Analyzing records"
+msgstr "正在分析記錄"
+
+msgid "Building PDF"
+msgstr "正在產生PDF"
+
+msgid "Ready to download"
+msgstr "可供下載"
+
+msgid "Report generation failed. Please try again."
+msgstr "報告產生失敗，請重試。"
+
+msgid "Unable to generate the report."
+msgstr "無法請求報告。"
+
+msgid "PDF language"
+msgstr "PDF語言"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s至%(end)s"
+
+msgid "The period at a glance"
+msgstr "期間概覽"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "已記錄事件：%(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "本期間共%(days)s天，其中%(active)s天有記錄。"
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "本故事反映已記錄的照護。沒有記錄的日子並不代表沒有照護。僅包含具有可用資料的主題。"
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "記錄數：%(count)s。有記錄的天數：%(days)s。"
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "記錄最多的時段為%(window)s。"
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "已記錄時長：%(value)s %(unit)s。"
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "記錄值從%(first)s變為%(last)s %(unit)s。"
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "按天或週統計事件。橫線表示該時段沒有記錄。"
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "時長僅包含本期間開始的記錄，並截至期間結束時。"
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "活動記錄描述玩耍和探索的機會，不代表發展里程碑。"
+
+msgid "Recent recorded moments"
+msgstr "最近記錄的時刻"
+
+msgid "Activities and discoveries"
+msgstr "活動與發現"
+
+msgid "Unsupported report language."
+msgstr "不支援此報告語言。"
+
+msgid "The end date cannot be in the future."
+msgstr "結束日期不能在未來。"
+
+msgid "The report is not ready."
+msgstr "報告尚未完成。"
+
+msgid "End date"
+msgstr "結束日期"
+
+msgid "7 days"
+msgstr "7天"
+
+msgid "30 days"
+msgstr "30天"
+
+msgid "90 days"
+msgstr "90天"
+
+msgid "Estimated BMI"
+msgstr "估算BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "根據同一天的體重和最後一筆有效身高記錄估算，不作臨床分類。"
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "請記錄同一天的體重和身高以估算BMI。"
+
+msgid "Baths"
+msgstr "洗澡"
+
+msgid "Incidents"
+msgstr "異常情況"
+
+msgid "WHO reference curves"
+msgstr "世界衛生組織參考曲線"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "世衛組織參考：根據兒童資料選擇女童。"
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "世衛組織參考：根據兒童資料選擇男童。"
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "請在兒童資料中選擇男童或女童，以顯示世衛組織參考曲線。"
+
+msgid "Percentiles plotted by corrected age"
+msgstr "按矯正年齡繪製的百分位數"
+
+msgid "No records yet."
+msgstr "暫無記錄。"
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "根據測量日期相差不超過五天的體重和身高計算。不提供臨床分類。"

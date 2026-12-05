@@ -1,0 +1,9 @@
+[run]
+source =
+    reports.measurements
+    reports.bmi_estimates
+data_file = data/.coverage.bmi-window
+relative_files = True
+[report]
+fail_under = 95
+show_missing = True

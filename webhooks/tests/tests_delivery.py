@@ -225,12 +225,15 @@ class RecordingServerTestCase(TestCase):
 
     def test_a_failed_run_does_not_stop_every(self):
         err = StringIO()
-        with patch(
-            "webhooks.management.commands.deliver_webhooks.deliver_pending",
-            side_effect=[RuntimeError("no such table: webhooks_webhookevent"), 1],
-        ), patch(
-            "webhooks.management.commands.deliver_webhooks.time.sleep",
-            side_effect=[None, KeyboardInterrupt],
+        with (
+            patch(
+                "webhooks.management.commands.deliver_webhooks.deliver_pending",
+                side_effect=[RuntimeError("no such table: webhooks_webhookevent"), 1],
+            ),
+            patch(
+                "webhooks.management.commands.deliver_webhooks.time.sleep",
+                side_effect=[None, KeyboardInterrupt],
+            ),
         ):
             call_command(
                 "deliver_webhooks", stdout=StringIO(), stderr=err, timeout=5, every=1

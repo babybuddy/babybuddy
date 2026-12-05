@@ -249,8 +249,9 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "birth_date": timezone.localdate(),
             "picture": self.image_upload(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/children/add/", params, follow=True)
             self.assertEqual(page.status_code, 200)
@@ -265,8 +266,9 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "birth_date": timezone.localdate(),
             "picture": self.invalid_image_upload(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/children/add/", params)
             self.assertEqual(page.status_code, 200)
@@ -397,7 +399,7 @@ class FeedingFormsTestCase(FormsTestCaseBase):
         page = self.c.post("/feedings/{}/".format(self.feeding.id), params, follow=True)
         self.assertEqual(page.status_code, 200)
         self.feeding.refresh_from_db()
-        self.assertEqual(self.feeding.amount, params["amount"])
+        self.assertIsNone(self.feeding.amount)
         self.assertContains(
             page, "Feeding entry for {} updated".format(str(self.feeding.child))
         )
@@ -556,8 +558,9 @@ class NoteFormsTestCase(FormsTestCaseBase):
             "image": self.image_upload(),
             "time": self.localtime_string(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/notes/add/", params, follow=True)
             self.assertEqual(page.status_code, 200)
@@ -572,8 +575,9 @@ class NoteFormsTestCase(FormsTestCaseBase):
             "image": self.invalid_image_upload(),
             "time": self.localtime_string(),
         }
-        with tempfile.TemporaryDirectory() as media_root, override_settings(
-            MEDIA_ROOT=media_root
+        with (
+            tempfile.TemporaryDirectory() as media_root,
+            override_settings(MEDIA_ROOT=media_root),
         ):
             page = self.c.post("/notes/add/", params)
             self.assertEqual(page.status_code, 200)
@@ -839,7 +843,8 @@ class TemperatureFormsTestCase(FormsTestCaseBase):
         page = self.c.post("/temperature/{}/".format(self.temp.id), params, follow=True)
         self.assertEqual(page.status_code, 200)
         self.temp.refresh_from_db()
-        self.assertEqual(self.temp.temperature, params["temperature"])
+        self.assertAlmostEqual(self.temp.temperature, params["temperature"] + 273.15)
+        self.assertEqual(self.temp.unit, "K")
         self.assertContains(
             page, "Temperature entry for {} updated".format(str(self.temp.child))
         )

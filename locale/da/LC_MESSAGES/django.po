@@ -3149,3 +3149,161 @@ msgstr "WHO's vægtpercentiler for piger i kg"
 
 #~ msgid "<b>Feeding Pattern</b>"
 #~ msgstr "<b>Madnings mønster</b>"
+
+msgid "A story of care"
+msgstr "En fortælling om omsorg"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Lav en visuel PDF med øjeblikke og mønstre fra dine registreringer."
+
+msgid "PDF care reports"
+msgstr "Omsorgsrapporter i PDF"
+
+msgid "Report generation is disabled."
+msgstr "Rapportgenerering er slået fra."
+
+msgid "Requesting report…"
+msgstr "Anmoder om rapport…"
+
+msgid "Generate PDF"
+msgstr "Opret PDF"
+
+msgid "Care report"
+msgstr "Omsorgsrapport"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s dage til %(date)s"
+
+msgid "Download PDF"
+msgstr "Hent PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Dine genererede PDF-filer vises her."
+
+msgid "Queued"
+msgstr "I kø"
+
+msgid "Analyzing records"
+msgstr "Analyserer registreringer"
+
+msgid "Building PDF"
+msgstr "Opretter PDF"
+
+msgid "Ready to download"
+msgstr "Klar til download"
+
+msgid "Report generation failed. Please try again."
+msgstr "Rapporten kunne ikke oprettes. Prøv igen."
+
+msgid "Unable to generate the report."
+msgstr "Rapporten kunne ikke bestilles."
+
+msgid "PDF language"
+msgstr "PDF-sprog"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s til %(end)s"
+
+msgid "The period at a glance"
+msgstr "Perioden i overblik"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Registrerede hændelser: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Der er registreringer for %(active)s af periodens %(days)s dage."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Fortællingen afspejler registreret omsorg. Dage uden registreringer betyder ikke, at omsorg manglede. Kun emner med brugbare data medtages."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Registreringer: %(count)s. Dage med registreringer: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "Tidsrummet med flest registreringer var %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Registreret varighed: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Registrerede værdier ændrede sig fra %(first)s til %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Hændelser pr. dag eller uge. En streg betyder ingen registreringer i intervallet."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Varigheder omfatter registreringer startet i perioden og afgrænses ved dens slutning."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Aktiviteter beskriver muligheder for leg og udforskning, ikke udviklingsmilepæle."
+
+msgid "Recent recorded moments"
+msgstr "Senest registrerede øjeblikke"
+
+msgid "Activities and discoveries"
+msgstr "Aktiviteter og opdagelser"
+
+msgid "Unsupported report language."
+msgstr "Rapportsproget understøttes ikke."
+
+msgid "The end date cannot be in the future."
+msgstr "Slutdatoen må ikke være i fremtiden."
+
+msgid "The report is not ready."
+msgstr "Rapporten er ikke klar endnu."
+
+msgid "End date"
+msgstr "Slutdato"
+
+msgid "7 days"
+msgstr "7 dage"
+
+msgid "30 days"
+msgstr "30 dage"
+
+msgid "90 days"
+msgstr "90 dage"
+
+msgid "Estimated BMI"
+msgstr "Anslået BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Anslået ud fra vægt og seneste gyldige højde på samme dato. Ingen klinisk klassifikation."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Registrer vægt og højde på samme dato for at anslå BMI."
+
+msgid "Baths"
+msgstr "Bade"
+
+msgid "Incidents"
+msgstr "Hændelser"
+
+msgid "WHO reference curves"
+msgstr "WHO-referencekurver"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "WHO-reference: piger, fra barnets profil."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "WHO-reference: drenge, fra barnets profil."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Vælg dreng eller pige i barnets profil for at vise WHO-kurver."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentiler efter korrigeret alder"
+
+msgid "No records yet."
+msgstr "Ingen registreringer endnu."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Beregnet ud fra vægt og højde målt med højst fem dages mellemrum. Ingen klinisk klassifikation."

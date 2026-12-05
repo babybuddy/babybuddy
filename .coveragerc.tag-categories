@@ -1,0 +1,9 @@
+[run]
+source =
+    core.tag_categories
+    core.tag_category_forms
+    dashboard.workspace.form_projection
+data_file = data/.coverage.tag-categories
+[report]
+fail_under = 95
+show_missing = True

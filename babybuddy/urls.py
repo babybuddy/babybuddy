@@ -5,6 +5,8 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path, reverse_lazy
 
+from api_v2.api import api as api_v2
+
 from . import views
 
 app_patterns = [
@@ -49,6 +51,7 @@ app_patterns = [
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/v2/", api_v2.urls),
     path("", include("api.urls", namespace="api")),
     path("", include((app_patterns, "babybuddy"), namespace="babybuddy")),
     path("user/lang", include("django.conf.urls.i18n")),

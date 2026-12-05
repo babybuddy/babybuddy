@@ -135,7 +135,35 @@ class UserSettingsForm(forms.ModelForm):
             "dashboard_refresh_rate",
             "dashboard_hide_empty",
             "dashboard_hide_age",
+            "length_unit",
+            "weight_unit",
+            "temperature_unit",
+            "feeding_volume_unit",
+            "feeding_weight_unit",
             "language",
             "timezone",
             "pagination_count",
         ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in (
+            "length_unit",
+            "weight_unit",
+            "temperature_unit",
+            "feeding_volume_unit",
+            "feeding_weight_unit",
+        ):
+            self.fields[name].required = False
+
+    def clean(self):
+        data = super().clean()
+        for name in (
+            "length_unit",
+            "weight_unit",
+            "temperature_unit",
+            "feeding_volume_unit",
+            "feeding_weight_unit",
+        ):
+            data[name] = data.get(name) or getattr(self.instance, name)
+        return data

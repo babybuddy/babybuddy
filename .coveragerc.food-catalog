@@ -1,0 +1,14 @@
+[run]
+source =
+    core.food_ranking
+    core.food_queries
+    core.food_models
+    core.food_catalog
+    core.food_portions
+    core.food_forms
+    core.food_display
+    reports.feeding_units
+data_file = data/.coverage.food-catalog
+[report]
+fail_under = 95
+show_missing = True

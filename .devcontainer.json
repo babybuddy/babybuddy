@@ -1,13 +1,11 @@
 {
   "name": "babybuddy",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/node:1": {
       "version": "24"
     },
-    "ghcr.io/devcontainers-extra/features/gulp-cli:2": {},
-    "ghcr.io/devcontainers-extra/features/pipenv:2": {}
+    "ghcr.io/devcontainers-extra/features/gulp-cli:2": {}
   },
   "customizations": {
     "vscode": {
@@ -25,17 +23,18 @@
           "defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
           "editor": {
             "defaultFormatter": "ms-python.black-formatter"
-          },
-          "pipenvPath": "pipenv"
+          }
         },
         "terminal.integrated.defaultProfile.linux": "zsh"
       }
     }
   },
   "containerEnv": {
-    "DJANGO_SETTINGS_MODULE": "babybuddy.settings.development",
-    "PIPENV_VENV_IN_PROJECT": "1"
+    "DJANGO_SETTINGS_MODULE": "babybuddy.settings.development"
   },
-  "postCreateCommand": "pipenv install --dev && npm install --include=dev && gulp migrate",
-  "appPort": [8000]
+  "postCreateCommand": "uv sync --frozen && uv run npm install --include=dev && uv run gulp migrate",
+  "appPort": [8000],
+  "build": {
+    "dockerfile": ".devcontainer.Dockerfile"
+  }
 }

@@ -1,0 +1,16 @@
+[run]
+source =
+    reports.feeding_summary
+    reports.feeding_summary_queries
+    reports.pdf.feeding
+    reports.pdf.queries
+    reports.pdf.render
+    reports.catalog
+    reports.services
+    api_v2.reports
+    dashboard.workspace.i18n
+    api_v2.feeding_summary
+data_file = data/.coverage.feeding-summary
+[report]
+fail_under = 95
+show_missing = True

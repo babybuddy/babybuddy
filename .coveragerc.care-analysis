@@ -1,0 +1,18 @@
+[run]
+source =
+    reports.care_analysis
+    reports.care_analysis_queries
+    reports.care_analysis_presentation
+    reports.pdf.care_insights
+    api_v2.care_insights
+    reports.services
+    reports.pdf.queries
+    reports.pdf.render
+    reports.feeding_summary_queries
+    api_v2.feeding_summary
+    api_v2.reports
+    api_v2.api
+data_file = data/.coverage.care-analysis
+[report]
+fail_under = 95
+show_missing = True

@@ -9,7 +9,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def medication_frequency(instances):
+def medication_frequency(instances, *, as_figure=False):
     """
     Create a graph showing frequency of medication instances over time.
 
@@ -44,5 +44,7 @@ def medication_frequency(instances):
     layout_args["yaxis"]["title"] = _("Number of medications")
 
     fig = go.Figure({"data": [trace], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

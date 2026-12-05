@@ -10,7 +10,7 @@ from core.utils import duration_parts
 from reports import utils
 
 
-def medication_intervals(instances):
+def medication_intervals(instances, *, as_figure=False):
     """
     Create a graph showing intervals of medication instances over time.
 
@@ -52,6 +52,8 @@ def medication_intervals(instances):
     layout_args["yaxis"]["title"] = _("Medication interval (hours)")
 
     fig = go.Figure({"data": [trace_avg], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)
 

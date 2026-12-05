@@ -603,6 +603,7 @@ class DiaperChangeAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "time": "2017-11-18T14:00:00-05:00",
                 "wet": True,
                 "solid": False,
+                "rash_cream": None,
                 "color": "",
                 "amount": 2.25,
                 "notes": "stinky",
@@ -683,6 +684,7 @@ class FeedingAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "type": "formula",
                 "method": "bottle",
                 "amount": 2.5,
+                "amount_kind": "",
                 "notes": "forgot vitamins :(",
                 "tags": [],
             },
@@ -732,6 +734,7 @@ class FeedingAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
             },
         )
         self.assertEqual(response.status_code, status.HTTP_200_OK)
+        entry["amount"] = None
         self.assertEqual(response.data, entry)
 
 
@@ -1113,7 +1116,8 @@ class TemperatureAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
         response = self.client.post(self.endpoint, data, format="json")
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         obj = models.Temperature.objects.get(pk=response.data["id"])
-        self.assertEqual(str(obj.temperature), data["temperature"])
+        self.assertAlmostEqual(obj.temperature, float(data["temperature"]) + 273.15)
+        self.assertEqual(obj.unit, "K")
         self.assertEqual(obj.notes, data["notes"])
 
     def test_post_null_time(self):
@@ -1125,7 +1129,8 @@ class TemperatureAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
         response = self.client.post(self.endpoint, data, format="json")
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         obj = models.Temperature.objects.get(pk=response.data["id"])
-        self.assertEqual(str(obj.temperature), data["temperature"])
+        self.assertAlmostEqual(obj.temperature, float(data["temperature"]) + 273.15)
+        self.assertEqual(obj.unit, "K")
         self.assertEqual(obj.notes, data["notes"])
 
     def test_patch(self):

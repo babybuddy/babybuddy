@@ -1,0 +1,13 @@
+[run]
+source =
+    custom_activities.domain
+    custom_activities.services
+    api_v2.custom_activities
+    custom_activities.models
+    custom_activities.migrations
+branch = True
+data_file = data/.coverage.custom-activities
+
+[report]
+fail_under = 95
+show_missing = True

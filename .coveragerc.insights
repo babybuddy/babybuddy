@@ -1,0 +1,28 @@
+[run]
+source =
+    core
+    babybuddy
+    api
+    api_v2
+    dashboard
+    reports
+data_file = data/.coverage.insights
+relative_files = True
+
+[report]
+include =
+    api_v2/reports.py
+    reports/catalog.py
+    reports/services.py
+    reports/medication_care.py
+    reports/event_history.py
+    reports/insights.py
+    reports/measurements.py
+    reports/references.py
+    core/measurement*.py
+    core/templatetags/measurement_units.py
+    api/measurement_serializers.py
+    babybuddy/local_snapshot_merge.py
+    babybuddy/management/commands/convert_measurement_units.py
+show_missing = True
+fail_under = 95
