@@ -114,3 +114,18 @@ Suíte completa: 1.200 testes com cinco condicionais ignorados, mais um teste
 isolado aprovado. Contrato de estoque agora cobre prazo de 84 dias e horizonte nulo.
 Logs e scripts no checkout Android: artifacts/diaper-forecast-fix/.
 Publicação da correção e validação Android registradas após a conclusão abaixo.
+
+CI backend 47580533961 aprovado integralmente no commit a33e6a90301aa0b5a3ad5fcf54ff217ef5588dc5,
+Python 3.11/3.12/3.13/3.14. Linha alterada do schema horizon_days coberta pelos
+unitários; projeção com 100% de cobertura. Android: 303 testes e três contratos
+HTTP reais aprovados em backend descartável, incluindo previsão de 84 dias.
+APK 3.6.1+49 compilado com assinatura preservada; evidências na feature059 do app.
+
+API 3.5.1 implantada pelo pipeline 47580537153 (image/deploy aprovados), imagem
+`sha256:0ba74da5527c570b6185831b12ee70fb3c3100f035179f4c930f4065d88d0002`.
+Leitura autenticada do servidor após implantação confirmou estimated, prazo
+de 84 dias, data 27/02/2027 e horizon_days nulo. Nenhuma pesagem/cuidado foi
+gravada para testar o servidor. O usuário pediu separadamente Cólica no catálogo:
+tipo 6 criado via API e opção confirmada no formulário, inclusive após implantação.
+App 3.6.1+49 publicado como release 10; download/hash/certificado e oferta de
+atualização à versão 48 conferidos. Evidências na feature059 do app.
