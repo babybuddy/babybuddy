@@ -215,6 +215,7 @@ class DiaperChangeSerializer(CoreModelSerializer, TaggableSerializer):
             "wet",
             "solid",
             "rash_cream",
+            "rash_severity",
             "color",
             "amount",
             "notes",

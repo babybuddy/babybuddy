@@ -172,12 +172,16 @@ class ServiceTests(SimpleTestCase):
             )
             self.assertEqual(services.projection(1)["status"], "unconfigured")
 
+    @patch("core.diaper_size_services.size_forecast", return_value=None)
     @patch.object(alerts, "message", return_value="Low")
     @patch.object(alerts, "refresh")
-    def test_summary_uses_latched_alert(self, refresh, message):
-        refresh.return_value = (NS(status="low"), {"status": "ok"})
+    def test_summary_uses_latched_alert(self, refresh, message, size_forecast):
+        refresh.return_value = (
+            NS(status="low"),
+            {"status": "ok", "current_size": None},
+        )
         self.assertEqual(services.summary(self.user, 1)["status"], "low")
-        refresh.return_value = (NS(status="ok"), {"status": "ok"})
+        refresh.return_value = (NS(status="ok"), {"status": "ok", "current_size": None})
         self.assertEqual(services.summary(self.user, 1)["alert_message"], "")
 
 

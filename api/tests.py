@@ -604,6 +604,7 @@ class DiaperChangeAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "wet": True,
                 "solid": False,
                 "rash_cream": None,
+                "rash_severity": "",
                 "color": "",
                 "amount": 2.25,
                 "notes": "stinky",

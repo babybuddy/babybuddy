@@ -371,7 +371,7 @@ class DiaperChangeForm(DiaperCareFields, CoreModelForm, TaggableModelForm):
             "layout": "choices",
             "layout_attrs": {"label": "Contents"},
         },
-        {"fields": ["color", "amount", "rash_cream"]},
+        {"fields": ["color", "amount", "rash_cream", "rash_severity"]},
         {"layout": "advanced", "fields": ["notes", "tags"]},
     ]
 
@@ -385,6 +385,7 @@ class DiaperChangeForm(DiaperCareFields, CoreModelForm, TaggableModelForm):
             "color",
             "amount",
             "rash_cream",
+            "rash_severity",
             "notes",
             "tags",
         ]

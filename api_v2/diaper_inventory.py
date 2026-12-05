@@ -24,7 +24,36 @@ class SizeHistory(Schema):
     changed_at: str
 
 
+class SizeReferenceSource(Schema):
+    name: str
+    url: str
+    min_kg: float | None
+    max_kg: float | None
+
+
+class SizeReference(Schema):
+    min_kg: float | None
+    max_kg: float | None
+    sources: list[SizeReferenceSource]
+    checked_on: str
+
+
+class SizeForecast(Schema):
+    status: str
+    reference: SizeReference | None
+    next_size: str | None
+    latest_weight_kg: float | None
+    latest_on: str | None
+    estimated_weight_kg: float | None
+    estimated_on: str
+    change_on: str | None
+    days_until_change: int | None
+    horizon_days: int
+    valid_until: str | None
+
+
 class InventorySummary(Schema):
+    size_forecast: SizeForecast | None = None
     revision: str | None = None
     size_region: str
     alert_message: str

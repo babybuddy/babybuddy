@@ -367,6 +367,17 @@ class DiaperChange(DiaperInventoryTracking, models.Model):
     rash_cream = models.BooleanField(
         blank=True, null=True, verbose_name=_("Used diaper rash cream?")
     )
+    rash_severity = models.CharField(
+        max_length=8,
+        blank=True,
+        default="",
+        choices=[
+            ("mild", _("Mild")),
+            ("moderate", _("Moderate")),
+            ("severe", _("Severe")),
+        ],
+        verbose_name=_("Diaper rash"),
+    )
     color = models.CharField(
         blank=True,
         choices=[
@@ -391,6 +402,14 @@ class DiaperChange(DiaperInventoryTracking, models.Model):
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["-time"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(
+                    rash_severity__in=("", "mild", "moderate", "severe")
+                ),
+                name="diaper_valid_rash_severity",
+            )
+        ]
         verbose_name = _("Diaper Change")
         verbose_name_plural = _("Diaper Changes")
 

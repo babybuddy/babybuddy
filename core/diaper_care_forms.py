@@ -18,6 +18,23 @@ class CreamChoiceField(forms.TypedChoiceField):
 
 
 class DiaperCareFields(forms.Form):
+    rash_severity = forms.ChoiceField(
+        label=_("Diaper rash"),
+        required=False,
+        choices=[
+            ("", _("Not recorded")),
+            ("mild", _("Mild")),
+            ("moderate", _("Moderate")),
+            ("severe", _("Severe")),
+        ],
+        widget=PillRadioSelect,
+    )
+
+    def clean_rash_severity(self):
+        if "rash_severity" not in self.data and self.instance.pk:
+            return self.instance.rash_severity
+        return self.cleaned_data["rash_severity"]
+
     rash_cream = CreamChoiceField(
         label=_("Used diaper rash cream?"),
         choices=[("true", _("Yes")), ("false", _("No"))],

@@ -30,6 +30,7 @@ SOURCES = (
 )
 VALUE_FIELDS = (
     "rash_cream",
+    "rash_severity",
     "intensity",
     "situation",
     "type",

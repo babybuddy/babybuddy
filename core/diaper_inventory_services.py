@@ -72,7 +72,12 @@ def summary(user, child_id):
     alert, state = refresh(child_id)
     if alert.status in ("low", "empty"):
         state["status"] = alert.status
+    from core.diaper_size_services import size_forecast
+
     return state | {
+        "size_forecast": size_forecast(
+            user, child_id, state["current_size"], timezone.now()
+        ),
         "can_configure": user.has_perm("core.change_child"),
         "can_adjust": user.has_perm("core.change_diaperchange"),
         "alert_message": message(state) if alert.status in ("low", "empty") else "",
