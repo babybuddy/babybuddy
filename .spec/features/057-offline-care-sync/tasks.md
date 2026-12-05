@@ -39,7 +39,7 @@ Imagem: `babybuddy-pumping-test:20261205`, digest
 Execução via `uv run --no-sync`, venv de teste somente leitura, 4 CPU/6 GiB.
 Nenhum banco da família, publicação ou implantação foi usado.
 
-## Implantação ainda não realizada
+## Requisitos da implantação
 
 Aplicar a migração 0061 junto dos fontes desta feature antes de habilitar o
 cliente offline. A sessão anuncia `offline_sync_version=1`; clientes antigos
@@ -48,3 +48,27 @@ com operações pendentes: eles garantem reenvio sem duplicação.
 
 Os testes não substituem instalação/uso no Android físico. Não há dispositivo
 ADB disponível no Jatobá nesta execução. Essa validação permanece pendente.
+
+## Publicação autorizada — 05/12/2026
+
+- Usuário solicitou “Bora subir a nova api e app”.
+- Fontes publicados em master e tag v3.4.0, commit
+  9b99e6333e884acf4fc41226e5bc536ec61e5b58.
+- Antes da tag, lint completo e cobertura/regressão no Docker Jatobá:
+  1187 testes, cinco skips, mais um teste isolado aprovado. O teste de inventário
+  de webhooks foi corrigido para excluir recibos internos de sincronização.
+- Comando: `UV_NO_SYNC=1 DJANGO_TEST_PROCESSES=4 uv run --no-sync node node_modules/gulp/bin/gulp.js lint`,
+  seguido do mesmo comando com `coverage`. Diretório exclusivo
+  /home/jairomr/builds/babybuddy-for-android/offline-release.qw2sV6,
+  imagem babybuddy-expression-lint:20261205, 4 CPU/6 GiB.
+- Logs em artifacts/offline-care/api-release-check-final.log no checkout Android.
+- CI 47546022519 aprovado em Python 3.11/3.12/3.13/3.14, incluindo os jobs finais.
+- Container Release 47546219094: imagem e deploy aprovados.
+- Imagem ghcr.io/jairomr/babybuddy:3.4.0, digest
+  sha256:98492bb87c4cd1bf9de537898f42f6bd6fbed304327679cba40e854c93cca5f8.
+- Servidor https://babybuddy.gcl.app.br/ verificado em 05/12/2026 às 17:14 UTC:
+  health ok, sessão autenticada com user_id e offline_sync_version=1,
+  capacidades version=1 e consulta de UUID inexistente com found=false.
+  Essa consulta acessa a tabela de recibos criada pela migração 0061.
+  Nenhum cuidado foi criado em produção para essa verificação.
+- Evidência: artifacts/offline-care/api-live-verification.json no checkout Android.

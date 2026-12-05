@@ -1,6 +1,6 @@
 # 057 — Offline Care Synchronization
 
-- Status: implemented; publication in progress
+- Status: published as API 3.4.0
 - Created: 2026-12-05
 - Code reference: master, 8a961fa2fe05fdf32ba273cf8d99575422cbd2c6 + alterações locais
 
@@ -25,6 +25,7 @@ projeto irmão babybuddy-for-android.
 
 ## Outcome
 
-Implementação e validação automatizada concluídas; publicação em andamento.
+Implementação, validação automatizada e implantação da API 3.4.0 concluídas.
+Sessão, capacidades offline e consulta de recibo autenticada conferidas no servidor.
 Funcionamento offline no aparelho ainda precisa de validação física.
 A migração de recibos não remove nem converte dados existentes.
