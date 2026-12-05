@@ -156,3 +156,20 @@ alterados. Catálogos pt/pt_BR compilados no Docker e incorporados à API 3.5.3.
 Novo teste verifica o rótulo e o valor localizados usando os catálogos compilados.
 29 unitários aprovados após a correção; Black e dependências frozen conferidos.
 Log: artifacts/weight-estimate-view/compiled-translations.log no checkout Android.
+
+API 3.5.3 implantada: commit 74dc2ffee9bc4eb788f8d6aff88268eb718a8139,
+tag v3.5.3, Container Release 47582643651 com image/deploy aprovados. Imagem
+`sha256:cd877227a559a6eb2f9ee438e1fe1ead32a58c04cdf48c70651ab58e763834c3`.
+Leitura autenticada após implantação confirmou health ok e métrica
+"Peso estimado", "3,53 kg", "05/12/2026" no relatório de Peso. A previsão de
+fraldas permanece em 84 dias, 27/02/2027, sem horizonte limitante. Nenhuma
+pesagem/cuidado foi gravada na instalação para validar esta mudança.
+
+APK 3.6.2+50 publicado como release 11 no atualizador. Download autenticado com
+SHA256 idêntico ao APK homologado e oferta à versão 49 com o certificado existente
+conferidos. Android: 305 testes Flutter e três contratos HTTP reais aprovados;
+evidências na feature059 do app. Validação física da tela conectada pendente.
+
+CI 47582640002 aprovado nos quatro jobs Python 3.11/3.12/3.13/3.14 sobre o
+commit 74dc2ffee9bc4eb788f8d6aff88268eb718a8139: 1.204 testes, mais o teste
+isolado. O teste adicional protege o rótulo nos catálogos compilados.

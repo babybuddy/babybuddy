@@ -1,6 +1,6 @@
 # 058 — Diaper Size Forecast and Rash
 
-- Status: deployed as API 3.5.1; Android 3.6.1+49 published; physical validation pending
+- Status: deployed as API 3.5.3; Android 3.6.2+50 published; physical validation pending
 - Created: 2026-12-05
 - Autorização: usuário autorizou implementar app e API após proposta da feature059 Android.
 
