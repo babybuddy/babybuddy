@@ -6615,3 +6615,6 @@ msgstr "Edite a extração associada pelo registro de amamentação."
 
 msgid "Diaper rash"
 msgstr "Assadura"
+
+msgid "Estimated weight"
+msgstr "Peso estimado"

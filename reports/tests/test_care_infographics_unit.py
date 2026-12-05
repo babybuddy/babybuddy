@@ -18,6 +18,21 @@ from api_v2.care_insights import InsightOutput
 
 
 class InfographicTests(SimpleTestCase):
+    def test_current_weight_estimate_is_separate_from_latest_measurement(self):
+        points = [("2026-11-27", 3.2), ("2026-12-03", 3.45)]
+        with override("en"):
+            metrics = growth_metrics(
+                points, growth_change(points), "kg", estimated_on=date(2026, 12, 5)
+            )
+        self.assertEqual(metrics[0]["label"], "Latest measurement")
+        self.assertEqual(metrics[0]["value"], "3.45 kg")
+        self.assertEqual(metrics[1]["label"], "Estimated weight")
+        self.assertEqual(metrics[1]["value"], "3.53 kg")
+        self.assertNotEqual(metrics[0]["detail"], metrics[1]["detail"])
+        self.assertEqual(
+            len(growth_metrics(points[-1:], None, "kg", date(2026, 12, 5))), 1
+        )
+
     def test_reference_boundaries_and_position(self):
         for value, status, position in [
             (0, "below", 0),

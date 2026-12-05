@@ -284,7 +284,7 @@ wheels = [
 
 [[package]]
 name = "babybuddy"
-version = "3.5.1"
+version = "3.5.2"
 source = { virtual = "." }
 dependencies = [
     { name = "aiohappyeyeballs" },

@@ -32,6 +32,17 @@ def growth_change(points):
     )
 
 
+def estimate_on(analysis, on):
+    """Extrapolate the recorded trend to a date without creating a measurement."""
+    if analysis is None:
+        return None
+    latest = date.fromisoformat(analysis["latest"])
+    if on < latest:
+        return None
+    value = analysis["after"] + analysis["daily"] * (on - latest).days
+    return value if isfinite(value) and value > 0 else None
+
+
 def quartile(values, fraction):
     """Linearly interpolate an inclusive quantile of a nonempty sorted sample."""
     position = (len(values) - 1) * fraction

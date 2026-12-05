@@ -3765,3 +3765,6 @@ msgstr "Intensa"
 
 msgid "Not recorded"
 msgstr "Não informado"
+
+msgid "Estimated weight"
+msgstr "Peso estimado"

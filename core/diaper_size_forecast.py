@@ -6,7 +6,7 @@ Sources, formulas and limitations: feature 058-diaper-size-forecast-and-rash.
 from datetime import date, timedelta
 from math import ceil, isfinite
 
-from reports.care_analysis import growth_change
+from reports.care_analysis import estimate_on, growth_change
 
 SOURCES = (
     {
@@ -80,13 +80,12 @@ def forecast(points, size, today):
         return result
     latest, weight = valid[-1]
     result.update(latest_weight_kg=weight, latest_on=latest)
-    latest_day = date.fromisoformat(latest)
     trend = growth_change(valid)
     if trend is None:
         return result
     rate = trend["daily"]
-    estimated = weight + rate * (today - latest_day).days
-    if not isfinite(estimated) or estimated <= 0:
+    estimated = estimate_on(trend, today)
+    if estimated is None:
         return result | {"status": "invalid_trend"}
     result["estimated_weight_kg"] = estimated
     limit = reference["max_kg"]

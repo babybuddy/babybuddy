@@ -7,7 +7,7 @@ from django.core.exceptions import PermissionDenied
 from django.test import SimpleTestCase
 from django.utils.translation import override
 from ninja.errors import HttpError
-from reports.care_analysis import growth_change, feeding_comparison
+from reports.care_analysis import estimate_on, growth_change, feeding_comparison
 from reports.care_analysis_presentation import growth_section, feeding_section
 from reports import care_analysis_queries as queries
 from reports.pdf.care_insights import insights_html
@@ -17,6 +17,19 @@ NOW = datetime(2026, 12, 4, 12, tzinfo=timezone.utc)
 
 
 class CareAnalysisTests(SimpleTestCase):
+    def test_estimated_weight_on_date_is_not_a_recorded_measurement(self):
+        points = [("2026-11-27", 3.2), ("2026-12-03", 3.45)]
+        analysis = growth_change(points)
+        self.assertAlmostEqual(estimate_on(analysis, date(2026, 12, 5)), 3.5333333333)
+        self.assertEqual(estimate_on(analysis, date(2026, 12, 3)), 3.45)
+        self.assertIsNone(estimate_on(analysis, date(2026, 12, 2)))
+        self.assertIsNone(estimate_on(None, date(2026, 12, 5)))
+        for daily in [-10, float("inf"), float("nan")]:
+            self.assertIsNone(
+                estimate_on(analysis | {"daily": daily}, date(2026, 12, 5))
+            )
+        self.assertEqual(points, [("2026-11-27", 3.2), ("2026-12-03", 3.45)])
+
     def test_growth_gain_loss_stability_and_invalid_measurements(self):
         for after, delta in [(6, 1), (4, -1), (5, 0)]:
             result = growth_change([("2026-12-01", after), ("2026-11-01", 5)])

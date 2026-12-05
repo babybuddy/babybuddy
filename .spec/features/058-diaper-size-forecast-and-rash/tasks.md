@@ -129,3 +129,23 @@ gravada para testar o servidor. O usuário pediu separadamente Cólica no catál
 tipo 6 criado via API e opção confirmada no formulário, inclusive após implantação.
 App 3.6.1+49 publicado como release 10; download/hash/certificado e oferta de
 atualização à versão 48 conferidos. Evidências na feature059 do app.
+
+## Peso estimado na área de Peso — 05/12/2026
+
+Solicitação do usuário: mover o peso estimado do card de fraldas para Peso.
+Valor apresentado como métrica própria no relatório de Peso, separado da última
+medição; sem gravar Weight nem acrescentar ponto à série medida. O relatório
+continua autorizado por permissão de Peso e não depende de acesso a fraldas.
+Helper estimate_on compartilhado preserva a fórmula da previsão de tamanho.
+
+Validação no Docker Jatobá, destino exclusivo
+`/home/jairomr/builds/babybuddy-for-android/weight-estimate-view.HnyITR`, imagem
+babybuddy-expression-lint:20261205 e digest já documentado; 4 CPU/6 GiB.
+28 unitários aprovados, 194 linhas executáveis de core.diaper_size_forecast,
+reports.care_analysis, reports.care_analysis_queries e reports.care_infographics
+com 100% de cobertura. Suíte completa: 1.203 testes, cinco condicionais ignorados,
+mais o teste isolado; lint e dependências frozen aprovados.
+Regressões para medido/estimado separados, data consultada, valores inválidos,
+ausência de amostra, preservação de registros/série e permissão exclusiva de Peso.
+Logs e cobertura no checkout Android: artifacts/weight-estimate-view/.
+API 3.5.2 e app 3.6.2+50; publicação registrada após confirmação abaixo.

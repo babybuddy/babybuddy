@@ -87,6 +87,33 @@ class CareAnalysisIntegrationTests(TestCase):
                 "No completed", earlier.json()["sections"][2]["paragraphs"][0]
             )
 
+    def test_weight_report_estimate_needs_no_diaper_access_or_stock(self):
+        Weight.objects.filter(child=self.child).delete()
+        for at, value in [(date(2026, 11, 27), 3.2), (date(2026, 12, 3), 3.45)]:
+            Weight.objects.create(child=self.child, date=at, weight=value, unit="kg")
+        user = get_user_model().objects.create_user("weight-reader")
+        user.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="core",
+                codename__in=["view_child", "view_weight"],
+            )
+        )
+        self.client.force_login(user)
+        with patch(
+            "reports.services.timezone.localdate", return_value=date(2026, 12, 5)
+        ):
+            response = self.client.get(
+                "/api/v2/reports/weight/",
+                {"child_id": self.child.pk, "reference": "off"},
+            )
+        self.assertEqual(response.status_code, 200)
+        metrics = response.json()["insights"][0]["metrics"]
+        self.assertEqual(metrics[0]["value"], "3.45 kg")
+        self.assertEqual(metrics[1]["label"], "Estimated weight")
+        self.assertEqual(metrics[1]["value"], "3.53 kg")
+        self.assertEqual(Weight.objects.filter(child=self.child).count(), 2)
+        self.assertEqual(len(response.json()["data"][0]["y"]), 2)
+
     def test_permissions_invalid_dates_and_missing_child(self):
         self.assertEqual(
             self.client.get("/api/v2/care-insights/", {"child_id": 999999}).status_code,

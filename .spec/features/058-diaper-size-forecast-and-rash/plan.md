@@ -15,3 +15,9 @@ horizon_days e valid_until ficam nulos; status estimated informa data/dias.
 Preservar estados sem amostra, sem crescimento e limite já alcançado. Guardar
 apenas a capacidade representável de date contra overflow. Verificar a projeção
 de 84 dias em unidade, endpoint real e widget; atualizar os catálogos do app.
+
+Reutilizar estimate_on no cálculo de tamanho e em growth_metrics, habilitando
+a nova métrica somente para Peso em growth_insight. Contrato InsightMetric
+existente, sem novo endpoint. Localização gettext; consumo automático no renderer
+Flutter de Peso. Validar regressões unitárias, relatório com permissão de peso
+sem permissão de fraldas, ausência de novas medições e contrato HTTP do app.

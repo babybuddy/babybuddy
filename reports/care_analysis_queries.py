@@ -33,7 +33,9 @@ def growth_insight(user, child, kind, cutoff):
             )
     analysis = growth_change(points)
     section = growth_section(kind, analysis, unit)
-    section["metrics"] = growth_metrics(points, analysis, unit)
+    section["metrics"] = growth_metrics(
+        points, analysis, unit, estimated_on=cutoff if kind == "weight" else None
+    )
     section["comparison"] = comparison(
         child,
         kind,

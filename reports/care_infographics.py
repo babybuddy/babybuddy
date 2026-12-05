@@ -2,20 +2,29 @@
 
 from django.utils.translation import gettext as _, ngettext
 from .care_analysis_presentation import number, day
-from .care_analysis import band_position
+from .care_analysis import band_position, estimate_on
 
 
 def metric(label, value, detail=""):
     return dict(label=label, value=value, detail=detail)
 
 
-def growth_metrics(points, analysis, unit):
+def growth_metrics(points, analysis, unit, estimated_on=None):
     if not points:
         return []
     latest, value = sorted(points, key=lambda point: point[0])[-1]
     result = [
         metric(_("Latest measurement"), f"{number(value, 2)} {unit}", day(latest))
     ]
+    estimated = estimate_on(analysis, estimated_on) if estimated_on else None
+    if estimated is not None:
+        result.append(
+            metric(
+                _("Estimated weight"),
+                f"{number(estimated, 2)} {unit}",
+                day(estimated_on.isoformat()),
+            )
+        )
     if analysis:
         delta = analysis["delta"]
         label = (

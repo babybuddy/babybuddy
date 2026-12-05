@@ -83,3 +83,15 @@ Mantidos horizonte/validade no contrato como nulos para indicar ausência de
 corte. Datas além da capacidade do tipo date recebem invalid_trend.
 Android destaca uma previsão de troca, sem as datas intermediárias de pesagem.
 Sem alterações na previsão de término do estoque nem na tabela de tamanhos.
+
+## Peso estimado na área de Peso — 05/12/2026
+
+Solicitação explícita: peso estimado deve estar na tela de Peso. A previsão de
+tamanho continua usando o mesmo valor internamente. Extrair a avaliação da reta
+para reports.care_analysis.estimate_on e usá-la nos dois contextos, preservando
+a fórmula e as fontes já documentadas. No relatório de peso, avaliar na data
+consultada, que é hoje no app; respeitar a unidade do perfil e as permissões do
+relatório. Acrescentar Estimated weight às métricas existentes, separado de
+Latest measurement, sem inserir Weight nem incluir estimativa na série medida.
+Nenhuma dependência de cadastro, tamanho ou permissão de fraldas para ver Peso.
+O gráfico, comparações e projeções preexistentes permanecem disponíveis.
