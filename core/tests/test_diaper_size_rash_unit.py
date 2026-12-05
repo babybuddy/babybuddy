@@ -177,8 +177,9 @@ class SizeForecastUnitTests(TestCase):
             _meta=DiaperChange._meta,
             get_rash_severity_display=lambda: "Severe",
         )
-        with patch("dashboard.read_model.side_details", return_value=[]), patch(
-            "dashboard.simultaneous_pumping.expression_details", return_value=[]
-        ):
-            data = record_data(instance, "changes", "time", "diaperchange")
+        with patch("dashboard.read_model.side_details", return_value=[]):
+            with patch(
+                "dashboard.simultaneous_pumping.expression_details", return_value=[]
+            ):
+                data = record_data(instance, "changes", "time", "diaperchange")
         self.assertIn({"label": "Diaper rash", "value": "Severe"}, data["details"])
