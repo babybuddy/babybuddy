@@ -92,3 +92,7 @@ api.add_router("", diaper_inventory_router)
 from .app_releases import router as app_releases_router
 
 api.add_router("", app_releases_router)
+
+from .offline import router as offline_router
+
+api.add_router("", offline_router)

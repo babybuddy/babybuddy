@@ -4,6 +4,7 @@ from datetime import date
 from typing import Literal
 from django.views.decorators.csrf import csrf_protect
 from ninja import Router, Schema
+from .offline import idempotent
 from pydantic import ConfigDict, Field
 from api_v2.workspace import errors, FieldsOutput
 from core.milestones import services, custom
@@ -53,6 +54,7 @@ def listing(request, child_id: int, day: date):
 @router.post("/milestones/observation/", response={200: dict[str, bool]})
 @csrf_protect
 @errors
+@idempotent
 def observation(request, payload: ObservationInput):
     services.record(request.user, **payload.model_dump())
     return {"saved": True}
@@ -84,6 +86,7 @@ def definition_form(request):
 @router.post("/milestones/definitions/", response=DefinitionCreated)
 @csrf_protect
 @errors
+@idempotent
 def create_definition(request, payload: DefinitionInput):
     return custom.create(
         request.user,

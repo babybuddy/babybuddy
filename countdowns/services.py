@@ -49,7 +49,7 @@ def save_preset(user, reason, minutes, active=True, pk=None, version=None):
 
 
 @transaction.atomic
-def start(user, preset_id, child_id, request_id):
+def start(user, preset_id, child_id, request_id, started_at=None):
     authorize(user, "view_countdownpreset", "add_countdownactivity")
     existing = CountdownActivity.objects.filter(request_id=request_id).first()
     if existing:
@@ -65,6 +65,10 @@ def start(user, preset_id, child_id, request_id):
     if not preset.active:
         raise ValidationError(_("This preset is archived."))
     now = timezone.now()
+    if started_at is not None:
+        if timezone.is_naive(started_at) or started_at > now:
+            raise ValidationError(_("Invalid start time."))
+        now = started_at
     try:
         with transaction.atomic():
             return CountdownActivity.objects.create(
@@ -115,9 +119,19 @@ def finalize(pk, now, cancel_user=None):
     return activity
 
 
-def cancel(user, pk):
+def cancel(user, pk, cancelled_at=None):
     authorize(user, "change_countdownactivity")
-    activity = finalize(pk, timezone.now(), user)
+    now = timezone.now()
+    if cancelled_at is not None:
+        activity = CountdownActivity.objects.get(pk=pk)
+        if (
+            timezone.is_naive(cancelled_at)
+            or cancelled_at > now
+            or cancelled_at < activity.started_at
+        ):
+            raise ValidationError(_("Invalid cancellation time."))
+        now = cancelled_at
+    activity = finalize(pk, now, user)
     if activity.status == "completed":
         raise Conflict(_("This countdown already ended. Refresh to view its record."))
     return activity

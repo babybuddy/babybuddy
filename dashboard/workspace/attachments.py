@@ -88,6 +88,9 @@ def persist(note, uploads, remove_ids):
                 content_type=image_type(upload),
             )
             attachment.file.save(upload.name, upload, save=False)
+            from dashboard.offline_operations import track_created_file
+
+            track_created_file(attachment.file)
             created.append(attachment)
             attachment.save()
         note.attachments.filter(pk__in=remove_ids).delete()

@@ -12,6 +12,7 @@ from django.views.decorators.csrf import csrf_protect
 from ninja import File, Form, Router, Schema
 from ninja.files import UploadedFile
 from ninja.errors import HttpError
+from .offline import idempotent
 from pydantic import Json
 from dashboard.workspace import catalog, resources, accounts, timers
 
@@ -131,6 +132,8 @@ class AttachmentOutput(Schema):
 
 
 class EntryOutput(FieldsOutput):
+    instants: dict[str, str] = {}
+    revision: str | None = None
     attachments: list[AttachmentOutput] = []
     uploads_enabled: bool = True
     id: int | None
@@ -146,6 +149,7 @@ class EntryOutput(FieldsOutput):
 class SavedOutput(Schema):
     id: int
     kind: str
+    revision: str | None = None
 
 
 class OkOutput(Schema):
@@ -283,11 +287,14 @@ def new_entry(
 @router.get("/workspace/resources/{kind}/{pk}/", response=EntryOutput)
 @errors
 def entry(request, kind: str, pk: int):
-    return resources.entry(request.user, kind, pk)
+    from dashboard.offline_revisions import entry_with_revision
+
+    return entry_with_revision(request.user, kind, pk)
 
 
 @router.post("/workspace/resources/{kind}/", response=SavedOutput)
 @errors
+@idempotent
 def create(
     request,
     kind: str,
@@ -296,7 +303,7 @@ def create(
     image: File[UploadedFile] = None,
     attachments: File[list[UploadedFile]] = None,
 ):
-    return resources.save_entry(
+    saved = resources.save_entry(
         request.user,
         kind,
         payload.values,
@@ -306,10 +313,18 @@ def create(
         uploads=attachments,
         remove_attachments=payload.remove_attachments,
     )
+    if request.META.get("HTTP_X_OPERATION_KEY"):
+        from dashboard.offline_revisions import entry_with_revision
+
+        saved["revision"] = entry_with_revision(request.user, kind, saved["id"])[
+            "revision"
+        ]
+    return saved
 
 
 @router.post("/workspace/resources/{kind}/{pk}/", response=SavedOutput)
 @errors
+@idempotent
 def update(
     request,
     kind: str,
@@ -319,7 +334,11 @@ def update(
     image: File[UploadedFile] = None,
     attachments: File[list[UploadedFile]] = None,
 ):
-    return resources.save_entry(
+    from dashboard.offline_revisions import check_revision
+
+    if request.META.get("HTTP_X_OPERATION_KEY"):
+        check_revision(request.user, kind, pk, request.META.get("HTTP_X_BASE_REVISION"))
+    saved = resources.save_entry(
         request.user,
         kind,
         payload.values,
@@ -328,16 +347,35 @@ def update(
         remove_attachments=payload.remove_attachments,
         files={k: v for k, v in {"picture": picture, "image": image}.items() if v},
     )
+    if request.META.get("HTTP_X_OPERATION_KEY"):
+        from dashboard.offline_revisions import entry_with_revision
+
+        saved["revision"] = entry_with_revision(request.user, kind, saved["id"])[
+            "revision"
+        ]
+    return saved
 
 
 @router.post("/workspace/resources/{kind}/{pk}/delete/", response=OkOutput)
 @errors
+@idempotent
 def delete(request, kind: str, pk: int, payload: ConfirmationInput):
+    from dashboard.offline_revisions import check_revision
+
+    if request.META.get("HTTP_X_OPERATION_KEY"):
+        check_revision(
+            request.user,
+            kind,
+            pk,
+            request.META.get("HTTP_X_BASE_REVISION"),
+            delete=True,
+        )
     return resources.delete_entry(request.user, kind, pk, payload.confirmation)
 
 
 @router.post("/workspace/timers/{pk}/restart/", response=SavedOutput)
 @errors
+@idempotent
 def restart(request, pk: int):
     return resources.restart_timer(request.user, pk)
 
@@ -350,6 +388,7 @@ def timer_status(request, pk: int):
 
 @router.post("/workspace/timers/start/", response=SavedOutput)
 @errors
+@idempotent
 def timer_start(request, payload: TimerStartInput):
     return timers.quick_start(request.user, payload.child_id)
 

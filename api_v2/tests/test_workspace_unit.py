@@ -205,6 +205,15 @@ class ResourceTests(SimpleTestCase):
     @patch.object(resources, "build_form")
     @patch.object(resources, "allowed", return_value=True)
     def test_entry_projects_permissions_and_timer_state(self, allowed, build, project):
+        self.instance.start = NOW.replace(microsecond=123456)
+        self.resource.model._meta.fields = [
+            SimpleNamespace(name="start", get_internal_type=lambda: "DateTimeField"),
+            SimpleNamespace(name="label", get_internal_type=lambda: "CharField"),
+        ]
+        self.assertEqual(
+            resources.entry(self.user, "weight", 3)["instants"],
+            {"start": self.instance.start.isoformat()},
+        )
         self.assertIsNone(resources.entry(self.user, "weight")["id"])
         self.assertTrue(resources.entry(self.user, "weight", 3)["can_delete"])
         self.instance.start = NOW
@@ -512,7 +521,14 @@ class TransportTests(SimpleTestCase):
         )
         api.entries(self.request, "weight", 2, 1, "search")
         api.new_entry(self.request, "sleep", 1, 2, False)
-        api.entry(self.request, "weight", 1)
+        with patch(
+            "dashboard.offline_revisions.entry_with_revision",
+            return_value={"revision": "current"},
+        ) as revised:
+            self.assertEqual(
+                api.entry(self.request, "weight", 1), {"revision": "current"}
+            )
+            revised.assert_called_once_with(self.request.user, "weight", 1)
         payload = SimpleNamespace(
             values={"weight": 4}, timer_id=2, bottle=True, remove_attachments=[]
         )

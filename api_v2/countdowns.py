@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_protect
 from ninja import Router, Schema
 from ninja.errors import HttpError
+from .offline import idempotent
 from pydantic import Field
 from countdowns import services, queries
 from countdowns.models import CountdownActivity
@@ -46,11 +47,16 @@ class StartInput(Schema):
     preset_id: int
     child_id: int
     request_id: UUID
+    started_at: datetime | None = None
 
 
 class NotesInput(Schema):
     notes: str = Field(max_length=10000)
     version: int
+
+
+class CancelInput(Schema):
+    cancelled_at: datetime | None = None
 
 
 class ActivityOutput(Schema):
@@ -104,6 +110,7 @@ def countdowns(
 @router.post("/countdown-presets/", response=PresetOutput)
 @csrf_protect
 @errors
+@idempotent
 def create_preset(request, payload: PresetInput):
     return queries.preset_data(
         services.save_preset(request.user, **payload.model_dump())
@@ -114,6 +121,7 @@ def create_preset(request, payload: PresetInput):
 @csrf_protect
 @errors
 @conflicts
+@idempotent
 def edit_preset(request, pk: int, payload: PresetInput):
     return queries.preset_data(
         services.save_preset(request.user, pk=pk, **payload.model_dump())
@@ -124,6 +132,7 @@ def edit_preset(request, pk: int, payload: PresetInput):
 @csrf_protect
 @errors
 @conflicts
+@idempotent
 def start(request, payload: StartInput):
     return queries.activity_data(services.start(request.user, **payload.model_dump()))
 
@@ -141,14 +150,20 @@ def detail(request, pk: int):
 @csrf_protect
 @errors
 @conflicts
-def cancel(request, pk: int):
-    return queries.activity_data(services.cancel(request.user, pk))
+@idempotent
+def cancel(request, pk: int, payload: CancelInput | None = None):
+    return queries.activity_data(
+        services.cancel(
+            request.user, pk, cancelled_at=payload.cancelled_at if payload else None
+        )
+    )
 
 
 @router.post("/countdowns/{pk}/notes/", response=ActivityOutput)
 @csrf_protect
 @errors
 @conflicts
+@idempotent
 def notes(request, pk: int, payload: NotesInput):
     return queries.activity_data(
         services.save_notes(request.user, pk, **payload.model_dump())

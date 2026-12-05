@@ -37,6 +37,8 @@ class LanguageInput(Schema):
 
 
 class SessionOutput(Schema):
+    user_id: int | None = None
+    offline_sync_version: int = 1
     care_events_supported: bool = True
     languages: list[LanguageOption] = []
     username: str | None
@@ -231,6 +233,7 @@ def session(request):
             for code, label in settings.LANGUAGES
         ],
         "username": user.get_username() if user.is_authenticated else None,
+        "user_id": user.pk if user.is_authenticated else None,
         "csrf_token": get_token(request),
         "language": get_language() or "en",
         "time_zone": timezone.get_current_timezone_name(),

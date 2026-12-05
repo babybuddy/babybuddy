@@ -37,6 +37,8 @@ class APIRoutingTests(SimpleTestCase):
                 "/api/v2/app-releases/{release_id}/status/",
                 "/api/v2/app-releases/{release_id}/download/",
                 "/api/v2/health/",
+                "/api/v2/offline/capabilities/",
+                "/api/v2/offline/operations/{key}/",
                 "/api/v2/children/{child_id}/diaper-inventory/",
                 "/api/v2/children/{child_id}/diaper-inventory/profile/",
                 "/api/v2/children/{child_id}/diaper-inventory/stock/",

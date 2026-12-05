@@ -119,3 +119,5 @@ scope may be recorded as `draft`, with explicit open questions.
   Jatobá, implantação pendente.
 
 - [056 — Simultaneous Pumping](056-simultaneous-pumping/spec.md): implementado e validado em Docker; extração opcional vinculada à mamada. Implantação e teste físico Android pendentes.
+
+- [057 — Offline Care Synchronization](057-offline-care-sync/spec.md): sincronização idempotente e horários preservados; validação automatizada concluída. Publicação autorizada em 05/12/2026.

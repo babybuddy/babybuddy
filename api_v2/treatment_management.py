@@ -4,6 +4,7 @@ from typing import Literal
 from uuid import UUID
 from ninja import Router, Schema
 from ninja.errors import HttpError
+from .offline import idempotent
 from django.views.decorators.csrf import csrf_protect
 from api_v2.workspace import errors
 from api_v2.upcoming import ConfirmationOutput
@@ -62,6 +63,7 @@ def list_view(request, child_id: int | None = None):
 @router.post("/treatments/{treatment_id}/activation/", response=TreatmentOutput)
 @csrf_protect
 @errors
+@idempotent
 def activation_view(request, treatment_id: int, payload: ActivationInput):
     return invoke(service.activate, request.user, treatment_id, **payload.model_dump())
 
@@ -69,5 +71,6 @@ def activation_view(request, treatment_id: int, payload: ActivationInput):
 @router.post("/treatments/{treatment_id}/record/", response=ConfirmationOutput)
 @csrf_protect
 @errors
+@idempotent
 def record_view(request, treatment_id: int, payload: RecordInput):
     return invoke(service.record, request.user, treatment_id, **payload.model_dump())

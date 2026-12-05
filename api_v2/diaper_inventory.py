@@ -6,6 +6,7 @@ from django.utils.translation import gettext as _
 from ninja import Router, Schema
 from pydantic import Field
 from ninja.errors import HttpError
+from .offline import idempotent
 from core import diaper_inventory_services as services
 from core.models import Child
 
@@ -24,6 +25,7 @@ class SizeHistory(Schema):
 
 
 class InventorySummary(Schema):
+    revision: str | None = None
     size_region: str
     alert_message: str
     status: str
@@ -69,21 +71,51 @@ def invoke(callback, *args):
         raise HttpError(400, " ".join(error.messages))
 
 
+def inventory_revision(data):
+    from dashboard.offline_operations import fingerprint
+
+    return fingerprint(
+        {key: data[key] for key in ("current_size", "alert_days", "sizes")}
+    )
+
+
+def check_inventory_revision(request, child_id):
+    if not request.META.get("HTTP_X_OPERATION_KEY"):
+        return
+    from dashboard.offline_operations import OperationConflict
+    from dashboard.offline_revisions import RevisionRequired
+
+    expected = request.META.get("HTTP_X_BASE_REVISION")
+    if not expected:
+        raise RevisionRequired
+    # configure/adjust use this same lock, including requests from older clients.
+    Child.objects.select_for_update().get(pk=child_id)
+    current = invoke(services.summary, request.user, child_id)
+    if expected != inventory_revision(current):
+        raise OperationConflict("The inventory changed on another device.")
+
+
 @router.get("/children/{child_id}/diaper-inventory/", response=InventorySummary)
 def inventory(request, child_id: int):
-    return invoke(services.summary, request.user, child_id)
+    data = invoke(services.summary, request.user, child_id)
+    return {**data, "revision": inventory_revision(data)}
 
 
 @router.post(
     "/children/{child_id}/diaper-inventory/profile/", response=InventorySummary
 )
+@idempotent
 def profile(request, child_id: int, payload: ProfileInput):
+    check_inventory_revision(request, child_id)
     invoke(services.configure, request.user, child_id, payload.size, payload.alert_days)
     return invoke(services.summary, request.user, child_id)
 
 
 @router.post("/children/{child_id}/diaper-inventory/stock/", response=InventorySummary)
+@idempotent
 def stock(request, child_id: int, payload: StockInput):
+    if payload.operation == "set":
+        check_inventory_revision(request, child_id)
     invoke(
         services.adjust,
         request.user,

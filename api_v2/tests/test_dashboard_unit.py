@@ -24,7 +24,7 @@ class ReadModelUnitTests(SimpleTestCase):
 
     @patch.object(read_model, "access_expired", return_value=False)
     def test_access_checks(self, expired):
-        user = Mock(is_active=True)
+        user = Mock(pk=1, is_active=True)
         user.has_perm.return_value = True
         read_model.require_access(user)
         user.has_perm.return_value = False
@@ -192,7 +192,7 @@ class DashboardEndpointUnitTests(SimpleTestCase):
         self.assertIn("Overview", result["messages"])
 
     def test_login_accepts_valid_users_and_rejects_invalid_inactive_expired(self):
-        user = Mock(is_active=True)
+        user = Mock(pk=1, is_active=True)
         user.get_username.return_value = "local"
         payload = dashboard.LoginInput(username="local", password="test")
         with (

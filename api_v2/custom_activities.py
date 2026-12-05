@@ -11,6 +11,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_protect
 from ninja import Router, Schema
 from ninja.errors import HttpError
+from .offline import idempotent
 from pydantic import ConfigDict, Field
 from custom_activities import services
 from custom_activities.domain import ActivityConflict, InvalidActivity
@@ -195,6 +196,7 @@ def catalog(request):
 @router.post("/custom-activities/catalog/{kind}/", response=ClassificationOutput)
 @csrf_protect
 @errors
+@idempotent
 def create_classification(
     request, kind: Literal["categories", "areas"], payload: ClassificationInput
 ):
@@ -204,6 +206,7 @@ def create_classification(
 @router.post("/custom-activities/catalog/{kind}/{pk}/", response=ClassificationOutput)
 @csrf_protect
 @errors
+@idempotent
 def update_classification(
     request, kind: Literal["categories", "areas"], pk: int, payload: ClassificationInput
 ):
@@ -213,6 +216,7 @@ def update_classification(
 @router.post("/custom-activities/definitions/", response=DefinitionOutput)
 @csrf_protect
 @errors
+@idempotent
 def create_definition(request, payload: DefinitionInput):
     return services.save_definition(request.user, payload.model_dump())
 
@@ -220,6 +224,7 @@ def create_definition(request, payload: DefinitionInput):
 @router.post("/custom-activities/definitions/{pk}/", response=DefinitionOutput)
 @csrf_protect
 @errors
+@idempotent
 def update_definition(request, pk: int, payload: DefinitionInput):
     return services.save_definition(request.user, payload.model_dump(), pk)
 
@@ -241,6 +246,7 @@ def records(
 @router.post("/custom-activities/start/", response=EntryOutput)
 @csrf_protect
 @errors
+@idempotent
 def start(request, payload: StartInput):
     return services.start(request.user, payload.model_dump())
 
@@ -248,5 +254,6 @@ def start(request, payload: StartInput):
 @router.post("/custom-activities/entries/{pk}/finish/", response=EntryOutput)
 @csrf_protect
 @errors
+@idempotent
 def finish(request, pk: int, payload: FinishInput):
     return services.finish(request.user, pk, payload.model_dump())

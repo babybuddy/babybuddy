@@ -5,6 +5,7 @@ from uuid import UUID
 from typing import Literal
 from ninja import Router, Schema
 from ninja.errors import HttpError
+from .offline import idempotent
 from django.views.decorators.csrf import csrf_protect
 from careplans.administrations import confirm_dose, DoseConflict
 from api_v2.workspace import errors
@@ -85,6 +86,7 @@ def calendar_view(request, year: int, month: int, child_id: int | None = None):
 @router.post("/treatments/{treatment_id}/confirm/", response=ConfirmationOutput)
 @csrf_protect
 @errors
+@idempotent
 def confirmation_view(request, treatment_id: int, payload: ConfirmationInput):
     try:
         return confirm_dose(request.user, treatment_id, **payload.model_dump())
@@ -106,6 +108,7 @@ class SkipOutput(Schema):
 @router.post("/treatments/{treatment_id}/skip/", response=SkipOutput)
 @csrf_protect
 @errors
+@idempotent
 def skip_view(request, treatment_id: int, payload: SkipInput):
     try:
         return confirm_dose(

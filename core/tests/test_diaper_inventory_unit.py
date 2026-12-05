@@ -296,7 +296,12 @@ class ApiTests(SimpleTestCase):
                 api.invoke(Mock(side_effect=error))
             self.assertEqual(caught.exception.status_code, status)
         with patch.object(api, "services") as service:
-            request = NS(user=Mock())
+            request = NS(user=Mock(), META={})
+            service.summary.return_value = {
+                "current_size": "size_03",
+                "alert_days": 3,
+                "sizes": [],
+            }
             api.inventory(request, 1)
             api.profile(request, 1, api.ProfileInput(size="size_03", alert_days=3))
             api.stock(

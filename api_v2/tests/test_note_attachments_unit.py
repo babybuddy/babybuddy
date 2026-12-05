@@ -151,6 +151,7 @@ class NoteAttachmentOrchestrationTests(SimpleTestCase):
         from dashboard.workspace import resources
 
         resource = Mock()
+        resource.model._meta.fields = []
         with (
             patch.object(resources, "resolve", return_value=resource),
             patch.object(resources, "build_form"),

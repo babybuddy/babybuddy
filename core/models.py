@@ -1,3 +1,4 @@
+from core.offline_models import OfflineOperation
 from core.food_models import Food, FeedingFood
 from core.diaper_inventory_tracking import DiaperInventoryTracking
 

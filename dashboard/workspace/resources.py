@@ -71,6 +71,13 @@ def entry(user, kind, pk=None, child_id=None, timer_id=None, bottle=False):
         "attachments": (
             attachments.output(instance) if kind == "notes" and instance else []
         ),
+        "instants": {
+            field.name: getattr(instance, field.name).isoformat()
+            for field in resource.model._meta.fields
+            if instance is not None
+            and field.get_internal_type() == "DateTimeField"
+            and getattr(instance, field.name) is not None
+        },
         "uploads_enabled": settings.BABY_BUDDY["ALLOW_UPLOADS"],
         "id": pk,
         "kind": kind,

@@ -100,6 +100,49 @@ class CountdownUnitTests(SimpleTestCase):
         with self.assertRaises(ValidationError):
             services.start.__wrapped__(self.user, 1, 2, uuid4())
 
+    @patch("countdowns.services.transaction.atomic")
+    @patch("countdowns.services.CountdownActivity")
+    @patch("countdowns.services.CountdownPreset")
+    @patch("countdowns.services.Child")
+    @patch("countdowns.services.timezone.now", return_value=NOW)
+    def test_offline_start_validates_and_preserves_original_instant(
+        self, clock, child, preset, model, atomic
+    ):
+        preset.objects.select_for_update.return_value.get.return_value = NS(
+            reason="Care", duration_seconds=300, active=True
+        )
+        model.objects.filter.return_value.first.return_value = None
+        original = NOW - timedelta(hours=2)
+        services.start.__wrapped__(self.user, 1, 2, uuid4(), started_at=original)
+        self.assertEqual(model.objects.create.call_args.kwargs["started_at"], original)
+        self.assertEqual(
+            model.objects.create.call_args.kwargs["due_at"],
+            original + timedelta(minutes=5),
+        )
+        for invalid in [NOW + timedelta(seconds=1), NOW.replace(tzinfo=None)]:
+            with self.assertRaises(ValidationError):
+                services.start.__wrapped__(self.user, 1, 2, uuid4(), started_at=invalid)
+
+    @patch("countdowns.services.timezone.now", return_value=NOW)
+    @patch("countdowns.services.finalize")
+    @patch("countdowns.services.CountdownActivity")
+    def test_offline_cancel_validates_and_preserves_original_instant(
+        self, model, finalize, clock
+    ):
+        start = NOW - timedelta(hours=2)
+        model.objects.get.return_value = NS(started_at=start)
+        finalize.return_value = NS(status="cancelled")
+        original = start + timedelta(minutes=2)
+        services.cancel(self.user, 1, cancelled_at=original)
+        finalize.assert_called_once_with(1, original, self.user)
+        for invalid in [
+            NOW + timedelta(seconds=1),
+            NOW.replace(tzinfo=None),
+            start - timedelta(seconds=1),
+        ]:
+            with self.assertRaises(ValidationError):
+                services.cancel(self.user, 1, cancelled_at=invalid)
+
     @patch("notifications.services.enqueue", return_value="queued")
     @patch("countdowns.services.CountdownActivity")
     def test_finalize_conditional_transition_and_outbox(self, model, enqueue):

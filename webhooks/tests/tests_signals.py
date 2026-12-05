@@ -69,6 +69,7 @@ class WebhookSignalTestCase(TestCase):
         watched = set(signals.WATCHED)
         excluded = {
             models.CareChangeRevision,
+            models.OfflineOperation,
             models.DiaperProfile,
             models.DiaperSizeHistory,
             models.DiaperStock,
@@ -85,6 +86,7 @@ class WebhookSignalTestCase(TestCase):
         # Categories organize tags; attachments belong to a note. Neither is
         # an independent care record with its own webhook event contract.
         # Revision markers are internal invalidation metadata, not care records.
+        # Offline receipts track delivery of the original care operation.
         # Inventory configuration, balances, ledger and alert projections are
         # not independent care records; diaper changes remain watched.
         self.assertFalse(watched & excluded)
