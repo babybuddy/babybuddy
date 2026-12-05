@@ -97,3 +97,10 @@ Inspeção de código, sem reprodução em navegador ou aparelho:
 Recurso registrado para planejamento. Nenhum comportamento executável alterado.
 Esta é uma regra de interação do produto, sem interpretação clínica ou cálculo
 de adequação de sono ou alimentação.
+
+## Incremento autorizado em05/12/2026
+
+A extração opcional (RF-10 a RF-13) foi autorizada separadamente para Android e
+API, com implementação na [feature056](../056-simultaneous-pumping/spec.md).
+As transições automáticas de sono/alimentação/fralda desta especificação continuam
+no planejamento; não fazem parte da autorização desse incremento.

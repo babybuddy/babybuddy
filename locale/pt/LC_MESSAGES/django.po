@@ -3699,3 +3699,54 @@ msgstr "Este tratamento não tem doses agendadas."
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Intervalos refeição</b>"
+
+msgid "Milk expression on the other breast"
+msgstr "Extração no outro peito"
+
+msgid "Expression breast"
+msgstr "Peito da extração"
+
+msgid "Expression method"
+msgstr "Método da extração"
+
+msgid "Expressed milk (mL)"
+msgstr "Leite extraído (mL)"
+
+msgid "Active expression"
+msgstr "Ativa"
+
+msgid "Passive expression"
+msgstr "Passiva"
+
+msgid "Choose"
+msgstr "Escolher"
+
+msgid "Associated breastfeeding"
+msgstr "Amamentação associada"
+
+msgid "Recorded separately from milk intake, without an inferred duration."
+msgstr "Registrada separadamente do leite ingerido, sem duração presumida."
+
+msgid "Milk expression requires breastfeeding."
+msgstr "A extração associada requer amamentação."
+
+msgid "Choose the breast used for milk expression."
+msgstr "Escolha o peito da extração."
+
+msgid "Choose the other breast for milk expression."
+msgstr "Escolha o outro peito para a extração."
+
+msgid "Choose active or passive milk expression."
+msgstr "Escolha extração ativa ou passiva."
+
+msgid "Enter a positive milk expression amount in mL."
+msgstr "Informe uma quantidade positiva de leite extraído em mL."
+
+msgid "Milk expression must belong to the same child."
+msgstr "A extração deve pertencer à mesma criança."
+
+msgid "Associated milk expression must use mL."
+msgstr "A extração associada deve usar mL."
+
+msgid "Edit associated milk expression through the breastfeeding record."
+msgstr "Edite a extração associada pelo registro de amamentação."

@@ -644,6 +644,32 @@ class Note(models.Model):
 
 class Pumping(BreastSideMixin, models.Model):
     model_name = "pumping"
+    feeding = models.OneToOneField(
+        "Feeding",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="milk_expression",
+        verbose_name=_("Associated breastfeeding"),
+    )
+    expression_method = models.CharField(
+        max_length=7,
+        blank=True,
+        default="",
+        verbose_name=_("Expression method"),
+        choices=[
+            ("", _("Unknown")),
+            ("active", _("Active expression")),
+            ("passive", _("Passive expression")),
+        ],
+    )
+    amount_unit = models.CharField(
+        max_length=2,
+        blank=True,
+        default="",
+        verbose_name=_("Amount unit"),
+        choices=[("", _("Unit not specified")), ("ml", "mL")],
+    )
     child = models.ForeignKey(
         "Child",
         on_delete=models.CASCADE,
@@ -703,6 +729,9 @@ class Pumping(BreastSideMixin, models.Model):
         return str(_("Pumping"))
 
     def save(self, *args, **kwargs):
+        from core.simultaneous_pumping_service import validate_linked_pumping
+
+        validate_linked_pumping(self)
         if self.start and self.end:
             self.duration = timezone_aware_duration(self.start, self.end)
         super(Pumping, self).save(*args, **kwargs)
@@ -711,6 +740,9 @@ class Pumping(BreastSideMixin, models.Model):
         normalize(self)
         validate_time(self.start, "start")
         validate_duration(self)
+        from core.simultaneous_pumping_service import validate_linked_pumping
+
+        validate_linked_pumping(self)
         validate_unique_period(Pumping.objects.filter(child_id=self.child_id), self)
 
 

@@ -66,7 +66,9 @@ def record_data(instance, kind, timestamp, route, can_change=True, user=None):
         at = timezone.make_aware(
             datetime.combine(at, getattr(instance, "measured_time", None) or time(12))
         )
-    details = side_details(instance)
+    from dashboard.simultaneous_pumping import expression_details
+
+    details = side_details(instance) + expression_details(instance, user)
     for name in VALUE_FIELDS:
         if (
             name == "amount"

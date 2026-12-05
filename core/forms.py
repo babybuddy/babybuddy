@@ -1,3 +1,4 @@
+from core.simultaneous_pumping_forms import SimultaneousPumpingFields
 from core.food_forms import FoodFields
 from core.feeding_quantity_forms import FeedingQuantityFields
 
@@ -396,7 +397,12 @@ class DiaperChangeForm(DiaperCareFields, CoreModelForm, TaggableModelForm):
 
 
 class FeedingForm(
-    FoodFields, FeedingQuantityFields, FeedingFields, CoreModelForm, TaggableModelForm
+    SimultaneousPumpingFields,
+    FoodFields,
+    FeedingQuantityFields,
+    FeedingFields,
+    CoreModelForm,
+    TaggableModelForm,
 ):
     fieldsets = [
         {
@@ -404,6 +410,14 @@ class FeedingForm(
             "layout": "required",
         },
         {"fields": ["food_entries", "last_breast", "amount_unit", "amount"]},
+        {
+            "fields": [
+                "simultaneous_pumping",
+                "pumping_side",
+                "pumping_method",
+                "pumping_amount_ml",
+            ]
+        },
         {"fields": ["notes", "tags"], "layout": "advanced"},
     ]
 
@@ -536,7 +550,16 @@ class MedicationForm(CoreModelForm, TaggableModelForm):
 class PumpingForm(PumpingFields, CoreModelForm, TaggableModelForm):
     fieldsets = [
         {"fields": ["child", "start", "end"], "layout": "required"},
-        {"fields": ["amount_mode", "amount", "left_amount", "right_amount"]},
+        {
+            "fields": [
+                "amount_mode",
+                "amount",
+                "left_amount",
+                "right_amount",
+                "expression_method",
+                "amount_unit",
+            ]
+        },
         {"fields": ["notes", "tags"], "layout": "advanced"},
     ]
 
@@ -550,6 +573,8 @@ class PumpingForm(PumpingFields, CoreModelForm, TaggableModelForm):
             "amount",
             "left_amount",
             "right_amount",
+            "expression_method",
+            "amount_unit",
             "notes",
             "tags",
         ]

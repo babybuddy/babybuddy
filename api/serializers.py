@@ -14,6 +14,7 @@ from django.utils import timezone
 from taggit.serializers import TagListSerializerField, TaggitSerializer
 
 from api.measurement_serializers import CanonicalMeasurementSerializer
+from api.simultaneous_pumping import protect_linked_update
 from core import models
 from babybuddy import models as babybuddy_models
 from webhooks import models as webhooks_models
@@ -167,8 +168,9 @@ class BMISerializer(CoreModelSerializer, TaggableSerializer):
 
 class PumpingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
     def validate(self, attrs):
+        linked = protect_linked_update(self.instance, attrs)
         # Legacy totals deliberately discard a breakdown they cannot describe.
-        if "amount" in attrs:
+        if "amount" in attrs and not linked:
             attrs.update(left_amount=None, right_amount=None)
         return super().validate(attrs)
 
@@ -222,6 +224,7 @@ class DiaperChangeSerializer(CoreModelSerializer, TaggableSerializer):
 
 class FeedingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
     def validate(self, attrs):
+        protect_linked_update(self.instance, attrs)
         if "method" in attrs and (
             not self.instance or attrs["method"] != self.instance.method
         ):

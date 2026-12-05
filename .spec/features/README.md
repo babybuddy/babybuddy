@@ -117,3 +117,5 @@ scope may be recorded as `draft`, with explicit open questions.
 - [055 — Early Diaper Forecast](055-early-diaper-forecast/spec.md): média de até7dias,
   disponível desde a primeira troca e independente do tamanho; validada no Docker
   Jatobá, implantação pendente.
+
+- [056 — Simultaneous Pumping](056-simultaneous-pumping/spec.md): implementado e validado em Docker; extração opcional vinculada à mamada. Implantação e teste físico Android pendentes.
