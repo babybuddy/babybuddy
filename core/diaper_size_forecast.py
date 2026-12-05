@@ -21,7 +21,6 @@ SOURCES = (
     },
 )
 SIZE_IDS = tuple(f"size_{index:02}" for index in range(1, 8))
-HORIZON_DAYS = 30
 
 
 def size_reference(size):
@@ -52,7 +51,7 @@ def size_reference(size):
 
 
 def forecast(points, size, today):
-    """Project the last two distinct measured days, bounded by 30 days."""
+    """Estimate when the last two measured days' trend reaches the size limit."""
     reference = size_reference(size)
     result = {
         "status": "unconfigured" if reference is None else "insufficient",
@@ -66,7 +65,7 @@ def forecast(points, size, today):
         "estimated_on": today.isoformat(),
         "change_on": None,
         "days_until_change": None,
-        "horizon_days": HORIZON_DAYS,
+        "horizon_days": None,
         "valid_until": None,
     }
     valid = sorted(
@@ -82,10 +81,6 @@ def forecast(points, size, today):
     latest, weight = valid[-1]
     result.update(latest_weight_kg=weight, latest_on=latest)
     latest_day = date.fromisoformat(latest)
-    until = latest_day + timedelta(days=HORIZON_DAYS)
-    result["valid_until"] = until.isoformat()
-    if today > until:
-        return result | {"status": "stale"}
     trend = growth_change(valid)
     if trend is None:
         return result
@@ -102,8 +97,8 @@ def forecast(points, size, today):
     if rate <= 0:
         return result | {"status": "not_increasing"}
     days = (limit - estimated) / rate
-    if not isfinite(days) or days > (until - today).days:
-        return result | {"status": "beyond_horizon"}
+    if not isfinite(days) or days > (date.max - today).days:
+        return result | {"status": "invalid_trend"}
     days = ceil(days)
     return result | {
         "status": "estimated",

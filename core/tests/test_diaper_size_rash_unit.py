@@ -72,13 +72,28 @@ class SizeForecastUnitTests(TestCase):
             forecast(points, "size_03", self.today)["latest_weight_kg"], 6.5
         )
 
-    def test_horizon_and_non_increasing_trend(self):
+    def test_long_range_date_and_old_measurements_remain_available(self):
+        points = [("2026-11-27", 3.2), ("2026-12-03", 3.45)]
+        result = forecast(points, "size_03", self.today)
+        self.assertEqual(result["status"], "estimated")
+        self.assertEqual(result["change_on"], "2027-02-27")
+        self.assertEqual(result["days_until_change"], 84)
+        self.assertIsNone(result["horizon_days"])
+        self.assertIsNone(result["valid_until"])
+        later = forecast(points, "size_03", date(2027, 1, 5))
+        self.assertEqual(later["status"], "estimated")
+        self.assertEqual(later["change_on"], result["change_on"])
+        self.assertEqual(later["days_until_change"], 53)
+        updated = forecast(points + [("2026-12-05", 3.55)], "size_03", self.today)
+        self.assertLess(updated["change_on"], result["change_on"])
+
+    def test_unrepresentable_date_is_not_returned(self):
+        points = [("2026-12-04", 3), ("2026-12-05", 3.000000000001)]
         self.assertEqual(
-            forecast(self.points, "size_04", self.today)["status"], "beyond_horizon"
+            forecast(points, "size_03", self.today)["status"], "invalid_trend"
         )
-        self.assertEqual(
-            forecast(self.points, "size_03", date(2027, 1, 5))["status"], "stale"
-        )
+
+    def test_non_increasing_trend_and_reached_limit(self):
         for end in [6, 5.9]:
             self.assertEqual(
                 forecast(
@@ -105,7 +120,7 @@ class SizeForecastUnitTests(TestCase):
             self.assertEqual(
                 forecast(self.points, "size_07", self.today)["status"], "no_upper_bound"
             )
-        # Limit exactly at the last permitted day is included.
+        # A date at the former 30-day cutoff remains included.
         r = forecast([("2026-11-25", 5), ("2026-12-05", 5.5)], "size_03", self.today)
         self.assertEqual(r["change_on"], "2027-01-04")
 

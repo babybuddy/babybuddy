@@ -48,7 +48,7 @@ class SizeForecast(Schema):
     estimated_on: str
     change_on: str | None
     days_until_change: int | None
-    horizon_days: int
+    horizon_days: int | None
     valid_until: str | None
 
 

@@ -96,3 +96,21 @@ Publicação concluída; validação física Android permanece pendente.
 Matriz corrigida [47574890082](https://github.com/jairomr/babybuddy/actions/runs/47574890082):
 testes, lint e envio de cobertura aprovados em Python 3.11, 3.12, 3.13 e 3.14,
 no commit `852d6bf0242733a7a7fa6de6e87f5648a272119e`.
+
+## Correção do corte indevido — 05/12/2026
+
+O usuário rejeitou o corte de 30 dias e pediu uma previsão direta da troca.
+API 3.5.1 remove corte/expiração e retorna prazo/data para projeções distantes.
+O app 3.6.1+49 destaca P → M, dias e data, sem datas intermediárias de pesagem.
+O término do estoque já não tinha corte futuro; sua fórmula permanece igual.
+
+Destino exclusivo: `/home/jairomr/builds/babybuddy-for-android/diaper-forecast-fix.zllAaR`.
+Mesma imagem babybuddy-expression-lint:20261205 e digest documentados acima;
+4 CPU/6 GiB, SQLite isolado. Dependências frozen conferidas, Black/Prettier/lint
+aprovados. Onze testes unitários aprovados; core.diaper_size_forecast com 43
+linhas executáveis e 100% de cobertura. Regressões: 84 dias, pesos antigos,
+nova pesagem recalculando a data e projeção fora da capacidade do tipo date.
+Suíte completa: 1.200 testes com cinco condicionais ignorados, mais um teste
+isolado aprovado. Contrato de estoque agora cobre prazo de 84 dias e horizonte nulo.
+Logs e scripts no checkout Android: artifacts/diaper-forecast-fix/.
+Publicação da correção e validação Android registradas após a conclusão abaixo.

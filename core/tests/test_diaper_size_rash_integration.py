@@ -80,14 +80,21 @@ class DiaperSizeRashIntegration(TestCase):
         adjust(self.user, self.child.pk, "size_03", 30, "add")
         today = timezone.localdate()
         Weight.objects.create(
-            child=self.child, date=today - timedelta(days=10), weight=6000, unit="g"
+            child=self.child, date=today - timedelta(days=8), weight=3200, unit="g"
         )
-        Weight.objects.create(child=self.child, date=today, weight=6.5, unit="kg")
+        Weight.objects.create(
+            child=self.child, date=today - timedelta(days=2), weight=3.45, unit="kg"
+        )
         path = f"/api/v2/children/{self.child.pk}/diaper-inventory/"
         response = self.client.get(path)
         self.assertEqual(response.status_code, 200, response.content)
         data = response.json()
-        self.assertEqual(data["size_forecast"]["days_until_change"], 10)
+        self.assertEqual(data["size_forecast"]["status"], "estimated")
+        self.assertEqual(data["size_forecast"]["days_until_change"], 84)
+        self.assertEqual(
+            data["size_forecast"]["change_on"], (today + timedelta(days=84)).isoformat()
+        )
+        self.assertIsNone(data["size_forecast"]["horizon_days"])
         self.assertEqual(data["size_forecast"]["reference"]["min_kg"], 4.25)
         key = str(uuid.uuid4())
         values = self.values | {

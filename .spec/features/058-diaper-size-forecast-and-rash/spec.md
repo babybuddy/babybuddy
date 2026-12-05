@@ -52,10 +52,9 @@ pelo módulo compartilhado. Valores não finitos, não positivos e unidades
 desconhecidas são excluídos sem remover registros. Sem exclusão estatística
 adicional de outliers; não há intervalo de confiança calculado.
 
-Horizonte máximo 30 dias desde a última medida, escolha de produto reaproveitada
-do relatório. Dados antigos, amostra insuficiente, projeção não positiva,
-ganho nulo/negativo, limite aberto ou limite fora do horizonte recebem estados
-explícitos. Se limite já atingido, não inventar data passada. Idade corrigida e
+Sem corte de prazo futuro e sem expiração por idade da última pesagem, conforme
+correção explícita solicitada em 05/12/2026. Amostra insuficiente, projeção não
+positiva, ganho nulo/negativo e limite aberto recebem estados explícitos. Se limite já atingido, não inventar data passada. Idade corrigida e
 sexo não entram na extrapolação de pesos observados. A projeção não é método
 OMS: não há método OMS adotado para prever tamanho comercial de fraldas; não
 apresentar esta extrapolação como crescimento previsto pela OMS. Idade não
@@ -69,3 +68,18 @@ permissões e cálculos cobertos por testes. Cobertura unitária >=95% do códig
 novo/alterado medida separadamente da integração. SQLite e PostgreSQL isolados;
 Docker Jatobá para todas as execuções. Publicação posteriormente autorizada em
 05/12/2026; evidências de implantação e atualização em tasks.md.
+
+## Correção da previsão — 05/12/2026
+
+Removidos o corte de 30 dias e o bloqueio de pesagens antigas. O modelo é a mesma
+reta definida pelas duas últimas datas distintas; não foi adotada curva de
+crescimento clínica. A estimativa é recalculada com novas medidas.
+Referência matemática conferida: NIST/SEMATECH e-Handbook, seção 4.1.4.1,
+https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm, consultada em
+05/12/2026. Aqui há apenas dois pontos, sem ajuste multiponto ou intervalo de
+confiança. A hipótese de ritmo constante pode perder precisão ao extrapolar;
+essa limitação deve informar a estimativa, não impedir sua apresentação.
+Mantidos horizonte/validade no contrato como nulos para indicar ausência de
+corte. Datas além da capacidade do tipo date recebem invalid_trend.
+Android destaca uma previsão de troca, sem as datas intermediárias de pesagem.
+Sem alterações na previsão de término do estoque nem na tabela de tamanhos.
