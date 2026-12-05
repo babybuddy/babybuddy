@@ -18,6 +18,16 @@ from api_v2.care_insights import InsightOutput
 
 
 class InfographicTests(SimpleTestCase):
+    def test_compiled_weight_estimate_translation(self):
+        points = [("2026-11-27", 3.2), ("2026-12-03", 3.45)]
+        for language in ("pt", "pt-br"):
+            with override(language):
+                metrics = growth_metrics(
+                    points, growth_change(points), "kg", date(2026, 12, 5)
+                )
+            self.assertEqual(metrics[1]["label"], "Peso estimado")
+            self.assertEqual(metrics[1]["value"], "3,53 kg")
+
     def test_current_weight_estimate_is_separate_from_latest_measurement(self):
         points = [("2026-11-27", 3.2), ("2026-12-03", 3.45)]
         with override("en"):

@@ -149,3 +149,10 @@ Regressões para medido/estimado separados, data consultada, valores inválidos,
 ausência de amostra, preservação de registros/série e permissão exclusiva de Peso.
 Logs e cobertura no checkout Android: artifacts/weight-estimate-view/.
 API 3.5.2 e app 3.6.2+50; publicação registrada após confirmação abaixo.
+
+A verificação ativa da API 3.5.2 encontrou valor 3,53 kg correto, mas rótulo
+Estimated weight em inglês: os catálogos .mo versionados não acompanhavam os .po
+alterados. Catálogos pt/pt_BR compilados no Docker e incorporados à API 3.5.3.
+Novo teste verifica o rótulo e o valor localizados usando os catálogos compilados.
+29 unitários aprovados após a correção; Black e dependências frozen conferidos.
+Log: artifacts/weight-estimate-view/compiled-translations.log no checkout Android.
