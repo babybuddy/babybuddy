@@ -122,4 +122,4 @@ scope may be recorded as `draft`, with explicit open questions.
 
 - [057 — Offline Care Synchronization](057-offline-care-sync/spec.md): sincronização idempotente e horários preservados; validação automatizada concluída. Publicação autorizada em 05/12/2026.
 
-- [058 — Diaper Size Forecast and Rash](058-diaper-size-forecast-and-rash/spec.md): implementado e validado; médias de peso por tamanho e assadura opcional. Não implantado.
+- [058 — Diaper Size Forecast and Rash](058-diaper-size-forecast-and-rash/spec.md): médias de peso por tamanho e assadura opcional. API 3.5.0 implantada e Android 3.6.0+48 publicado no atualizador; validação física pendente.

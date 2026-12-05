@@ -33,7 +33,8 @@ uv run --no-sync python manage.py test core.tests.test_diaper_size_rash_integrat
 ```
 
 Logs e cobertura no checkout Android em artifacts/diaper-size-rash/.
-Nenhuma publicação, implantação ou gravação no banco da família.
+Nessa etapa inicial não havia publicação ou implantação; nenhuma gravação de
+cuidados foi feita no banco da família. Publicação posterior registrada abaixo.
 
 Contrato HTTP Android: três cenários aprovados em backend sintético, incluindo
 faixas médias, prazo, registro/releitura de “Assadura: Intensa” e replay offline.
@@ -44,7 +45,54 @@ completas na feature059 do app. Nenhuma prova de fluxo físico conectado.
 
 APK ARM64 3.6.0+48 compilado em 141,7s e assinatura preservada; checksum
 962d13cce4827645aa2599536fcc2956c17f96bf42c90ca12d6de0df89df5e67.
-Implementação e validação automatizada concluídas. Publicação/implantação e
-validação física permanecem pendentes. Aplicar core.0062 antes de distribuir
-este APK para usar os novos campos. A migração não altera valores históricos
+Implementação e validação automatizada concluídas. Publicação/implantação foram
+autorizadas posteriormente e estão registradas abaixo; validação física pendente.
+Aplicar core.0062 antes de distribuir este APK. A migração não altera valores históricos
 nem saldos; intensidade histórica fica vazia (não informado).
+
+## Preparação da publicação — 05/12/2026
+
+Usuário autorizou publicar API e app. API 3.5.0, commit
+`9b9d0cd6107c5620a9f43f8584a6c2fa3da14d3f`, enviado a master e tag v3.5.0.
+Android 3.6.0+48, commit `77daff89eb352e2d408b3a50da045bd4faf3be72`, em main.
+
+Suíte completa antes da publicação, no Docker Jatobá:
+
+- Destino exclusivo: `/home/jairomr/builds/babybuddy-for-android/diaper-release.eRcn4c`.
+- Imagem `babybuddy-expression-lint:20261205`, digest
+  `sha256:f156c0163fedd60fff0a04965dfff003476868584ea13c08c0dc66a6de9034aa`.
+- Limites de 4 CPU/6 GiB; SQLite isolado, sem dados da instalação da família.
+- `uv sync --frozen --offline --check`, `uv run gulp lint` e
+  `uv run gulp coverage` aprovados (Gulp executado pelo binário Node local).
+- 1.198 testes em 81,362 s, cinco condicionais ignorados, e um teste isolado aprovado.
+- O teste de resposta completa da API legada foi atualizado com o campo vazio.
+  A primeira cópia omitia reports/data; a cópia final usa `git ls-files` e inclui
+  essas referências, sem banco, credenciais ou saídas de build.
+- Log no checkout Android: `artifacts/diaper-size-rash/api-release-check.log`.
+
+Pipelines: CI 47574686459 e Container Release 47574690360. Resultado de implantação
+e publicação do APK registrado abaixo após verificação efetiva.
+
+O CI inicial parou no Black do Python 3.14: o bloco `with` de um teste recebeu
+formatação diferente da execução no Python 3.13. O commit `852d6bf0` usa blocos
+aninhados equivalentes; Black e os nove testes do módulo passaram no Docker.
+A correção altera somente teste; a tag v3.5.0 e o código de produção não mudaram.
+
+## Implantação e atualização verificadas
+
+Container Release [47574690360](https://github.com/jairomr/babybuddy/actions/runs/47574690360)
+aprovou image/deploy. Imagem `ghcr.io/jairomr/babybuddy:3.5.0`, digest
+`sha256:2a8c9147bd96d1ab8c73ffc84632d1a4aa120974eb7d6845e14f8f0058887747`.
+Após 502 transitório na troca, servidor respondeu health ok, formulário com
+vazio/mild/moderate/severe, size_forecast e leitura do histórico sem erro de coluna.
+Consultas de cuidados somente leitura; nenhuma troca sintética na instalação da família.
+
+APK 3.6.0+48 publicado como release 9 em 05/12/2026 às 22:07:43 UTC.
+Download autenticado com 45.783.875 bytes e SHA256 igual ao APK homologado;
+certificado preservado. Endpoint app-updates oferece release 9 ao app versão 47.
+Evidências JSON no checkout Android em artifacts/diaper-size-rash/.
+Publicação concluída; validação física Android permanece pendente.
+
+Matriz corrigida [47574890082](https://github.com/jairomr/babybuddy/actions/runs/47574890082):
+testes, lint e envio de cobertura aprovados em Python 3.11, 3.12, 3.13 e 3.14,
+no commit `852d6bf0242733a7a7fa6de6e87f5648a272119e`.

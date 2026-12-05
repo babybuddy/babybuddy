@@ -1,6 +1,6 @@
 # 058 — Diaper Size Forecast and Rash
 
-- Status: implemented; automated validation passed; not deployed
+- Status: deployed as API 3.5.0; Android 3.6.0+48 published; physical validation pending
 - Created: 2026-12-05
 - Autorização: usuário autorizou implementar app e API após proposta da feature059 Android.
 
@@ -67,4 +67,5 @@ cuidador, sem diagnóstico automatizado ou associação inferida com tamanho.
 API/formulário compatíveis, edição preservada, constraints, idempotência offline,
 permissões e cálculos cobertos por testes. Cobertura unitária >=95% do código
 novo/alterado medida separadamente da integração. SQLite e PostgreSQL isolados;
-Docker Jatobá para todas as execuções. Sem publicação nesta etapa.
+Docker Jatobá para todas as execuções. Publicação posteriormente autorizada em
+05/12/2026; evidências de implantação e atualização em tasks.md.
