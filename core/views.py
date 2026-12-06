@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.exceptions import PermissionDenied
+from django.core import exceptions
 from django.db.models import Count
 from django.db.models.functions import Lower
 from django.forms import Form, ValidationError
@@ -77,7 +77,7 @@ class CoreAddView(
                 if parameter in self.request.GET:
                     kwargs[parameter] = self.request.GET[parameter]
             if kwargs.get("timer") and not feature_enabled(self.request, Feature.TIMER):
-                raise PermissionDenied(FEATURE_DISABLED_MESSAGE)
+                raise exceptions.PermissionDenied(FEATURE_DISABLED_MESSAGE)
         return kwargs
 
 
