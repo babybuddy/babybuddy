@@ -47,7 +47,7 @@
                         {% if perms.core.add_bath %}
                             <a class="dropdown-item p-2"
                                href="{% url 'core:bath-add' %}{% if request.resolver_match.url_name == 'dashboard-child' %}?child={{ object.slug|urlencode }}{% endif %}">
-                                <span aria-hidden="true">🛁</span>
+                                <i class="icon-bath" aria-hidden="true"></i>
                                 {% trans "Bath" %}
                             </a>
                         {% endif %}
@@ -280,7 +280,7 @@
                             {% endif %}
                             {% if perms.core.view_bath %}
                                 <a class="dropdown-item{% if request.path == '/baths/' %} active{% endif %}"
-                                   href="{% url 'core:bath-list' %}"><span aria-hidden="true">🛁</span>
+                                   href="{% url 'core:bath-list' %}"><i class="icon-bath" aria-hidden="true"></i>
                                     {% trans "Baths" %}
                                 </a>
                             {% endif %}

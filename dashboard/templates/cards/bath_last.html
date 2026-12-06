@@ -1,21 +1,18 @@
 {% extends "cards/base.html" %}
 {% load datetime i18n %}
-{% block icon %}
-    <span aria-hidden="true">🛁</span>
-{% endblock %}
 {% block header %}
     <a href="{% url 'core:bath-list' %}?child={{ child.pk }}">{% trans "Last Bath" %}</a>
 {% endblock %}
 {% block actions %}
     <div class="float-end">
         {% if bath and can_edit %}
-            <a class="text-body-secondary"
-               href="{% url 'core:bath-update' bath.pk %}"
-               aria-label="{% trans "Edit" %}"><i class="icon-update" aria-hidden="true"></i></a>
+            <a href="{% url 'core:bath-update' bath.pk %}"
+               aria-label="{% trans "Edit" %}">
+                <i class="icon-update" aria-hidden="true"></i>
+            </a>
         {% endif %}
         {% if can_add %}
-            <a class="text-success"
-               href="{% url 'core:bath-add' %}?child={{ child.slug|urlencode }}"
+            <a href="{% url 'core:bath-add' %}?child={{ child.slug|urlencode }}"
                aria-label="{% trans "Add Bath" %}"><i class="icon-add" aria-hidden="true"></i></a>
         {% endif %}
     </div>
@@ -27,11 +24,14 @@
                 {{ time_ago }} ago
             {% endblocktrans %}
         </div>
-        <small>{{ bath.time|datetime_short }}</small>
+        <small>
+            <time datetime="{{ bath.time|date:'c' }}"
+                  title="{{ bath.time|datetime_short }}">{{ bath.time|time }}</time>
+        </small>
     {% else %}
         {% trans "None" %}
     {% endif %}
 {% endblock %}
 {% block content %}
-    {% if bath.notes %}<small class="text-muted">{{ bath.notes|truncatechars:50 }}</small>{% endif %}
+    {% if bath.notes %}{{ bath.notes|truncatechars:50 }}{% endif %}
 {% endblock %}

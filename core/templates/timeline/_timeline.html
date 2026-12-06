@@ -23,11 +23,7 @@
         {% for object in timeline_objects %}
             <li {% cycle "" ' class="timeline-inverted"' %}>
                 <div class="timeline-badge {% if object.type == "start" %}bg-success{% elif object.type == "end" %}bg-danger{% else %}bg-info{% endif %}">
-                    {% if object.model_name == "bath" %}
-                        <span aria-hidden="true">🛁</span>
-                    {% else %}
-                        <i class="icon-{{ object.model_name }}"></i>
-                    {% endif %}
+                    <i class="icon-{{ object.model_name }}" aria-hidden="true"></i>
                 </div>
                 <div class="card text-end">
                     <div class="card-body">

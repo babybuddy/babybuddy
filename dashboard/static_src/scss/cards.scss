@@ -57,6 +57,7 @@
     }
 }
 
+.card-bath,
 .card-feeding,
 .card-pumping {
     border-color: map.get($theme-colors, 'primary');
