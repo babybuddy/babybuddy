@@ -319,6 +319,33 @@ class MedicationDelete(CoreDeleteView):
     success_url = reverse_lazy("core:medication-list")
 
 
+class BathList(PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView):
+    model = models.Bath
+    template_name = "core/bath_list.html"
+    permission_required = ("core.view_bath",)
+    filterset_class = filters.BathFilter
+
+
+class BathAdd(CoreAddView):
+    model = models.Bath
+    permission_required = ("core.add_bath",)
+    form_class = forms.BathForm
+    success_url = reverse_lazy("core:bath-list")
+
+
+class BathUpdate(CoreUpdateView):
+    model = models.Bath
+    permission_required = ("core.change_bath",)
+    form_class = forms.BathForm
+    success_url = reverse_lazy("core:bath-list")
+
+
+class BathDelete(CoreDeleteView):
+    model = models.Bath
+    permission_required = ("core.delete_bath",)
+    success_url = reverse_lazy("core:bath-list")
+
+
 class NoteList(PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView):
     model = models.Note
     template_name = "core/note_list.html"

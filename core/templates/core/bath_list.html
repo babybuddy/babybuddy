@@ -1,0 +1,67 @@
+{% extends "babybuddy/page.html" %}
+{% load datetime i18n %}
+{% block title %}
+    {% trans "Baths" %}
+{% endblock %}
+{% block breadcrumbs %}
+    <li class="breadcrumb-item active" aria-current="page">{% trans "Baths" %}</li>
+{% endblock %}
+{% block content %}
+    <h1>
+        {% trans "Baths" %}
+        {% if perms.core.add_bath %}
+            <a href="{% url 'core:bath-add' %}" class="btn btn-sm btn-success">
+                <i class="icon-add" aria-hidden="true"></i> {% trans "Add Bath" %}
+            </a>
+        {% endif %}
+    </h1>
+    {% include "babybuddy/filter.html" %}
+    <div class="table-responsive">
+        <table class="table table-instances table-borderless table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>{% trans "Actions" %}</th>
+                    <th>{% trans "Time" %}</th>
+                    {% if not unique_child %}
+                        <th>{% trans "Child" %}</th>
+                    {% endif %}
+                    <th>{% trans "Notes" %}</th>
+                    <th>{% trans "Tags" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bath in object_list %}
+                    <tr>
+                        <td>
+                            <div class="btn-group btn-group-sm"
+                                 role="group"
+                                 aria-label="{% trans "Actions" %}">
+                                {% if perms.core.change_bath %}
+                                    <a href="{% url 'core:bath-update' bath.id %}"
+                                       class="btn btn-primary"
+                                       aria-label="{% trans "Edit" %}"><i class="icon-update" aria-hidden="true"></i></a>
+                                {% endif %}
+                                {% if perms.core.delete_bath %}
+                                    <a href="{% url 'core:bath-delete' bath.id %}"
+                                       class="btn btn-danger"
+                                       aria-label="{% trans "Delete" %}"><i class="icon-delete" aria-hidden="true"></i></a>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <th scope="row">{{ bath.time|datetime_short }}</th>
+                        {% if not unique_child %}
+                            <td><a href="{% url 'core:child' bath.child.slug %}">{{ bath.child }}</a></td>
+                        {% endif %}
+                        <td>{{ bath.notes|default_if_none:"" }}</td>
+                        <td>{% include "core/render_tag_list.html" with tags=bath.tags.all %}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="{% if unique_child %}4{% else %}5{% endif %}">{% trans "No baths found." %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "babybuddy/paginator.html" %}
+{% endblock %}

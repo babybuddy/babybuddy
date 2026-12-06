@@ -103,6 +103,10 @@ urlpatterns = [
     path("height/add/", views.HeightAdd.as_view(), name="height-add"),
     path("height/<int:pk>/", views.HeightUpdate.as_view(), name="height-update"),
     path("height/<int:pk>/delete/", views.HeightDelete.as_view(), name="height-delete"),
+    path("baths/", views.BathList.as_view(), name="bath-list"),
+    path("baths/add/", views.BathAdd.as_view(), name="bath-add"),
+    path("baths/<int:pk>/", views.BathUpdate.as_view(), name="bath-update"),
+    path("baths/<int:pk>/delete/", views.BathDelete.as_view(), name="bath-delete"),
     path("medication/", views.MedicationList.as_view(), name="medication-list"),
     path("medication/add/", views.MedicationAdd.as_view(), name="medication-add"),
     path(

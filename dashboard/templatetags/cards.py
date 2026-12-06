@@ -906,6 +906,25 @@ def card_tummytime_day(context, child, date=None):
     }
 
 
+@register.inclusion_tag("cards/bath_last.html", takes_context=True)
+def card_bath_last(context, child):
+    """Information about the child's most recent bath."""
+    bath = (
+        models.Bath.objects.filter(child=child)
+        .filter(**_filter_data_age(context, "time"))
+        .first()
+    )
+    return {
+        "type": "bath",
+        "bath": bath,
+        "child": child,
+        "can_add": context["request"].user.has_perm("core.add_bath"),
+        "can_edit": _can_change(context, "bath"),
+        "empty": bath is None,
+        "hide_empty": _hide_empty(context),
+    }
+
+
 @register.inclusion_tag("cards/medication_last.html", takes_context=True)
 def card_medication_last(context, child):
     """

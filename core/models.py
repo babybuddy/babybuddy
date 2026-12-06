@@ -481,6 +481,32 @@ class HeightPercentile(models.Model):
         ]
 
 
+class Bath(models.Model):
+    model_name = "bath"
+
+    child = models.ForeignKey(
+        "Child", on_delete=models.CASCADE, related_name="baths", verbose_name=_("Child")
+    )
+    time = models.DateTimeField(default=timezone.localtime, verbose_name=_("Time"))
+    notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
+    tags = TaggableManager(blank=True, through=Tagged)
+
+    class Meta:
+        default_permissions = ("view", "add", "change", "delete")
+        ordering = ["-time", "-pk"]
+        indexes = [
+            models.Index(fields=["child", "-time"], name="core_bath_child_time_idx")
+        ]
+        verbose_name = _("Bath")
+        verbose_name_plural = _("Baths")
+
+    def clean(self):
+        validate_time(self.time, "time")
+
+    def __str__(self):
+        return str(_("Bath"))
+
+
 class Note(models.Model):
     model_name = "note"
     child = models.ForeignKey(

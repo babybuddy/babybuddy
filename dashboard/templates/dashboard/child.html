@@ -33,6 +33,9 @@
         {% if perms.core.view_sleep %}
             <div class="col-sm-6 col-lg-4">{% card_sleep_last object %}</div>
         {% endif %}
+        {% if perms.core.view_bath %}
+            <div class="col-sm-6 col-lg-4">{% card_bath_last object %}</div>
+        {% endif %}
         {% if perms.core.view_medication %}
             <div class="col-sm-6 col-lg-4">{% card_medication_last object %}</div>
         {% endif %}

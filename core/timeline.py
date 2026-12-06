@@ -6,6 +6,7 @@ from django.utils import timezone, timesince
 from django.utils.translation import gettext as _
 
 from core.models import (
+    Bath,
     DiaperChange,
     Feeding,
     Note,
@@ -35,6 +36,8 @@ def get_objects(date, child=None, user=None):
     def permitted(model_name):
         return user is None or user.has_perm(f"core.view_{model_name}")
 
+    if permitted("bath"):
+        _add_baths(min_date, max_date + timedelta(seconds=1), events, child, user)
     if permitted("diaperchange"):
         _add_diaper_changes(min_date, max_date, events, child)
     if permitted("feeding"):
@@ -298,6 +301,30 @@ def _add_medication(min_date, max_date, events, child):
                     "tags": instance.tags.all(),
                 }
             )
+
+
+def _add_baths(min_date, next_day, events, child, user):
+    baths = (
+        Bath.objects.filter(time__gte=min_date, time__lt=next_day)
+        .select_related("child")
+        .prefetch_related("tags")
+    )
+    if child:
+        baths = baths.filter(child=child)
+    can_edit = user is None or user.has_perm("core.change_bath")
+    for bath in baths:
+        events.append(
+            {
+                "time": timezone.localtime(bath.time),
+                "event": _("%(child)s had a bath.") % {"child": bath.child.first_name},
+                "details": [bath.notes] if bath.notes else [],
+                "edit_link": (
+                    reverse("core:bath-update", args=[bath.pk]) if can_edit else None
+                ),
+                "model_name": bath.model_name,
+                "tags": bath.tags.all(),
+            }
+        )
 
 
 def _add_notes(min_date, max_date, events, child):

@@ -16,6 +16,7 @@ from core import models
 from babybuddy import models as babybuddy_models
 from webhooks import models as webhooks_models
 
+from .permissions import BathPermissions
 from . import serializers, filters
 
 
@@ -155,6 +156,15 @@ class MedicationViewSet(viewsets.ModelViewSet):
         if suffix:
             name = f"{name} {suffix}"
         return name
+
+
+class BathViewSet(viewsets.ModelViewSet):
+    queryset = models.Bath.objects.prefetch_related("tags")
+    serializer_class = serializers.BathSerializer
+    filterset_class = filters.BathFilter
+    permission_classes = (BathPermissions,)
+    ordering_fields = ("time", "id")
+    ordering = ("-time", "-id")
 
 
 class NoteViewSet(viewsets.ModelViewSet):

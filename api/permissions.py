@@ -12,3 +12,11 @@ class BabyBuddyDjangoModelPermissions(DjangoModelPermissions):
         "PATCH": ["%(app_label)s.change_%(model_name)s"],
         "DELETE": ["%(app_label)s.delete_%(model_name)s"],
     }
+
+
+class BathPermissions(BabyBuddyDjangoModelPermissions):
+    perms_map = {
+        **BabyBuddyDjangoModelPermissions.perms_map,
+        "HEAD": ["%(app_label)s.view_%(model_name)s"],
+        "PUT": ["%(app_label)s.change_%(model_name)s"],
+    }

@@ -26,7 +26,7 @@ more.
 
 With the default group permissions, a caregiver can:
 
-- view children, timers, feedings, diaper changes, sleep entries, medication,
+- view children, timers, feedings, diaper changes, sleep entries, baths, medication,
   temperature, weight, notes and tummy time;
 - add and edit feedings, diaper changes, sleep entries, timers, medication,
   temperature, weight, notes and tummy time, through both the web interface and
