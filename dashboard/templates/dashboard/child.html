@@ -1,5 +1,5 @@
 {% extends "babybuddy/page.html" %}
-{% load breadcrumb cards i18n %}
+{% load breadcrumb cards i18n features %}
 {% block title %}
     {% trans "Dashboard" %} - {{ object }}
 {% endblock %}
@@ -11,47 +11,48 @@
     <li class="breadcrumb-item active" aria-current="page">{% trans "Dashboard" %}</li>
 {% endblock %}
 {% block content %}
+    {% feature_access as activity %}
     <div id="dashboard-child"
          class="row"
          data-masonry='{"percentPosition": true }'>
-        {% if perms.core.view_timer %}
+        {% if activity.timer.view %}
             <div class="col-sm-6 col-lg-4">{% card_timer_list object %}</div>
         {% endif %}
-        {% if perms.core.view_feeding %}
+        {% if activity.feeding.view %}
             <div class="col-sm-6 col-lg-4">{% card_feeding_last object %}</div>
         {% endif %}
-        {% if perms.core.view_note %}
+        {% if activity.note.view %}
             <div class="col-sm-6 col-lg-4">{% card_notes_recent object %}</div>
         {% endif %}
-        {% if perms.core.view_diaperchange %}
+        {% if activity.diaperchange.view %}
             <div class="col-sm-6 col-lg-4">{% card_diaperchange_last object %}</div>
         {% endif %}
-        {% if perms.core.view_pumping %}
+        {% if activity.pumping.view %}
             <div class="col-sm-6 col-lg-4">{% card_pumping_last object %}</div>
             <div class="col-sm-6 col-lg-4">{% card_pumping_recent object %}</div>
         {% endif %}
-        {% if perms.core.view_sleep %}
+        {% if activity.sleep.view %}
             <div class="col-sm-6 col-lg-4">{% card_sleep_last object %}</div>
         {% endif %}
-        {% if perms.core.view_medication %}
+        {% if activity.medication.view %}
             <div class="col-sm-6 col-lg-4">{% card_medication_last object %}</div>
         {% endif %}
-        {% if perms.core.view_feeding %}
+        {% if activity.feeding.view %}
             <div class="col-sm-6 col-lg-4">{% card_feeding_last_method object %}</div>
             <div class="col-sm-6 col-lg-4">{% card_feeding_recent object %}</div>
         {% endif %}
         <div class="col-sm-6 col-lg-4">{% card_statistics object %}</div>
-        {% if perms.core.view_sleep %}
+        {% if activity.sleep.view %}
             <div class="col-sm-6 col-lg-4">{% card_sleep_recent object %}</div>
             <div class="col-sm-6 col-lg-4">{% card_sleep_naps_day object %}</div>
         {% endif %}
-        {% if perms.core.view_tummytime %}
+        {% if activity.tummytime.view %}
             <div class="col-sm-6 col-lg-4">{% card_tummytime_day object %}</div>
         {% endif %}
-        {% if perms.core.view_diaperchange %}
+        {% if activity.diaperchange.view %}
             <div class="col-sm-6 col-lg-4">{% card_diaperchange_types object %}</div>
         {% endif %}
-        {% if perms.core.view_feeding %}
+        {% if activity.feeding.view %}
             <div class="col-sm-6 col-lg-4">{% card_breastfeeding object %}</div>
         {% endif %}
     </div>

@@ -74,6 +74,23 @@
                     {% endwith %}
                 </div>
             </fieldset>
+            <fieldset class="mb-3" aria-describedby="hidden-features-help">
+                <legend>{% trans "Hidden features" %}</legend>
+                <p id="hidden-features-help" class="form-text">
+                    {% trans "Select the activities and measurements you want to hide." %}
+                </p>
+                {{ form_settings.hidden_features.errors }}
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-2">
+                    {% for choice in form_settings.hidden_features %}
+                        <div class="col">
+                            <div class="form-check">
+                                {{ choice.tag }}
+                                <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
             <fieldset>
                 <legend>{% trans "API" %}</legend>
                 <div class="form-group row">
