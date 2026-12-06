@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-from rest_framework.permissions import DjangoModelPermissions
+from rest_framework.exceptions import PermissionDenied
+from rest_framework.permissions import DjangoModelPermissions, SAFE_METHODS
+
+from babybuddy.activity_features import FEATURE_DISABLED_MESSAGE, feature_enabled
 
 
 class BabyBuddyDjangoModelPermissions(DjangoModelPermissions):
@@ -12,3 +15,17 @@ class BabyBuddyDjangoModelPermissions(DjangoModelPermissions):
         "PATCH": ["%(app_label)s.change_%(model_name)s"],
         "DELETE": ["%(app_label)s.delete_%(model_name)s"],
     }
+
+    def has_permission(self, request, view):
+        if not super().has_permission(request, view):
+            return False
+        if request.method in SAFE_METHODS or getattr(
+            view, "_ignore_model_permissions", False
+        ):
+            return True
+        model = self._queryset(view).model
+        if model._meta.app_label == "core" and not feature_enabled(
+            request, model._meta.model_name
+        ):
+            raise PermissionDenied(FEATURE_DISABLED_MESSAGE, code="feature_disabled")
+        return True

@@ -2,6 +2,7 @@
 import secrets
 from copy import deepcopy
 from rest_framework import serializers
+from rest_framework.exceptions import PermissionDenied as APIPermissionDenied
 from rest_framework.exceptions import ValidationError
 
 from django.conf import settings
@@ -15,6 +16,11 @@ from taggit.serializers import TagListSerializerField, TaggitSerializer
 
 from core import models
 from babybuddy import models as babybuddy_models
+from babybuddy.activity_features import (
+    FEATURE_DISABLED_MESSAGE,
+    Feature,
+    feature_enabled,
+)
 from webhooks import models as webhooks_models
 
 
@@ -83,6 +89,10 @@ class CoreModelWithDurationSerializer(CoreModelSerializer):
             timer = attrs.pop("timer")
             if timer is None:
                 raise ValidationError({"timer": "This field may not be null."})
+            if not feature_enabled(self.context["request"], Feature.TIMER):
+                raise APIPermissionDenied(
+                    FEATURE_DISABLED_MESSAGE, code="feature_disabled"
+                )
             if not timer.can_be_consumed_by(self.context["request"].user):
                 raise PermissionDenied("You do not have permission to consume timers.")
 

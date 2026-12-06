@@ -6,6 +6,7 @@ from django.contrib.auth.forms import PasswordChangeForm, UserCreationForm
 from django.contrib.auth.models import Group
 from django.utils.translation import gettext_lazy as _
 
+from .activity_features import Feature
 from .models import Settings
 from .widgets import DateTimeInput
 
@@ -126,6 +127,14 @@ class UserForm(forms.ModelForm):
 class UserPasswordForm(PasswordChangeForm):
     class Meta:
         fields = ["old_password", "new_password1", "new_password2"]
+
+
+class SiteFeaturesForm(forms.Form):
+    disabled_features = forms.MultipleChoiceField(
+        choices=Feature.choices,
+        required=False,
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "form-check-input"}),
+    )
 
 
 class UserSettingsForm(forms.ModelForm):

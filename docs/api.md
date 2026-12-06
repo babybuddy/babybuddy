@@ -47,6 +47,11 @@ an API request, set the request `Authorization` header to `Token <user-key>`. E.
 If no `Authorization` header set, or the key is not valid the API will return
 `403 Forbidden` with additional details in the response body.
 
+When a superuser disables an activity or measurement in Site Settings, write
+requests for that feature return `403 Forbidden`. Authorized clients can still
+read existing records. If timers are disabled, clients cannot use a timer to
+create a duration-based record.
+
 ## Schema
 
 The API schema in [OpenAPI format](https://swagger.io/specification/) can be

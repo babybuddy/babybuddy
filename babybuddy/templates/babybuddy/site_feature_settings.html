@@ -1,0 +1,39 @@
+{% extends "babybuddy/page.html" %}
+{% load i18n %}
+{% block title %}
+    {% trans "Feature controls" %}
+{% endblock %}
+{% block breadcrumbs %}
+    <li class="breadcrumb-item">{% trans "Site" %}</li>
+    <li class="breadcrumb-item">
+        <a href="{% url 'babybuddy:site_settings' %}">{% trans "Settings" %}</a>
+    </li>
+    <li class="breadcrumb-item active">{% trans "Feature controls" %}</li>
+{% endblock %}
+{% block content %}
+    <h1>{% trans "Feature controls" %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <fieldset class="mb-3" aria-describedby="disabled-features-help">
+            <legend>{% trans "Disabled features" %}</legend>
+            <p id="disabled-features-help" class="form-text">
+                {% blocktrans trimmed %}
+                    Selected features are read-only for everyone, including API clients. Existing records remain visible.
+                {% endblocktrans %}
+            </p>
+            {{ form.disabled_features.errors }}
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-2">
+                {% for choice in form.disabled_features %}
+                    <div class="col">
+                        <div class="form-check">
+                            {{ choice.tag }}
+                            <label class="form-check-label"
+                                   for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
+    </form>
+{% endblock %}

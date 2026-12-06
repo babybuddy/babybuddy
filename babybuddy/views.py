@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.mixins import UserPassesTestMixin
 from django.contrib.auth.views import LogoutView as LogoutViewBase
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.exceptions import BadRequest
@@ -29,6 +30,7 @@ from django.views.generic.edit import (
     CreateView,
     DeleteView,
     FormMixin,
+    FormView,
     SingleObjectTemplateResponseMixin,
     UpdateView,
 )
@@ -38,7 +40,9 @@ from axes.utils import reset
 from django_filters.views import FilterView
 
 from babybuddy import forms
+from babybuddy.activity_features import Feature, disabled_features
 from babybuddy.mixins import LoginRequiredMixin, PermissionRequiredMixin, StaffOnlyMixin
+from babybuddy.models import SiteFeatures
 
 
 def csrf_failure(request, reason=""):
@@ -204,6 +208,31 @@ def handle_api_regenerate_request(request) -> bool:
         messages.success(request, _("User API key regenerated."))
         return True
     return False
+
+
+class SiteFeatureSettings(LoginRequiredMixin, UserPassesTestMixin, FormView):
+    form_class = forms.SiteFeaturesForm
+    template_name = "babybuddy/site_feature_settings.html"
+    success_url = reverse_lazy("babybuddy:site-features")
+
+    def test_func(self):
+        return self.request.user.is_superuser
+
+    def get_initial(self):
+        return {"disabled_features": list(disabled_features(self.request))}
+
+    def form_valid(self, form):
+        selection = set(form.cleaned_data["disabled_features"])
+        SiteFeatures.objects.update_or_create(
+            pk=1,
+            defaults={
+                "disabled_features": [
+                    feature for feature in Feature.values if feature in selection
+                ]
+            },
+        )
+        messages.success(self.request, _("Feature controls saved."))
+        return super().form_valid(form)
 
 
 class UserSettings(LoginRequiredMixin, View):
