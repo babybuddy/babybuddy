@@ -18,7 +18,7 @@
             <legend>{% trans "Disabled features" %}</legend>
             <p id="disabled-features-help" class="form-text">
                 {% blocktrans trimmed %}
-                    Selected features are read-only for everyone, including API clients. Existing records remain visible.
+                    Selected features are hidden from the dashboard and menus. Existing records remain read-only, including through the API.
                 {% endblocktrans %}
             </p>
             {{ form.disabled_features.errors }}

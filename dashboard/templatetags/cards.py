@@ -26,7 +26,10 @@ def _can_view(context, model_name):
     included by the dashboard template, which guards the single-model cards;
     this is for the cards that combine several models in one place.
     """
-    return context["request"].user.has_perm(f"core.view_{model_name}")
+    request = context["request"]
+    return request.user.has_perm(f"core.view_{model_name}") and feature_enabled(
+        request, model_name
+    )
 
 
 def _can_change(context, model_name):

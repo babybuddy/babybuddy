@@ -141,6 +141,56 @@ class SiteFeatureControlsTests(TestCase):
                     self.client.post(reverse(name, args=args)).status_code, 403
                 )
 
+    def test_disabled_features_disappear_from_dashboard_menus_and_reports(self):
+        end = timezone.now()
+        Sleep.objects.create(
+            child=self.child,
+            start=end - timedelta(hours=1),
+            end=end,
+            nap=True,
+            notes="Existing nap",
+        )
+        dashboard = reverse("dashboard:dashboard-child", args=[self.child.slug])
+        reports = reverse("reports:report-list", args=[self.child.slug])
+        sleep_report = reverse(
+            "reports:report-sleep-pattern-child", args=[self.child.slug]
+        )
+        sleep_list = reverse("core:sleep-list")
+        self.assertContains(self.client.get(dashboard), "Average nap duration")
+        self.assertContains(self.client.get(reports), sleep_report)
+
+        self.set_disabled(
+            Feature.BMI,
+            Feature.HEAD_CIRCUMFERENCE,
+            Feature.HEIGHT,
+            Feature.NOTE,
+            Feature.SLEEP,
+            Feature.TEMPERATURE,
+            Feature.TIMER,
+            Feature.WEIGHT,
+        )
+        page = self.client.get(dashboard)
+        for removed in (
+            'id="nav-measurements-menu-link"',
+            'id="nav-timer-menu-link"',
+            f'href="{sleep_list}"',
+            f'href="{reverse("core:note-list")}"',
+            "Last Sleep",
+            "Recent Notes",
+            "Average nap duration",
+        ):
+            with self.subTest(removed=removed):
+                self.assertNotContains(page, removed)
+        self.assertContains(page, "Last Feeding")
+        self.assertContains(page, 'id="nav-activity-menu-link"')
+        self.assertNotContains(self.client.get(reports), sleep_report)
+        self.assertContains(self.client.get(sleep_list), "Existing nap")
+
+        self.set_disabled(*Feature.values)
+        page = self.client.get(dashboard)
+        self.assertNotContains(page, 'id="nav-activity-menu-link"')
+        self.assertNotContains(page, 'id="nav-quick-add-link"')
+
     def test_disabled_timer_cannot_be_started_restarted_or_consumed(self):
         timer = Timer.objects.create(
             child=self.child,
