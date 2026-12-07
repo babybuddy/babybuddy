@@ -124,8 +124,12 @@ class SizeForecastUnitTests(TestCase):
         r = forecast([("2026-11-25", 5), ("2026-12-05", 5.5)], "size_03", self.today)
         self.assertEqual(r["change_on"], "2027-01-04")
 
+    @patch("core.diaper_size_services.Child")
     @patch("core.diaper_size_services.Weight")
-    def test_permission_and_unit_conversion(self, model):
+    def test_permission_and_unit_conversion(self, model, child_model):
+        child_model.objects.get.return_value = NS(
+            diaper_brand="", diaper_size_limits={}
+        )
         now = datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
         user = Mock()
         user.has_perm.return_value = False

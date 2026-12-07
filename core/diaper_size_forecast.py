@@ -50,9 +50,9 @@ def size_reference(size):
     }
 
 
-def forecast(points, size, today):
+def forecast(points, size, today, reference=None):
     """Estimate when the last two measured days' trend reaches the size limit."""
-    reference = size_reference(size)
+    reference = size_reference(size) if reference is None else reference
     result = {
         "status": "unconfigured" if reference is None else "insufficient",
         "reference": reference,

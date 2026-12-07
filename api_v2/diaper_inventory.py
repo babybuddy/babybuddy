@@ -32,6 +32,8 @@ class SizeReferenceSource(Schema):
 
 
 class SizeReference(Schema):
+    kind: str = "average"
+    brand: str = ""
     min_kg: float | None
     max_kg: float | None
     sources: list[SizeReferenceSource]

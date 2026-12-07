@@ -36,3 +36,16 @@ required. Stock calculations remain on the server.
 Deployment requires core migrations 0058–0059 and notifications migration 0002.
 Back up the database before upgrading. No historical stock is created or inferred
 by these migrations.
+
+## Brand weight ranges
+
+Open the child's profile and choose **Edit → Diaper weight limits → Use my
+brand's ranges**. Optionally enter a brand/model and copy the minimum and maximum
+weights from the package for each size. Values are in kilograms; leave a bound
+blank when the package does not specify it. Save the profile to apply the ranges
+only to that child.
+
+The size-change estimate uses the configured upper weight limit. These are
+commercial size references, not clinical growth targets. To remove your custom
+ranges, select **Use default ranges** and save. The original average ranges are
+restored. Stock quantities and recorded measurements are unchanged.

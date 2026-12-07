@@ -3768,3 +3768,35 @@ msgstr "Não informado"
 
 msgid "Estimated weight"
 msgstr "Peso estimado"
+
+msgid "Diaper weight limits"
+msgstr "Limites de peso das fraldas"
+
+msgid "Use default ranges"
+msgstr "Usar faixas padrão"
+
+msgid "Use my brand's ranges"
+msgstr "Usar as faixas da minha marca"
+
+msgid "Choose default ranges to restore the original reference when saving."
+msgstr "Selecione as faixas padrão para restaurar a referência original ao salvar."
+
+msgid "Diaper brand/model"
+msgstr "Marca/modelo da fralda"
+
+msgid "Optional. Use the weight ranges printed on your diaper package."
+msgstr "Opcional. Use as faixas de peso indicadas na embalagem da sua fralda."
+
+#, python-format
+msgid "Minimum weight — %(size)s (kg)"
+msgstr "Peso mínimo — %(size)s (kg)"
+
+#, python-format
+msgid "Maximum weight — %(size)s (kg)"
+msgstr "Peso máximo — %(size)s (kg)"
+
+msgid "The maximum must be positive and greater than the minimum."
+msgstr "O máximo deve ser positivo e maior que o mínimo."
+
+msgid "Enter valid weight limits for all seven diaper sizes."
+msgstr "Informe limites de peso válidos para os sete tamanhos de fralda."

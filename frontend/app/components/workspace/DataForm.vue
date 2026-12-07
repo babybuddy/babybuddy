@@ -9,6 +9,8 @@ import { changeMeasurementUnit } from "../../lib/measurementUnits";
 import { breastFields, breastValues } from "../../lib/breastSide";
 import { intervalFields, intervalValues } from "../../lib/activityRecency";
 import { treatmentFields, treatmentValues } from "../../lib/treatmentFields";
+import DiaperBrandFields from "./DiaperBrandFields.vue";
+import { isDiaperBrandField } from "../../lib/diaperBrandFields";
 import ToggleChoice from "./ToggleChoice.vue";
 import FormField from "./FormField.vue";
 import { Button } from "../ui/button";
@@ -95,6 +97,7 @@ const sections = computed(() => {
     values,
   ).filter(
     (item) =>
+      !isDiaperBrandField(item.name) &&
       !item.advanced &&
       item.type !== "hidden" &&
       !(
@@ -301,6 +304,15 @@ function submit() {
           />
         </div>
       </details>
+      <DiaperBrandFields
+        :fields="
+          visibleFields.filter((field) => isDiaperBrandField(field.name))
+        "
+        :values="values"
+        :errors="errors"
+        :t="t"
+        @update="updateValue"
+      />
       <slot />
     </fieldset>
     <div class="workspace-actions form-actions">

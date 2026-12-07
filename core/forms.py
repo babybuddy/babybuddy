@@ -1,3 +1,4 @@
+from core.diaper_brand_forms import DiaperBrandFields
 from core.simultaneous_pumping_forms import SimultaneousPumpingFields
 from core.food_forms import FoodFields
 from core.feeding_quantity_forms import FeedingQuantityFields
@@ -314,7 +315,7 @@ class BottleFeedingForm(FeedingQuantityFields, CoreModelForm, TaggableModelForm)
         }
 
 
-class ChildForm(ChildIntervalFields, forms.ModelForm):
+class ChildForm(DiaperBrandFields, ChildIntervalFields, forms.ModelForm):
     class Meta:
         model = models.Child
         fields = [
@@ -328,6 +329,8 @@ class ChildForm(ChildIntervalFields, forms.ModelForm):
             "diaper_interval_mode",
             "diaper_interval_minutes",
             "diaper_daily_target",
+            "diaper_limit_mode",
+            "diaper_brand",
         ]
         if settings.BABY_BUDDY["ALLOW_UPLOADS"]:
             fields.append("picture")

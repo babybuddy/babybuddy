@@ -1,3 +1,4 @@
+from core.diaper_brand_validation import validate_limits as validate_diaper_limits
 from core.offline_models import OfflineOperation
 from core.food_models import Food, FeedingFood
 from core.diaper_inventory_tracking import DiaperInventoryTracking
@@ -215,6 +216,16 @@ class BMI(models.Model):
 
 
 class Child(models.Model):
+    diaper_brand = models.CharField(
+        max_length=120,
+        blank=True,
+        default="",
+        verbose_name=_("Diaper brand/model"),
+        help_text=_("Optional. Use the weight ranges printed on your diaper package."),
+    )
+    diaper_size_limits = models.JSONField(
+        default=dict, blank=True, validators=[validate_diaper_limits]
+    )
     sex = models.CharField(
         max_length=4,
         blank=True,
