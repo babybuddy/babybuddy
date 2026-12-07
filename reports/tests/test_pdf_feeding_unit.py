@@ -106,14 +106,13 @@ class BreakdownTests(SimpleTestCase):
             is_active=True,
             settings=NS(feeding_volume_unit="ml", feeding_weight_unit="kg"),
         )
-        with patch.object(queries, "Child"), patch.object(
-            queries, "Feeding"
-        ) as feeding, patch.object(queries, "FeedingFood") as portions, patch.object(
-            queries, "access_expired", return_value=False
-        ), patch.object(
-            queries, "breast_insight", return_value={}
-        ), queries.timezone.override(
-            "UTC"
+        with (
+            patch.object(queries, "Child"),
+            patch.object(queries, "Feeding") as feeding,
+            patch.object(queries, "FeedingFood") as portions,
+            patch.object(queries, "access_expired", return_value=False),
+            patch.object(queries, "breast_insight", return_value={}),
+            queries.timezone.override("UTC"),
         ):
             portions.objects.select_related.return_value._iterable_class = ModelIterable
             feeding.objects.filter.return_value.filter.return_value.prefetch_related.return_value.order_by.return_value = [

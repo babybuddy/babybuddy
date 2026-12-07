@@ -72,16 +72,13 @@ class IncidentPdfTests(SimpleTestCase):
             notes="Full note " * 100,
             get_intensity_display=lambda: "",
         )
-        with patch.object(
-            queries, "SOURCES", [("Incident", "time", "Incidents")]
-        ), patch.object(queries, "models") as models, patch.object(
-            queries, "access_expired", return_value=False
-        ), patch.object(
-            queries, "care_insights", return_value=[]
-        ), patch.object(
-            queries, "append_snapshot"
-        ), override(
-            "en"
+        with (
+            patch.object(queries, "SOURCES", [("Incident", "time", "Incidents")]),
+            patch.object(queries, "models") as models,
+            patch.object(queries, "access_expired", return_value=False),
+            patch.object(queries, "care_insights", return_value=[]),
+            patch.object(queries, "append_snapshot"),
+            override("en"),
         ):
             models.Incident.objects.filter.return_value.order_by.return_value.select_related.return_value = [
                 row
