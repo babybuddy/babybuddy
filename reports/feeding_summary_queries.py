@@ -10,16 +10,17 @@ from core.food_models import FeedingFood
 from core.feeding_quantities import CANONICAL, LABELS, convert, preferred_unit
 from .feeding_summary import BREAST_METHODS, summarize_feedings
 from .care_analysis_queries import breast_insight
+from .feeding_breakdown import feeding_breakdown
 
 
-def feeding_summary(user, child_id, days=30, end_date=None):
+def feeding_summary(user, child_id, days=30, end_date=None, *, include_breakdown=False):
     if (
         not user.is_active
         or access_expired(user)
         or not user.has_perms(("core.view_child", "core.view_feeding"))
     ):
         raise PermissionDenied
-    if days not in (1, 7, 30, 90):
+    if type(days) is not int or not 1 <= days <= 365:
         raise ValueError("Unsupported period")
     child = Child.objects.get(pk=child_id)
     end_date = end_date or timezone.localdate()
@@ -63,8 +64,17 @@ def feeding_summary(user, child_id, days=30, end_date=None):
         for row in rows
     ]
     result = summarize_feedings(normalized, lower, upper)
+    breakdown = (
+        feeding_breakdown(normalized, lower, upper) if include_breakdown else None
+    )
+    if breakdown is not None:
+        result["breakdown"] = breakdown
     result["insights"] = [breast_insight(child, min(end_date, timezone.localdate()))]
-    for item in [result, *result["foods"]]:
+    for item in [
+        result,
+        *result["foods"],
+        *(breakdown["amounts"] if breakdown else []),
+    ]:
         for kind in ("volume", "weight"):
             amount = item[kind]
             unit = preferred_unit(user, kind)

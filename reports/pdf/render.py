@@ -7,6 +7,9 @@ from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
 from .feeding import feeding_html, feeding_metrics
 from .care_insights import insights_html
+from .duration import duration_label
+from .feeding_infographics import feeding_infographics
+from .incidents import incident_table
 
 STYLE = """
 @page { size: A4; margin: 16mm 17mm; @bottom-right { content: counter(page); color: #51686e; font-size: 8pt; } }
@@ -19,6 +22,7 @@ h2 { font-size: 17pt; margin: 0 0 8pt; line-height: 1.4; }
 p { margin: 0 0 9pt; color: #51686e; overflow-wrap: anywhere; }
 .hero { background: #eaf3f1; border-radius: 10pt; padding: 16pt; margin: 18pt 0; break-inside: avoid; }
 .metric { font-size: 19pt; color: #237f86; font-weight: bold; }
+.sleep-clock { break-before: page; break-after: page; } .sleep-clock .note { font-size: 8pt; }
 section { margin-top: 20pt; } .summary { break-inside: avoid; break-after: avoid; }
 .care-insight { break-inside: avoid; border: 1pt solid #d9e5e2; border-top: 3pt solid #286c59; border-radius: 8pt; padding: 12pt; }
 .care-insight h3 { margin-top: 0; }
@@ -39,7 +43,7 @@ h2, h3 { break-after: avoid; }
 .feeding-metrics { display: flex; flex-wrap: wrap; gap: 8pt; margin: 10pt 0; }
 .feeding-metric { background: #eaf3f1; border-radius: 6pt; padding: 9pt; width: 28%; break-inside: avoid; }
 .feeding-metric span { display: block; font-size: 8pt; color: #51686e; }
-.feeding-metric strong { display: block; font-size: 15pt; color: #183e47; }
+.feeding-metric strong { display: block; font-size: 14pt; color: #183e47; }
 .feeding-highlights { display: flex; flex-wrap: wrap; gap: 8pt; margin: 12pt 0; }
 .food-highlight { width: 44%; border: 1pt solid #d9e5e2; border-radius: 6pt; padding: 8pt; break-inside: avoid; }
 .food-highlight h3 { font-size: 10pt; margin: 0 0 6pt; }
@@ -51,6 +55,26 @@ h2, h3 { break-after: avoid; }
 .food-table tr { break-inside: avoid; }
 .food-table th:first-child { width: 23%; }
 .food-table th:nth-child(2) { width: 12%; }
+.feeding-comparison { border: 1pt solid #d9e5e2; border-radius: 8pt; padding: 12pt; break-inside: avoid; }
+.feeding-comparison h2 { font-size: 15pt; }
+.feeding-comparison h3 { font-size: 11pt; margin: 12pt 0 8pt; }
+.feeding-comparison .metric { font-size: 14pt; }
+.feeding-bar-label { display: flex; justify-content: space-between; gap: 10pt; font-size: 10pt; }
+.feeding-bar-label strong { max-width: 70%; overflow-wrap: anywhere; }
+.feeding-bar-label span { white-space: nowrap; }
+.feeding-track { height: 8pt; background: #eaf3f1; border-radius: 4pt; margin: 4pt 0 9pt; }
+.feeding-fill { height: 8pt; background: #237f86; border-radius: 4pt; }
+.feeding-comparison .small { margin: 8pt 0 0; }
+.incident-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 8.5pt; margin: 10pt 0; }
+.incident-table thead { display: table-header-group; }
+.incident-table th { text-align: start; background: #eaf3f1; }
+.incident-table th, .incident-table td { padding: 8pt 6pt; border-bottom: 1pt solid #d9e5e2; vertical-align: top; overflow-wrap: anywhere; }
+.incident-table th:first-child { width: 19%; }
+.incident-table th:nth-child(2) { width: 24%; }
+.incident-table th:nth-child(3) { width: 16%; }
+.incident-table td:last-child { white-space: pre-wrap; }
+.incident-table tr { break-inside: avoid; }
+.incident-time { display: block; color: #51686e; font-size: 8pt; }
 """
 
 
@@ -165,6 +189,10 @@ def report_html(snapshot, summary):
         "</div>",
     ]
     parts.append(feeding_metrics(snapshot.get("feeding_summary")))
+    parts.append(feeding_infographics(snapshot.get("feeding_summary")))
+    from .sleep_clock import clock_html
+
+    parts.append(clock_html(snapshot.get("sleep_pattern"), "#237f86"))
     parts.append(insights_html(snapshot.get("insights", [])))
     for section in summary["sections"]:
         parts.extend(
@@ -183,21 +211,11 @@ def report_html(snapshot, summary):
                 ),
             ]
         )
-        if section["peak"] is not None:
-            window = ["00:00-05:59", "06:00-11:59", "12:00-17:59", "18:00-23:59"][
-                section["peak"]
-            ]
-            parts.append(
-                paragraph(
-                    _("The most frequently recorded time window was %(window)s.")
-                    % {"window": window}
-                )
-            )
         for unit, value in section["totals"].items():
             parts.append(
                 paragraph(
-                    _("Recorded duration: %(value)s %(unit)s.")
-                    % {"value": number_format(value, 1), "unit": _(unit)},
+                    _("Recorded duration: %(duration)s.")
+                    % {"duration": duration_label(value * 3600)},
                     "metric",
                 )
             )
@@ -247,7 +265,12 @@ def report_html(snapshot, summary):
                         "small",
                     )
                 )
-        elif not points and section["count"] >= 2 and section["active_days"] >= 2:
+        elif (
+            section["kind"] != "Incidents"
+            and not points
+            and section["count"] >= 2
+            and section["active_days"] >= 2
+        ):
             parts.extend(
                 [
                     bars(section["buckets"]),
@@ -298,7 +321,9 @@ def report_html(snapshot, summary):
         parts.append("</div>")
         if section["kind"] == "Feeding":
             parts.append(feeding_html(snapshot.get("feeding_summary")))
-        if section["highlights"]:
+        if section["kind"] == "Incidents":
+            parts.append(incident_table(section["highlights"]))
+        elif section["highlights"]:
             parts.append(
                 paragraph(
                     _("Achieved milestones")
@@ -320,9 +345,17 @@ def deny_external_resource(url, *args, **kwargs):
     raise ValueError("External PDF resources are disabled.")
 
 
-def render_pdf(snapshot, summary):
+def render_pdf(snapshot, summary, theme="current"):
     from weasyprint import HTML
+    from .options import validate_theme
+    from .gentle import report_html as gentle_html
 
+    validate_theme(theme)
     return HTML(
-        string=report_html(snapshot, summary), url_fetcher=deny_external_resource
+        string=(
+            report_html(snapshot, summary)
+            if theme == "current"
+            else gentle_html(snapshot, summary, theme)
+        ),
+        url_fetcher=deny_external_resource,
     ).write_pdf()

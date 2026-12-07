@@ -216,7 +216,7 @@ class FeedingSummaryTests(SimpleTestCase):
         )
         user.has_perms.assert_called_with(("core.view_child", "core.view_feeding"))
         with self.assertRaises(ValueError):
-            queries.feeding_summary(user, 12, 3)
+            queries.feeding_summary(user, 12, 366)
         user.has_perms.return_value = False
         with self.assertRaises(PermissionDenied):
             queries.feeding_summary(user, 12)
@@ -277,7 +277,7 @@ class FeedingSummaryTests(SimpleTestCase):
         self.assertIn("food-table", html)
         self.assertIn("Not recorded", feeding_metrics(data))
         self.assertIn(
-            "min", feeding_metrics(data | {"breast_count": 1, "breast_seconds": 30})
+            "30 s", feeding_metrics(data | {"breast_count": 1, "breast_seconds": 30})
         )
         user = Mock(is_active=True)
         user.has_perm.side_effect = lambda permission: permission == "core.view_feeding"
@@ -293,7 +293,9 @@ class FeedingSummaryTests(SimpleTestCase):
             )
         self.assertEqual(result["feeding_summary"], data)
         self.assertEqual(permissions, ["core.view_feeding"])
-        summary.assert_called_once_with(user, 7, 7, date(2026, 11, 30))
+        summary.assert_called_once_with(
+            user, 7, 7, date(2026, 11, 30), include_breakdown=True
+        )
 
     def test_report_catalog_dispatches_food_summary_without_graph_conversion(self):
         from reports import services

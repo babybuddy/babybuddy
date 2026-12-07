@@ -7,6 +7,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db.models import Q
 from django.utils import timezone, translation
+from django.utils.translation import gettext as _
 from core.models import Child
 from reports.models import PDFReport
 from .queries import authorize, snapshot
@@ -14,13 +15,25 @@ from .domain import period, summarize
 from .languages import resolve
 from .render import render_pdf
 from .storage import write_pdf, open_pdf
+from .options import validate_theme
+from .story_queries import enrich_story
+from .sleep_queries import append_sleep_window
 
 
-def create_report(user, child_id, days, end, language=None):
+def create_report(user, child_id, days, end, language=None, theme="current"):
     authorize(user)
     if not settings.CELERY_ENABLED:
         raise ValidationError("Report generation is disabled.")
-    period(end, days)
+    try:
+        period(end, days)
+        validate_theme(theme)
+    except ValueError as error:
+        message = (
+            _("Unsupported PDF theme")
+            if str(error) == "Unsupported PDF theme"
+            else _("Unsupported period")
+        )
+        raise ValidationError(message) from error
     if end > timezone.localdate():
         raise ValidationError("The end date cannot be in the future.")
     child = Child.objects.get(pk=child_id)
@@ -28,6 +41,9 @@ def create_report(user, child_id, days, end, language=None):
     zone = timezone.get_current_timezone_name()
     with translation.override(language):
         data, permissions = snapshot(user, child, days, end, zone)
+        append_sleep_window(user, child, data, permissions, zone)
+        if theme != "current":
+            enrich_story(user, child, data, permissions, zone)
     if not data["records"]:
         raise ValidationError("There is not enough data to generate this report.")
     return PDFReport.objects.create(
@@ -37,6 +53,7 @@ def create_report(user, child_id, days, end, language=None):
         end_date=end,
         language=language,
         timezone=zone,
+        theme=theme,
         snapshot=data,
         permissions=permissions,
     )
@@ -70,7 +87,7 @@ def generate_report(report_id):
             if not summary:
                 raise ValueError("Empty snapshot")
             active.update(status="rendering", updated_at=timezone.now())
-            content = render_pdf(report.snapshot, summary)
+            content = render_pdf(report.snapshot, summary, theme=report.theme)
             name = f"{report.id}-{token}.pdf"
             write_pdf(name, content)
             active.update(

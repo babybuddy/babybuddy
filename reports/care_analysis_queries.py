@@ -46,7 +46,7 @@ def growth_insight(user, child, kind, cutoff):
     return section
 
 
-def breast_insight(child, cutoff):
+def breast_insight(child, cutoff, duration_formatter=None):
     upper = timezone.make_aware(datetime.combine(cutoff + timedelta(days=1), time.min))
     eligible = models.Feeding.objects.filter(
         child=child,
@@ -66,13 +66,15 @@ def breast_insight(child, cutoff):
         [(row.end - row.start).total_seconds() for row in rows]
     )
     latest = timezone.localtime(rows[0].end).date().isoformat() if rows else None
-    section = feeding_section(analysis, latest)
-    section["metrics"], section["comparison"] = feeding_visual(analysis, latest)
+    section = feeding_section(analysis, latest, duration_formatter)
+    section["metrics"], section["comparison"] = feeding_visual(
+        analysis, latest, duration_formatter
+    )
     section["details_label"] = _("How to read these numbers")
     return section
 
 
-def care_insights(user, child_id, end_date=None):
+def care_insights(user, child_id, end_date=None, *, duration_formatter=None):
     if (
         not user.is_active
         or access_expired(user)
@@ -86,7 +88,7 @@ def care_insights(user, child_id, end_date=None):
         if user.has_perm(f"core.view_{kind}"):
             sections.append(growth_insight(user, child, kind, cutoff))
     if user.has_perm("core.view_feeding"):
-        sections.append(breast_insight(child, cutoff))
+        sections.append(breast_insight(child, cutoff, duration_formatter))
     if user.has_perm("core.view_weight") and user.has_perm("core.view_height"):
         sections.append(bmi_insight(user, child, cutoff))
     return sections

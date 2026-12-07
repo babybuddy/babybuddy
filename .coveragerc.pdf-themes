@@ -1,0 +1,19 @@
+[run]
+source =
+    reports.models
+    dashboard.workspace.i18n
+    reports.pdf.options
+    reports.pdf.domain
+    reports.pdf.service
+    reports.pdf.render
+    reports.pdf.gentle
+    reports.pdf.story_queries
+    reports.pdf.sleep_queries
+    reports.pdf.sleep_clock
+    reports.sleep_pattern
+    reports.feeding_summary_queries
+    api_v2.pdf_reports
+data_file = data/.coverage.pdf-themes
+[report]
+fail_under = 95
+show_missing = True

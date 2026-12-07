@@ -1,0 +1,18 @@
+[run]
+source =
+    reports.feeding_breakdown
+    reports.care_analysis_queries
+    reports.care_analysis_presentation
+    reports.care_infographics
+    reports.feeding_summary_queries
+    reports.pdf.duration
+    reports.pdf.domain
+    reports.pdf.incidents
+    reports.pdf.feeding_infographics
+    reports.pdf.feeding
+    reports.pdf.queries
+    reports.pdf.render
+data_file = data/.coverage.pdf-feeding
+[report]
+fail_under = 95
+show_missing = True

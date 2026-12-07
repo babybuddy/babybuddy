@@ -72,7 +72,9 @@ curves, explicit units and shareable reports instead of isolated dashboard cards
 
 ### Inside an exported report
 
-Choose **7, 30 or 90 days**, an end date and the PDF language. The generated
+Choose **7, 30, 90, 180 or 365 days**, an end date, the PDF language and a theme:
+**Current**, **Blue keepsake** or **Pink keepsake**. Theme selection is independent
+of the child's reference profile and does not change WHO comparisons. The generated
 report combines a period overview with the topics for which usable records
 exist: growth, care patterns, foods and developmental achievements. It does not
 fill gaps with invented care events. Growth pages can include WHO reference
@@ -80,7 +82,7 @@ curves; food pages keep weight and volume separate; milestone details retain
 the observation date and source.
 
 [Open the complete fictional example PDF](../assets/reports/synthetic-care-report.pdf).
-This is a six-page report produced by the application's current PDF renderer.
+This is a six-page example produced before theme selection and the sleep clock were added.
 For this documentation preview, generation was invoked locally against the
 isolated fixture database; it does not validate production queue delivery.
 
@@ -121,3 +123,38 @@ final date and may use earlier measurements or sessions outside the report
 period; the dates are displayed. The Android summary and measurement reports
 consume the same server-calculated narratives. Existing downloaded PDFs retain
 their original snapshot; generate a new report to include these analyses.
+
+### Breastfeeding sides and readable quantities in PDFs
+
+New PDFs compare how often each breast was used and show the most used side,
+including ties. A session using both breasts counts once for each side. Time
+is shown separately for left-only, right-only and both-breast sessions: the
+application does not infer separate times inside a bilateral session.
+
+Durations use hours, minutes and seconds, including breastfeeding comparisons.
+Feeding quantities identify their type (such as formula or breast milk) and
+unit, with separate charts for volume and weight. Missing quantities remain
+unknown; breastfeeding duration is never converted into milk volume. Existing
+PDF downloads keep their original content; generate a new report for these changes.
+
+Incident sections list every recorded incident in the selected period, with the
+local date and time, situation, recorded intensity and notes. Missing intensity
+stays unspecified. The table preserves all incidents rather than selecting only
+five recent entries, and does not infer a clinical diagnosis.
+
+### A 24-hour sleep clock
+
+The clock uses the last **90 days ending on the report's end date**, even for a
+shorter or annual report. Its sun half represents 06:00–18:00; its moon half
+represents 18:00–06:00. Sessions are grouped by their local start time.
+
+Separate arcs and labels show average start and end times for daytime and night
+sleep, with average session duration and the number of sessions and recorded days.
+Clock times use circular means so that times around midnight are handled correctly.
+At least two completed sessions per group are needed. Open or incomplete sessions
+at the cutoff are excluded and counted. These are descriptive summaries, not sleep
+targets or a claim that the child slept continuously throughout an arc.
+
+The PDF API accepts `theme: "current"`, `"blue"` or `"pink"` (default `"current"`)
+and an integer `days` from 1 through 365. The report list includes available themes,
+suggested periods and `max_days`. Existing generated PDFs retain their snapshots.

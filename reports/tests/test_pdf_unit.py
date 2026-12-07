@@ -71,7 +71,7 @@ class DomainTests(SimpleTestCase):
             self.assertTrue(any(b["count"] is None for b in sleep["buckets"]))
             self.assertEqual(sleep["buckets"][-1]["end"], data["end"])
         with self.assertRaises(ValueError):
-            domain.period(NOW.date(), 8)
+            domain.period(NOW.date(), 366)
         data["records"] = []
         self.assertIsNone(domain.summarize(data))
 
@@ -131,6 +131,7 @@ class QueryTests(SimpleTestCase):
             date=NOW.date(),
             notes="notes",
             situation="Reflux",
+            get_intensity_display=lambda: "Moderate",
             dosage=2,
             amount=0.12,
             amount_kind="volume",
@@ -202,6 +203,7 @@ class ServiceTests(SimpleTestCase):
     def setUp(self):
         self.model = patch.object(service, "PDFReport").start()
         self.auth = patch.object(service, "authorize").start()
+        patch.object(service, "append_sleep_window").start()
         self.addCleanup(patch.stopall)
         self.user = MagicMock()
 
@@ -255,6 +257,7 @@ class ServiceTests(SimpleTestCase):
             permissions=[],
             language="en",
             timezone="UTC",
+            theme="current",
             snapshot=example(),
         )
         self.model.objects.select_related.return_value.get.return_value = report
@@ -366,7 +369,12 @@ class BoundaryTests(SimpleTestCase):
 
     def test_api_success_errors_and_stream_headers(self):
         report = NS(
-            id=uuid4(), days=7, end_date=NOW.date(), status="ready", created_at=NOW
+            id=uuid4(),
+            days=7,
+            end_date=NOW.date(),
+            status="ready",
+            created_at=NOW,
+            theme="current",
         )
         request = NS(user="user")
         with (
@@ -506,6 +514,7 @@ class ExtendedContentTests(SimpleTestCase):
             patch.object(service, "Child"),
             patch.object(service, "PDFReport") as model,
             patch.object(service, "snapshot", return_value=(example(), [])) as snapshot,
+            patch.object(service, "append_sleep_window"),
             patch.object(service.timezone, "localdate", return_value=NOW.date()),
         ):
             for language in ("en-us", "pt-br"):

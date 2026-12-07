@@ -2,10 +2,11 @@
 
 from collections import Counter
 from datetime import date, timedelta
+from .options import MAX_DAYS
 
 
 def period(end, days):
-    if days not in (7, 30, 90):
+    if type(days) is not int or not 1 <= days <= MAX_DAYS:
         raise ValueError("Unsupported period")
     return end - timedelta(days=days - 1), end
 
@@ -18,7 +19,7 @@ def summarize(snapshot):
     ]
     if not records:
         return None
-    step = 1 if snapshot["days"] == 7 else 7
+    step = 1 if snapshot["days"] <= 7 else 7 if snapshot["days"] <= 90 else 30
     sections = []
     for kind in dict.fromkeys(r["kind"] for r in records):
         items = [r for r in records if r["kind"] == kind]
@@ -64,7 +65,7 @@ def summarize(snapshot):
                 ),
                 "highlights": (
                     [r for r in items if r.get("detail")]
-                    if kind == "Developmental milestones"
+                    if kind in ("Developmental milestones", "Incidents")
                     else [r for r in items if r.get("detail")][-5:]
                 ),
             }

@@ -124,4 +124,8 @@ scope may be recorded as `draft`, with explicit open questions.
 
 - [058 — Diaper Size Forecast and Rash](058-diaper-size-forecast-and-rash/spec.md): médias de peso por tamanho e assadura opcional; peso estimado na área de Peso. API 3.5.3 implantada e Android 3.6.2+50 publicado no atualizador; validação física pendente.
 
+- [061 — PDF Feeding Infographics](061-pdf-feeding-infographics/spec.md): implementado e validado no Jatobá; peito mais usado, tempo por lado, durações legíveis, quantidades identificadas e intercorrências completas no PDF.
+
 - [060 — Diaper Brand Weight Limits](060-diaper-brand-weight-limits/spec.md): marca e limites por criança no perfil, referência personalizada na previsão; implementação local e validação automatizada, sem publicação.
+
+- [062 — Gentle Care PDF Themes](062-gentle-care-pdf-themes/spec.md): temas atual/azul/rosa na API e Nuxt, até 365 dias e relógio de sono de 24 horas com médias dos últimos 90 dias; validado no Jatobá, não publicado.

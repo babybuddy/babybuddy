@@ -73,7 +73,14 @@ class CareAnalysisIntegrationTests(TestCase):
             pdf, permissions = snapshot(
                 self.user, self.child, 7, self.now.date(), "UTC"
             )
-            self.assertEqual(pdf["insights"], sections)
+            self.assertEqual(pdf["insights"][:2], sections[:2])
+            self.assertEqual(pdf["insights"][3:], sections[3:])
+            printed, screen = pdf["insights"][2], sections[2]
+            self.assertEqual(printed["metrics"][0]["value"], "20 min")
+            self.assertEqual(screen["metrics"][0]["value"], "20.0 min")
+            self.assertEqual(printed["paragraphs"][2], screen["paragraphs"][2])
+            for key in ("status", "position", "label", "description"):
+                self.assertEqual(printed["comparison"][key], screen["comparison"][key])
             self.assertTrue(
                 {"core.view_weight", "core.view_height", "core.view_feeding"}
                 <= set(permissions)

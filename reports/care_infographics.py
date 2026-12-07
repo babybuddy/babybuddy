@@ -117,14 +117,19 @@ def who_comparison(kind, value, bounds, age, corrected, sex, reason=""):
     return result
 
 
-def feeding_visual(analysis, latest):
+def feeding_visual(analysis, latest, duration_formatter=None):
     metrics = []
     comparison = None
     if analysis:
         metrics.append(
             metric(
                 _("Latest breastfeeding"),
-                _("%(value)s min") % {"value": number(analysis["seconds"] / 60, 1)},
+                (
+                    duration_formatter(analysis["seconds"])
+                    if duration_formatter
+                    else _("%(value)s min")
+                    % {"value": number(analysis["seconds"] / 60, 1)}
+                ),
                 day(latest),
             )
         )
@@ -132,18 +137,33 @@ def feeding_visual(analysis, latest):
             metrics.append(
                 metric(
                     _("Median · previous 7 days"),
-                    _("%(value)s min") % {"value": number(analysis["median"] / 60, 1)},
+                    (
+                        duration_formatter(analysis["median"])
+                        if duration_formatter
+                        else _("%(value)s min")
+                        % {"value": number(analysis["median"] / 60, 1)}
+                    ),
                     _("Latest session excluded"),
                 )
             )
             metrics.append(
                 metric(
                     _("Central 50% of durations"),
-                    _("%(lower)s–%(upper)s min")
-                    % {
-                        "lower": number(analysis["q1"] / 60, 1),
-                        "upper": number(analysis["q3"] / 60, 1),
-                    },
+                    (
+                        (
+                            _("%(lower)s–%(upper)s")
+                            % {
+                                "lower": duration_formatter(analysis["q1"]),
+                                "upper": duration_formatter(analysis["q3"]),
+                            }
+                        )
+                        if duration_formatter
+                        else _("%(lower)s–%(upper)s min")
+                        % {
+                            "lower": number(analysis["q1"] / 60, 1),
+                            "upper": number(analysis["q3"] / 60, 1),
+                        }
+                    ),
                     ngettext(
                         "%(count)s previous session",
                         "%(count)s previous sessions",
@@ -166,8 +186,16 @@ def feeding_visual(analysis, latest):
                 title=_("Previous 7 days · personal history"),
                 status="history-band",
                 label=label,
-                lower=_("Q1 · %(value)s min") % {"value": number(lower / 60, 1)},
-                upper=_("Q3 · %(value)s min") % {"value": number(upper / 60, 1)},
+                lower=(
+                    (_("Q1 · %(value)s") % {"value": duration_formatter(lower)})
+                    if duration_formatter
+                    else _("Q1 · %(value)s min") % {"value": number(lower / 60, 1)}
+                ),
+                upper=(
+                    (_("Q3 · %(value)s") % {"value": duration_formatter(upper)})
+                    if duration_formatter
+                    else _("Q3 · %(value)s min") % {"value": number(upper / 60, 1)}
+                ),
                 position=(
                     band_position(analysis["seconds"], lower, upper)
                     if upper > lower

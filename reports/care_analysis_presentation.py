@@ -70,13 +70,20 @@ def growth_section(kind, analysis, unit):
     return dict(kind=kind, title=title, paragraphs=paragraphs)
 
 
-def feeding_section(analysis, latest=None):
+def feeding_section(analysis, latest=None, duration_formatter=None):
     paragraphs = []
     if analysis is None:
         paragraphs.append(_("No completed breastfeeding recorded."))
     else:
         paragraphs.append(
-            _("Latest breastfeeding: %(minutes)s min on %(date)s.")
+            (
+                _("Latest breastfeeding: %(duration)s on %(date)s.")
+                % dict(
+                    duration=duration_formatter(analysis["seconds"]), date=day(latest)
+                )
+            )
+            if duration_formatter
+            else _("Latest breastfeeding: %(minutes)s min on %(date)s.")
             % dict(minutes=number(analysis["seconds"] / 60, 1), date=day(latest))
         )
         count = analysis["count"]
@@ -105,7 +112,15 @@ def feeding_section(analysis, latest=None):
                 )
             )
             paragraphs.append(
-                _("Previous durations ranged from %(minimum)s to %(maximum)s min.")
+                (
+                    _("Previous durations ranged from %(minimum)s to %(maximum)s.")
+                    % dict(
+                        minimum=duration_formatter(analysis["minimum"]),
+                        maximum=duration_formatter(analysis["maximum"]),
+                    )
+                )
+                if duration_formatter
+                else _("Previous durations ranged from %(minimum)s to %(maximum)s min.")
                 % dict(
                     minimum=number(analysis["minimum"] / 60, 1),
                     maximum=number(analysis["maximum"] / 60, 1),

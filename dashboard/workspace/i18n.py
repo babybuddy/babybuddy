@@ -187,6 +187,12 @@ def messages():
         "Portuguese": _("Portuguese"),
         "English": _("English"),
         "PDF language": _("PDF language"),
+        "PDF theme": _("PDF theme"),
+        "Current theme": _("Current theme"),
+        "Blue keepsake": _("Blue keepsake"),
+        "Pink keepsake": _("Pink keepsake"),
+        "180 days": _("180 days"),
+        "365 days (1 year)": _("365 days (1 year)"),
         "A story of care": _("A story of care"),
         "PDF care reports": _("PDF care reports"),
         "Generate a visual PDF with the meaningful moments and patterns in your records.": _(

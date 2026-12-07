@@ -106,7 +106,7 @@ class PdfIntegrationTests(TestCase):
         self.assertEqual(
             self.client.post(
                 "/api/v2/pdf-reports/",
-                {**self.payload, "days": 14},
+                {**self.payload, "days": 366},
                 content_type="application/json",
             ).status_code,
             422,

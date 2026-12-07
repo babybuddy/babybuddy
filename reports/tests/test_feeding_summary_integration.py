@@ -1,6 +1,6 @@
 """Database and Ninja contract checks, excluded from unit coverage."""
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from core.models import Child, Feeding
@@ -77,3 +77,38 @@ class FeedingSummaryIntegrationTests(TestCase):
         self.assertEqual(data["feeding_summary"]["foods"][0]["name"], "Apple")
         self.assertEqual(data["feeding_summary"]["weight"]["value"], 80)
         self.assertIn("core.view_feeding", permissions)
+        self.assertEqual(
+            data["feeding_summary"]["breakdown"]["amounts"],
+            [
+                {
+                    "type": "solid food",
+                    "volume": None,
+                    "weight": {"value": 80, "unit": "g"},
+                }
+            ],
+        )
+
+    def test_pdf_breast_sides_keep_bilateral_time_separate(self):
+        for method, minutes in [
+            ("left breast", 20),
+            ("right breast", 10),
+            ("both breasts", 30),
+        ]:
+            Feeding.objects.create(
+                child=self.child,
+                start=self.at,
+                end=self.at + timedelta(minutes=minutes),
+                type="breast milk",
+                method=method,
+            )
+        data, _ = snapshot(self.user, self.child, 7, date(2026, 11, 30), "UTC")
+        summary = data["feeding_summary"]
+        self.assertEqual(summary["breast_seconds"], 3600)
+        self.assertEqual(
+            summary["breakdown"]["sides"],
+            {
+                "left breast": {"count": 1, "seconds": 1200},
+                "right breast": {"count": 1, "seconds": 600},
+                "both breasts": {"count": 1, "seconds": 1800},
+            },
+        )

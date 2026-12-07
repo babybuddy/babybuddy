@@ -19,6 +19,7 @@ from .domain import period
 from reports.milestones import append_snapshot
 from reports.feeding_summary_queries import feeding_summary
 from reports.care_analysis_queries import care_insights
+from .duration import duration_label
 
 SOURCES = (
     ("Feeding", "start", "Feeding"),
@@ -140,6 +141,13 @@ def snapshot(user, child, days, end, zone):
                     "measurement_unit": measurement_unit,
                 }
             )
+            if model_name == "Incident":
+                result["records"][-1]["incident"] = dict(
+                    at=at.isoformat(),
+                    situation=str(row.situation),
+                    intensity=row.get_intensity_display() or _("Not specified"),
+                    notes=row.notes,
+                )
             if permission not in permissions:
                 permissions.append(permission)
     permission = "custom_activities.view_activityentry"
@@ -195,13 +203,17 @@ def snapshot(user, child, days, end, zone):
                     permissions.append(permission)
     if user.has_perm("core.view_feeding"):
         with timezone.override(zone):
-            food_summary = feeding_summary(user, child.pk, days, end)
+            food_summary = feeding_summary(
+                user, child.pk, days, end, include_breakdown=True
+            )
         if food_summary["count"] or food_summary["breast_seconds"]:
             result["feeding_summary"] = food_summary
             if "core.view_feeding" not in permissions:
                 permissions.append("core.view_feeding")
     with timezone.override(zone):
-        result["insights"] = care_insights(user, child.pk, end)
+        result["insights"] = care_insights(
+            user, child.pk, end, duration_formatter=duration_label
+        )
     for section in result["insights"]:
         required = (
             ["core.view_weight", "core.view_height"]

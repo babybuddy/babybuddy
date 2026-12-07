@@ -275,6 +275,8 @@ class CareAnalysisTests(SimpleTestCase):
                 permissions,
                 ["core.view_weight", "core.view_height", "core.view_feeding"],
             )
-            insights.assert_called_once_with(user, 7, NOW.date())
+            insights.assert_called_once_with(
+                user, 7, NOW.date(), duration_formatter=pdf.duration_label
+            )
         data = example() | {"insights": sections}
         self.assertIn("Historical analysis", render.report_html(data, summarize(data)))

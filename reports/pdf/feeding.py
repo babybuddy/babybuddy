@@ -4,6 +4,7 @@ from datetime import date
 from html import escape
 from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
+from .duration import duration_label
 
 
 def quantity(value):
@@ -22,16 +23,13 @@ def feeding_metrics(summary):
         (
             _("Breastfeeding time"),
             (
-                (
-                    _("%(minutes)s min")
-                    % {"minutes": number_format(summary["breast_seconds"] / 60, 1)}
-                )
+                duration_label(summary["breast_seconds"])
                 if summary["breast_count"] or summary["breast_seconds"]
                 else _("Not recorded")
             ),
         ),
-        (_("Recorded volume"), quantity(summary["volume"])),
-        (_("Recorded weight"), quantity(summary["weight"])),
+        (_("Total feeding volume"), quantity(summary["volume"])),
+        (_("Total feeding weight"), quantity(summary["weight"])),
     ]
     parts = ['<div class="feeding-metrics">']
     for label, value in metrics:

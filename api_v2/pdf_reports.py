@@ -9,6 +9,7 @@ from django.http import FileResponse, JsonResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from ninja import Router, Schema
+from pydantic import Field
 from ninja.errors import HttpError
 from ninja.security import django_auth
 from core.models import Child
@@ -16,15 +17,17 @@ from reports.models import PDFReport
 from reports.bmi_estimates import estimates
 from reports.pdf import service
 from reports.pdf.languages import choices
+from reports.pdf.options import MAX_DAYS, PERIODS
 
 router = Router(tags=["PDF reports"], auth=django_auth)
 
 
 class ReportInput(Schema):
     child_id: int
-    days: Literal[7, 30, 90]
+    days: int = Field(ge=1, le=MAX_DAYS, strict=True)
     end_date: date
     language: str | None = None
+    theme: Literal["current", "blue", "pink"] = "current"
 
 
 class ReportOutput(Schema):
@@ -33,6 +36,7 @@ class ReportOutput(Schema):
     end_date: date
     status: str
     created_at: str
+    theme: Literal["current", "blue", "pink"] = "current"
 
 
 class LanguageOutput(Schema):
@@ -45,6 +49,9 @@ class ReportList(Schema):
     enabled: bool
     today: date
     reports: list[ReportOutput]
+    themes: list[LanguageOutput]
+    periods: list[int]
+    max_days: int
 
 
 def output(report):
@@ -54,6 +61,7 @@ def output(report):
         end_date=report.end_date,
         status=report.status,
         created_at=report.created_at.isoformat(),
+        theme=report.theme,
     )
 
 
@@ -76,6 +84,13 @@ def listing(request, child_id: int):
         languages=choices(),
         today=timezone.localdate(),
         reports=[output(r) for r in reports],
+        themes=[
+            {"code": "current", "label": _("Current theme")},
+            {"code": "blue", "label": _("Blue keepsake")},
+            {"code": "pink", "label": _("Pink keepsake")},
+        ],
+        periods=list(PERIODS),
+        max_days=MAX_DAYS,
     )
 
 
@@ -88,6 +103,7 @@ def create(request, payload: ReportInput):
         payload.days,
         payload.end_date,
         payload.language,
+        payload.theme,
     )
     return result if isinstance(result, JsonResponse) else output(result)
 

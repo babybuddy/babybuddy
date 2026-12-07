@@ -3,6 +3,7 @@
 import uuid
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class PDFReport(models.Model):
@@ -13,6 +14,11 @@ class PDFReport(models.Model):
     end_date = models.DateField()
     language = models.CharField(max_length=20)
     timezone = models.CharField(max_length=64)
+    theme = models.CharField(
+        max_length=16,
+        default="current",
+        choices=[("current", _("Current")), ("blue", _("Blue")), ("pink", _("Pink"))],
+    )
     status = models.CharField(max_length=16, default="queued")
     snapshot = models.JSONField(default=dict)
     permissions = models.JSONField(default=list)
@@ -27,7 +33,11 @@ class PDFReport(models.Model):
         ordering = ["-created_at"]
         constraints = [
             models.CheckConstraint(
-                condition=models.Q(days__in=[7, 30, 90]), name="pdf_report_period"
-            )
+                condition=models.Q(days__gte=1, days__lte=365), name="pdf_report_period"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(theme__in=["current", "blue", "pink"]),
+                name="pdf_report_theme",
+            ),
         ]
         indexes = [models.Index(fields=["status", "updated_at"])]

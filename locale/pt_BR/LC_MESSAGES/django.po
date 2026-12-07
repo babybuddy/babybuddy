@@ -6650,3 +6650,281 @@ msgstr "O máximo deve ser positivo e maior que o mínimo."
 
 msgid "Enter valid weight limits for all seven diaper sizes."
 msgstr "Informe limites de peso válidos para os sete tamanhos de fralda."
+
+#: reports/pdf/duration.py
+#, python-format
+msgid "%(hours)s h"
+msgstr "%(hours)s h"
+
+#: reports/pdf/duration.py
+#, python-format
+msgid "%(seconds)s s"
+msgstr "%(seconds)s s"
+
+#: reports/pdf/feeding.py
+msgid "Total feeding volume"
+msgstr "Volume total da alimentação"
+
+#: reports/pdf/feeding.py
+msgid "Total feeding weight"
+msgstr "Peso total da alimentação"
+
+#: reports/pdf/render.py
+#, python-format
+msgid "Recorded duration: %(duration)s."
+msgstr "Duração registrada: %(duration)s."
+
+#: reports/pdf/feeding_infographics.py
+msgid "Breastfeeding by side"
+msgstr "Amamentação por peito"
+
+#: reports/pdf/feeding_infographics.py
+#, python-format
+msgid "Most used breast: %(side)s"
+msgstr "Peito mais usado: %(side)s"
+
+#: reports/pdf/feeding_infographics.py
+#, python-format
+msgid "%(count)s session"
+msgid_plural "%(count)s sessions"
+msgstr[0] "%(count)s mamada"
+msgstr[1] "%(count)s mamadas"
+
+#: reports/pdf/feeding_infographics.py
+msgid "Counts include sessions started in this period. Sessions using both breasts count once for each side."
+msgstr "A contagem considera mamadas iniciadas neste período. Mamadas com ambos os peitos contam uma vez para cada lado."
+
+#: reports/pdf/feeding_infographics.py
+msgid "Recorded time by side"
+msgstr "Tempo registrado por peito"
+
+#: reports/pdf/feeding_infographics.py
+msgid "Left breast only"
+msgstr "Somente peito esquerdo"
+
+#: reports/pdf/feeding_infographics.py
+msgid "Right breast only"
+msgstr "Somente peito direito"
+
+#: reports/pdf/feeding_infographics.py
+msgid "Time is limited to the selected period. Sessions using both breasts have no separate time per side; their duration is shown separately. Duration does not measure milk intake."
+msgstr "O tempo considera apenas o período selecionado. Mamadas com ambos os peitos não têm tempo separado por lado; sua duração é apresentada à parte. O tempo não mede o volume de leite ingerido."
+
+#: reports/pdf/feeding_infographics.py
+msgid "Feeding volume by type"
+msgstr "Volume da alimentação por tipo"
+
+#: reports/pdf/feeding_infographics.py
+msgid "Feeding weight by type"
+msgstr "Peso da alimentação por tipo"
+
+#: reports/pdf/feeding_infographics.py
+msgid "Quantities describe recorded amounts, not confirmed consumption. Breastfeeding time is not converted to volume."
+msgstr "As quantidades representam os valores registrados, não o consumo confirmado. O tempo de amamentação não é convertido em volume."
+
+#: reports/care_analysis_presentation.py
+#, python-format
+msgid "Latest breastfeeding: %(duration)s on %(date)s."
+msgstr "Última mamada no peito: %(duration)s em %(date)s."
+
+#: reports/care_analysis_presentation.py
+#, python-format
+msgid "Previous durations ranged from %(minimum)s to %(maximum)s."
+msgstr "As durações anteriores variaram de %(minimum)s a %(maximum)s."
+
+#: reports/care_infographics.py
+#, python-format
+msgid "%(lower)s–%(upper)s"
+msgstr "%(lower)s–%(upper)s"
+
+#: reports/care_infographics.py
+#, python-format
+msgid "Q1 · %(value)s"
+msgstr "Q1 · %(value)s"
+
+#: reports/care_infographics.py
+#, python-format
+msgid "Q3 · %(value)s"
+msgstr "Q3 · %(value)s"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "PDF theme"
+msgstr "Tema do PDF"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Current theme"
+msgstr "Tema atual"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Blue keepsake"
+msgstr "Caderninho azul"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Pink keepsake"
+msgstr "Caderninho rosa"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "180 days"
+msgstr "180 dias"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "365 days (1 year)"
+msgstr "365 dias (1 ano)"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Unsupported period"
+msgstr "Escolha um período de 1 a 365 dias."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Unsupported PDF theme"
+msgstr "Escolha um tema de PDF disponível."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Little days, loving care"
+msgstr "Pequenos dias, grandes cuidados"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "A keepsake of your child's recorded care and discoveries."
+msgstr "Um caderninho dos cuidados e das descobertas registrados da criança."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Inside this keepsake"
+msgstr "Neste caderninho"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Days without records do not mean care did not happen."
+msgstr "Dias sem registros não significam dias sem cuidado."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Sessions using this breast"
+msgstr "mamadas com este peito"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Time on this breast only"
+msgstr "tempo somente neste peito"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Both breasts: %(count)s sessions, %(duration)s recorded together."
+msgstr "Ambos os peitos: %(count)s mamadas, com %(duration)s registrados juntos."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Sessions using both breasts count once on each side. Their time is kept separate. Breastfeeding time does not measure milk intake."
+msgstr "Mamadas com ambos os peitos contam uma vez em cada lado. O tempo delas fica separado. Tempo de mamada não mede a quantidade de leite ingerida."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Recorded feeding quantities"
+msgstr "Quantidades registradas na alimentação"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "No feeding quantity with a known unit was recorded."
+msgstr "Não há quantidade de alimentação registrada com unidade conhecida."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Recorded meals"
+msgstr "Refeições registradas"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Recorded sleepy moments"
+msgstr "Os soninhos anotados"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "This is recorded sleep, not a daily average or a sleep-quality assessment."
+msgstr "Este é o sono registrado, não uma média diária ou avaliação da qualidade do sono."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Wet only"
+msgstr "Só xixi"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Solid only"
+msgstr "Só cocô"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Wet and solid"
+msgstr "Xixi e cocô"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Neither marked"
+msgstr "Nenhum dos dois marcado"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Each illustration identifies a category; the number gives its recorded count."
+msgstr "Cada ilustração identifica uma categoria; o número mostra a quantidade registrada."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Unconfirmed"
+msgstr "Sem confirmação"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Not given is an explicit record. Unconfirmed does not mean a dose was missed."
+msgstr "“Não dada” é uma marcação explícita. “Sem confirmação” não significa que uma dose foi esquecida."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Expressed milk is not a measure of milk consumed."
+msgstr "Leite extraído não é uma medida do leite consumido."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Percentiles are reference positions, not targets or a diagnosis. Theme colors do not change the reference."
+msgstr "Percentis são posições de referência, não metas ou diagnóstico. A cor do tema não muda a referência."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Source: WHO Child Growth Standards"
+msgstr "Fonte: Padrões de Crescimento Infantil da OMS"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "WHO reference is unavailable for these records."
+msgstr "A referência da OMS não está disponível para estes registros."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Calendar moments"
+msgstr "Momentos do calendário"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "A little clock of sleep"
+msgstr "Um reloginho do sono"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Night sleep · outer arc"
+msgstr "Sono da noite · arco externo"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Daytime sleep · inner arc"
+msgstr "Sono do dia · arco interno"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Average start: %(start)s · average end: %(end)s"
+msgstr "Início médio: %(start)s · fim médio: %(end)s"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Average session duration: %(duration)s"
+msgstr "Duração média por sono: %(duration)s"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Sessions: %(count)s · days with records: %(days)s"
+msgstr "Registros: %(count)s · dias com registros: %(days)s"
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Not enough records for an average."
+msgstr "Ainda não há registros suficientes para uma média."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "The recorded times do not have a defined circular mean."
+msgstr "Os horários registrados não têm uma média circular definida."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Last 90 days: %(start)s to %(end)s, independently of the report period."
+msgstr "Últimos 90 dias: %(start)s a %(end)s, independentemente do período do relatório."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Day: 06:00–18:00. Night: 18:00–06:00. Each session is grouped by its local start time. Arcs join average start and end times; they do not show continuous sleep or a clinical target."
+msgstr "Dia: 06h–18h. Noite: 18h–06h. Cada sono é agrupado pelo horário local em que começou. Os arcos ligam os horários médios de início e fim; não representam sono contínuo nem uma meta clínica."
+
+#: reports/pdf/gentle.py reports/pdf/sleep_clock.py
+msgid "Open or incomplete-at-cutoff sessions excluded from the averages: %(count)s."
+msgstr "Registros abertos ou não concluídos no corte excluídos das médias: %(count)s."
+
+msgid "Diaper rash markings: mild %(mild)s, moderate %(moderate)s, severe %(severe)s, unspecified %(unknown)s. Cream marked as used in %(cream)s changes."
+msgstr "Marcações de assadura: leve %(mild)s, moderada %(moderate)s, intensa %(severe)s, sem informação %(unknown)s. Uso de creme marcado em %(cream)s trocas."
+
+msgid "Given"
+msgstr "Dada"

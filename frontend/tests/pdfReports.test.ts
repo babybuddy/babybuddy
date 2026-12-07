@@ -36,6 +36,7 @@ describe("PDF reports", () => {
       days: 90,
       end_date: "2026-11-29",
       language: "en-us",
+      theme: "current",
     });
     expect(wrapper.get("a").attributes("href")).toBe(
       "/api/v2/pdf-reports/a/download/",
@@ -127,5 +128,30 @@ it("defaults to Portuguese and lets the person request English independently", a
     "pdf-reports",
     expect.objectContaining({ language: "en-us" }),
   );
+  wrapper.unmount();
+});
+
+it("selects the keepsake theme and annual period and shows the saved theme", async () => {
+  const request = vi.fn().mockResolvedValue(initial);
+  const wrapper = mountReport(request);
+  await flushPromises();
+  for (const theme of ["blue", "pink"]) {
+    await wrapper.get(`input[value="${theme}"]`).setValue();
+    await wrapper.get('input[value="365"]').setValue();
+    request.mockResolvedValueOnce(record).mockResolvedValueOnce({
+      ...initial,
+      reports: [{ ...record, theme, days: 365 }],
+    });
+    await wrapper.get("form").trigger("submit");
+    await flushPromises();
+    expect(request).toHaveBeenCalledWith(
+      "pdf-reports",
+      expect.objectContaining({ theme, days: 365 }),
+    );
+    expect(wrapper.get(".report-theme").text()).toContain(
+      theme === "blue" ? "Blue keepsake" : "Pink keepsake",
+    );
+  }
+  expect(wrapper.find('input[value="180"]').exists()).toBe(true);
   wrapper.unmount();
 });

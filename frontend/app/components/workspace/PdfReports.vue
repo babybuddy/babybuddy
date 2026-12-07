@@ -15,6 +15,7 @@ interface PdfReport {
   days: number;
   end_date: string;
   status: string;
+  theme?: string;
 }
 interface ReportList {
   languages: { code: string; label: string }[];
@@ -28,6 +29,7 @@ const reportLanguage = ref(
     : props.language.toLowerCase(),
 );
 const days = ref(30),
+  theme = ref("current"),
   endDate = ref(""),
   sending = ref(false),
   failure = ref("");
@@ -81,6 +83,7 @@ async function generate() {
       days: days.value,
       end_date: endDate.value,
       language: reportLanguage.value,
+      theme: theme.value,
     });
     if (child === props.childId) await reload();
   } catch (error) {
@@ -135,6 +138,8 @@ function dateLabel(value: string) {
               { days: 7, label: '7 days' },
               { days: 30, label: '30 days' },
               { days: 90, label: '90 days' },
+              { days: 180, label: '180 days' },
+              { days: 365, label: '365 days (1 year)' },
             ]"
             :key="option.days"
           >
@@ -144,6 +149,25 @@ function dateLabel(value: string) {
               :value="option.days"
               name="pdf-period"
             />{{ t(option.label) }}
+          </label>
+        </fieldset>
+        <fieldset :disabled="sending">
+          <legend>{{ t("PDF theme") }}</legend>
+          <label
+            v-for="option in [
+              { value: 'current', label: 'Current theme' },
+              { value: 'blue', label: 'Blue keepsake' },
+              { value: 'pink', label: 'Pink keepsake' },
+            ]"
+            :key="option.value"
+          >
+            <input
+              type="radio"
+              v-model="theme"
+              :value="option.value"
+              name="pdf-theme"
+            />
+            {{ t(option.label) }}
           </label>
         </fieldset>
         <label
@@ -177,6 +201,18 @@ function dateLabel(value: string) {
           <li v-for="report in data.reports" :key="report.id">
             <div>
               <strong>{{ t("Care report") }}</strong>
+              <span class="report-theme">
+                ·
+                {{
+                  t(
+                    report.theme === "blue"
+                      ? "Blue keepsake"
+                      : report.theme === "pink"
+                        ? "Pink keepsake"
+                        : "Current theme",
+                  )
+                }}</span
+              >
               <p>
                 {{
                   t("%(days)s days ending %(date)s")
