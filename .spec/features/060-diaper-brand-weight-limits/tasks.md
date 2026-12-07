@@ -74,3 +74,21 @@ RN e RN+ não constam na linha e serão registrados com limites abertos, sem atr
 faixas de outra linha à Máxima Proteção. XXXG consta na fonte, mas está fora dos
 sete tamanhos suportados e do escopo confirmado. A gravação no perfil será feita
 após confirmação da implantação, preservando os demais dados da criança.
+
+### Publication evidence
+
+- Backend commit `fc9d1cf7dfba16df1727e77cd0cd8606b07c0cc7` enviado a
+  `origin/master`; tag anotada `v3.6.0` enviada e destino confirmado por
+  `git ls-remote`. Alterações concorrentes não foram incluídas.
+- Docker no Jatobá: `uv sync --frozen`, compilação pt/pt_BR e
+  `uv run npm exec -- gulp lint` aprovados; `uv run npm exec -- gulp coverage`
+  aprovou 1.213 testes (5 ignorados) e 1 teste isolado adicional.
+- **Implantação pendente:** em 07/12/2026, a página Actions do GitHub informa que
+  os workflows deste fork foram suspensos por volume de uso e que um mantenedor
+  precisa reativá-los. Nenhum run foi criado para esse commit/tag. A leitura da
+  API de produção ainda não apresenta `diaper_brand` nem `diaper_limit_mode`.
+- **Huggies ainda não gravada:** cadastro depende da implantação confirmada.
+  Script preparado em `/tmp/configure-huggies.py`, com cópia prévia do perfil,
+  preservação dos demais campos e verificação da referência usada pela previsão.
+- Logs desta verificação no Jatobá:
+  `/home/jairomr/builds/babybuddy-diaper-brand.qrvJMO/release-{lint,tests}.log`.
