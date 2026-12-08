@@ -7,7 +7,7 @@ import plotly.graph_objs as go
 from reports import utils
 
 
-def bmi_change(objects):
+def bmi_change(objects, *, as_figure=False):
     """
     Create a graph showing bmi over time.
     :param objects: a QuerySet of BMI instances.
@@ -30,5 +30,7 @@ def bmi_change(objects):
     layout_args["yaxis"]["title"] = _("BMI")
 
     fig = go.Figure({"data": [trace], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

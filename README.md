@@ -4,26 +4,84 @@
 
 [![License](https://img.shields.io/badge/License-BSD%202--Clause-orange.svg)](https://opensource.org/licenses/BSD-2-Clause)
 [![Gitter](https://img.shields.io/gitter/room/nwjs/nw.js.svg)](https://gitter.im/babybuddy/Lobby)
-[![CI Status](https://github.com/babybuddy/babybuddy/actions/workflows/ci.yml/badge.svg)](https://github.com/babybuddy/babybuddy/actions/workflows/ci.yml)
-[![Coverage Status](https://coveralls.io/repos/github/babybuddy/babybuddy/badge.svg?branch=master)](https://coveralls.io/github/babybuddy/babybuddy?branch=master)
-[![Open in GitHub Codespaces ready-to-code](https://img.shields.io/badge/Codespace-ready--to--code-blue?logo=github)](https://codespaces.new/babybuddy/babybuddy?quickstart=1)
+[![CI Status](https://github.com/jairomr/babybuddy/actions/workflows/ci.yml/badge.svg)](https://github.com/jairomr/babybuddy/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces ready-to-code](https://img.shields.io/badge/Codespace-ready--to--code-blue?logo=github)](https://codespaces.new/jairomr/babybuddy?quickstart=1)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 A buddy for babies! Helps caregivers track sleep, feedings, diaper changes,
 tummy time and more to learn about and predict baby's needs without (_as much_)
 guess work.
 
-![Baby Buddy desktop view](screenshot.png)
+## New web interface
 
-![Baby Buddy mobile views](screenshot_mobile.png)
+This fork adds a responsive **Nuxt 4, Tailwind CSS and shadcn-vue** interface
+on top of Baby Buddy's Django backend. It includes:
 
-## 👾 Demo
+- A daily overview with quick actions, child selection and activity charts.
+- Daily and weekly timelines, a 24-hour activity clock and time distribution.
+- Medication treatments, upcoming doses, administration history and a calendar
+  for doses and appointments.
+- Timers and reusable countdown presets, such as a burping timer.
+- Notes with photos and file attachments: 10 MB per file, 90 MB per upload.
+- Tag categories, child profiles, account settings and user administration.
+- Light and dark themes, with translated labels and localized dates.
 
-A [demo of Baby Buddy](https://demo.baby-buddy.net) is available. The demo instance
-resets every hour. Login credentials are:
+![New web interface: notes and attachments](docs/assets/images/new-interface/web-notes.jpg)
 
-- Username: `admin`
-- Password: `admin`
+_Example of the actual web components rendered locally with fictional data.
+No family records or credentials are included._
+
+Daily care forms open inside the new interface. Reports remain in the classic
+interface while their migration is deferred. See the [frontend guide](frontend/README.md)
+and [feature specifications](.spec/features/README.md) for scope and validation.
+
+## Android companion app
+
+The new **Flutter Android app** lives in
+[jairomr/babybuddy-for-android](https://github.com/jairomr/babybuddy-for-android/tree/main/mobile).
+It connects to your Baby Buddy server using its address, username and password,
+and requires this fork's `/api/v2/` endpoints.
+
+<p>
+  <img src="docs/assets/images/new-interface/android-home.png" width="280" alt="Flutter app example: child selection and quick care timers">
+  <img src="docs/assets/images/new-interface/android-medications.png" width="280" alt="Flutter app example: upcoming medication doses and administration actions">
+</p>
+
+_Flutter widget previews with fictional demonstration data. These are examples,
+not a public demo account. The app normally starts at the server login screen._
+
+The app includes care logging, medication confirmation, timers, reusable
+countdowns and a journal with links back to the web platform. See its
+[setup and limitations](https://github.com/jairomr/babybuddy-for-android/blob/main/mobile/README.md)
+for Android requirements and build instructions. Native background countdown
+notifications are not yet available in the documented app version.
+
+## Run your own instance
+
+Container images include the compiled frontend and Django backend:
+
+```text
+ghcr.io/jairomr/babybuddy:latest
+ghcr.io/jairomr/babybuddy:1.0.7
+```
+
+Follow the [container deployment guide](deploy/release/README.md) for persistent
+`/config` storage, SQLite or PostgreSQL, HTTPS and upgrades. Use the
+[k3s development guide](deploy/k3s/README.md) for the isolated test environment.
+
+## Classic interface and upstream demo
+
+This project builds on [Baby Buddy](https://github.com/babybuddy/babybuddy).
+The [upstream demo](https://demo.baby-buddy.net) demonstrates the original
+interface; it does **not** demonstrate this fork's new web or Flutter interface.
+
+<details>
+<summary>Original Baby Buddy screenshots</summary>
+
+![Classic Baby Buddy desktop view](screenshot.png)
+![Classic Baby Buddy mobile views](screenshot_mobile.png)
+
+</details>
 
 ## 📘 Documentation
 
@@ -31,6 +89,7 @@ Visit [https://docs.baby-buddy.net](https://docs.baby-buddy.net) for full docume
 
 ### Additional documentation
 
+- [Project specifications and improvement planning](.spec/README.md)
 - [Security](/SECURITY.md)
 - [License](/LICENSE) (BSD-2 Clause)
 

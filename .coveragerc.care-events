@@ -1,0 +1,5 @@
+[run]
+source = api_v2.care_events,core.care_changes,core.change_models,core.migrations.0057_carechangerevision
+[report]
+show_missing = True
+fail_under = 95

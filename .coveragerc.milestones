@@ -1,0 +1,13 @@
+[run]
+source =
+    core.milestones
+    core.milestone_models
+    core.migrations.0052_developmentalmilestone
+    core.migrations.0051_milestoneachievement
+    api_v2.milestones
+branch = False
+data_file = data/.coverage.milestones
+
+[report]
+fail_under = 95
+show_missing = True

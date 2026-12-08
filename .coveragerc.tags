@@ -1,0 +1,6 @@
+[run]
+source = dashboard.workspace.form_projection
+data_file = data/.coverage.tags
+[report]
+fail_under = 95
+show_missing = True

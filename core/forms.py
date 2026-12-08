@@ -1,3 +1,8 @@
+from core.diaper_brand_forms import DiaperBrandFields
+from core.simultaneous_pumping_forms import SimultaneousPumpingFields
+from core.food_forms import FoodFields
+from core.feeding_quantity_forms import FeedingQuantityFields
+
 # -*- coding: utf-8 -*-
 from django import forms
 from django.forms import widgets
@@ -10,6 +15,9 @@ from django.utils.translation import gettext_lazy as _
 from taggit.forms import TagField, TagWidgetMixin
 
 from babybuddy.widgets import DateInput, DateTimeInput, TimeInput
+from core.breast_side_forms import PumpingFields, FeedingFields
+from core.measurement_forms import MeasurementFields
+from core.child_interval_forms import ChildIntervalFields
 from core import models
 from core.models import Timer
 from core.widgets import TagsEditor, ChildRadioSelect, PillRadioSelect
@@ -276,9 +284,12 @@ class BMIForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class BottleFeedingForm(CoreModelForm, TaggableModelForm):
+class BottleFeedingForm(FeedingQuantityFields, CoreModelForm, TaggableModelForm):
     fieldsets = [
-        {"fields": ["child", "type", "start", "amount"], "layout": "required"},
+        {
+            "fields": ["child", "type", "start", "amount_unit", "amount"],
+            "layout": "required",
+        },
         {"fields": ["notes", "tags"], "layout": "advanced"},
     ]
 
@@ -295,7 +306,7 @@ class BottleFeedingForm(CoreModelForm, TaggableModelForm):
 
     class Meta:
         model = models.Feeding
-        fields = ["child", "start", "type", "amount", "notes", "tags"]
+        fields = ["child", "start", "type", "amount", "amount_kind", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -304,13 +315,27 @@ class BottleFeedingForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class ChildForm(forms.ModelForm):
+class ChildForm(DiaperBrandFields, ChildIntervalFields, forms.ModelForm):
     class Meta:
         model = models.Child
-        fields = ["first_name", "last_name", "birth_date", "birth_time", "due_date"]
+        fields = [
+            "first_name",
+            "last_name",
+            "sex",
+            "birth_date",
+            "birth_time",
+            "due_date",
+            "feeding_interval_minutes",
+            "diaper_interval_mode",
+            "diaper_interval_minutes",
+            "diaper_daily_target",
+            "diaper_limit_mode",
+            "diaper_brand",
+        ]
         if settings.BABY_BUDDY["ALLOW_UPLOADS"]:
             fields.append("picture")
         widgets = {
+            "sex": PillRadioSelect(),
             "birth_date": DateInput(),
             "birth_time": TimeInput(),
             "due_date": DateInput(),
@@ -338,7 +363,10 @@ class ChildDeleteForm(forms.ModelForm):
         return instance
 
 
-class DiaperChangeForm(CoreModelForm, TaggableModelForm):
+from core.diaper_care_forms import DiaperCareFields
+
+
+class DiaperChangeForm(DiaperCareFields, CoreModelForm, TaggableModelForm):
     fieldsets = [
         {"fields": ["child", "time"], "layout": "required"},
         {
@@ -346,13 +374,24 @@ class DiaperChangeForm(CoreModelForm, TaggableModelForm):
             "layout": "choices",
             "layout_attrs": {"label": "Contents"},
         },
-        {"fields": ["color", "amount"]},
+        {"fields": ["color", "amount", "rash_cream", "rash_severity"]},
         {"layout": "advanced", "fields": ["notes", "tags"]},
     ]
 
     class Meta:
         model = models.DiaperChange
-        fields = ["child", "time", "wet", "solid", "color", "amount", "notes", "tags"]
+        fields = [
+            "child",
+            "time",
+            "wet",
+            "solid",
+            "color",
+            "amount",
+            "rash_cream",
+            "rash_severity",
+            "notes",
+            "tags",
+        ]
         widgets = {
             "child": ChildRadioSelect(),
             "color": PillRadioSelect(),
@@ -361,30 +400,63 @@ class DiaperChangeForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class FeedingForm(CoreModelForm, TaggableModelForm):
+class FeedingForm(
+    SimultaneousPumpingFields,
+    FoodFields,
+    FeedingQuantityFields,
+    FeedingFields,
+    CoreModelForm,
+    TaggableModelForm,
+):
     fieldsets = [
-        {"fields": ["child", "start", "end", "type", "method"], "layout": "required"},
-        {"fields": ["amount"]},
+        {
+            "fields": ["child", "start", "end", "type", "method"],
+            "layout": "required",
+        },
+        {"fields": ["food_entries", "last_breast", "amount_unit", "amount"]},
+        {
+            "fields": [
+                "simultaneous_pumping",
+                "pumping_side",
+                "pumping_method",
+                "pumping_amount_ml",
+            ]
+        },
         {"fields": ["notes", "tags"], "layout": "advanced"},
     ]
 
     class Meta:
         model = models.Feeding
-        fields = ["child", "start", "end", "type", "method", "amount", "notes", "tags"]
+        fields = [
+            "child",
+            "start",
+            "end",
+            "type",
+            "method",
+            "last_breast",
+            "amount",
+            "amount_kind",
+            "notes",
+            "tags",
+        ]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
             "end": DateTimeInput(),
             "type": PillRadioSelect(),
             "method": PillRadioSelect(),
+            "last_breast": PillRadioSelect(),
             "notes": forms.Textarea(attrs={"rows": 5}),
         }
 
 
-class HeadCircumferenceForm(CoreModelForm, TaggableModelForm):
+class HeadCircumferenceForm(MeasurementFields, CoreModelForm, TaggableModelForm):
+    measurement_field = "head_circumference"
+    quantity = "length"
+    unit = forms.ChoiceField(required=False)
     fieldsets = [
         {
-            "fields": ["child", "head_circumference", "date"],
+            "fields": ["child", "head_circumference", "unit", "date"],
             "layout": "required",
         },
         {"fields": ["notes", "tags"], "layout": "advanced"},
@@ -392,7 +464,7 @@ class HeadCircumferenceForm(CoreModelForm, TaggableModelForm):
 
     class Meta:
         model = models.HeadCircumference
-        fields = ["child", "head_circumference", "date", "notes", "tags"]
+        fields = ["child", "head_circumference", "unit", "date", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "date": DateInput(),
@@ -400,10 +472,13 @@ class HeadCircumferenceForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class HeightForm(CoreModelForm, TaggableModelForm):
+class HeightForm(MeasurementFields, CoreModelForm, TaggableModelForm):
+    measurement_field = "height"
+    quantity = "length"
+    unit = forms.ChoiceField(required=False)
     fieldsets = [
         {
-            "fields": ["child", "height", "date"],
+            "fields": ["child", "height", "unit", "date"],
             "layout": "required",
         },
         {"fields": ["notes", "tags"], "layout": "advanced"},
@@ -411,7 +486,7 @@ class HeightForm(CoreModelForm, TaggableModelForm):
 
     class Meta:
         model = models.Height
-        fields = ["child", "height", "date", "notes", "tags"]
+        fields = ["child", "height", "unit", "date", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "date": DateInput(),
@@ -476,16 +551,37 @@ class MedicationForm(CoreModelForm, TaggableModelForm):
         return None
 
 
-class PumpingForm(CoreModelForm, TaggableModelForm):
+class PumpingForm(PumpingFields, CoreModelForm, TaggableModelForm):
     fieldsets = [
         {"fields": ["child", "start", "end"], "layout": "required"},
-        {"fields": ["amount"]},
+        {
+            "fields": [
+                "amount_mode",
+                "amount",
+                "left_amount",
+                "right_amount",
+                "expression_method",
+                "amount_unit",
+            ]
+        },
         {"fields": ["notes", "tags"], "layout": "advanced"},
     ]
 
     class Meta:
         model = models.Pumping
-        fields = ["child", "start", "end", "amount", "notes", "tags"]
+        fields = [
+            "child",
+            "start",
+            "end",
+            "amount_mode",
+            "amount",
+            "left_amount",
+            "right_amount",
+            "expression_method",
+            "amount_unit",
+            "notes",
+            "tags",
+        ]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -529,14 +625,14 @@ class SleepForm(CoreModelForm, TaggableModelForm):
 class TagAdminForm(CoreModelForm):
     fieldsets = [
         {
-            "fields": ["name", "color"],
+            "fields": ["name", "color", "category"],
             "layout": "required",
         }
     ]
 
     class Meta:
         model = models.Tag
-        fields = ["name", "color"]
+        fields = ["name", "color", "category"]
         readonly_fields = ["slug"]
         widgets = {
             "color": widgets.TextInput(
@@ -545,10 +641,13 @@ class TagAdminForm(CoreModelForm):
         }
 
 
-class TemperatureForm(CoreModelForm, TaggableModelForm):
+class TemperatureForm(MeasurementFields, CoreModelForm, TaggableModelForm):
+    measurement_field = "temperature"
+    quantity = "temperature"
+    unit = forms.ChoiceField(required=False)
     fieldsets = [
         {
-            "fields": ["child", "temperature", "time"],
+            "fields": ["child", "temperature", "unit", "time"],
             "layout": "required",
         },
         {"fields": ["notes", "tags"], "layout": "advanced"},
@@ -556,7 +655,7 @@ class TemperatureForm(CoreModelForm, TaggableModelForm):
 
     class Meta:
         model = models.Temperature
-        fields = ["child", "temperature", "time", "notes", "tags"]
+        fields = ["child", "temperature", "unit", "time", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "time": DateTimeInput(),
@@ -607,10 +706,13 @@ class TummyTimeForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class WeightForm(CoreModelForm, TaggableModelForm):
+class WeightForm(MeasurementFields, CoreModelForm, TaggableModelForm):
+    measurement_field = "weight"
+    quantity = "weight"
+    unit = forms.ChoiceField(required=False)
     fieldsets = [
         {
-            "fields": ["child", "weight", "date"],
+            "fields": ["child", "weight", "unit", "date", "measured_time"],
             "layout": "required",
         },
         {"fields": ["notes", "tags"], "layout": "advanced"},
@@ -618,9 +720,10 @@ class WeightForm(CoreModelForm, TaggableModelForm):
 
     class Meta:
         model = models.Weight
-        fields = ["child", "weight", "date", "notes", "tags"]
+        fields = ["child", "weight", "unit", "date", "measured_time", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "date": DateInput(),
+            "measured_time": forms.TimeInput(attrs={"type": "time"}),
             "notes": forms.Textarea(attrs={"rows": 5}),
         }

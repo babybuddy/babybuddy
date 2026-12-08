@@ -3046,3 +3046,161 @@ msgstr ""
 
 #~ msgid "<b>Temperature</b>"
 #~ msgstr "<b>Sıcaklık</b>"
+
+msgid "A story of care"
+msgstr "Bir bakım öyküsü"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Kayıtlarınızdaki anları ve örüntüleri gösteren görsel bir PDF oluşturun."
+
+msgid "PDF care reports"
+msgstr "PDF bakım raporları"
+
+msgid "Report generation is disabled."
+msgstr "Rapor oluşturma devre dışı."
+
+msgid "Requesting report…"
+msgstr "Rapor isteniyor…"
+
+msgid "Generate PDF"
+msgstr "PDF oluştur"
+
+msgid "Care report"
+msgstr "Bakım raporu"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(date)s tarihinde biten %(days)s gün"
+
+msgid "Download PDF"
+msgstr "PDF indir"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Oluşturulan PDF dosyalarınız burada görünür."
+
+msgid "Queued"
+msgstr "Sırada"
+
+msgid "Analyzing records"
+msgstr "Kayıtlar inceleniyor"
+
+msgid "Building PDF"
+msgstr "PDF oluşturuluyor"
+
+msgid "Ready to download"
+msgstr "İndirilmeye hazır"
+
+msgid "Report generation failed. Please try again."
+msgstr "Rapor oluşturulamadı. Tekrar deneyin."
+
+msgid "Unable to generate the report."
+msgstr "Rapor istenemedi."
+
+msgid "PDF language"
+msgstr "PDF dili"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s - %(end)s"
+
+msgid "The period at a glance"
+msgstr "Döneme genel bakış"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Kaydedilen olaylar: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Bu dönemin %(days)s gününün %(active)s gününde kayıt var."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Bu öykü kaydedilen bakımı yansıtır. Kayıtsız günler bakım yapılmadığı anlamına gelmez. Yalnızca kullanılabilir verisi olan konular dahil edilir."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Kayıtlar: %(count)s. Kayıt olan günler: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "En çok kayıt olan saat aralığı %(window)s idi."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Kaydedilen süre: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Kaydedilen değerler %(first)s değerinden %(last)s %(unit)s değerine değişti."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Günlük veya haftalık olaylar. Çizgi, o aralıkta kayıt olmadığını gösterir."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Süreler bu dönemde başlayan kayıtları içerir ve dönemin sonunda kesilir."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Etkinlikler gelişim basamaklarını değil, oyun ve keşif fırsatlarını anlatır."
+
+msgid "Recent recorded moments"
+msgstr "Yakın zamanda kaydedilen anlar"
+
+msgid "Activities and discoveries"
+msgstr "Etkinlikler ve keşifler"
+
+msgid "Unsupported report language."
+msgstr "Desteklenmeyen rapor dili."
+
+msgid "The end date cannot be in the future."
+msgstr "Bitiş tarihi gelecekte olamaz."
+
+msgid "The report is not ready."
+msgstr "Rapor henüz hazır değil."
+
+msgid "End date"
+msgstr "Bitiş tarihi"
+
+msgid "7 days"
+msgstr "7 gün"
+
+msgid "30 days"
+msgstr "30 gün"
+
+msgid "90 days"
+msgstr "90 gün"
+
+msgid "Estimated BMI"
+msgstr "Tahmini VKİ"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Aynı tarihteki ağırlık ve son geçerli boydan hesaplanır. Klinik sınıflandırma yapılmaz."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "VKİ tahmini için aynı tarihte ağırlık ve boy kaydedin."
+
+msgid "Baths"
+msgstr "Banyolar"
+
+msgid "Incidents"
+msgstr "Olağan dışı olaylar"
+
+msgid "WHO reference curves"
+msgstr "DSÖ referans eğrileri"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "DSÖ referansı: çocuk profiline göre kızlar."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "DSÖ referansı: çocuk profiline göre erkekler."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "DSÖ eğrilerini göstermek için çocuk profilinde kız veya erkek seçin."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Düzeltilmiş yaşa göre yüzdelikler"
+
+msgid "No records yet."
+msgstr "Henüz kayıt yok."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "En fazla beş gün arayla ölçülen kilo ve boydan hesaplanır. Klinik sınıflandırma içermez."

@@ -3134,3 +3134,161 @@ msgstr "Процентилі ваги для дівчаток в кг (ВООЗ)
 
 #~ msgid "<b>Feeding intervals</b>"
 #~ msgstr "<b>Інтервали годування</b>"
+
+msgid "A story of care"
+msgstr "Історія турботи"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Створіть наочний PDF із подіями та закономірностями ваших записів."
+
+msgid "PDF care reports"
+msgstr "Звіти про догляд у PDF"
+
+msgid "Report generation is disabled."
+msgstr "Створення звітів вимкнено."
+
+msgid "Requesting report…"
+msgstr "Запит звіту…"
+
+msgid "Generate PDF"
+msgstr "Створити PDF"
+
+msgid "Care report"
+msgstr "Звіт про догляд"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s днів до %(date)s"
+
+msgid "Download PDF"
+msgstr "Завантажити PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Створені PDF з’являться тут."
+
+msgid "Queued"
+msgstr "У черзі"
+
+msgid "Analyzing records"
+msgstr "Аналіз записів"
+
+msgid "Building PDF"
+msgstr "Створення PDF"
+
+msgid "Ready to download"
+msgstr "Готовий до завантаження"
+
+msgid "Report generation failed. Please try again."
+msgstr "Не вдалося створити звіт. Спробуйте ще раз."
+
+msgid "Unable to generate the report."
+msgstr "Не вдалося надіслати запит звіту."
+
+msgid "PDF language"
+msgstr "Мова PDF"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "Від %(start)s до %(end)s"
+
+msgid "The period at a glance"
+msgstr "Огляд періоду"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Записані події: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Записи охоплюють %(active)s із %(days)s днів періоду."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Історія відображає записаний догляд. Дні без записів не означають відсутність догляду. Додано лише теми з придатними даними."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Записи: %(count)s. Дні із записами: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "Найбільше записів припадає на проміжок %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Записана тривалість: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Записані значення змінилися з %(first)s до %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Події за днями чи тижнями. Риска означає відсутність записів у проміжку."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Тривалості охоплюють записи, розпочаті в цьому періоді, та обмежені його кінцем."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Активності описують можливості для гри й дослідження, а не етапи розвитку."
+
+msgid "Recent recorded moments"
+msgstr "Нещодавно записані моменти"
+
+msgid "Activities and discoveries"
+msgstr "Активності та відкриття"
+
+msgid "Unsupported report language."
+msgstr "Мова звіту не підтримується."
+
+msgid "The end date cannot be in the future."
+msgstr "Дата завершення не може бути в майбутньому."
+
+msgid "The report is not ready."
+msgstr "Звіт ще не готовий."
+
+msgid "End date"
+msgstr "Дата завершення"
+
+msgid "7 days"
+msgstr "7 днів"
+
+msgid "30 days"
+msgstr "30 днів"
+
+msgid "90 days"
+msgstr "90 днів"
+
+msgid "Estimated BMI"
+msgstr "Орієнтовний ІМТ"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Оцінка за вагою та останнім коректним зростом тієї самої дати. Без клінічної класифікації."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Запишіть вагу й зріст за одну дату для оцінки ІМТ."
+
+msgid "Baths"
+msgstr "Купання"
+
+msgid "Incidents"
+msgstr "Особливі події"
+
+msgid "WHO reference curves"
+msgstr "Референтні криві ВООЗ"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "Еталон ВООЗ: дівчатка, згідно з профілем дитини."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "Еталон ВООЗ: хлопчики, згідно з профілем дитини."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Оберіть хлопчика або дівчинку в профілі для показу кривих ВООЗ."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Перцентилі за скоригованим віком"
+
+msgid "No records yet."
+msgstr "Записів ще немає."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Розраховано за вагою та зростом, виміряними з різницею до п’яти днів. Без клінічної класифікації."

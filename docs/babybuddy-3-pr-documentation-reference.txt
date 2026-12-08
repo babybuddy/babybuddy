@@ -1,0 +1,12 @@
+I have published an English guide to make the interface and workflows easier to review:
+
+https://jairomr.github.io/babybuddy/
+
+- [Web menus](https://jairomr.github.io/babybuddy/web/menus/)
+- [Current companion app tabs](https://jairomr.github.io/babybuddy/app/menus/)
+- [Units and compatibility](https://jairomr.github.io/babybuddy/units-and-compatibility/)
+- [Improvements](https://jairomr.github.io/babybuddy/improvements/) and [changelog](https://jairomr.github.io/babybuddy/changelog/)
+
+The guide includes fresh screenshots with fictional data. Web images are browser captures; app images are Flutter widget previews, not end-to-end device validation. Current app navigation is Today, Medicines, Milestones, Activities and Summary, with Journal inside Summary. Please use these as the current navigation reference instead of the older screenshots in the initial PR description.
+
+The guide describes the current fork and separate companion app, which have continued evolving beyond this PR's current head. Development features and screenshot provenance are identified explicitly. This is supporting review context, not a claim that every documented feature is included in this PR, has passed upstream CI, or is ready to merge.

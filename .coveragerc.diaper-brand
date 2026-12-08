@@ -1,0 +1,13 @@
+[run]
+source =
+    core.diaper_brand_limits
+    core.diaper_brand_validation
+    core.diaper_brand_forms
+    core.diaper_size_forecast
+    core.diaper_size_services
+    core.migrations.0063_child_diaper_brand_limits
+data_file = data/.coverage.diaper-brand
+relative_files = True
+[report]
+fail_under = 95
+show_missing = True

@@ -1762,7 +1762,7 @@ msgstr "Tag verwijderen"
 msgid "There is 1 item tagged with this tag."
 msgid_plural "There are %(count)s items tagged with this tag."
 msgstr[0] "Er is 1 item met deze tag."
-msgstr[1] "Er zijn %(count)d items met deze tag."
+msgstr[1] "Er zijn %(count)s items met deze tag."
 
 #: core/templates/core/tag_confirm_delete.html:29
 msgid ""
@@ -3069,3 +3069,161 @@ msgstr "WHO-gewichtspercentielen voor meisjes (kg)"
 
 #~ msgid "<b>Feeding Pattern</b>"
 #~ msgstr "<b>Voedingspatroon</b>"
+
+msgid "A story of care"
+msgstr "Een verhaal van zorg"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Maak een visuele PDF met momenten en patronen uit je registraties."
+
+msgid "PDF care reports"
+msgstr "Zorgrapporten als PDF"
+
+msgid "Report generation is disabled."
+msgstr "Het maken van rapporten is uitgeschakeld."
+
+msgid "Requesting report…"
+msgstr "Rapport aanvragen…"
+
+msgid "Generate PDF"
+msgstr "PDF maken"
+
+msgid "Care report"
+msgstr "Zorgrapport"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s dagen tot %(date)s"
+
+msgid "Download PDF"
+msgstr "PDF downloaden"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Je gemaakte PDF’s verschijnen hier."
+
+msgid "Queued"
+msgstr "In de wachtrij"
+
+msgid "Analyzing records"
+msgstr "Registraties analyseren"
+
+msgid "Building PDF"
+msgstr "PDF maken"
+
+msgid "Ready to download"
+msgstr "Klaar om te downloaden"
+
+msgid "Report generation failed. Please try again."
+msgstr "Rapport maken mislukt. Probeer het opnieuw."
+
+msgid "Unable to generate the report."
+msgstr "Het rapport kon niet worden aangevraagd."
+
+msgid "PDF language"
+msgstr "Taal van de PDF"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s tot %(end)s"
+
+msgid "The period at a glance"
+msgstr "De periode in één oogopslag"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Geregistreerde gebeurtenissen: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Er zijn registraties voor %(active)s van de %(days)s dagen."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Dit verhaal weerspiegelt geregistreerde zorg. Dagen zonder registraties betekenen niet dat er geen zorg was. Alleen onderwerpen met bruikbare gegevens worden opgenomen."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Registraties: %(count)s. Dagen met registraties: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "Het tijdvak met de meeste registraties was %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Geregistreerde duur: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "De geregistreerde waarden veranderden van %(first)s naar %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Gebeurtenissen per dag of week. Een streepje betekent geen registraties in dat interval."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "De duur omvat registraties die in deze periode begonnen en wordt begrensd door het einde ervan."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Activiteiten beschrijven kansen om te spelen en ontdekken, geen ontwikkelingsmijlpalen."
+
+msgid "Recent recorded moments"
+msgstr "Recent geregistreerde momenten"
+
+msgid "Activities and discoveries"
+msgstr "Activiteiten en ontdekkingen"
+
+msgid "Unsupported report language."
+msgstr "Niet-ondersteunde rapporttaal."
+
+msgid "The end date cannot be in the future."
+msgstr "De einddatum mag niet in de toekomst liggen."
+
+msgid "The report is not ready."
+msgstr "Het rapport is nog niet klaar."
+
+msgid "End date"
+msgstr "Einddatum"
+
+msgid "7 days"
+msgstr "7 dagen"
+
+msgid "30 days"
+msgstr "30 dagen"
+
+msgid "90 days"
+msgstr "90 dagen"
+
+msgid "Estimated BMI"
+msgstr "Geschatte BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Geschat uit het gewicht en de laatste geldige lengte van dezelfde datum. Geen klinische classificatie."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Registreer gewicht en lengte op dezelfde datum om de BMI te schatten."
+
+msgid "Baths"
+msgstr "Baden"
+
+msgid "Incidents"
+msgstr "Bijzonderheden"
+
+msgid "WHO reference curves"
+msgstr "WHO-referentiecurven"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "WHO-referentie: meisjes, volgens het kinderprofiel."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "WHO-referentie: jongens, volgens het kinderprofiel."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Kies jongen of meisje in het kinderprofiel om WHO-curven te tonen."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentielen op basis van gecorrigeerde leeftijd"
+
+msgid "No records yet."
+msgstr "Nog geen registraties."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Berekend uit gewicht en lengte gemeten met maximaal vijf dagen ertussen. Geen klinische classificatie."

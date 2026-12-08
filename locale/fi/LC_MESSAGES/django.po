@@ -3015,3 +3015,161 @@ msgstr ""
 
 #~ msgid "<b>Temperature</b>"
 #~ msgstr "<b>Lämpötila</b>"
+
+msgid "A story of care"
+msgstr "Tarina hoivasta"
+
+msgid "Generate a visual PDF with the meaningful moments and patterns in your records."
+msgstr "Luo visuaalinen PDF kirjattujen tietojen hetkistä ja toistuvista piirteistä."
+
+msgid "PDF care reports"
+msgstr "Hoivaraportit PDF-muodossa"
+
+msgid "Report generation is disabled."
+msgstr "Raporttien luonti on poistettu käytöstä."
+
+msgid "Requesting report…"
+msgstr "Pyydetään raporttia…"
+
+msgid "Generate PDF"
+msgstr "Luo PDF"
+
+msgid "Care report"
+msgstr "Hoivaraportti"
+
+#, python-format
+msgid "%(days)s days ending %(date)s"
+msgstr "%(days)s päivää, päättyen %(date)s"
+
+msgid "Download PDF"
+msgstr "Lataa PDF"
+
+msgid "Your generated PDFs will appear here."
+msgstr "Luodut PDF-tiedostot näkyvät tässä."
+
+msgid "Queued"
+msgstr "Jonossa"
+
+msgid "Analyzing records"
+msgstr "Analysoidaan kirjauksia"
+
+msgid "Building PDF"
+msgstr "Luodaan PDF"
+
+msgid "Ready to download"
+msgstr "Valmis ladattavaksi"
+
+msgid "Report generation failed. Please try again."
+msgstr "Raportin luonti epäonnistui. Yritä uudelleen."
+
+msgid "Unable to generate the report."
+msgstr "Raporttia ei voitu pyytää."
+
+msgid "PDF language"
+msgstr "PDF:n kieli"
+
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "%(start)s – %(end)s"
+
+msgid "The period at a glance"
+msgstr "Jakso yhdellä silmäyksellä"
+
+#, python-format
+msgid "Recorded events: %(count)s"
+msgstr "Kirjatut tapahtumat: %(count)s"
+
+#, python-format
+msgid "Records cover %(active)s of %(days)s days in this period."
+msgstr "Kirjauksia on jakson %(days)s päivästä %(active)s päivältä."
+
+msgid "This story reflects recorded care. Days without records do not mean care did not happen. Only topics with usable data are included."
+msgstr "Tarina kuvaa kirjattua hoivaa. Kirjausten puuttuminen ei tarkoita hoivan puuttumista. Mukana ovat vain aiheet, joista on käyttökelpoisia tietoja."
+
+#, python-format
+msgid "Records: %(count)s. Days with records: %(days)s."
+msgstr "Kirjauksia: %(count)s. Kirjattuja päiviä: %(days)s."
+
+#, python-format
+msgid "The most frequently recorded time window was %(window)s."
+msgstr "Eniten kirjauksia oli aikavälillä %(window)s."
+
+#, python-format
+msgid "Recorded duration: %(value)s %(unit)s."
+msgstr "Kirjattu kesto: %(value)s %(unit)s."
+
+#, python-format
+msgid "Recorded values changed from %(first)s to %(last)s %(unit)s."
+msgstr "Kirjatut arvot muuttuivat arvosta %(first)s arvoon %(last)s %(unit)s."
+
+msgid "Recorded events by day or week. A dash means no records in that interval."
+msgstr "Tapahtumat päivittäin tai viikoittain. Viiva tarkoittaa, ettei väliltä ole kirjauksia."
+
+msgid "Durations include records started in this period and are clipped at its end."
+msgstr "Kestot sisältävät jakson aikana alkaneet kirjaukset ja päättyvät viimeistään jakson lopussa."
+
+msgid "Activity records describe opportunities to play and explore, not developmental milestones."
+msgstr "Aktiviteetit kuvaavat leikin ja tutkimisen mahdollisuuksia, eivät kehityksen virstanpylväitä."
+
+msgid "Recent recorded moments"
+msgstr "Viimeksi kirjatut hetket"
+
+msgid "Activities and discoveries"
+msgstr "Aktiviteetit ja löydöt"
+
+msgid "Unsupported report language."
+msgstr "Raportin kieltä ei tueta."
+
+msgid "The end date cannot be in the future."
+msgstr "Päättymispäivä ei voi olla tulevaisuudessa."
+
+msgid "The report is not ready."
+msgstr "Raportti ei ole vielä valmis."
+
+msgid "End date"
+msgstr "Päättymispäivä"
+
+msgid "7 days"
+msgstr "7 päivää"
+
+msgid "30 days"
+msgstr "30 päivää"
+
+msgid "90 days"
+msgstr "90 päivää"
+
+msgid "Estimated BMI"
+msgstr "Arvioitu BMI"
+
+msgid "Estimated from weight and the last valid height recorded on the same date. No clinical classification."
+msgstr "Arvioitu painosta ja saman päivän viimeisestä kelvollisesta pituudesta. Ei kliinistä luokitusta."
+
+msgid "Record weight and height on the same date to estimate BMI."
+msgstr "Kirjaa paino ja pituus samalle päivälle BMI:n arvioimiseksi."
+
+msgid "Baths"
+msgstr "Kylvyt"
+
+msgid "Incidents"
+msgstr "Poikkeavat tapahtumat"
+
+msgid "WHO reference curves"
+msgstr "WHO:n viitekäyrät"
+
+msgid "WHO reference: girls, from the child profile."
+msgstr "WHO-viite: tytöt, lapsen profiilin mukaan."
+
+msgid "WHO reference: boys, from the child profile."
+msgstr "WHO-viite: pojat, lapsen profiilin mukaan."
+
+msgid "Choose boy or girl in the child profile to show WHO reference curves."
+msgstr "Valitse poika tai tyttö lapsen profiilissa nähdäksesi WHO-käyrät."
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Persentiilit korjatun iän mukaan"
+
+msgid "No records yet."
+msgstr "Ei vielä kirjauksia."
+
+msgid "Calculated from weight and height measured up to five days apart. No clinical classification."
+msgstr "Laskettu painosta ja pituudesta, jotka on mitattu enintään viiden päivän välein. Ei kliinistä luokitusta."

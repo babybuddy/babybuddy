@@ -1,0 +1,52 @@
+site_name: Baby Buddy 3 User Guide
+site_description: Web and companion app guides for the jairomr Baby Buddy fork.
+site_url: https://jairomr.github.io/babybuddy/
+repo_url: https://github.com/jairomr/babybuddy
+repo_name: jairomr/babybuddy
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Welcome: index.md
+  - Start here: getting-started.md
+  - Web:
+      - Menu guide: web/menus.md
+      - Daily care: web/daily-care.md
+      - Reports and growth: web/reports.md
+      - Developmental milestones: web/milestones.md
+      - Account and administration: web/account.md
+  - Companion app:
+      - Five main tabs: app/menus.md
+      - Calendar, alerts and settings: app/settings.md
+  - Units and compatibility: units-and-compatibility.md
+  - Improvements: improvements.md
+  - Changelog: changelog.md
+  - Screenshots and scope: screenshots.md
+  - Publishing this guide: publishing.md

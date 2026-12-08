@@ -1,0 +1,13 @@
+[run]
+source =
+    reports.care_analysis
+    reports.care_analysis_presentation
+    reports.care_infographics
+    reports.who_comparison_queries
+    reports.care_analysis_queries
+    reports.pdf.care_insights
+    api_v2.care_insights
+data_file = data/.coverage.care-infographics
+[report]
+fail_under = 95
+show_missing = True

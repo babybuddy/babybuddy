@@ -35,9 +35,14 @@ DEBUG = bool(strtobool(os.environ.get("DEBUG") or "False"))
 INSTALLED_APPS = [
     "api",
     "babybuddy.apps.BabyBuddyConfig",
+    "audit.apps.AuditConfig",
     "core.apps.CoreConfig",
     "corsheaders",
     "dashboard",
+    "careplans",
+    "countdowns",
+    "custom_activities",
+    "notifications",
     "reports",
     "webhooks.apps.WebhooksConfig",
     "axes",
@@ -70,6 +75,8 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "babybuddy.middleware.RollingSessionMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "audit.middleware.AuditMiddleware",
+    "babybuddy.connected_sessions.ConnectedAppSessionMiddleware",
     "babybuddy.middleware.UserTimezoneMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "babybuddy.middleware.UserLanguageMiddleware",
@@ -415,4 +422,17 @@ BABY_BUDDY = {
 
 ENABLE_HOME_ASSISTANT_SUPPORT = bool(
     strtobool(os.environ.get("ENABLE_HOME_ASSISTANT_SUPPORT") or "False")
+)
+
+# Web Push is opt-in and remains disabled without persistent VAPID credentials.
+WEB_PUSH_PRIVATE_KEY = os.environ.get("WEB_PUSH_PRIVATE_KEY", "")
+WEB_PUSH_PUBLIC_KEY = os.environ.get("WEB_PUSH_PUBLIC_KEY", "")
+WEB_PUSH_SUBJECT = os.environ.get("WEB_PUSH_SUBJECT", "")
+
+# Shared broker configuration also drives the container supervisor.
+from babybuddy.task_config import task_settings
+
+globals().update(task_settings(os.environ))
+PDF_REPORT_ROOT = os.environ.get(
+    "PDF_REPORT_ROOT", os.path.join(BASE_DIR, "data", "reports")
 )

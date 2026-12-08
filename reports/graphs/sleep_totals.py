@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from datetime import datetime, time, timedelta, timezone as datetime_timezone
+
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -10,7 +12,7 @@ from core.utils import duration_parts
 from reports import utils
 
 
-def sleep_totals(instances):
+def sleep_totals(instances, *, as_figure=False):
     """
     Create a graph showing total time sleeping for each day.
     :param instances: a QuerySet of Sleep instances.
@@ -20,34 +22,23 @@ def sleep_totals(instances):
     for instance in instances:
         start = timezone.localtime(instance.start)
         end = timezone.localtime(instance.end)
-        if start.date() not in totals.keys():
-            totals[start.date()] = timezone.timedelta(seconds=0)
-        if end.date() not in totals.keys():
-            totals[end.date()] = timezone.timedelta(seconds=0)
-
-        # Account for dates crossing midnight.
-        if start.date() != end.date():
-            totals[start.date()] += (
-                end.replace(
-                    year=start.year,
-                    month=start.month,
-                    day=start.day,
-                    hour=23,
-                    minute=59,
-                    second=59,
-                )
-                - start
+        while start.astimezone(datetime_timezone.utc) < end.astimezone(
+            datetime_timezone.utc
+        ):
+            midnight = datetime.combine(
+                start.date() + timedelta(days=1), time.min, start.tzinfo
             )
-            totals[end.date()] += end - start.replace(
-                year=end.year, month=end.month, day=end.day, hour=0, minute=0, second=0
+            stop = min(end, midnight)
+            elapsed = stop.astimezone(datetime_timezone.utc) - start.astimezone(
+                datetime_timezone.utc
             )
-        else:
-            totals[start.date()] += instance.duration
+            totals[start.date()] = totals.get(start.date(), timedelta()) + elapsed
+            start = stop
 
     trace = go.Bar(
         name=_("Total sleep"),
         x=list(totals.keys()),
-        y=[td.seconds / 3600 for td in totals.values()],
+        y=[td.total_seconds() / 3600 for td in totals.values()],
         hoverinfo="text",
         textposition="outside",
         text=[_duration_string_short(td) for td in totals.values()],
@@ -64,6 +55,8 @@ def sleep_totals(instances):
     layout_args["yaxis"]["title"] = _("Hours of sleep")
 
     fig = go.Figure({"data": [trace], "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)
 

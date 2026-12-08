@@ -14,6 +14,8 @@ def weight_change(
     percentile_weights: BaseManager,
     birthday: datetime,
     due_date: datetime = None,
+    *,
+    as_figure=False,
 ):
     """
     Create a graph showing weight over time.
@@ -129,5 +131,7 @@ def weight_change(
         )
 
     fig = go.Figure({"data": data, "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)

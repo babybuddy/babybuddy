@@ -1,0 +1,13 @@
+[run]
+source =
+    core.breast_side
+    core.breast_side_models
+    core.breast_side_forms
+    core.breast_side_import
+    dashboard.breast_side
+data_file = data/.coverage.breast-side
+relative_files = True
+
+[report]
+fail_under = 95
+show_missing = True

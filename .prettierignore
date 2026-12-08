@@ -3,3 +3,10 @@ vendor
 *.html
 *.css
 *.scss
+/data/
+/frontend/.nuxt/
+/frontend/.output/
+/frontend/coverage/
+/output/
+/tmp/
+/documentation/site/

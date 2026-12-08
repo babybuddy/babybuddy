@@ -1,0 +1,26 @@
+Name                                                 Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------------
+api_v2/pdf_reports.py                                   60      0   100%
+babybuddy/celery.py                                      6      0   100%
+babybuddy/container.py                                  59      0   100%
+babybuddy/container_processes.py                        52      0   100%
+babybuddy/task_config.py                                 7      0   100%
+dashboard/workspace/i18n.py                              3      0   100%
+reports/bmi_estimates.py                                15      0   100%
+reports/growth.py                                       51      0   100%
+reports/insights.py                                     81     10    88%   169-187
+reports/management/commands/process_pdf_reports.py      17      0   100%
+reports/measurements.py                                 46      0   100%
+reports/migrations/0001_initial.py                       8      0   100%
+reports/models.py                                       24      0   100%
+reports/pdf/__init__.py                                  0      0   100%
+reports/pdf/domain.py                                   33      0   100%
+reports/pdf/languages.py                                12      0   100%
+reports/pdf/queries.py                                  90      0   100%
+reports/pdf/render.py                                   92      0   100%
+reports/pdf/service.py                                  69      0   100%
+reports/pdf/storage.py                                  17      0   100%
+reports/references.py                                    8      0   100%
+reports/tasks.py                                         5      0   100%
+----------------------------------------------------------------------------------
+TOTAL                                                  755     10    99%

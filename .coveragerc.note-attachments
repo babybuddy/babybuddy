@@ -1,0 +1,11 @@
+[run]
+source =
+    core.note_attachments
+    dashboard.workspace.attachments
+    api_v2.note_attachments
+    dashboard.workspace.resources
+    api_v2.workspace
+data_file = data/.coverage.note-attachments
+[report]
+fail_under = 95
+show_missing = True

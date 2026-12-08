@@ -1,0 +1,11 @@
+[run]
+source =
+    careplans.models
+    careplans.administrations
+    careplans.queries
+    api_v2.upcoming
+    dashboard.workspace.i18n
+relative_files = True
+[report]
+fail_under = 95
+show_missing = True

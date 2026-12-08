@@ -1,0 +1,12 @@
+[run]
+source =
+    reports.measurements
+    reports.bmi_care_insights
+    reports.care_infographics
+    reports.care_analysis_queries
+    reports.services
+    reports.pdf.queries
+data_file = data/.coverage.bmi-care
+[report]
+fail_under = 95
+show_missing = True

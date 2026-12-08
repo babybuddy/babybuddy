@@ -1,0 +1,11 @@
+[run]
+source =
+    dashboard.offline_operations
+    dashboard.offline_revisions
+    api_v2.offline
+data_file = /tmp/offline-unit.coverage
+parallel = false
+
+[report]
+fail_under = 95
+show_missing = true

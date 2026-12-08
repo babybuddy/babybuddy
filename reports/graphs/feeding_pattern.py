@@ -24,7 +24,7 @@ NOT_FEEDING_COLOR = "rgba(255, 255, 255, 0)"
 FEEDING_METHOD_LOOKUP = dict(Feeding.method.field.choices)
 
 
-def feeding_pattern(feedings):
+def feeding_pattern(feedings, *, as_figure=False):
     """
     Create a graph showing blocked out periods of feeding during each day.
     :param feedings: a QuerySet of Feeding instances.
@@ -200,6 +200,8 @@ def feeding_pattern(feedings):
     layout_args["yaxis"]["tickfont"] = {"size": 10}
 
     fig = go.Figure({"data": traces, "layout": go.Layout(**layout_args)})
+    if as_figure:
+        return fig
     output = plotly.plot(fig, output_type="div", include_plotlyjs=False)
     return utils.split_graph_output(output)
 

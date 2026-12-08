@@ -1,0 +1,13 @@
+[run]
+source =
+    babybuddy.container
+    babybuddy.container_wsgi
+    babybuddy.container_media
+    babybuddy.container_processes
+    babybuddy.container_nginx
+    babybuddy.settings.container
+data_file = data/.coverage.release
+relative_files = True
+[report]
+fail_under = 95
+show_missing = True

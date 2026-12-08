@@ -1,0 +1,34 @@
+[run]
+source =
+    api_v2.reports
+    reports.catalog
+    reports.services
+    reports.insights
+    reports.measurements
+    reports.references
+    core.measurement_units
+    core.measurement_import
+    core.measurement_forms
+    core.measurement_presentation
+    core.measurement_conversion
+    core.templatetags.measurement_units
+    api.measurement_serializers
+    babybuddy.management.commands.convert_measurement_units
+    reports.graphs
+data_file = data/.coverage.reports
+relative_files = True
+
+[report]
+include =
+    api_v2/reports.py
+    reports/catalog.py
+    reports/services.py
+    reports/insights.py
+    reports/measurements.py
+    reports/references.py
+    core/measurement*.py
+    core/templatetags/measurement_units.py
+    api/measurement_serializers.py
+    babybuddy/management/commands/convert_measurement_units.py
+show_missing = True
+fail_under = 95
