@@ -1,15 +1,12 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Baby Buddy\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-13 23:37+0000\n"
-"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: POEditor.com\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Project-Id-Version: Baby Buddy\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: babybuddy/admin.py:12 babybuddy/admin.py:13
 #: babybuddy/templates/babybuddy/nav-dropdown.html:345
@@ -29,257 +26,75 @@ msgstr "Налаштування"
 msgid "Dashboard"
 msgstr "Огляд"
 
-#: babybuddy/forms.py:15 babybuddy/templates/babybuddy/user_list.html:20
-msgid "Read only"
-msgstr "Лише для читання"
-
-#: babybuddy/forms.py:16
-msgid "Restricts user to viewing data only."
-msgstr "Дозволити користувачам лише читання."
-
 #: babybuddy/models.py:20
 msgid "Refresh rate"
 msgstr "Частота оновлення"
 
-#: babybuddy/models.py:22
-msgid ""
-"If supported by browser, the dashboard will only refresh when visible, and "
-"also when receiving focus."
-msgstr ""
-"Якщо браузер підтримує, панель буде оновлюватись тільки коли її видно чи "
-"після переключення на вікно браузера."
+#: babybuddy/models.py:21
+msgid "This setting will only be used when a browser does not support refresh on focus."
+msgstr "Це налаштування буде використовуватись у випадку, коли браузер не підтримує оновлення при фокусі сторінки."
 
 #: babybuddy/models.py:28
 msgid "disabled"
 msgstr "вимкнено"
 
-#: babybuddy/models.py:31 babybuddy/models.py:36 babybuddy/models.py:41
-#: babybuddy/models.py:46 babybuddy/models.py:51 babybuddy/models.py:56
-#: babybuddy/models.py:61 babybuddy/models.py:66
-#, fuzzy, python-format
-msgid "%(minutes)d minute"
-msgid_plural "%(minutes)d minutes"
-msgstr[0] "%(minutes)s хвилина"
-msgstr[1] "%(minutes)s хвилини"
-msgstr[2] "%(minutes)s хвилин"
-msgstr[3] "%(minutes)s хвилин"
+#: babybuddy/models.py:29
+msgid "1 min."
+msgstr "1 хв."
 
-#: babybuddy/models.py:72
-msgid "Hide Empty Dashboard Cards"
-msgstr "Приховати порожні картки"
+#: babybuddy/models.py:30
+msgid "2 min."
+msgstr "2 хв."
 
-#: babybuddy/models.py:75
-msgid "Hide data older than"
-msgstr "Приховати дані старіші за"
+#: babybuddy/models.py:31
+msgid "3 min."
+msgstr "3 хв."
 
-#: babybuddy/models.py:77
-msgid "This setting controls which data will be shown in the dashboard."
-msgstr "Це налаштування вказує дані, які будуть показані в огляді."
+#: babybuddy/models.py:32
+msgid "4 min."
+msgstr "4 хв."
 
-#: babybuddy/models.py:83
-msgid "show all data"
-msgstr "показати всі дані"
+#: babybuddy/models.py:33
+msgid "5 min."
+msgstr "5 хв."
 
-#: babybuddy/models.py:86 babybuddy/models.py:90 babybuddy/models.py:94
-#, fuzzy, python-format
-msgid "%(days)d day"
-msgid_plural "%(days)d days"
-msgstr[0] "%(days_ago)s днів тому"
-msgstr[1] "%(days_ago)s днів тому"
-msgstr[2] "%(days_ago)s днів тому"
-msgstr[3] ""
+#: babybuddy/models.py:34
+msgid "10 min."
+msgstr "10 хв."
 
-#: babybuddy/models.py:98 babybuddy/models.py:102
-#, python-format
-msgid "%(weeks)d week"
-msgid_plural "%(weeks)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+#: babybuddy/models.py:35
+msgid "15 min."
+msgstr "15 хв."
+
+#: babybuddy/models.py:36
+msgid "30 min."
+msgstr "30 хв."
 
 #: babybuddy/models.py:110
 msgid "Language"
 msgstr "Мова"
 
-#: babybuddy/models.py:118
-msgid "Timezone"
-msgstr "Часовий пояс"
-
-#: babybuddy/models.py:122 babybuddy/models.py:123 babybuddy/models.py:124
-#: babybuddy/models.py:125 babybuddy/models.py:126
-#, fuzzy, python-format
-msgid "%(count)d Per Page"
-msgstr "%(count)s таймер"
-
-#: babybuddy/models.py:127
-msgid "Show All"
-msgstr ""
-
-#: babybuddy/models.py:130
-msgid "Items Per Page"
-msgstr ""
-
 #: babybuddy/models.py:134
-#, python-brace-format
 msgid "{user}'s Settings"
 msgstr "Налаштування для {user}"
 
-#: babybuddy/settings/base.py:194
-#, fuzzy
-msgid "Brazilian Portuguese"
-msgstr "Portuguese"
-
-#: babybuddy/settings/base.py:195
-msgid "Catalan"
-msgstr "Catalan"
-
-#: babybuddy/settings/base.py:196
-msgid "Croatian"
-msgstr ""
-
-#: babybuddy/settings/base.py:197
-msgid "Czech"
-msgstr "Czech"
-
-#: babybuddy/settings/base.py:198
-msgid "Chinese (simplified)"
-msgstr "Chinese (simplified)"
-
-#: babybuddy/settings/base.py:199
-msgid "Chinese (traditional)"
-msgstr ""
-
-#: babybuddy/settings/base.py:200
-#, fuzzy
-#| msgid "Chinese (simplified)"
-msgid "Chinese (Taiwan)"
-msgstr "Chinese (simplified)"
-
-#: babybuddy/settings/base.py:201
-msgid "Danish"
-msgstr "Danish"
-
-#: babybuddy/settings/base.py:202
-msgid "Dutch"
-msgstr "Dutch"
-
-#: babybuddy/settings/base.py:203
-msgid "English (US)"
-msgstr "English (US)"
-
-#: babybuddy/settings/base.py:204
-msgid "English (UK)"
-msgstr "English (UK)"
+#: babybuddy/settings/base.py:171
+msgid "English"
+msgstr "English"
 
 #: babybuddy/settings/base.py:205
 msgid "French"
 msgstr "French"
 
-#: babybuddy/settings/base.py:206
-msgid "Finnish"
-msgstr "Finnish"
+#: babybuddy/templates/error/403.html:4 babybuddy/templates/error/403.html:7
+msgid "Permission Denied"
+msgstr "У доступі відмовлено"
 
-#: babybuddy/settings/base.py:207
-msgid "German"
-msgstr "German"
-
-#: babybuddy/settings/base.py:208
-msgid "Hebrew"
-msgstr ""
-
-#: babybuddy/settings/base.py:209
-msgid "Hungarian"
-msgstr "Hungarian"
-
-#: babybuddy/settings/base.py:210
-msgid "Italian"
-msgstr "Italian"
-
-#: babybuddy/settings/base.py:211
-msgid "Korean"
-msgstr ""
-
-#: babybuddy/settings/base.py:212
-msgid "Japanese"
-msgstr ""
-
-#: babybuddy/settings/base.py:213
-msgid "Norwegian Bokmål"
-msgstr "Norwegian Bokmål"
-
-#: babybuddy/settings/base.py:214
-msgid "Polish"
-msgstr "Polish"
-
-#: babybuddy/settings/base.py:215
-msgid "Portuguese"
-msgstr "Portuguese"
-
-#: babybuddy/settings/base.py:216
-msgid "Russian"
-msgstr "Russian"
-
-#: babybuddy/settings/base.py:217
-msgid "Serbian"
-msgstr ""
-
-#: babybuddy/settings/base.py:218
-msgid "Spanish"
-msgstr "Spanish"
-
-#: babybuddy/settings/base.py:219
-msgid "Swedish"
-msgstr "Swedish"
-
-#: babybuddy/settings/base.py:220
-msgid "Turkish"
-msgstr "Turkish"
-
-#: babybuddy/settings/base.py:221
-msgid "Ukrainian"
-msgstr ""
-
-#: babybuddy/site_settings.py:25
-msgid "Default minimum nap start time"
-msgstr "Мінімальний час початку денного сну за умовчанням"
-
-#: babybuddy/site_settings.py:27
-msgid ""
-"The minimum default time that a sleep entry is consider a nap. If set the "
-"nap property will be preselected if the start time is within the bounds."
-msgstr ""
-"Мінімальний час за умовчанням після якого сон вважається денним. З цим "
-"налаштуванням денний сон буде обрано автоматично якщо тривалість сна "
-"знаходиться у відповідних межах."
-
-#: babybuddy/site_settings.py:33
-msgid "Default maximum nap start time"
-msgstr "Максимальний час початку денного сну за умовчанням"
-
-#: babybuddy/site_settings.py:35
-msgid ""
-"The maximum default time that a sleep entry is consider a nap. If set the "
-"nap property will be preselected if the start time is within the bounds."
-msgstr ""
-"Максимальний час за умовчанням до якого сон вважається денним. З цим "
-"налаштуванням денний сон буде обрано автоматично, якщо тривалість сна "
-"знаходиться у відповідних межах."
-
-#: babybuddy/site_settings.py:49
-msgid "Time diff between feedings based on end"
-msgstr ""
-
-#: babybuddy/site_settings.py:51
-msgid ""
-"Use feeding end instead of start time for displaying time between feedings"
-msgstr ""
-
-#: babybuddy/templates/admin/base_site.html:4
-#: babybuddy/templates/admin/base_site.html:8
-#: babybuddy/templates/babybuddy/nav-dropdown.html:363
-msgid "Database Admin"
-msgstr "Адміністратор бази даних"
+#: babybuddy/templates/403.html:12
+msgid "You do not have permission to access this resource.\n"
+"        Contact a site administrator for assistance."
+msgstr "У вас немає прав доступу до цього ресурсу.\n"
+"Зверніться за допомогою до адміністратора сайту."
 
 #: babybuddy/templates/babybuddy/base.html:50
 msgid "Home"
@@ -303,20 +118,13 @@ msgid "Submit"
 msgstr "Відправити"
 
 #: babybuddy/templates/babybuddy/messages.html:19
-#: babybuddy/templates/babybuddy/messages.html:24
 #: babybuddy/templates/babybuddy/user_settings_form.html:18
-#: babybuddy/templates/babybuddy/user_settings_form.html:23
-#, fuzzy
-msgid "Error"
-msgstr "Помилка"
+msgid "<strong>Error:</strong> %(error)s"
+msgstr "<strong>Помилка:</strong> %(error)s"
 
-#: babybuddy/templates/babybuddy/messages.html:25
-#: babybuddy/templates/babybuddy/user_settings_form.html:23
-#, fuzzy
-msgid "Some fields have errors. See below for details."
-msgstr ""
-"<strong>Помилка:</strong> Деякі поля містять помилки. Подробиці наведено "
-"нижче."
+#: babybuddy/templates/babybuddy/messages.html:23
+msgid "<strong>Error:</strong> Some fields have errors. See below for details. "
+msgstr "<strong>Помилка:</strong> Деякі поля містять помилки. Подробиці наведено нижче."
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:50 core/models.py:286
 #: core/models.py:290
@@ -328,39 +136,6 @@ msgstr "Зміна підгузків"
 #: core/models.py:363 core/templates/core/timer_detail.html:31
 msgid "Feeding"
 msgstr "Годування"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:60
-#: babybuddy/templates/babybuddy/nav-dropdown.html:271
-#, fuzzy
-msgid "Bottle Feeding"
-msgstr "Всього годувань"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:66
-#: babybuddy/templates/babybuddy/nav-dropdown.html:277
-#: babybuddy/templates/babybuddy/nav-dropdown.html:283 core/models.py:830
-#: core/models.py:859 core/templates/core/medication_confirm_delete.html:8
-#: core/templates/core/medication_form.html:12
-#: core/templates/core/medication_list.html:4
-#: core/templates/core/medication_list.html:7
-#: core/templates/core/medication_list.html:11
-#, fuzzy
-#| msgid "Add Feeding"
-msgid "Medication"
-msgstr "Додати годування"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:72
-#: babybuddy/templates/babybuddy/nav-dropdown.html:290 core/models.py:523
-#: core/models.py:524 core/models.py:527
-#: core/templates/core/pumping_confirm_delete.html:8
-#: core/templates/core/pumping_form.html:12
-#: core/templates/core/pumping_list.html:4
-#: core/templates/core/pumping_list.html:7
-#: core/templates/core/pumping_list.html:11
-#: core/templates/core/timer_detail.html:38
-#: reports/templates/reports/pumping_amounts.html:4
-#: reports/templates/reports/pumping_amounts.html:9
-msgid "Pumping"
-msgstr "Зціджування"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:78
 #: babybuddy/templates/babybuddy/nav-dropdown.html:152 core/models.py:468
@@ -392,12 +167,20 @@ msgstr "Сон"
 msgid "Tummy Time"
 msgstr "Час на животику"
 
-#: babybuddy/templates/babybuddy/nav-dropdown.html:116
-#: core/templates/timeline/timeline.html:4
-#: core/templates/timeline/timeline.html:7
-#: dashboard/templates/dashboard/child_button_group.html:13
-msgid "Timeline"
-msgstr "Хронологія"
+#: babybuddy/templates/babybuddy/nav-dropdown.html:223 core/models.py:750
+#: core/models.py:762 core/models.py:763 core/models.py:766
+#: core/templates/core/weight_confirm_delete.html:8
+#: core/templates/core/weight_form.html:12
+#: core/templates/core/weight_list.html:4
+#: core/templates/core/weight_list.html:7
+#: core/templates/core/weight_list.html:11
+#: core/templates/core/weight_list.html:28 reports/graphs/weight_change.py:28
+#: reports/graphs/weight_change.py:86 reports/graphs/weight_change.py:89
+#: reports/templates/reports/report_list.html:77
+#: reports/templates/reports/weight_change.html:4
+#: reports/templates/reports/weight_change.html:9
+msgid "Weight"
+msgstr "Вага"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:126
 #: babybuddy/templates/babybuddy/nav-dropdown.html:133 core/models.py:215
@@ -440,102 +223,6 @@ msgstr "Дитина"
 msgid "Notes"
 msgstr "Нотатки"
 
-#: babybuddy/templates/babybuddy/nav-dropdown.html:164
-msgid "Measurements"
-msgstr "Виміри"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:171 core/models.py:165
-#: core/models.py:177 core/models.py:178 core/models.py:181
-#: core/templates/core/bmi_confirm_delete.html:8
-#: core/templates/core/bmi_form.html:12 core/templates/core/bmi_list.html:4
-#: core/templates/core/bmi_list.html:7 core/templates/core/bmi_list.html:11
-#: core/templates/core/bmi_list.html:28 reports/graphs/bmi_change.py:19
-#: reports/graphs/bmi_change.py:27 reports/graphs/bmi_change.py:30
-#: reports/templates/reports/bmi_change.html:4
-#: reports/templates/reports/bmi_change.html:9
-msgid "BMI"
-msgstr "ІМТ"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:177
-msgid "BMI entry"
-msgstr "Ввечення ІМТ"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:184 core/models.py:385
-#: core/models.py:398 core/models.py:399 core/models.py:402
-#: core/templates/core/head_circumference_confirm_delete.html:8
-#: core/templates/core/head_circumference_form.html:12
-#: core/templates/core/head_circumference_list.html:4
-#: core/templates/core/head_circumference_list.html:7
-#: core/templates/core/head_circumference_list.html:11
-#: core/templates/core/head_circumference_list.html:29
-#: reports/graphs/head_circumference_change.py:19
-#: reports/graphs/head_circumference_change.py:27
-#: reports/graphs/head_circumference_change.py:30
-#: reports/templates/reports/head_circumference_change.html:4
-#: reports/templates/reports/head_circumference_change.html:9
-#: reports/templates/reports/report_list.html:41
-msgid "Head Circumference"
-msgstr "Окружність голови"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:190
-msgid "Head Circumference entry"
-msgstr "Введення окружності голови"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:197 core/models.py:416
-#: core/models.py:428 core/models.py:429 core/models.py:432
-#: core/templates/core/height_confirm_delete.html:8
-#: core/templates/core/height_form.html:12
-#: core/templates/core/height_list.html:4
-#: core/templates/core/height_list.html:7
-#: core/templates/core/height_list.html:11
-#: core/templates/core/height_list.html:28 reports/graphs/height_change.py:30
-#: reports/graphs/height_change.py:88 reports/graphs/height_change.py:91
-#: reports/templates/reports/height_change.html:4
-#: reports/templates/reports/height_change.html:9
-#: reports/templates/reports/report_list.html:45
-msgid "Height"
-msgstr "Зріст"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:203
-msgid "Height entry"
-msgstr "Введення зросту"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:210 core/models.py:600
-#: core/models.py:613 core/models.py:614 core/models.py:617
-#: core/templates/core/temperature_confirm_delete.html:8
-#: core/templates/core/temperature_form.html:12
-#: core/templates/core/temperature_list.html:4
-#: core/templates/core/temperature_list.html:7
-#: core/templates/core/temperature_list.html:11
-#: core/templates/core/temperature_list.html:29 core/timeline.py:325
-#: reports/graphs/temperature_change.py:19
-#: reports/graphs/temperature_change.py:26
-#: reports/graphs/temperature_change.py:32
-#: reports/templates/reports/report_list.html:69
-#: reports/templates/reports/temperature_change.html:4
-#: reports/templates/reports/temperature_change.html:9
-msgid "Temperature"
-msgstr "Температура"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:216
-msgid "Temperature reading"
-msgstr "Значення температури"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:223 core/models.py:750
-#: core/models.py:762 core/models.py:763 core/models.py:766
-#: core/templates/core/weight_confirm_delete.html:8
-#: core/templates/core/weight_form.html:12
-#: core/templates/core/weight_list.html:4
-#: core/templates/core/weight_list.html:7
-#: core/templates/core/weight_list.html:11
-#: core/templates/core/weight_list.html:28 reports/graphs/weight_change.py:28
-#: reports/graphs/weight_change.py:86 reports/graphs/weight_change.py:89
-#: reports/templates/reports/report_list.html:77
-#: reports/templates/reports/weight_change.html:4
-#: reports/templates/reports/weight_change.html:9
-msgid "Weight"
-msgstr "Вага"
-
 #: babybuddy/templates/babybuddy/nav-dropdown.html:229
 msgid "Weight entry"
 msgstr "Запис ваги"
@@ -551,7 +238,7 @@ msgstr "Зміни"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:253
 msgid "Change"
-msgstr "Змінити"
+msgstr "Зміна"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:259
 #: babybuddy/templates/babybuddy/welcome.html:37 core/models.py:360
@@ -563,10 +250,6 @@ msgstr "Змінити"
 #: core/templates/core/tag_detail.html:85
 msgid "Feedings"
 msgstr "Годування"
-
-#: babybuddy/templates/babybuddy/nav-dropdown.html:296
-msgid "Pumping entry"
-msgstr "Запис зціджування"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:308
 msgid "Sleep entry"
@@ -589,13 +272,6 @@ msgstr "Користувач"
 msgid "Password"
 msgstr "Пароль"
 
-#: babybuddy/templates/babybuddy/nav-dropdown.html:349
-#: babybuddy/templates/babybuddy/user_add_device.html:4
-#: babybuddy/templates/babybuddy/user_add_device.html:8
-#: babybuddy/templates/babybuddy/user_add_device.html:11
-msgid "Add a device"
-msgstr "Додати пристрій"
-
 #: babybuddy/templates/babybuddy/nav-dropdown.html:352
 msgid "Logout"
 msgstr "Вийти"
@@ -609,26 +285,6 @@ msgstr "Сайт"
 msgid "API Browser"
 msgstr "Перегляд API"
 
-#: babybuddy/templates/babybuddy/nav-dropdown.html:359 core/forms.py:138
-#: core/models.py:123 core/templates/core/bmi_list.html:29
-#: core/templates/core/diaperchange_list.html:33
-#: core/templates/core/feeding_list.html:39
-#: core/templates/core/head_circumference_list.html:30
-#: core/templates/core/height_list.html:29
-#: core/templates/core/medication_list.html:31
-#: core/templates/core/note_list.html:30
-#: core/templates/core/pumping_list.html:31
-#: core/templates/core/sleep_list.html:32
-#: core/templates/core/tag_confirm_delete.html:8
-#: core/templates/core/tag_detail.html:12 core/templates/core/tag_form.html:12
-#: core/templates/core/tag_list.html:4 core/templates/core/tag_list.html:7
-#: core/templates/core/tag_list.html:11
-#: core/templates/core/temperature_list.html:30
-#: core/templates/core/tummytime_list.html:31
-#: core/templates/core/weight_list.html:29
-msgid "Tags"
-msgstr "Мітки"
-
 #: babybuddy/templates/babybuddy/nav-dropdown.html:361
 #: babybuddy/templates/babybuddy/user_confirm_delete.html:8
 #: babybuddy/templates/babybuddy/user_confirm_unlock.html:8
@@ -637,6 +293,10 @@ msgstr "Мітки"
 #: babybuddy/templates/babybuddy/user_list.html:7
 msgid "Users"
 msgstr "Користувачі"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:250
+msgid "Backend Admin"
+msgstr "Бекенд адміністратор"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:365
 msgid "Support"
@@ -649,11 +309,6 @@ msgstr "Вихідний код"
 #: babybuddy/templates/babybuddy/nav-dropdown.html:369
 msgid "Chat / Support"
 msgstr "Чат / Підтримка"
-
-#: babybuddy/templates/babybuddy/paginator.html:11
-#, fuzzy
-msgid "First"
-msgstr "Ім'я"
 
 #: babybuddy/templates/babybuddy/paginator.html:18
 #: core/templates/core/diaperchange_list.html:32
@@ -685,29 +340,6 @@ msgstr "Назад"
 #: dashboard/templates/cards/statistics.html:45
 msgid "Next"
 msgstr "Вперед"
-
-#: babybuddy/templates/babybuddy/paginator.html:43
-#, fuzzy
-msgid "Last"
-msgstr "Фамілія"
-
-#: babybuddy/templates/babybuddy/user_add_device.html:13
-msgid "Authentication Methods"
-msgstr "Методи аутентифікації"
-
-#: babybuddy/templates/babybuddy/user_add_device.html:16
-#: babybuddy/templates/babybuddy/user_settings_form.html:80
-msgid "Key"
-msgstr "Ключ"
-
-#: babybuddy/templates/babybuddy/user_add_device.html:23
-#: babybuddy/templates/babybuddy/user_settings_form.html:85
-msgid "Regenerate"
-msgstr "Перестворити"
-
-#: babybuddy/templates/babybuddy/user_add_device.html:28
-msgid "Login QR code"
-msgstr "QR код для входу"
 
 #: babybuddy/templates/babybuddy/user_confirm_delete.html:4
 msgid "Delete User"
@@ -749,6 +381,23 @@ msgstr "Видалити користувача"
 msgid "Delete"
 msgstr "Видалити"
 
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:15
+#: core/templates/core/bmi_confirm_delete.html:14
+#: core/templates/core/child_confirm_delete.html:15
+#: core/templates/core/diaperchange_confirm_delete.html:14
+#: core/templates/core/feeding_confirm_delete.html:14
+#: core/templates/core/head_circumference_confirm_delete.html:14
+#: core/templates/core/height_confirm_delete.html:14
+#: core/templates/core/note_confirm_delete.html:14
+#: core/templates/core/pumping_confirm_delete.html:14
+#: core/templates/core/sleep_confirm_delete.html:14
+#: core/templates/core/temperature_confirm_delete.html:14
+#: core/templates/core/timer_confirm_delete.html:17
+#: core/templates/core/tummytime_confirm_delete.html:14
+#: core/templates/core/weight_confirm_delete.html:14
+msgid "<h1>Are you sure you want to delete <span class=\"text-info\">%(object)s</span>?</h1>"
+msgstr "<h1>Ви дійсно хочете видалити <span class=\"text-info\">%(object)s</span>?</h1>"
+
 #: babybuddy/templates/babybuddy/user_confirm_delete.html:18
 #: babybuddy/templates/babybuddy/user_confirm_unlock.html:19
 #: core/templates/core/bmi_confirm_delete.html:17
@@ -768,16 +417,6 @@ msgstr "Видалити"
 #: core/templates/core/weight_confirm_delete.html:17
 msgid "Cancel"
 msgstr "Відміна"
-
-#: babybuddy/templates/babybuddy/user_confirm_unlock.html:4
-msgid "Unlock User"
-msgstr "Розблокувати користувача"
-
-#: babybuddy/templates/babybuddy/user_confirm_unlock.html:11
-#: babybuddy/templates/babybuddy/user_confirm_unlock.html:17
-#: babybuddy/templates/babybuddy/user_form.html:28
-msgid "Unlock"
-msgstr "Розблокувати"
 
 #: babybuddy/templates/babybuddy/user_form.html:7
 #: babybuddy/templates/babybuddy/user_form.html:18
@@ -805,9 +444,21 @@ msgstr "Створити користувача"
 msgid "Update"
 msgstr "Оновити"
 
-#: babybuddy/templates/babybuddy/user_form.html:26
-msgid "User locked."
-msgstr "Користувач заблокований."
+#: babybuddy/templates/babybuddy/user_form.html:35
+#: core/templates/core/bmi_form.html:23 core/templates/core/child_form.html:24
+#: core/templates/core/diaperchange_form.html:23
+#: core/templates/core/feeding_form.html:23
+#: core/templates/core/head_circumference_form.html:23
+#: core/templates/core/height_form.html:23
+#: core/templates/core/note_form.html:23
+#: core/templates/core/pumping_form.html:23
+#: core/templates/core/sleep_form.html:23
+#: core/templates/core/temperature_form.html:23
+#: core/templates/core/timer_form.html:18
+#: core/templates/core/tummytime_form.html:23
+#: core/templates/core/weight_form.html:23
+msgid "<h1>Update <span class=\"text-info\">%(object)s</span></h1>"
+msgstr "<h1>Оновити <span class=\"text-info\">%(object)s</span></h1>"
 
 #: babybuddy/templates/babybuddy/user_list.html:17
 #: core/templates/core/child_list.html:26
@@ -817,7 +468,7 @@ msgstr "Ім'я"
 #: babybuddy/templates/babybuddy/user_list.html:18
 #: core/templates/core/child_list.html:27
 msgid "Last Name"
-msgstr "Фамілія"
+msgstr "Прізвище"
 
 #: babybuddy/templates/babybuddy/user_list.html:19
 msgid "Email"
@@ -830,10 +481,6 @@ msgstr "Персонал"
 #: babybuddy/templates/babybuddy/user_list.html:22 core/models.py:639
 msgid "Active"
 msgstr "Активний"
-
-#: babybuddy/templates/babybuddy/user_list.html:23
-msgid "Locked"
-msgstr "Заблокований"
 
 #: babybuddy/templates/babybuddy/user_list.html:24
 #: core/templates/core/bmi_list.html:23 core/templates/core/bmi_list.html:38
@@ -879,6 +526,11 @@ msgstr "Змінити пароль"
 msgid "User Settings"
 msgstr "Налаштування користувача"
 
+#: babybuddy/templates/babybuddy/messages.html:24
+#: babybuddy/templates/babybuddy/user_settings_form.html:25
+msgid "<strong>Error:</strong> Some fields have errors. See below for details."
+msgstr "<strong>Помилка:</strong> Деякі поля містять помилки. Подробиці наведено нижче."
+
 #: babybuddy/templates/babybuddy/user_settings_form.html:27
 msgid "User Profile"
 msgstr "Профіль"
@@ -886,6 +538,16 @@ msgstr "Профіль"
 #: babybuddy/templates/babybuddy/user_settings_form.html:78
 msgid "API"
 msgstr "API"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:16
+#: babybuddy/templates/babybuddy/user_settings_form.html:80
+msgid "Key"
+msgstr "Ключ"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:23
+#: babybuddy/templates/babybuddy/user_settings_form.html:85
+msgid "Regenerate"
+msgstr "Перестворити"
 
 #: babybuddy/templates/babybuddy/welcome.html:4
 #: babybuddy/templates/babybuddy/welcome.html:7
@@ -897,16 +559,9 @@ msgid "Welcome to Baby Buddy!"
 msgstr "Вітаємо у Baby Buddy!"
 
 #: babybuddy/templates/babybuddy/welcome.html:14
-#, fuzzy
-#| msgid ""
-#| "Learn about and predict baby's needs without (<em>as much</em>) guess "
-#| "work by using Baby Buddy to track &mdash;"
-msgid ""
-"Learn about and predict baby's needs without (<em>as much</em>) guess work "
-"by using Baby Buddy to track —"
-msgstr ""
-"Навчіться розуміти і передбачувати потреби дитини використовуючи Baby Buddy "
-"для відслідковування &mdash;"
+msgid "Learn about and predict baby's needs without\n"
+"            (<em>as much</em>) guess work by using Baby Buddy to track &mdash;"
+msgstr "Розумійте та передбачайте потреби дитини без (<em>зайвих</em>) здогадок, відстежуючи їх за допомогою Baby Buddy &mdash;"
 
 #: babybuddy/templates/babybuddy/welcome.html:27 core/models.py:287
 #: core/templates/core/diaperchange_confirm_delete.html:8
@@ -919,82 +574,20 @@ msgstr ""
 msgid "Diaper Changes"
 msgstr "Зміни підгузків"
 
-#: babybuddy/templates/babybuddy/welcome.html:64
-msgid ""
-"As the amount of entries grows, Baby Buddy will help parents and caregivers "
-"to identify small patterns in baby's habits using the dashboard and graphs. "
-"Baby Buddy is mobile-friendly and uses a dark theme to help weary moms and "
-"dads with 2AM feedings and changings. To get started, just click the button "
-"below to add your first (or second, third, etc.) child!"
-msgstr ""
-"Зі збільшенням кількості записів Baby Buddy допомагатиме батькам та "
-"вихователям виявляти закономірності у звичках дітей за допомогою статистики "
-"і графіків. Baby Buddy працює на мобільних пристроях і використовує темне "
-"оформлення, щоб допомогти батькам з нічними годуваннями і змінами памперсів. "
-"Щоб розпочати, натисніть кнопку нижче і додайте вашу першу (другу, третю і "
-"т.д.) дитину!"
+#: babybuddy/templates/babybuddy/welcome.html:54
+msgid "As the amount of entries grows, Baby Buddy will help\n"
+"            parents and caregivers to identify small patterns in baby's habits\n"
+"            using the dashboard and graphs. Baby Buddy is mobile-friendly and\n"
+"            uses a dark theme to help weary moms and dads with 2AM feedings and\n"
+"            changings. To get started, just click the button below to add your\n"
+"            first (or second, third, etc.) child!"
+msgstr "Зі збільшенням кількості записів Baby Buddy допомагатиме батькам та вихователям виявляти закономірності у звичках дітей за допомогою статистики і графіків. Baby Buddy працює на мобільних пристроях і використовує темне оформлення, щоб допомогти батькам з нічними годуваннями і змінами памперсів. Щоб розпочати, натисніть кнопку нижче і додайте вашу першу (другу, третю і т.д.) дитину!"
 
 #: babybuddy/templates/babybuddy/welcome.html:76
 #: core/templates/core/child_form.html:7 core/templates/core/child_form.html:20
 #: core/templates/core/child_form.html:29
 msgid "Add a Child"
 msgstr "Додати дитину"
-
-#: babybuddy/templates/dbsettings/site_settings.html:4
-#: babybuddy/templates/dbsettings/site_settings.html:11
-msgid "Site Settings"
-msgstr "Налаштування сайту"
-
-#: babybuddy/templates/error/400.html:4 babybuddy/templates/error/400.html:7
-msgid "Bad Request"
-msgstr "Не правильний запит"
-
-#: babybuddy/templates/error/403.html:4 babybuddy/templates/error/403.html:7
-msgid "Permission Denied"
-msgstr "У доступі відмовлення"
-
-#: babybuddy/templates/error/403.html:9
-msgid ""
-"You do not have permission to access this resource. Contact a site "
-"administrator for assistance."
-msgstr ""
-"У вас немає доступу до цього ресурсу. Зверніться за допомогою до "
-"адміністратору сайта."
-
-#: babybuddy/templates/error/403_csrf_bad_origin.html:10
-msgid "How to Fix"
-msgstr "Як виправити"
-
-#: babybuddy/templates/error/403_csrf_bad_origin.html:11
-#, fuzzy, python-format
-msgid ""
-"Add %(value)s to the %(variable)s environment variable. If multiple origins "
-"are required separate with commas."
-msgstr ""
-"Додати <samp>%(origin)s</samp> в змінну середовища "
-"<code>CSRF_TRUSTED_ORIGINS</code>. Якщо використовується декілька адрес, "
-"розділіть їх комами."
-
-#: babybuddy/templates/error/404.html:4 babybuddy/templates/error/404.html:7
-msgid "Page Not Found"
-msgstr "Сторінку не знайдено"
-
-#: babybuddy/templates/error/404.html:9
-#, fuzzy, python-format
-msgid "The path %(path)s does not exist."
-msgstr "Шлях <code>%(request_path)s</code> не існує."
-
-#: babybuddy/templates/error/500.html:4 babybuddy/templates/error/500.html:7
-msgid "Server Error"
-msgstr "Помилка сервера"
-
-#: babybuddy/templates/error/base.html:16
-msgid "Return to Baby Buddy"
-msgstr "Повернутись до Baby Buddy"
-
-#: babybuddy/templates/error/lockout.html:4
-msgid "Too Many Login Attempts"
-msgstr "Забагато спроб увійти"
 
 #: babybuddy/templates/registration/login.html:18
 msgid "Login"
@@ -1021,16 +614,9 @@ msgid "Password Reset"
 msgstr "Скинути пароль"
 
 #: babybuddy/templates/registration/password_reset_confirm.html:12
-msgid "Oh no!"
-msgstr ""
-
-#: babybuddy/templates/registration/password_reset_confirm.html:12
-msgid "The two passwords did not match."
-msgstr ""
-
-#: babybuddy/templates/registration/password_reset_confirm.html:12
-msgid "Please try again."
-msgstr ""
+msgid "<p class=\"mb-0\"><strong>Oh snap!</strong> The\n"
+"                two passwords did not match. Please try again.</p>"
+msgstr "<p class=\"mb-0\"><strong>От халепа!</strong> Паролі не співпадають. Спробуйте ще раз.</p>"
 
 #: babybuddy/templates/registration/password_reset_confirm.html:17
 msgid "Enter your new password in each field below."
@@ -1045,89 +631,35 @@ msgstr "Скинути пароль"
 msgid "Reset Email Sent"
 msgstr "Email для скидання пароля надіслано"
 
-#: babybuddy/templates/registration/password_reset_done.html:9
-msgid ""
-"We've emailed you instructions for setting your password, if an account "
-"exists with the email you entered. You should receive them shortly."
-msgstr ""
-"Ми відправили вам листа з інструкціями щодо зміни пароля. Якщо ви ввели "
-"електронну адресу існуючого акаунта, лист має незабаром надійти."
-
-#: babybuddy/templates/registration/password_reset_done.html:16
-msgid ""
-"If you don't receive an email, please make sure you've entered the address "
-"you registered with, and check your spam folder."
-msgstr ""
-"Якщо ви не отримали листа, переконайтесь, що ви ввели адресу, яку "
-"використовували при реєстрації, а також перевірте спам."
-
-#: babybuddy/templates/registration/password_reset_email.html:3
-#, python-format
-msgid ""
-"You're receiving this email because you requested a password reset for your "
-"user account at %(site_name)s."
-msgstr ""
-"Ви отримали цей лист в наслідок запиту на скидання пароля для вашого акаунта "
-"на %(site_name)s."
-
-#: babybuddy/templates/registration/password_reset_email.html:4
-msgid "Please go to the following page and choose a new password:"
-msgstr "Будь ласка перейдіть на наступну сторінку та оберіть новий пароль:"
-
-#: babybuddy/templates/registration/password_reset_email.html:8
-msgid "Your username, in case you’ve forgotten:"
-msgstr "Ваше ім'я користувача, у випадку якщо забули:"
-
-#: babybuddy/templates/registration/password_reset_email.html:9
-msgid "Thanks for using Baby Buddy!"
-msgstr "Дякуємо за використання Baby Buddy!"
+#: babybuddy/templates/registration/password_reset_done.html:8
+msgid "<p>We've emailed you instructions for setting your\n"
+"            password, if an account exists with the email you entered. You\n"
+"            should receive them shortly.</p>\n"
+"        <p class=\"mb-0\">If you don't receive an email, please make sure you've\n"
+"            entered the address you registered with, and check your spam\n"
+"            folder.</p>"
+msgstr "<p>Ми відправили вам листа з інструкціями щодо зміни пароля. Якщо ви ввели електронну адресу існуючого акаунта, лист має незабаром надійти.</p>\n"
+"<p class=\"mb-0\">Якщо ви не отримали листа, переконайтесь, що ви ввели адресу, яку використовували при реєстрації, а також перевірте спам.</p>"
 
 #: babybuddy/templates/registration/password_reset_form.html:4
 msgid "Forgot Password"
 msgstr "Забули пароль"
 
-#: babybuddy/templates/registration/password_reset_form.html:9
-msgid ""
-"Enter your account email address in the form below. If the address is valid, "
-"you will receive instructions for resetting your password."
-msgstr ""
-"Введіть електронну адресу вашого облікового запису у форму нижче. Якщо "
-"адреса правильна, ви отримаєте інструкції щодо скидання пароля."
-
-#: babybuddy/templatetags/babybuddy.py:94
-#, fuzzy, python-format
-msgid "Are you sure you want to delete %(name)s?"
-msgstr "Ви дійсно хочете видалити %(number)s неактивний таймер?"
-
-#: babybuddy/templatetags/babybuddy.py:104
-#, fuzzy, python-format
-msgid "Are you sure you want to unlock %(name)s?"
-msgstr "Ви дійсно хочете видалити %(number)s неактивний таймер?"
-
-#: babybuddy/views.py:55
-msgid "Forbidden"
-msgstr "Доступ заборонено"
-
-#: babybuddy/views.py:56
-msgid "CSRF verification failed. Request aborted."
-msgstr "Перевірка CSRF не пройдена. Запит перервано."
+#: babybuddy/templates/registration/password_reset_form.html:8
+msgid "<p class=\"mb-0\">Enter your account email address in the\n"
+"        form below. If the address is valid, you will receive instructions for\n"
+"        resetting your password.</p>"
+msgstr "<p class=\"mb-0\">Введіть електронну адресу вашого облікового запису у форму нижче. Якщо адреса правильна, ви отримаєте інструкції щодо скидання пароля.</p>"
 
 #: babybuddy/views.py:119
-#, python-format
 msgid "User %(username)s added!"
 msgstr "Користувач %(username)s створений!"
 
 #: babybuddy/views.py:130
-#, python-format
 msgid "User %(username)s updated."
 msgstr "Користувач %(username)s оновлений."
 
-#: babybuddy/views.py:145
-msgid "User unlocked."
-msgstr "Користувача розблоковано."
-
 #: babybuddy/views.py:169
-#, python-brace-format
 msgid "User {user} deleted."
 msgstr "Користувач {user} видалений."
 
@@ -1143,46 +675,9 @@ msgstr "Ключ API оновлено."
 msgid "Settings saved!"
 msgstr "Налаштування збережені!"
 
-#: core/fields.py:13
-#, python-format
-msgid ""
-"Nap start max. value %(max)s must be greater than nap start min. value "
-"%(min)s."
-msgstr ""
-"Максимальний час початку денного сну %(max)s  повинен бути більшим за "
-"мінімальний час %(min)s."
-
-#: core/fields.py:27
-#, python-format
-msgid ""
-"Nap start min. value %(min)s must be less than nap start max. value %(max)s."
-msgstr ""
-"Мінімальний час початку денного сну %(min)s  повинен бути меншим за "
-"максимальний час %(max)s."
-
-#: core/filters.py:11 core/models.py:122 core/models.py:141
-msgid "Tag"
-msgstr "Мітка"
-
-#: core/forms.py:143
-msgid ""
-"Click on the tags to add (+) or remove (-) tags or use the text editor to "
-"create new tags."
-msgstr ""
-"Клікність на мітки, щоб додати (+) або видалити (-) або використайте "
-"текстовий редактор для створення нових міток."
-
 #: core/forms.py:222
 msgid "Name does not match child name."
 msgstr "Ім'я не співпадає з іменем дитини."
-
-#: core/forms.py:315
-msgid "Time Until Next Dosage"
-msgstr ""
-
-#: core/forms.py:319
-msgid "Optional: Hours until next dose can be given"
-msgstr ""
 
 #: core/models.py:31
 msgid "Date can not be in the future."
@@ -1200,47 +695,9 @@ msgstr "Тривалість завелика."
 msgid "Another entry intersects the specified time period."
 msgstr "Інший запис перетинаються з заданим періодом."
 
-#: core/models.py:83
-#, fuzzy
-#| msgid "Pumping entry"
-msgid "Conflicting entry"
-msgstr "Запис зціджування"
-
 #: core/models.py:98
 msgid "Date/time can not be in the future."
 msgstr "Дата/час не можуть бути в майбутньому."
-
-#: core/models.py:108 core/models.py:275
-#: core/templates/core/diaperchange_list.html:30
-#: core/templates/core/tag_list.html:25
-msgid "Color"
-msgstr "Колір"
-
-#: core/models.py:114
-msgid "Last used"
-msgstr "Останнє використання"
-
-#: core/models.py:167 core/models.py:388 core/models.py:418 core/models.py:752
-#: core/templates/core/bmi_list.html:24
-#: core/templates/core/feeding_list.html:28
-#: core/templates/core/head_circumference_list.html:25
-#: core/templates/core/height_list.html:24
-#: core/templates/core/medication_list.html:24
-#: core/templates/core/pumping_list.html:24
-#: core/templates/core/weight_list.html:24 reports/graphs/bmi_change.py:28
-#: reports/graphs/diaperchange_amounts.py:37
-#: reports/graphs/diaperchange_intervals.py:67
-#: reports/graphs/diaperchange_types.py:49 reports/graphs/feeding_amounts.py:70
-#: reports/graphs/feeding_duration.py:58 reports/graphs/feeding_intervals.py:42
-#: reports/graphs/feeding_pattern.py:181
-#: reports/graphs/head_circumference_change.py:28
-#: reports/graphs/height_change.py:89 reports/graphs/medication_frequency.py:39
-#: reports/graphs/medication_intervals.py:47
-#: reports/graphs/pumping_amounts.py:60 reports/graphs/sleep_pattern.py:168
-#: reports/graphs/sleep_totals.py:59 reports/graphs/tummytime_duration.py:51
-#: reports/graphs/weight_change.py:87
-msgid "Date"
-msgstr "Дата"
 
 #: core/models.py:189
 msgid "First name"
@@ -1248,15 +705,11 @@ msgstr "Ім'я"
 
 #: core/models.py:191
 msgid "Last name"
-msgstr "Фамілія"
+msgstr "Прізвище"
 
 #: core/models.py:193
 msgid "Birth date"
 msgstr "Дата народження"
-
-#: core/models.py:194
-msgid "Birth time"
-msgstr "Час народження"
 
 #: core/models.py:201
 msgid "Slug"
@@ -1294,38 +747,23 @@ msgstr "Чорні"
 msgid "Brown"
 msgstr "Коричневі"
 
-#: core/models.py:267
-msgid "Gray"
-msgstr ""
-
 #: core/models.py:268
 msgid "Green"
 msgstr "Зелені"
-
-#: core/models.py:269
-#, fuzzy
-#| msgid "Change"
-msgid "Orange"
-msgstr "Змінити"
-
-#: core/models.py:270
-msgid "Red"
-msgstr ""
-
-#: core/models.py:271
-msgid "White"
-msgstr ""
 
 #: core/models.py:272
 msgid "Yellow"
 msgstr "Жовті"
 
-#: core/models.py:277 core/models.py:348 core/models.py:514
-#: core/templates/core/diaperchange_list.html:31
-#: core/templates/core/pumping_list.html:28 core/timeline.py:167
-#: dashboard/templates/cards/pumping_last.html:20
-msgid "Amount"
-msgstr "Кількість"
+#: core/models.py:108 core/models.py:275
+#: core/templates/core/diaperchange_list.html:30
+#: core/templates/core/tag_list.html:25
+msgid "Color"
+msgstr "Колір"
+
+#: core/models.py:180
+msgid "Wet and/or solid is required."
+msgstr "Необхідно вказати твердий або рідкий стул."
 
 #: core/models.py:318 core/models.py:501 core/models.py:549 core/models.py:637
 #: core/models.py:706
@@ -1352,14 +790,6 @@ msgstr "Грудне молоко"
 msgid "Formula"
 msgstr "Формула"
 
-#: core/models.py:330
-msgid "Fortified breast milk"
-msgstr "Збагачене грудне молоко"
-
-#: core/models.py:331
-msgid "Solid food"
-msgstr "Тверда їжа"
-
 #: core/models.py:334 core/templates/core/feeding_list.html:33
 msgid "Type"
 msgstr "Тип"
@@ -1376,41 +806,20 @@ msgstr "Ліва грудь"
 msgid "Right breast"
 msgstr "Права грудь"
 
-#: core/models.py:341
-msgid "Both breasts"
-msgstr "Обидві груди"
-
-#: core/models.py:342
-msgid "Parent fed"
-msgstr "Годували батьки"
-
-#: core/models.py:343
-msgid "Self fed"
-msgstr "Самостійне годування"
-
 #: core/models.py:346 core/templates/core/feeding_list.html:32
 msgid "Method"
 msgstr "Метод"
 
-#: core/models.py:450 core/models.py:874
-msgid "Girl"
-msgstr "Дівчинка"
+#: core/models.py:277 core/models.py:348 core/models.py:514
+#: core/templates/core/diaperchange_list.html:31
+#: core/templates/core/pumping_list.html:28 core/timeline.py:167
+#: dashboard/templates/cards/pumping_last.html:20
+msgid "Amount"
+msgstr "Кількість"
 
-#: core/models.py:451 core/models.py:875
-msgid "Boy"
-msgstr "Хлопчик"
-
-#: core/models.py:473 core/templates/core/note_list.html:28
-msgid "Image"
-msgstr "Фото"
-
-#: core/models.py:554 core/templates/core/sleep_list.html:31
-msgid "Nap"
-msgstr "Денний сон"
-
-#: core/models.py:562
-msgid "Nap settings"
-msgstr "Налаштування денного сну"
+#: core/models.py:243
+msgid "Only \"Bottle\" method is allowed with \"Formula\" type."
+msgstr "З типом \"Формула\" дозволено використовувати лише метод \"Пляшка\"."
 
 #: core/models.py:634 core/templates/core/tag_list.html:24
 #: core/templates/core/timer_list.html:24
@@ -1431,7 +840,6 @@ msgid "Timers"
 msgstr "Таймери"
 
 #: core/models.py:656
-#, python-brace-format
 msgid "Timer #{id}"
 msgstr "Таймер #{id}"
 
@@ -1439,81 +847,27 @@ msgstr "Таймер #{id}"
 msgid "Milestone"
 msgstr "Етап"
 
-#: core/models.py:787 core/templates/core/medication_list.html:28
-msgid "Medication Name"
-msgstr ""
-
-#: core/models.py:788
-msgid "Name of the medication administered"
-msgstr ""
-
-#: core/models.py:794 core/templates/core/medication_list.html:29
-#: core/timeline.py:254
-msgid "Dosage"
-msgstr ""
-
-#: core/models.py:795
-msgid "Amount of medication given"
-msgstr ""
-
-#: core/models.py:800
-msgid "MG"
-msgstr ""
-
-#: core/models.py:801
-msgid "ML"
-msgstr ""
-
-#: core/models.py:802
-msgid "Tablets"
-msgstr ""
-
-#: core/models.py:803
-msgid "Drops"
-msgstr ""
-
-#: core/models.py:808
-msgid "Dosage Unit"
-msgstr ""
-
-#: core/models.py:814
-#, fuzzy
-#| msgid "Timer actions"
-msgid "Time Taken"
-msgstr "Дії з таймером"
-
-#: core/models.py:820 core/templates/core/medication_list.html:30
-#, fuzzy
-#| msgid "Diaper Intervals"
-msgid "Next Dose Interval"
-msgstr "Інтервали зміни підгузка"
-
-#: core/models.py:821
-msgid "Time until next dose can be given"
-msgstr ""
-
-#: core/models.py:831
-#, fuzzy
-#| msgid "Actions"
-msgid "Medications"
-msgstr "Дії"
-
-#: core/templates/core/bmi_confirm_delete.html:4
-msgid "Delete a BMI Entry"
-msgstr "Видалити значення ІМТ"
-
-#: core/templates/core/bmi_form.html:7 core/templates/core/bmi_form.html:17
-#: core/templates/core/bmi_form.html:26
-msgid "Add a BMI Entry"
-msgstr "Додати значення ІМТ"
-
-#: core/templates/core/bmi_list.html:14
-msgid "Add BMI"
-msgstr "Додати ІМТ"
-
-#: core/templates/core/bmi_list.html:69
-msgid "No BMI entries found."
-msgstr "Не знайдено записів ІМТ."
+#: core/models.py:167 core/models.py:388 core/models.py:418 core/models.py:752
+#: core/templates/core/bmi_list.html:24
+#: core/templates/core/feeding_list.html:28
+#: core/templates/core/head_circumference_list.html:25
+#: core/templates/core/height_list.html:24
+#: core/templates/core/medication_list.html:24
+#: core/templates/core/pumping_list.html:24
+#: core/templates/core/weight_list.html:24 reports/graphs/bmi_change.py:28
+#: reports/graphs/diaperchange_amounts.py:37
+#: reports/graphs/diaperchange_intervals.py:67
+#: reports/graphs/diaperchange_types.py:49 reports/graphs/feeding_amounts.py:70
+#: reports/graphs/feeding_duration.py:58 reports/graphs/feeding_intervals.py:42
+#: reports/graphs/feeding_pattern.py:181
+#: reports/graphs/head_circumference_change.py:28
+#: reports/graphs/height_change.py:89 reports/graphs/medication_frequency.py:39
+#: reports/graphs/medication_intervals.py:47
+#: reports/graphs/pumping_amounts.py:60 reports/graphs/sleep_pattern.py:168
+#: reports/graphs/sleep_totals.py:59 reports/graphs/tummytime_duration.py:51
+#: reports/graphs/weight_change.py:87
+msgid "Date"
+msgstr "Дата"
 
 #: core/templates/core/child_confirm_delete.html:4
 msgid "Delete a Child"
@@ -1523,6 +877,7 @@ msgstr "Видалити дитину"
 msgid "To confirm this action. Type the full name of the child below."
 msgstr "Введіть повне ім'я дитини нижче, щоб підтвердити ваші наміри."
 
+#. === 아이 프로필 ===
 #: core/templates/core/child_detail.html:23
 #: dashboard/templates/dashboard/dashboard.html:32
 msgid "Born"
@@ -1533,9 +888,9 @@ msgstr "День народження"
 msgid "Age"
 msgstr "Вік"
 
-#: core/templates/core/child_list.html:14
-msgid "Add Child"
-msgstr "Додати дитину"
+#: core/templates/timeline/_timeline.html:41
+msgid "%(since)s ago (%(time)s)"
+msgstr "%(since)s тому (%(time)s)"
 
 #: core/templates/core/child_list.html:28
 msgid "Birth Date"
@@ -1544,14 +899,6 @@ msgstr "День народження"
 #: core/templates/core/child_list.html:71
 msgid "No children found."
 msgstr "Дітей не знайдено."
-
-#: core/templates/core/child_quick_switch.html:9
-msgid "Switch child"
-msgstr "Змінити дитину"
-
-#: core/templates/core/child_quick_switch.html:21
-msgid "Switch to…"
-msgstr "Змінити на..."
 
 #: core/templates/core/diaperchange_confirm_delete.html:4
 msgid "Delete a Diaper Change"
@@ -1575,59 +922,27 @@ msgstr "Додати зміну підгузків"
 msgid "Add"
 msgstr "Додати"
 
-#: core/templates/core/diaperchange_list.html:15
-msgid "Add Diaper Change"
-msgstr "Додати зміну підгузка"
-
-#: core/templates/core/diaperchange_list.html:29
-msgid "Contents"
-msgstr "Стул"
-
-#: core/templates/core/diaperchange_list.html:76
-#: core/templates/core/feeding_list.html:77
-#: core/templates/core/pumping_list.html:66
-#: core/templates/core/sleep_list.html:65
-#: core/templates/core/tummytime_list.html:66
-#: dashboard/templates/cards/diaperchange_last.html:9
-#: dashboard/templates/cards/feeding_last.html:9
-#: dashboard/templates/cards/medication_last.html:9
-#: dashboard/templates/cards/pumping_last.html:9
-#: dashboard/templates/cards/sleep_last.html:9
-#: dashboard/templates/cards/tummytime_last.html:9
-#, fuzzy, python-format
-msgid "%(time_ago)s ago"
-msgstr "%(time)s тому"
-
 #: core/templates/core/diaperchange_list.html:93
 msgid "No diaper changes found."
 msgstr "Не знайдено записів про зміну підгузків."
+
+#: core/templates/core/diaperchange_list.html:63
+msgid "Add a Change"
+msgstr "Додати перевдягання"
 
 #: core/templates/core/feeding_confirm_delete.html:4
 msgid "Delete a Feeding"
 msgstr "Видалити годування"
 
+#. === 수유/기록 추가 폼 ===
 #: core/templates/core/feeding_form.html:5
 msgid "Update a Feeding"
 msgstr "Оновити годування"
 
-#: core/templates/core/feeding_form.html:7
-#: core/templates/core/feeding_form.html:28
-#, fuzzy
-msgid "Add a Bottle Feeding"
-msgstr "Додати годування"
-
+#. === 수유/기록 추가 폼 ===
 #: core/templates/core/feeding_form.html:9
 #: core/templates/core/feeding_form.html:30
 msgid "Add a Feeding"
-msgstr "Додати годування"
-
-#: core/templates/core/feeding_list.html:14
-msgid "Add Feeding"
-msgstr "Додати годування"
-
-#: core/templates/core/feeding_list.html:18
-#, fuzzy
-msgid "Add Bottle Feeding"
 msgstr "Додати годування"
 
 #: core/templates/core/feeding_list.html:36
@@ -1637,6 +952,976 @@ msgstr "К-сть"
 #: core/templates/core/feeding_list.html:94
 msgid "No feedings found."
 msgstr "Не знайдено записів про годування."
+
+#: core/templates/core/note_confirm_delete.html:4
+msgid "Delete a Note"
+msgstr "Видалити нотатку"
+
+#: core/templates/core/note_form.html:5
+msgid "Update a Note"
+msgstr "Оновити нотатку"
+
+#: core/templates/core/note_form.html:7 core/templates/core/note_form.html:26
+msgid "Add a Note"
+msgstr "Додати нотатку"
+
+#: core/templates/core/note_list.html:71
+msgid "No notes found."
+msgstr "Нотатки відсутні."
+
+#: core/templates/core/sleep_confirm_delete.html:4
+msgid "Delete a Sleep Entry"
+msgstr "Видалити запис сну"
+
+#: core/templates/core/sleep_form.html:5
+msgid "Update a Sleep Entry"
+msgstr "Оновити запис сну"
+
+#: core/templates/core/sleep_form.html:7 core/templates/core/sleep_form.html:26
+msgid "Add a Sleep Entry"
+msgstr "Додати запис сну"
+
+#: core/templates/core/sleep_list.html:24
+#: core/templates/core/timer_form.html:16
+#: core/templates/core/timer_list.html:23
+#: core/templates/core/tummytime_list.html:23
+msgid "Start"
+msgstr "Початок"
+
+#: core/templates/core/sleep_list.html:25
+#: core/templates/core/tummytime_list.html:24
+msgid "End"
+msgstr "Кінець"
+
+#: core/models.py:554 core/templates/core/sleep_list.html:31
+msgid "Nap"
+msgstr "Денний сон"
+
+#: core/templates/core/sleep_list.html:83
+msgid "No sleep entries found."
+msgstr "Не знайдено записів про сон."
+
+#: core/templates/core/timer_confirm_delete.html:4
+msgid "Delete %(object)s"
+msgstr "Видалити %(object)s"
+
+#: core/templates/core/timer_detail.html:20
+msgid "Started"
+msgstr "Почався"
+
+#: core/templates/core/timer_detail.html:30
+msgid "Stopped"
+msgstr "Зупинено"
+
+#: core/templates/core/timer_detail.html:26
+msgid "%(timer)s created by %(object.user)s"
+msgstr "%(timer)s створено користувачем %(object.user)s"
+
+#: core/templates/core/timer_detail.html:58
+msgid "Timer actions"
+msgstr "Дії з таймером"
+
+#: core/templates/core/timer_form.html:25
+#: core/templates/core/timer_list.html:14 core/templates/core/timer_nav.html:14
+msgid "Start Timer"
+msgstr "Запустити таймер"
+
+#: core/templates/core/timer_list.html:49
+msgid "No timer entries found."
+msgstr "Не знайдено записів про таймери."
+
+#: core/templates/core/quick_timer_nav.html:10
+#: core/templates/core/quick_timer_nav.html:33
+#: core/templates/core/timer_nav.html:42
+msgid "Quick Start Timer"
+msgstr "Швидкий таймер"
+
+#: core/templates/core/timer_nav.html:19
+msgid "View Timers"
+msgstr "Переглянути таймери"
+
+#: core/templates/core/timer_nav.html:44
+#: dashboard/templates/cards/timer_list.html:6
+msgid "Active Timers"
+msgstr "Активні таймери"
+
+#: core/templates/core/timer_nav.html:53
+#: dashboard/templates/cards/breastfeeding.html:8
+#: dashboard/templates/cards/diaperchange_last.html:15
+#: dashboard/templates/cards/diaperchange_types.html:8
+#: dashboard/templates/cards/feeding_last.html:17
+#: dashboard/templates/cards/feeding_last_method.html:47
+#: dashboard/templates/cards/feeding_recent.html:18
+#: dashboard/templates/cards/feeding_recent.html:52
+#: dashboard/templates/cards/medication_last.html:15
+#: dashboard/templates/cards/notes_recent.html:11
+#: dashboard/templates/cards/pumping_last.html:15
+#: dashboard/templates/cards/pumping_recent.html:18
+#: dashboard/templates/cards/pumping_recent.html:52
+#: dashboard/templates/cards/sleep_last.html:15
+#: dashboard/templates/cards/sleep_naps_day.html:14
+#: dashboard/templates/cards/sleep_recent.html:18
+#: dashboard/templates/cards/sleep_recent.html:52
+#: dashboard/templates/cards/tummytime_day.html:10
+msgid "None"
+msgstr "Жодний"
+
+#: core/templates/core/tummytime_confirm_delete.html:4
+msgid "Delete a Tummy Time Entry"
+msgstr "Видалити викладання на животик"
+
+#: core/templates/core/tummytime_form.html:5
+msgid "Update a Tummy Time Entry"
+msgstr "Оновити викладання на животик"
+
+#: core/templates/core/tummytime_form.html:7
+#: core/templates/core/tummytime_form.html:26
+msgid "Add a Tummy Time Entry"
+msgstr "Додати викладання на животик"
+
+#: core/templates/core/tummytime_list.html:77
+msgid "No tummy time entries found."
+msgstr "Записи про викладання на животик не знайдені."
+
+#: core/templates/core/weight_confirm_delete.html:4
+msgid "Delete a Weight Entry"
+msgstr "Видалити запис ваги"
+
+#: core/templates/core/weight_form.html:7
+#: core/templates/core/weight_form.html:17
+#: core/templates/core/weight_form.html:26
+msgid "Add a Weight Entry"
+msgstr "Додати запис ваги"
+
+#: core/templates/core/weight_list.html:71
+msgid "No weight entries found."
+msgstr "Не знайдено записів про вагу."
+
+#: core/timeline.py:164
+msgid "%(child)s had a diaper change."
+msgstr "%(child)s мав(ла) зміну підгузків."
+
+#. === Timeline 이벤트 문자열 ===
+#: core/timeline.py:181
+msgid "%(child)s started feeding."
+msgstr "%(child)s почав(ла) годування."
+
+#: core/timeline.py:192
+msgid "%(child)s finished feeding."
+msgstr "%(child)s закінчив(ла) годування."
+
+#: core/timeline.py:122
+msgid "%(child)s fell asleep."
+msgstr "%(child)s заснув(ла)."
+
+#: core/timeline.py:135
+msgid "%(child)s woke up."
+msgstr "%(child)s прокинувся(лась)."
+
+#: core/timeline.py:80
+msgid "%(child)s started tummy time!"
+msgstr "%(child)s почав(ла) лежання на животику!"
+
+#: core/timeline.py:93
+msgid "%(child)s finished tummy time."
+msgstr "%(child)s закінчив(ла) лежання на животику."
+
+#: core/views.py:35
+msgid "%(model)s entry for %(child)s added!"
+msgstr "%(model)s запис для %(child)s додано!"
+
+#: core/views.py:37 core/views.py:342
+msgid "%(model)s entry added!"
+msgstr "%(model)s запис додано!"
+
+#: core/views.py:63 core/views.py:350
+msgid "%(model)s entry for %(child)s updated."
+msgstr "%(model)s запис для %(child)s оновлено."
+
+#: core/views.py:65
+msgid "%(model)s entry updated."
+msgstr "%(model)s запис оновлено."
+
+#: core/views.py:115
+msgid "%(first_name)s %(last_name)s added!"
+msgstr "%(first_name)s %(last_name)s додано!"
+
+#: core/views.py:483
+msgid "%(timer)s stopped."
+msgstr "%(timer)s зупинено."
+
+#: dashboard/templates/cards/diaperchange_last.html:4
+msgid "Last Diaper Change"
+msgstr "Остання зміна підгузків"
+
+#: dashboard/templates/cards/diaperchange_last.html:8
+#: dashboard/templates/cards/feeding_last.html:8
+#: dashboard/templates/cards/sleep_last.html:8
+#: dashboard/templates/cards/tummytime_last.html:8
+msgid "%(time)s ago"
+msgstr "%(time)s тому"
+
+#: dashboard/templates/cards/tummytime_last.html:15
+msgid "Never"
+msgstr "Ніколи"
+
+#: dashboard/templates/cards/breastfeeding.html:10
+#: dashboard/templates/cards/diaperchange_types.html:10
+msgid "Past Week"
+msgstr "За останній тиждень"
+
+#: dashboard/templates/cards/diaperchange_types.html:20
+msgid "wet"
+msgstr "рідкий"
+
+#: dashboard/templates/cards/diaperchange_types.html:26
+msgid "solid"
+msgstr "твердий"
+
+#: core/templatetags/duration.py:109
+#: dashboard/templates/cards/breastfeeding.html:24
+#: dashboard/templates/cards/diaperchange_types.html:36
+msgid "today"
+msgstr "сьогодні"
+
+#: core/templatetags/duration.py:111
+#: dashboard/templates/cards/breastfeeding.html:26
+#: dashboard/templates/cards/diaperchange_types.html:38
+msgid "yesterday"
+msgstr "вчора"
+
+#: dashboard/templates/cards/diaperchange_types.html:50
+msgid "%(key)s days ago"
+msgstr "%(key)s днів тому"
+
+#: dashboard/templates/cards/feeding_last.html:4
+msgid "Last Feeding"
+msgstr "Останнє годування"
+
+#: dashboard/templates/cards/feeding_last_method.html:4
+msgid "Last Feeding Method"
+msgstr "Метод останнього годування"
+
+#: dashboard/templates/cards/sleep_day.html:6
+msgid "Today's Sleep"
+msgstr "Сьогоднішній сон"
+
+#: dashboard/templates/cards/sleep_day.html:11
+#: dashboard/templates/cards/sleep_naps_day.html:13
+#: dashboard/templates/cards/tummytime_day.html:11
+msgid "None yet today"
+msgstr "Жодного на сьогодні"
+
+#: dashboard/templates/cards/sleep_day.html:20
+msgid "%(count)s sleep entries"
+msgstr "%(count)s записів сну"
+
+#: dashboard/templates/cards/sleep_last.html:4
+msgid "Last Slept"
+msgstr "Останній сон"
+
+#: dashboard/templates/cards/sleep_naps_day.html:4
+msgid "Today's Naps"
+msgstr "Сьогоднішній денний сон"
+
+#: dashboard/templates/cards/sleep_naps_day.html:12
+msgid "%(count)s nap%(plural)s"
+msgstr "%(count)s разів лягав спати"
+
+#: dashboard/templates/cards/statistics.html:6
+msgid "Statistics"
+msgstr "Статистика"
+
+#: dashboard/templates/cards/statistics.html:26
+msgid "Not enough data"
+msgstr "Недостатньо даних"
+
+#: dashboard/templates/cards/timer_list.html:12
+msgid "%(count)s active timer%(plural)s"
+msgstr "%(count)s активних таймерів"
+
+#: dashboard/templates/cards/timer_list.html:19
+msgid "Started by %(instance.user)s at %(start)s"
+msgstr "Запущено %(instance.user)s о %(start)"
+
+#: dashboard/templates/cards/tummytime_day.html:4
+msgid "Today's Tummy Time"
+msgstr "Сьогоднішні викладання на животик"
+
+#: dashboard/templates/cards/tummytime_day.html:17
+msgid "%(duration)s at %(end)s"
+msgstr "%(duration)s о %(end)s"
+
+#: dashboard/templates/cards/tummytime_last.html:4
+msgid "Last Tummy Time"
+msgstr "Останнє викладання на животик"
+
+#: dashboard/templates/dashboard/child_button_group.html:4
+msgid "Child actions"
+msgstr "Дії"
+
+#: reports/graphs/diaperchange_types.py:48
+#: reports/templates/reports/diaperchange_types.html:4
+#: reports/templates/reports/diaperchange_types.html:9
+#: reports/templates/reports/report_list.html:23
+msgid "Diaper Change Types"
+msgstr "Що було в підгузках"
+
+#: reports/graphs/diaperchange_lifetimes.py:35
+#: reports/templates/reports/diaperchange_lifetimes.html:4
+#: reports/templates/reports/diaperchange_lifetimes.html:9
+#: reports/templates/reports/report_list.html:27
+msgid "Diaper Lifetimes"
+msgstr "Термін використання підгузка"
+
+#: reports/templates/reports/report_list.html:33
+msgid "Feeding Durations (Average)"
+msgstr "Тривалість годування (середня)"
+
+#: reports/graphs/sleep_pattern.py:165
+#: reports/templates/reports/report_list.html:63
+#: reports/templates/reports/sleep_pattern.html:4
+#: reports/templates/reports/sleep_pattern.html:9
+msgid "Sleep Pattern"
+msgstr "Розклад сну"
+
+#: reports/graphs/sleep_totals.py:58
+#: reports/templates/reports/report_list.html:65
+#: reports/templates/reports/sleep_totals.html:4
+#: reports/templates/reports/sleep_totals.html:9
+msgid "Sleep Totals"
+msgstr "Усього сну"
+
+#: dashboard/templatetags/cards.py:596
+msgid "Diaper change frequency"
+msgstr "Частота зміни підгузків"
+
+#. === 대시보드 추가 카드 ===
+#: dashboard/templatetags/cards.py:643
+msgid "Feeding frequency"
+msgstr "Частота годувань"
+
+#: dashboard/templatetags/cards.py:502
+msgid "Average nap duration"
+msgstr "Середня тривалість денного сну"
+
+#: dashboard/templatetags/cards.py:509
+msgid "Average naps per day"
+msgstr "Середня кількість сну в день"
+
+#: dashboard/templatetags/cards.py:519
+msgid "Average sleep duration"
+msgstr "Середня тривалість сну"
+
+#: dashboard/templatetags/cards.py:526
+msgid "Average awake duration"
+msgstr "Середня тривалість неспання"
+
+#: dashboard/templatetags/cards.py:536
+msgid "Weight change per week"
+msgstr "Зміна ваги за тиждень"
+
+#: reports/graphs/diaperchange_lifetimes.py:35
+msgid "<b>Diaper Lifetimes</b>"
+msgstr "<b>Тривалість використання підгузка</b>"
+
+#: reports/graphs/diaperchange_lifetimes.py:36
+msgid "Time between changes (hours)"
+msgstr "Час між змінами (години)"
+
+#: reports/graphs/diaperchange_intervals.py:56
+#: reports/graphs/diaperchange_types.py:41 reports/graphs/feeding_amounts.py:58
+msgid "Total"
+msgstr "Всього"
+
+#: reports/graphs/diaperchange_types.py:48
+msgid "<b>Diaper Change Types</b>"
+msgstr "<b>Що було в підгузках</b>"
+
+#: reports/graphs/diaperchange_types.py:54
+msgid "Number of changes"
+msgstr "Кількість змін підгузків"
+
+#: reports/graphs/feeding_duration.py:40
+msgid "Average duration"
+msgstr "Середня тривалість"
+
+#: reports/graphs/feeding_duration.py:48
+msgid "Total feedings"
+msgstr "Всього годувань"
+
+#: reports/graphs/feeding_duration.py:57
+msgid "<b>Average Feeding Durations</b>"
+msgstr "<b>Середня тривалість годування</b>"
+
+#: reports/graphs/feeding_duration.py:63
+msgid "Average duration (minutes)"
+msgstr "Середня тривалість (хвилини)"
+
+#: reports/graphs/feeding_duration.py:65
+msgid "Number of feedings"
+msgstr "Кількість годувань"
+
+#: reports/graphs/sleep_pattern.py:165
+msgid "<b>Sleep Pattern</b>"
+msgstr "<b>Режим сну</b>"
+
+#: reports/graphs/feeding_pattern.py:195 reports/graphs/sleep_pattern.py:182
+msgid "Time of day"
+msgstr "Час доби"
+
+#: reports/graphs/sleep_totals.py:48
+msgid "Total sleep"
+msgstr "Всього сну"
+
+#: reports/graphs/sleep_totals.py:58
+msgid "<b>Sleep Totals</b>"
+msgstr "<b>Всього сну</b>"
+
+#: reports/graphs/sleep_totals.py:64
+msgid "Hours of sleep"
+msgstr "Годин сну"
+
+#: reports/graphs/weight_change.py:84
+msgid "<b>Weight</b>"
+msgstr "<b>Вага</b>"
+
+#: reports/graphs/feeding_duration.py:57
+#: reports/templates/reports/feeding_duration.html:4
+#: reports/templates/reports/feeding_duration.html:9
+msgid "Average Feeding Durations"
+msgstr "Середня тривалість годування"
+
+#: dashboard/templates/dashboard/child_button_group.html:18
+#: reports/templates/reports/breadcrumb_common_chunk.html:5
+#: reports/templates/reports/report_list.html:4
+#: reports/templates/reports/report_list.html:9
+msgid "Reports"
+msgstr "Звіти"
+
+#: reports/templates/reports/report_base.html:19
+msgid "There is no enough data to generate this report."
+msgstr "Недостатньо даних для створення звіту."
+
+#: core/models.py:341
+msgid "Both breasts"
+msgstr "Обидві груди"
+
+#: babybuddy/settings/base.py:207
+msgid "German"
+msgstr "German"
+
+#: babybuddy/settings/base.py:218
+msgid "Spanish"
+msgstr "Spanish"
+
+#: babybuddy/settings/base.py:219
+msgid "Swedish"
+msgstr "Swedish"
+
+#: babybuddy/settings/base.py:220
+msgid "Turkish"
+msgstr "Turkish"
+
+#: babybuddy/templates/error/403.html:9
+msgid "You do not have permission to access this resource. Contact a site administrator for assistance."
+msgstr "У вас немає доступу до цього ресурсу. Зверніться за допомогою до адміністратору сайта."
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:210 core/models.py:600
+#: core/models.py:613 core/models.py:614 core/models.py:617
+#: core/templates/core/temperature_confirm_delete.html:8
+#: core/templates/core/temperature_form.html:12
+#: core/templates/core/temperature_list.html:4
+#: core/templates/core/temperature_list.html:7
+#: core/templates/core/temperature_list.html:11
+#: core/templates/core/temperature_list.html:29 core/timeline.py:325
+#: reports/graphs/temperature_change.py:19
+#: reports/graphs/temperature_change.py:26
+#: reports/graphs/temperature_change.py:32
+#: reports/templates/reports/report_list.html:69
+#: reports/templates/reports/temperature_change.html:4
+#: reports/templates/reports/temperature_change.html:9
+msgid "Temperature"
+msgstr "Температура"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:216
+msgid "Temperature reading"
+msgstr "Значення температури"
+
+#: babybuddy/templates/babybuddy/welcome.html:14
+msgid "Learn about and predict baby's needs without (<em>as much</em>) guess work by using Baby Buddy to track &mdash;"
+msgstr "Розумійте та передбачайте потреби дитини без (<em>зайвих</em>) здогадок, відстежуючи їх за допомогою Baby Buddy &mdash;"
+
+#: babybuddy/templates/babybuddy/welcome.html:64
+msgid "As the amount of entries grows, Baby Buddy will help parents and caregivers to identify small patterns in baby's habits using the dashboard and graphs. Baby Buddy is mobile-friendly and uses a dark theme to help weary moms and dads with 2AM feedings and changings. To get started, just click the button below to add your first (or second, third, etc.) child!"
+msgstr "Зі збільшенням кількості записів Baby Buddy допомагатиме батькам та вихователям виявляти закономірності у звичках дітей за допомогою статистики і графіків. Baby Buddy працює на мобільних пристроях і використовує темне оформлення, щоб допомогти батькам з нічними годуваннями і змінами памперсів. Щоб розпочати, натисніть кнопку нижче і додайте вашу першу (другу, третю і т.д.) дитину!"
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "<strong>Oh snap!</strong> The two passwords did not match. Please try again."
+msgstr "<strong>От халепа!</strong> Паролі не співпадають. Спробуйте ще раз."
+
+#: babybuddy/templates/registration/password_reset_done.html:9
+msgid "We've emailed you instructions for setting your password, if an account exists with the email you entered. You should receive them shortly."
+msgstr "Ми відправили вам листа з інструкціями щодо зміни пароля. Якщо ви ввели електронну адресу існуючого акаунта, лист має незабаром надійти."
+
+#: babybuddy/templates/registration/password_reset_done.html:16
+msgid "If you don't receive an email, please make sure you've entered the address you registered with, and check your spam folder."
+msgstr "Якщо ви не отримали листа, переконайтесь, що ви ввели адресу, яку використовували при реєстрації, а також перевірте спам."
+
+#: babybuddy/templates/registration/password_reset_form.html:9
+msgid "Enter your account email address in the form below. If the address is valid, you will receive instructions for resetting your password."
+msgstr "Введіть електронну адресу вашого облікового запису у форму нижче. Якщо адреса правильна, ви отримаєте інструкції щодо скидання пароля."
+
+#: core/models.py:330
+msgid "Fortified breast milk"
+msgstr "Збагачене грудне молоко"
+
+#: core/templates/core/temperature_confirm_delete.html:4
+msgid "Delete a Temperature Reading"
+msgstr "Видалити вимір температури"
+
+#: core/templates/core/temperature_form.html:7
+#: core/templates/core/temperature_form.html:17
+msgid "Add a Temperature Reading"
+msgstr "Додати вимір температури"
+
+#: core/templates/core/temperature_form.html:26
+msgid "Add a Temperature Entry"
+msgstr "Додати запис температури"
+
+#: core/templates/core/temperature_list.html:72
+msgid "No temperature entries found."
+msgstr "Немає вимірів температури."
+
+#: core/templates/core/timer_detail.html:22
+msgid "%(timer)s created by %(user)s"
+msgstr "%(timer)s створено %(user)s"
+
+#: core/utils.py:41
+msgid "%(hours)s hour"
+msgid_plural "%(hours)s hours"
+msgstr[0] "%(hours)s година"
+msgstr[1] "%(hours)s години"
+msgstr[2] "%(hours)s годин"
+msgstr[3] "%(hours)s годин"
+
+#: core/utils.py:45
+msgid "%(minutes)s minute"
+msgid_plural "%(minutes)s minutes"
+msgstr[0] "%(minutes)s хвилина"
+msgstr[1] "%(minutes)s хвилини"
+msgstr[2] "%(minutes)s хвилин"
+msgstr[3] "%(minutes)s хвилин"
+
+#: core/utils.py:51
+msgid "%(seconds)s second"
+msgid_plural "%(seconds)s seconds"
+msgstr[0] "%(seconds)s секунда"
+msgstr[1] "%(seconds)s секунди"
+msgstr[2] "%(seconds)s секунд"
+msgstr[3] "%(seconds)s секунд"
+
+#: core/views.py:71 core/views.py:146
+msgid "%(model)s entry deleted."
+msgstr "%(model)s запис видалено."
+
+#: core/views.py:462
+msgid "%(model)s reading added!"
+msgstr "Вимір %(model)s додано!"
+
+#: core/views.py:470
+msgid "%(model)s reading for %(child)s updated."
+msgstr "Виміри %(model)s для %(child)s оновлені."
+
+#: dashboard/templates/cards/timer_list.html:22
+msgid "Started by %(user)s at %(start)s"
+msgstr "Запущено %(user)s о %(start)s"
+
+#: reports/templates/reports/feeding_amounts.html:4
+#: reports/templates/reports/feeding_amounts.html:9
+#: reports/templates/reports/report_list.html:31
+msgid "Feeding Amounts"
+msgstr "Кількість годувань"
+
+#: reports/graphs/feeding_amounts.py:27
+msgid "Total feeding amount"
+msgstr "Усього годувань"
+
+#: reports/graphs/feeding_amounts.py:36
+msgid "<b>Total Feeding Amounts</b>"
+msgstr "<b>Усього годувань</b>"
+
+#: reports/graphs/feeding_amounts.py:72
+msgid "Feeding amount"
+msgstr "Кількість годувань"
+
+#: reports/templates/reports/report_base.html:13
+msgid "There is not enough data to generate this report."
+msgstr "Недостатньо даних для створення звіту."
+
+#: babybuddy/models.py:118
+msgid "Timezone"
+msgstr "Часовий пояс"
+
+#: babybuddy/templates/admin/base_site.html:4
+#: babybuddy/templates/admin/base_site.html:8
+#: babybuddy/templates/babybuddy/nav-dropdown.html:363
+msgid "Database Admin"
+msgstr "Адміністратор бази даних"
+
+#: core/templates/core/child_list.html:14
+msgid "Add Child"
+msgstr "Додати дитину"
+
+#: core/templates/core/diaperchange_list.html:15
+msgid "Add Diaper Change"
+msgstr "Додати зміну підгузка"
+
+#. === 수유/기록 추가 폼 ===
+#: core/templates/core/feeding_list.html:14
+msgid "Add Feeding"
+msgstr "Додати годування"
+
+#: core/templates/core/note_list.html:14
+msgid "Add Note"
+msgstr "Додати нотатку"
+
+#: core/templates/core/sleep_list.html:14
+msgid "Add Sleep"
+msgstr "Додати сон"
+
+#: core/templates/core/temperature_list.html:15
+msgid "Add Temperature Reading"
+msgstr "Додати вимір температури"
+
+#: core/templates/core/timer_confirm_delete_inactive.html:5
+msgid "Delete All Inactive Timers"
+msgstr "Видалити всі неактивні таймери"
+
+#: core/templates/core/timer_confirm_delete_inactive.html:10
+msgid "Delete Inactive"
+msgstr "Видалити неактивні"
+
+#: core/templates/core/timer_confirm_delete_inactive.html:17
+msgid "Are you sure you want to delete %(number)s inactive timer%(plural)s?"
+msgstr "Ви впевнені, що хочете видалити %(number)s неактивних таймерів?"
+
+#: core/templates/core/timer_list.html:68
+msgid "Delete Inactive Timers"
+msgstr "Видалити неактивні таймери"
+
+#: core/templates/core/tummytime_list.html:14
+msgid "Add Tummy Time"
+msgstr "Додати викладання на животик"
+
+#: core/templates/core/weight_list.html:14
+msgid "Add Weight"
+msgstr "Додати вагу"
+
+#: core/views.py:506
+msgid "All inactive timers deleted."
+msgstr "Всі неактивні таймери були видалені."
+
+#: core/views.py:516
+msgid "No inactive timers exist."
+msgstr "Неактивних таймерів немає."
+
+#: dashboard/templates/cards/feeding_last_method.html:17
+msgid "most recent"
+msgstr "останні"
+
+#: dashboard/templates/cards/feeding_last_method.html:21
+msgid "%(n)s feeding%(plural)s ago"
+msgstr "%(n)s годувань тому"
+
+#: dashboard/templates/cards/sleep_last.html:4
+msgid "Last Sleep"
+msgstr "Останній сон"
+
+#: reports/graphs/diaperchange_amounts.py:36
+#: reports/templates/reports/report_list.html:21
+msgid "Diaper Change Amounts"
+msgstr "Кількість змін підгузків"
+
+#: reports/graphs/diaperchange_amounts.py:27
+msgid "Diaper change amount"
+msgstr "Кількість змін підгузків"
+
+#: reports/graphs/diaperchange_amounts.py:36
+msgid "<b>Diaper Change Amounts</b>"
+msgstr "<b>Кількість змін підгузків</b>"
+
+#: reports/graphs/diaperchange_amounts.py:39
+msgid "Change amount"
+msgstr "Всього змін підгузків"
+
+#: reports/templates/reports/diaperchange_amounts.html:4
+#: reports/templates/reports/diaperchange_amounts.html:9
+msgid "Diaper Amounts"
+msgstr "Кількість підгузків"
+
+#: babybuddy/models.py:22
+msgid "If supported by browser, the dashboard will only refresh when visible, and also when receiving focus."
+msgstr "Якщо браузер підтримує, панель буде оновлюватись тільки коли її видно чи після переключення на вікно браузера."
+
+#: babybuddy/models.py:72
+msgid "Hide Empty Dashboard Cards"
+msgstr "Приховати порожні картки"
+
+#: babybuddy/models.py:75
+msgid "Hide data older than"
+msgstr "Приховати дані старіші за"
+
+#: babybuddy/models.py:77
+msgid "This setting controls which data will be shown in the dashboard."
+msgstr "Це налаштування вказує дані, які будуть показані в огляді."
+
+#: babybuddy/models.py:83
+msgid "show all data"
+msgstr "показати всі дані"
+
+#: babybuddy/models.py:52
+msgid "1 day"
+msgstr "1 день"
+
+#: babybuddy/models.py:53
+msgid "2 days"
+msgstr "2 дні"
+
+#: babybuddy/models.py:54
+msgid "3 days"
+msgstr "3 дні"
+
+#: babybuddy/models.py:55
+msgid "1 week"
+msgstr "1 тиждень"
+
+#: babybuddy/models.py:56
+msgid "4 weeks"
+msgstr "4 тижні"
+
+#: babybuddy/settings/base.py:202
+msgid "Dutch"
+msgstr "Dutch"
+
+#: babybuddy/settings/base.py:206
+msgid "Finnish"
+msgstr "Finnish"
+
+#: babybuddy/settings/base.py:210
+msgid "Italian"
+msgstr "Italian"
+
+#: babybuddy/settings/base.py:214
+msgid "Polish"
+msgstr "Polish"
+
+#: babybuddy/settings/base.py:215
+msgid "Portuguese"
+msgstr "Португальська"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:116
+#: core/templates/timeline/timeline.html:4
+#: core/templates/timeline/timeline.html:7
+#: dashboard/templates/dashboard/child_button_group.html:13
+msgid "Timeline"
+msgstr "Хронологія"
+
+#: core/models.py:331
+msgid "Solid food"
+msgstr "Тверда їжа"
+
+#: core/models.py:342
+msgid "Parent fed"
+msgstr "Годували батьки"
+
+#: core/models.py:343
+msgid "Self fed"
+msgstr "Самостійне годування"
+
+#: core/templates/core/diaperchange_list.html:29
+msgid "Contents"
+msgstr "Стул"
+
+#: core/templates/core/timer_detail.html:73
+msgid "Restart timer"
+msgstr "Перезапустити таймер"
+
+#: core/templates/core/timer_detail.html:84
+msgid "Delete timer"
+msgstr "Видалити таймер"
+
+#: core/templatetags/datetime.py:26
+msgid "Today"
+msgstr "Сьогодні"
+
+#: core/templatetags/datetime.py:41
+msgid "{}, {}"
+msgstr "{}, {}"
+
+#: core/templatetags/duration.py:25
+msgid "0 days"
+msgstr "0 днів"
+
+#: core/timeline.py:143
+msgid "Amount: %(amount).0f"
+msgstr "Кількість: %(amount).0f"
+
+#: core/timeline.py:157
+msgid "Contents: %(contents)s"
+msgstr "Стул: %(contents)s"
+
+#: dashboard/templates/cards/diaperchange_last.html:8
+#: dashboard/templates/cards/feeding_last.html:8
+#: dashboard/templates/cards/pumping_last.html:8
+#: dashboard/templates/cards/sleep_last.html:8
+#: dashboard/templates/cards/tummytime_last.html:8
+msgid "<div>%(since)s ago</div> <small>%(time)s</small>"
+msgstr "<div>%(since)s тому</div> <small>%(time)s</small>"
+
+#: dashboard/templates/cards/feeding_day.html:6
+msgid "Today's Feeding"
+msgstr "Сьогоднішні годування"
+
+#: dashboard/templates/cards/feeding_day.html:20
+msgid "%(count)s feeding entries"
+msgstr "%(count)s записів годувань"
+
+#: dashboard/templates/cards/statistics.html:49
+msgid "No data yet"
+msgstr "Даних ще немає"
+
+#: reports/templates/reports/report_list.html:73
+msgid "Tummy Time Durations (Sum)"
+msgstr "Час на животику (сума)"
+
+#: core/templates/core/tag_detail.html:32
+#: core/templates/timeline/_timeline.html:64
+#: dashboard/templates/dashboard/child_button_group.html:25
+msgid "Edit"
+msgstr "Редагувати"
+
+#. === 대시보드 추가 카드 ===
+#: dashboard/templatetags/cards.py:635
+msgid "Feeding frequency (past 3 days)"
+msgstr "Частота годувань (останні 3 дні)"
+
+#. === 대시보드 추가 카드 ===
+#: dashboard/templatetags/cards.py:639
+msgid "Feeding frequency (past 2 weeks)"
+msgstr "Частота годувань (останні 2 тижні)"
+
+#: reports/graphs/tummytime_duration.py:34
+msgid "Total duration"
+msgstr "Загальна тривалість"
+
+#: reports/graphs/tummytime_duration.py:41
+#: reports/graphs/tummytime_duration.py:60
+msgid "Number of sessions"
+msgstr "Кількість сеансів"
+
+#: reports/graphs/tummytime_duration.py:50
+msgid "<b>Total Tummy Time Durations</b>"
+msgstr "<b>Загальна тривалість викладань на животик</b>"
+
+#: reports/graphs/tummytime_duration.py:58
+msgid "Total duration (minutes)"
+msgstr "Загальна тривалість (хвилини)"
+
+#: reports/graphs/tummytime_duration.py:50
+#: reports/templates/reports/tummytime_duration.html:4
+#: reports/templates/reports/tummytime_duration.html:9
+msgid "Total Tummy Time Durations"
+msgstr "Загальна тривалість викладань на животик"
+
+#: babybuddy/settings/base.py:203
+msgid "English (US)"
+msgstr "English (US)"
+
+#: babybuddy/settings/base.py:204
+msgid "English (UK)"
+msgstr "English (UK)"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:164
+msgid "Measurements"
+msgstr "Виміри"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:197 core/models.py:416
+#: core/models.py:428 core/models.py:429 core/models.py:432
+#: core/templates/core/height_confirm_delete.html:8
+#: core/templates/core/height_form.html:12
+#: core/templates/core/height_list.html:4
+#: core/templates/core/height_list.html:7
+#: core/templates/core/height_list.html:11
+#: core/templates/core/height_list.html:28 reports/graphs/height_change.py:30
+#: reports/graphs/height_change.py:88 reports/graphs/height_change.py:91
+#: reports/templates/reports/height_change.html:4
+#: reports/templates/reports/height_change.html:9
+#: reports/templates/reports/report_list.html:45
+msgid "Height"
+msgstr "Зріст"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:203
+msgid "Height entry"
+msgstr "Введення зросту"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:184 core/models.py:385
+#: core/models.py:398 core/models.py:399 core/models.py:402
+#: core/templates/core/head_circumference_confirm_delete.html:8
+#: core/templates/core/head_circumference_form.html:12
+#: core/templates/core/head_circumference_list.html:4
+#: core/templates/core/head_circumference_list.html:7
+#: core/templates/core/head_circumference_list.html:11
+#: core/templates/core/head_circumference_list.html:29
+#: reports/graphs/head_circumference_change.py:19
+#: reports/graphs/head_circumference_change.py:27
+#: reports/graphs/head_circumference_change.py:30
+#: reports/templates/reports/head_circumference_change.html:4
+#: reports/templates/reports/head_circumference_change.html:9
+#: reports/templates/reports/report_list.html:41
+msgid "Head Circumference"
+msgstr "Окружність голови"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:190
+msgid "Head Circumference entry"
+msgstr "Введення окружності голови"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:171 core/models.py:165
+#: core/models.py:177 core/models.py:178 core/models.py:181
+#: core/templates/core/bmi_confirm_delete.html:8
+#: core/templates/core/bmi_form.html:12 core/templates/core/bmi_list.html:4
+#: core/templates/core/bmi_list.html:7 core/templates/core/bmi_list.html:11
+#: core/templates/core/bmi_list.html:28 reports/graphs/bmi_change.py:19
+#: reports/graphs/bmi_change.py:27 reports/graphs/bmi_change.py:30
+#: reports/templates/reports/bmi_change.html:4
+#: reports/templates/reports/bmi_change.html:9
+msgid "BMI"
+msgstr "ІМТ"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:177
+msgid "BMI entry"
+msgstr "Введення ІМТ"
+
+#: core/models.py:462
+msgid "Napping"
+msgstr "Денний сон"
+
+#: core/templates/core/bmi_confirm_delete.html:4
+msgid "Delete a BMI Entry"
+msgstr "Видалити значення ІМТ"
+
+#: core/templates/core/bmi_form.html:7 core/templates/core/bmi_form.html:17
+#: core/templates/core/bmi_form.html:26
+msgid "Add a BMI Entry"
+msgstr "Додати значення ІМТ"
+
+#: core/templates/core/bmi_list.html:14
+msgid "Add BMI"
+msgstr "Додати ІМТ"
+
+#: core/templates/core/bmi_list.html:70
+msgid "No bmi entries found."
+msgstr "Не знайдено записів ІМТ."
 
 #: core/templates/core/head_circumference_confirm_delete.html:4
 msgid "Delete a Head Circumference Entry"
@@ -1674,56 +1959,145 @@ msgstr "Додати зріст"
 msgid "No height entries found."
 msgstr "Не знайдено записів зросту."
 
-#: core/templates/core/medication_confirm_delete.html:4
-#, fuzzy
-#| msgid "Delete a Sleep Entry"
-msgid "Delete a Medication Entry"
-msgstr "Видалити запис сну"
+#: core/templates/timeline/_timeline.html:47
+msgid "Duration: %(duration)s"
+msgstr "Тривалість: %(duration)s"
 
-#: core/templates/core/medication_form.html:7
-#: core/templates/core/medication_form.html:17
-#: core/templates/core/medication_form.html:26
-#, fuzzy
-#| msgid "Add a Sleep Entry"
-msgid "Add a Medication Entry"
-msgstr "Додати запис сну"
+#. === Timeline 템플릿 라벨 ===
+#: core/templates/timeline/_timeline.html:56
+msgid "%(since)s since previous"
+msgstr "%(since)s з попереднього"
 
-#: core/templates/core/medication_list.html:14
-#, fuzzy
-#| msgid "Add Feeding"
-msgid "Add Medication"
-msgstr "Додати годування"
+#: core/templates/timeline/_timeline.html:92
+msgid "No events"
+msgstr "Немає подій"
 
-#: core/templates/core/medication_list.html:67
-#, fuzzy
-msgid "No interval set"
-msgstr "Інтервали годування"
+#: core/timeline.py:225
+msgid "%(child)s had a %(type)s diaper change."
+msgstr "У %(child)s була зміна %(type)s підгузка."
 
-#: core/templates/core/medication_list.html:81
-#, fuzzy
-#| msgid "No bmi entries found."
-msgid "No medication entries found."
-msgstr "Не знайдено записів ІМТ."
+#: dashboard/templatetags/cards.py:546
+msgid "Height change per week"
+msgstr "Зміна зросту за тиждень"
 
-#: core/templates/core/note_confirm_delete.html:4
-msgid "Delete a Note"
-msgstr "Видалити нотатку"
+#: dashboard/templatetags/cards.py:560
+msgid "Head circumference change per week"
+msgstr "Зміна окружності голови за тиждень"
 
-#: core/templates/core/note_form.html:5
-msgid "Update a Note"
-msgstr "Оновити нотатку"
+#: dashboard/templatetags/cards.py:570
+msgid "BMI change per week"
+msgstr "Зміна ІМТ за тиждень"
 
-#: core/templates/core/note_form.html:7 core/templates/core/note_form.html:26
-msgid "Add a Note"
-msgstr "Додати нотатку"
+#: reports/graphs/bmi_change.py:27
+msgid "<b>BMI</b>"
+msgstr "<b>ІМТ</b>"
 
-#: core/templates/core/note_list.html:14
-msgid "Add Note"
-msgstr "Додати нотатку"
+#: reports/graphs/feeding_amounts.py:69
+msgid "<b>Total Feeding Amount by Type</b>"
+msgstr "<b>Загальна кількість годуваннь за типом</b>"
 
-#: core/templates/core/note_list.html:71
-msgid "No notes found."
-msgstr "Нотатки відсутні."
+#: reports/graphs/head_circumference_change.py:27
+msgid "<b>Head Circumference</b>"
+msgstr "<b>Окружність голови</b>"
+
+#: reports/graphs/height_change.py:86
+msgid "<b>Height</b>"
+msgstr "<b>Зріст</b>"
+
+#: babybuddy/settings/base.py:198
+msgid "Chinese (simplified)"
+msgstr "Chinese (simplified)"
+
+#: babybuddy/templates/error/400.html:4 babybuddy/templates/error/400.html:7
+msgid "Bad Request"
+msgstr "Не правильний запит"
+
+#: babybuddy/templates/error/403_csrf_bad_origin.html:10
+msgid "How to Fix"
+msgstr "Як виправити"
+
+#: babybuddy/templates/error/403_csrf_bad_origin.html:11
+msgid "Add <samp>%(origin)s</samp> to the <code>CSRF_TRUSTED_ORIGINS</code> environment variable. If multiple origins are required separate with commas."
+msgstr "Додати <samp>%(origin)s</samp> в змінну середовища <code>CSRF_TRUSTED_ORIGINS</code>. Якщо використовується декілька адрес, розділіть їх комами."
+
+#: babybuddy/templates/error/404.html:4 babybuddy/templates/error/404.html:7
+msgid "Page Not Found"
+msgstr "Сторінку не знайдено"
+
+#: babybuddy/templates/error/404.html:9
+msgid "The path <code>%(request_path)s</code> does not exist."
+msgstr "Шлях <code>%(request_path)s</code> не існує."
+
+#: babybuddy/templates/error/500.html:4 babybuddy/templates/error/500.html:7
+msgid "Server Error"
+msgstr "Помилка сервера"
+
+#: babybuddy/templates/error/base.html:16
+msgid "Return to Baby Buddy"
+msgstr "Повернутись до Baby Buddy"
+
+#: babybuddy/views.py:55
+msgid "Forbidden"
+msgstr "Доступ заборонено"
+
+#: babybuddy/views.py:56
+msgid "CSRF verification failed. Request aborted."
+msgstr "Перевірка CSRF не пройдена. Запит перервано."
+
+#: babybuddy/settings/base.py:195
+msgid "Catalan"
+msgstr "Catalan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:72
+#: babybuddy/templates/babybuddy/nav-dropdown.html:290 core/models.py:523
+#: core/models.py:524 core/models.py:527
+#: core/templates/core/pumping_confirm_delete.html:8
+#: core/templates/core/pumping_form.html:12
+#: core/templates/core/pumping_list.html:4
+#: core/templates/core/pumping_list.html:7
+#: core/templates/core/pumping_list.html:11
+#: core/templates/core/timer_detail.html:38
+#: reports/templates/reports/pumping_amounts.html:4
+#: reports/templates/reports/pumping_amounts.html:9
+msgid "Pumping"
+msgstr "Зціджування"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:296
+msgid "Pumping entry"
+msgstr "Запис зціджування"
+
+#: core/filters.py:11 core/models.py:122 core/models.py:141
+msgid "Tag"
+msgstr "Мітка"
+
+#. === 태그 도움말 ===
+#: core/forms.py:143
+msgid "Click on the tags to add (+) or remove (-) tags or use the text editor to create new tags."
+msgstr "Клікність на мітки, щоб додати (+) або видалити (-) або використайте текстовий редактор для створення нових міток."
+
+#: core/models.py:114
+msgid "Last used"
+msgstr "Останнє використання"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:359 core/forms.py:138
+#: core/models.py:123 core/templates/core/bmi_list.html:29
+#: core/templates/core/diaperchange_list.html:33
+#: core/templates/core/feeding_list.html:39
+#: core/templates/core/head_circumference_list.html:30
+#: core/templates/core/height_list.html:29
+#: core/templates/core/medication_list.html:31
+#: core/templates/core/note_list.html:30
+#: core/templates/core/pumping_list.html:31
+#: core/templates/core/sleep_list.html:32
+#: core/templates/core/tag_confirm_delete.html:8
+#: core/templates/core/tag_detail.html:12 core/templates/core/tag_form.html:12
+#: core/templates/core/tag_list.html:4 core/templates/core/tag_list.html:7
+#: core/templates/core/tag_list.html:11
+#: core/templates/core/temperature_list.html:30
+#: core/templates/core/tummytime_list.html:31
+#: core/templates/core/weight_list.html:29
+msgid "Tags"
+msgstr "Мітки"
 
 #: core/templates/core/pumping_confirm_delete.html:4
 msgid "Delete a Pumping Entry"
@@ -1742,280 +2116,6 @@ msgstr "Додати запис зціджування"
 #: core/templates/core/pumping_list.html:83
 msgid "No pumping entries found."
 msgstr "Немає записів зціджування."
-
-#: core/templates/core/quick_timer_nav.html:10
-#: core/templates/core/quick_timer_nav.html:33
-#: core/templates/core/timer_nav.html:42
-msgid "Quick Start Timer"
-msgstr "Швидкий таймер"
-
-#: core/templates/core/quick_timer_nav.html:20
-#: core/templates/core/timer_nav.html:30
-msgid "Quick Start Timer For…"
-msgstr "Швидкий таймер для..."
-
-#: core/templates/core/sleep_confirm_delete.html:4
-msgid "Delete a Sleep Entry"
-msgstr "Видалити запис сну"
-
-#: core/templates/core/sleep_form.html:5
-msgid "Update a Sleep Entry"
-msgstr "Оновити запис сну"
-
-#: core/templates/core/sleep_form.html:7 core/templates/core/sleep_form.html:26
-msgid "Add a Sleep Entry"
-msgstr "Додати запис сну"
-
-#: core/templates/core/sleep_list.html:14
-msgid "Add Sleep"
-msgstr "Додати сон"
-
-#: core/templates/core/sleep_list.html:24
-#: core/templates/core/timer_form.html:16
-#: core/templates/core/timer_list.html:23
-#: core/templates/core/tummytime_list.html:23
-msgid "Start"
-msgstr "Початок"
-
-#: core/templates/core/sleep_list.html:25
-#: core/templates/core/tummytime_list.html:24
-msgid "End"
-msgstr "Кінець"
-
-#: core/templates/core/sleep_list.html:83
-msgid "No sleep entries found."
-msgstr "Не знайдено записів про сон."
-
-#: core/templates/core/tag_confirm_delete.html:4
-#, fuzzy
-msgid "Delete a Tag"
-msgstr "Видалити нотатку"
-
-#: core/templates/core/tag_confirm_delete.html:22
-#, python-format
-msgid "There is 1 item tagged with this tag."
-msgid_plural "There are %(count)s items tagged with this tag."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: core/templates/core/tag_confirm_delete.html:29
-msgid ""
-"This action will remove the tag from all items it is currently applied to."
-msgstr ""
-
-#: core/templates/core/tag_confirm_delete.html:35
-#, fuzzy
-msgid "Delete Tag"
-msgstr "Видалити"
-
-#: core/templates/core/tag_detail.html:5 core/templates/core/tag_form.html:5
-#, fuzzy
-msgid "Update a Tag"
-msgstr "Оновити нотатку"
-
-#: core/templates/core/tag_detail.html:7 core/templates/core/tag_form.html:7
-#: core/templates/core/tag_form.html:29
-#, fuzzy
-msgid "Add a Tag"
-msgstr "Додати перевдягання"
-
-#: core/templates/core/tag_detail.html:28
-#, fuzzy
-msgid "Tag actions"
-msgstr "Дії з таймером"
-
-#: core/templates/core/tag_detail.html:32
-#: core/templates/timeline/_timeline.html:64
-#: dashboard/templates/dashboard/child_button_group.html:25
-msgid "Edit"
-msgstr "Редагувати"
-
-#: core/templates/core/tag_detail.html:46
-#, fuzzy
-msgid "Tagged Measurements"
-msgstr "Виміри"
-
-#: core/templates/core/tag_detail.html:50
-#, fuzzy
-msgid "BMI Measurements"
-msgstr "Виміри"
-
-#: core/templates/core/tag_detail.html:55
-#, fuzzy
-msgid "Head Circumference Measurements"
-msgstr "Введення окружності голови"
-
-#: core/templates/core/tag_detail.html:60
-#, fuzzy
-msgid "Height Measurements"
-msgstr "Виміри"
-
-#: core/templates/core/tag_detail.html:65
-#, fuzzy
-msgid "Temperature Measurements"
-msgstr "Значення температури"
-
-#: core/templates/core/tag_detail.html:70
-#, fuzzy
-msgid "Weight Measurements"
-msgstr "Виміри"
-
-#: core/templates/core/tag_detail.html:76
-#, fuzzy
-msgid "Tagged Activities"
-msgstr "Активності"
-
-#: core/templates/core/tag_detail.html:90
-#, fuzzy
-msgid "Pumpings"
-msgstr "Зціджування"
-
-#: core/templates/core/tag_detail.html:95
-#, fuzzy
-msgid "Sleeps"
-msgstr "Сон"
-
-#: core/templates/core/tag_detail.html:100
-#, fuzzy
-msgid "Tummy Times"
-msgstr "Час на животику"
-
-#: core/templates/core/tag_list.html:14
-#, fuzzy
-msgid "Add Tag"
-msgstr "Додати перевдягання"
-
-#: core/templates/core/tag_list.html:26
-msgid "Items Tagged"
-msgstr ""
-
-#: core/templates/core/tag_list.html:27
-#, fuzzy
-msgid "Last Used"
-msgstr "Останнє використання"
-
-#: core/templates/core/tag_list.html:62
-#, fuzzy
-msgid "No tags found."
-msgstr "Нотатки відсутні."
-
-#: core/templates/core/temperature_confirm_delete.html:4
-msgid "Delete a Temperature Reading"
-msgstr "Видалити вимір температури"
-
-#: core/templates/core/temperature_form.html:7
-#: core/templates/core/temperature_form.html:17
-msgid "Add a Temperature Reading"
-msgstr "Додати вимір температури"
-
-#: core/templates/core/temperature_form.html:26
-msgid "Add a Temperature Entry"
-msgstr "Додати запис температури"
-
-#: core/templates/core/temperature_list.html:15
-msgid "Add Temperature Reading"
-msgstr "Додати вимір температури"
-
-#: core/templates/core/temperature_list.html:72
-msgid "No temperature entries found."
-msgstr "Немає вимірів температури."
-
-#: core/templates/core/timer_confirm_delete.html:4
-#, python-format
-msgid "Delete %(object)s"
-msgstr "Видалити %(object)s"
-
-#: core/templates/core/timer_detail.html:20
-msgid "Started"
-msgstr "Почався"
-
-#: core/templates/core/timer_detail.html:22
-#, python-format
-msgid "%(timer)s created by %(user)s"
-msgstr "%(timer)s створено %(user)s"
-
-#: core/templates/core/timer_detail.html:58
-msgid "Timer actions"
-msgstr "Дії з таймером"
-
-#: core/templates/core/timer_detail.html:73
-msgid "Restart timer"
-msgstr "Перезапустити таймер"
-
-#: core/templates/core/timer_form.html:25
-#: core/templates/core/timer_list.html:14 core/templates/core/timer_nav.html:14
-msgid "Start Timer"
-msgstr "Запустити таймер"
-
-#: core/templates/core/timer_list.html:49
-msgid "No timer entries found."
-msgstr "Не знайдено записів про таймери."
-
-#: core/templates/core/timer_nav.html:19
-msgid "View Timers"
-msgstr "Переглянути таймери"
-
-#: core/templates/core/timer_nav.html:53
-#: dashboard/templates/cards/breastfeeding.html:8
-#: dashboard/templates/cards/diaperchange_last.html:15
-#: dashboard/templates/cards/diaperchange_types.html:8
-#: dashboard/templates/cards/feeding_last.html:17
-#: dashboard/templates/cards/feeding_last_method.html:47
-#: dashboard/templates/cards/feeding_recent.html:18
-#: dashboard/templates/cards/feeding_recent.html:52
-#: dashboard/templates/cards/medication_last.html:15
-#: dashboard/templates/cards/notes_recent.html:11
-#: dashboard/templates/cards/pumping_last.html:15
-#: dashboard/templates/cards/pumping_recent.html:18
-#: dashboard/templates/cards/pumping_recent.html:52
-#: dashboard/templates/cards/sleep_last.html:15
-#: dashboard/templates/cards/sleep_naps_day.html:14
-#: dashboard/templates/cards/sleep_recent.html:18
-#: dashboard/templates/cards/sleep_recent.html:52
-#: dashboard/templates/cards/tummytime_day.html:10
-msgid "None"
-msgstr "Жодний"
-
-#: core/templates/core/tummytime_confirm_delete.html:4
-msgid "Delete a Tummy Time Entry"
-msgstr "Видалити викладання на животик"
-
-#: core/templates/core/tummytime_form.html:5
-msgid "Update a Tummy Time Entry"
-msgstr "Оновити викладання на животик"
-
-#: core/templates/core/tummytime_form.html:7
-#: core/templates/core/tummytime_form.html:26
-msgid "Add a Tummy Time Entry"
-msgstr "Додати викладання на животик"
-
-#: core/templates/core/tummytime_list.html:14
-msgid "Add Tummy Time"
-msgstr "Додати викладання на животик"
-
-#: core/templates/core/tummytime_list.html:77
-msgid "No tummy time entries found."
-msgstr "Записи про викладання на животик не знайдені."
-
-#: core/templates/core/weight_confirm_delete.html:4
-msgid "Delete a Weight Entry"
-msgstr "Видалити запис ваги"
-
-#: core/templates/core/weight_form.html:7
-#: core/templates/core/weight_form.html:17
-#: core/templates/core/weight_form.html:26
-msgid "Add a Weight Entry"
-msgstr "Додати запис ваги"
-
-#: core/templates/core/weight_list.html:14
-msgid "Add Weight"
-msgstr "Додати вагу"
-
-#: core/templates/core/weight_list.html:71
-msgid "No weight entries found."
-msgstr "Не знайдено записів про вагу."
 
 #: core/templates/core/widget_tag_editor.html:27
 msgid "Tag name"
@@ -2055,419 +2155,10 @@ msgctxt "Error modal"
 msgid "Close"
 msgstr "Закрити"
 
-#: core/templates/forms/layouts/advanced.html:7
-msgid "Advanced Fields"
-msgstr ""
-
-#: core/templates/timeline/_timeline.html:41
-#, python-format
-msgid "%(since)s ago (%(time)s)"
-msgstr "%(since)s тому (%(time)s)"
-
-#: core/templates/timeline/_timeline.html:47
-#, python-format
-msgid "Duration: %(duration)s"
-msgstr "Тривалість: %(duration)s"
-
-#: core/templates/timeline/_timeline.html:56
-#, python-format
-msgid "%(since)s since previous"
-msgstr "%(since)s з попереднього"
-
-#: core/templates/timeline/_timeline.html:92
-msgid "No events"
-msgstr "Немає подій"
-
-#: core/templatetags/datetime.py:26
-msgid "Today"
-msgstr "Сьогодні"
-
-#: core/templatetags/duration.py:106
-#: dashboard/templates/cards/breastfeeding.html:28
-#: dashboard/templates/cards/diaperchange_types.html:40
-#, python-format
-msgid "%(days_ago)s days ago"
-msgstr "%(days_ago)s днів тому"
-
-#: core/templatetags/duration.py:109
-#: dashboard/templates/cards/breastfeeding.html:24
-#: dashboard/templates/cards/diaperchange_types.html:36
-msgid "today"
-msgstr "сьогодні"
-
-#: core/templatetags/duration.py:111
-#: dashboard/templates/cards/breastfeeding.html:26
-#: dashboard/templates/cards/diaperchange_types.html:38
-msgid "yesterday"
-msgstr "вчора"
-
-#: core/timeline.py:80
-#, python-format
-msgid "%(child)s started tummy time!"
-msgstr "%(child)s почав лежання на животику!"
-
-#: core/timeline.py:93
-#, python-format
-msgid "%(child)s finished tummy time."
-msgstr "%(child)s закінчив лежання на животику."
-
-#: core/timeline.py:122
-#, python-format
-msgid "%(child)s fell asleep."
-msgstr "%(child)s заснув."
-
-#: core/timeline.py:135
-#, python-format
-msgid "%(child)s woke up."
-msgstr "%(child)s прокинувся."
-
-#: core/timeline.py:181
-#, python-format
-msgid "%(child)s started feeding."
-msgstr "%(child)s почав годування."
-
-#: core/timeline.py:192
-#, python-format
-msgid "%(child)s finished feeding."
-msgstr "%(child)s закінчив годування."
-
-#: core/timeline.py:203
-#, fuzzy, python-format
-msgid "%(child)s had a feeding."
-msgstr "%(child)s почав годування."
-
-#: core/timeline.py:225
-#, python-format
-msgid "%(child)s had a %(type)s diaper change."
-msgstr "У %(child)s була зміна %(type)s підгузка."
-
-#: core/timeline.py:268
-#, fuzzy, python-format
-#| msgid "%(child)s started feeding."
-msgid "%(child)s took %(medication)s."
-msgstr "%(child)s почав годування."
-
-#: core/timeline.py:284
-#, fuzzy, python-format
-#| msgid "%(child)s started feeding."
-msgid "%(child)s's %(medication)s dose wore off."
-msgstr "%(child)s почав годування."
-
-#: core/timeline.py:329
-#, python-format
-msgid "%(child)s had a temperature measurement."
-msgstr "У %(child)s виміряли температуру."
-
-#: core/utils.py:41
-#, python-format
-msgid "%(hours)s hour"
-msgid_plural "%(hours)s hours"
-msgstr[0] "%(hours)s година"
-msgstr[1] "%(hours)s години"
-msgstr[2] "%(hours)s годин"
-msgstr[3] "%(hours)s годин"
-
-#: core/utils.py:45
-#, python-format
-msgid "%(minutes)s minute"
-msgid_plural "%(minutes)s minutes"
-msgstr[0] "%(minutes)s хвилина"
-msgstr[1] "%(minutes)s хвилини"
-msgstr[2] "%(minutes)s хвилин"
-msgstr[3] "%(minutes)s хвилин"
-
-#: core/utils.py:51
-#, python-format
-msgid "%(seconds)s second"
-msgid_plural "%(seconds)s seconds"
-msgstr[0] "%(seconds)s секунда"
-msgstr[1] "%(seconds)s секунди"
-msgstr[2] "%(seconds)s секунд"
-msgstr[3] "%(seconds)s секунд"
-
-#: core/views.py:35
-#, python-format
-msgid "%(model)s entry for %(child)s added!"
-msgstr "%(model)s запис для %(child)s додано!"
-
-#: core/views.py:37 core/views.py:342
-#, python-format
-msgid "%(model)s entry added!"
-msgstr "%(model)s запис додано!"
-
-#: core/views.py:63 core/views.py:350
-#, python-format
-msgid "%(model)s entry for %(child)s updated."
-msgstr "%(model)s запис для %(child)s оновлено."
-
-#: core/views.py:65
-#, python-format
-msgid "%(model)s entry updated."
-msgstr "%(model)s запис оновлено."
-
-#: core/views.py:71 core/views.py:146
-#, python-format
-msgid "%(model)s entry deleted."
-msgstr "%(model)s запис видалено."
-
-#: core/views.py:115
-#, python-format
-msgid "%(first_name)s %(last_name)s added!"
-msgstr "%(first_name)s %(last_name)s додано!"
-
-#: core/views.py:462
-#, python-format
-msgid "%(model)s reading added!"
-msgstr "Вимір %(model)s додано!"
-
-#: core/views.py:470
-#, python-format
-msgid "%(model)s reading for %(child)s updated."
-msgstr "Виміри %(model)s для %(child)s оновлені."
-
-#: dashboard/templates/cards/breastfeeding.html:4
-#, fuzzy
-msgid "Breastfeeding"
-msgstr "Останнє годування"
-
-#: dashboard/templates/cards/breastfeeding.html:10
-#: dashboard/templates/cards/diaperchange_types.html:10
-msgid "Past Week"
-msgstr "Минулого тижня"
-
-#: dashboard/templates/cards/breastfeeding.html:18
-msgid "left"
-msgstr ""
-
-#: dashboard/templates/cards/breastfeeding.html:20
-#, fuzzy
-msgid "right"
-msgstr "Вага"
-
-#: dashboard/templates/cards/breastfeeding.html:31
-#, fuzzy
-msgid "feedings in"
-msgstr "Годування"
-
-#: dashboard/templates/cards/diaperchange_last.html:4
-msgid "Last Diaper Change"
-msgstr "Остання зміна підгузків"
-
-#: dashboard/templates/cards/diaperchange_types.html:20
-msgid "wet"
-msgstr "рідкий"
-
-#: dashboard/templates/cards/diaperchange_types.html:26
-msgid "solid"
-msgstr "твердий"
-
-#: dashboard/templates/cards/diaperchange_types.html:43
-msgid "changes"
-msgstr "зміни"
-
-#: dashboard/templates/cards/feeding_last.html:4
-msgid "Last Feeding"
-msgstr "Останнє годування"
-
-#: dashboard/templates/cards/feeding_last_method.html:4
-msgid "Last Feeding Method"
-msgstr "Метод останнього годування"
-
-#: dashboard/templates/cards/feeding_last_method.html:17
-msgid "most recent"
-msgstr "останні"
-
-#: dashboard/templates/cards/feeding_last_method.html:19
-#, python-format
-msgid "%(n)s feeding ago"
-msgid_plural "%(n)s feedings ago"
-msgstr[0] "%(n)s годування тому"
-msgstr[1] "%(n)s годування тому"
-msgstr[2] "%(n)s годуваннь тому"
-msgstr[3] "%(n)s годуваннь тому"
-
-#: dashboard/templates/cards/feeding_recent.html:4
-msgid "Recent Feedings"
-msgstr "Нещодавні годування"
-
-#: dashboard/templates/cards/feeding_recent.html:23
-#, python-format
-msgid "%(counter)s feeding"
-msgid_plural "%(counter)s feedings"
-msgstr[0] "%(counter)s годування"
-msgstr[1] "%(counter)s годування"
-msgstr[2] "%(counter)s годуваннь"
-msgstr[3] "%(counter)s годуваннь"
-
-#: dashboard/templates/cards/medication_last.html:4
-#, fuzzy
-#| msgid "Last Feeding"
-msgid "Last Medication"
-msgstr "Останнє годування"
-
-#: dashboard/templates/cards/medication_last.html:27
-msgid "Next dose ready"
-msgstr ""
-
-#: dashboard/templates/cards/medication_last.html:30
-#, python-format
-msgid "Next dose at %(next_time)s"
-msgstr ""
-
-#: dashboard/templates/cards/notes_recent.html:4
-#, fuzzy
-#| msgid "Recent Feedings"
-msgid "Recent Notes"
-msgstr "Нещодавні годування"
-
-#: dashboard/templates/cards/notes_recent.html:8
-#, fuzzy
-#| msgid "most recent"
-msgid "recent"
-msgstr "останні"
-
-#: dashboard/templates/cards/notes_recent.html:23
-#, fuzzy
-#| msgid "Notes"
-msgid "No notes"
-msgstr "Нотатки"
-
-#: dashboard/templates/cards/pumping_last.html:4
-msgid "Last Pumping"
-msgstr "Останнє зціджування"
-
-#: dashboard/templates/cards/pumping_recent.html:4
-#, fuzzy
-#| msgid "Recent Feedings"
-msgid "Recent Pumpings"
-msgstr "Нещодавні годування"
-
-#: dashboard/templates/cards/pumping_recent.html:23
-#, fuzzy, python-format
-#| msgid "%(counter)s feeding"
-#| msgid_plural "%(counter)s feedings"
-msgid "%(counter)s pumping"
-msgid_plural "%(counter)s pumpings"
-msgstr[0] "%(counter)s годування"
-msgstr[1] "%(counter)s годування"
-msgstr[2] "%(counter)s годуваннь"
-msgstr[3] "%(counter)s годуваннь"
-
-#: dashboard/templates/cards/sleep_last.html:4
-msgid "Last Sleep"
-msgstr "Останній сон"
-
-#: dashboard/templates/cards/sleep_naps_day.html:4
-msgid "Today's Naps"
-msgstr "Сьогоднішній денний сон"
-
-#: dashboard/templates/cards/sleep_naps_day.html:8
-#, python-format
-msgid "%(count)s nap"
-msgid_plural "%(count)s naps"
-msgstr[0] "%(count)s денний сон"
-msgstr[1] "%(count)s денних сни"
-msgstr[2] "%(count)s денних снів"
-msgstr[3] "%(count)s денних снів"
-
-#: dashboard/templates/cards/sleep_recent.html:4
-msgid "Recent Sleep"
-msgstr "Недавній сон"
-
-#: dashboard/templates/cards/sleep_recent.html:23
-#, python-format
-msgid "%(counter)s sleep"
-msgid_plural "%(counter)s sleeps"
-msgstr[0] "%(counter)s записів сну"
-msgstr[1] "%(counter)s записи сну"
-msgstr[2] "%(counter)s записів сну"
-msgstr[3] "%(counter)s записів сну"
-
-#: dashboard/templates/cards/statistics.html:6
-msgid "Statistics"
-msgstr "Статистика"
-
-#: dashboard/templates/cards/statistics.html:26
-msgid "Not enough data"
-msgstr "Недостатньо даних"
-
-#: dashboard/templates/cards/statistics.html:49
-msgid "No data yet"
-msgstr "Даних ще немає"
-
-#: dashboard/templates/cards/timer_list.html:8
-#, python-format
-msgid "%(count)s timer"
-msgid_plural "%(count)s timers"
-msgstr[0] "%(count)s таймер"
-msgstr[1] "%(count)s таймери"
-msgstr[2] "%(count)s таймерів"
-msgstr[3] "%(count)s таймерів"
-
-#: dashboard/templates/cards/timer_list.html:22
-#, python-format
-msgid "Started by %(user)s at %(start)s"
-msgstr "Запущено %(user)s о %(start)s"
-
-#: dashboard/templates/cards/tummytime_day.html:4
-msgid "Today's Tummy Time"
-msgstr "Сьогоднішні викладання на животик"
-
-#: dashboard/templates/cards/tummytime_day.html:17
-#, python-format
-msgid "%(duration)s at %(end)s"
-msgstr "%(duration)s о %(end)s"
-
-#: dashboard/templates/cards/tummytime_last.html:4
-msgid "Last Tummy Time"
-msgstr "Останнє викладання на животик"
-
-#: dashboard/templates/cards/tummytime_last.html:15
-msgid "Never"
-msgstr "Ніколи"
-
-#: dashboard/templates/dashboard/child_button_group.html:4
-msgid "Child actions"
-msgstr "Дії"
-
-#: dashboard/templates/dashboard/child_button_group.html:18
-#: reports/templates/reports/breadcrumb_common_chunk.html:5
-#: reports/templates/reports/report_list.html:4
-#: reports/templates/reports/report_list.html:9
-msgid "Reports"
-msgstr "Звіти"
-
-#: dashboard/templatetags/cards.py:502
-msgid "Average nap duration"
-msgstr "Середня тривалість денного сну"
-
-#: dashboard/templatetags/cards.py:509
-msgid "Average naps per day"
-msgstr "Середня кількість сну в день"
-
-#: dashboard/templatetags/cards.py:519
-msgid "Average sleep duration"
-msgstr "Середня тривалість сну"
-
-#: dashboard/templatetags/cards.py:526
-msgid "Average awake duration"
-msgstr "Середня тривалість неспання"
-
-#: dashboard/templatetags/cards.py:536
-msgid "Weight change per week"
-msgstr "Зміна ваги за тиждень"
-
-#: dashboard/templatetags/cards.py:546
-msgid "Height change per week"
-msgstr "Зміна зросту за тиждень"
-
-#: dashboard/templatetags/cards.py:560
-msgid "Head circumference change per week"
-msgstr "Зміна окружності голови за тиждень"
-
-#: dashboard/templatetags/cards.py:570
-msgid "BMI change per week"
-msgstr "Зміна ІМТ за тиждень"
+#: dashboard/templates/cards/feeding_day.html:32
+#: dashboard/templates/cards/sleep_recent.html:32
+msgid "<div class=\"text-center small text-muted\"> %(since)s </div>"
+msgstr "<div class=\"text-center small text-muted\"> %(since)s </div>"
 
 #: dashboard/templatetags/cards.py:588
 msgid "Diaper change frequency (past 3 days)"
@@ -2477,102 +2168,265 @@ msgstr "Частота зміни підгузка (останні 3 дні)"
 msgid "Diaper change frequency (past 2 weeks)"
 msgstr "Частота зміни підгузка (останні 2 тижні)"
 
-#: dashboard/templatetags/cards.py:596
-msgid "Diaper change frequency"
-msgstr "Частота зміни підгузків"
+#: reports/graphs/pumping_amounts.py:59
+msgid "<b>Total Pumping Amount</b>"
+msgstr "<b>Всього зціджено</b>"
 
-#: dashboard/templatetags/cards.py:635
-msgid "Feeding frequency (past 3 days)"
-msgstr "Частота годувань (останні 3 дні)"
+#: reports/graphs/pumping_amounts.py:62
+msgid "Pumping Amount"
+msgstr "Кількість зціджень"
 
-#: dashboard/templatetags/cards.py:639
-msgid "Feeding frequency (past 2 weeks)"
-msgstr "Частота годувань (останні 2 тижні)"
+#: reports/templates/reports/report_list.html:17
+msgid "Body Mass Index (BMI)"
+msgstr "Індекс Маси Тіла (ІМТ)"
 
-#: dashboard/templatetags/cards.py:643
-msgid "Feeding frequency"
-msgstr "Частота годувань"
+#: reports/templates/reports/report_list.html:59
+msgid "Pumping Amounts"
+msgstr "Кількість зціджень"
 
-#: reports/graphs/diaperchange_amounts.py:27
-msgid "Diaper change amount"
-msgstr "Кількість змін підгузків"
+#: core/templates/core/timer_confirm_delete_inactive.html:17
+msgid "Are you sure you want to delete %(number)s inactive timer?"
+msgid_plural "Are you sure you want to delete %(number)s inactive timers?"
+msgstr[0] "Ви дійсно хочете видалити %(number)s неактивний таймер?"
+msgstr[1] "Ви дійсно хочете видалити %(number)s неактивні таймери?"
+msgstr[2] "Ви дійсно хочете видалити %(number)s неактивних таймерів?"
+msgstr[3] "Ви дійсно хочете видалити %(number)s неактивних таймерів?"
 
-#: reports/graphs/diaperchange_amounts.py:36
-#: reports/templates/reports/report_list.html:21
-msgid "Diaper Change Amounts"
-msgstr "Кількість змін підгузків"
+#: dashboard/templates/cards/feeding_recent.html:23
+msgid "%(counter)s feeding"
+msgid_plural "%(counter)s feedings"
+msgstr[0] "%(counter)s годування"
+msgstr[1] "%(counter)s годування"
+msgstr[2] "%(counter)s годуваннь"
+msgstr[3] "%(counter)s годуваннь"
 
-#: reports/graphs/diaperchange_amounts.py:39
-msgid "Change amount"
-msgstr "Всього змін підгузків"
+#: dashboard/templates/cards/feeding_last_method.html:19
+msgid "%(n)s feeding ago"
+msgid_plural "%(n)s feedings ago"
+msgstr[0] "%(n)s годування тому"
+msgstr[1] "%(n)s годування тому"
+msgstr[2] "%(n)s годуваннь тому"
+msgstr[3] "%(n)s годуваннь тому"
 
-#: reports/graphs/diaperchange_intervals.py:56
-#: reports/graphs/diaperchange_types.py:41 reports/graphs/feeding_amounts.py:58
-msgid "Total"
-msgstr "Всього"
+#: dashboard/templates/cards/sleep_naps_day.html:8
+msgid "%(count)s nap"
+msgid_plural "%(count)s naps"
+msgstr[0] "%(count)s денний сон"
+msgstr[1] "%(count)s денних сни"
+msgstr[2] "%(count)s денних снів"
+msgstr[3] "%(count)s денних снів"
+
+#: dashboard/templates/cards/timer_list.html:12
+msgid "%(count)s active timer"
+msgid_plural "%(count)s active timers"
+msgstr[0] "%(count)s активний таймер"
+msgstr[1] "%(count)s активних таймери"
+msgstr[2] "%(count)s активних таймерів"
+msgstr[3] "%(count)s активних таймерів"
+
+#: babybuddy/forms.py:15 babybuddy/templates/babybuddy/user_list.html:20
+msgid "Read only"
+msgstr "Лише для читання"
+
+#: babybuddy/forms.py:16
+msgid "Restricts user to viewing data only."
+msgstr "Дозволити користувачам лише читання."
+
+#: babybuddy/settings/base.py:197
+msgid "Czech"
+msgstr "Czech"
+
+#: babybuddy/settings/base.py:201
+msgid "Danish"
+msgstr "Danish"
+
+#: babybuddy/settings/base.py:209
+msgid "Hungarian"
+msgstr "Hungarian"
+
+#: babybuddy/settings/base.py:216
+msgid "Russian"
+msgstr "Russian"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:349
+#: babybuddy/templates/babybuddy/user_add_device.html:4
+#: babybuddy/templates/babybuddy/user_add_device.html:8
+#: babybuddy/templates/babybuddy/user_add_device.html:11
+msgid "Add a device"
+msgstr "Додати пристрій"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:13
+msgid "Authentication Methods"
+msgstr "Методи аутентифікації"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:28
+msgid "Login QR code"
+msgstr "QR код для входу"
+
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:4
+msgid "Unlock User"
+msgstr "Розблокувати користувача"
+
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:11
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:17
+#: babybuddy/templates/babybuddy/user_form.html:28
+msgid "Unlock"
+msgstr "Розблокувати"
+
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:15
+msgid "<h1>Are you sure you want to unlock <span class=\"text-info\">%(object)s</span>?</h1>"
+msgstr "<h1>Ви дійсно хочете розблокувати <span class=\"text-info\">%(object)s</span>?</h1>"
+
+#: babybuddy/templates/babybuddy/user_form.html:26
+msgid "User locked."
+msgstr "Користувач заблокований."
+
+#: babybuddy/templates/babybuddy/user_list.html:23
+msgid "Locked"
+msgstr "Заблокований"
+
+#: babybuddy/templates/error/lockout.html:4
+msgid "Too Many Login Attempts"
+msgstr "Забагато спроб увійти"
+
+#: babybuddy/templates/registration/password_reset_email.html:3
+msgid "You're receiving this email because you requested a password reset for your user account at %(site_name)s."
+msgstr "Ви отримали цей лист в наслідок запиту на скидання пароля для вашого акаунта на %(site_name)s."
+
+#: babybuddy/templates/registration/password_reset_email.html:4
+msgid "Please go to the following page and choose a new password:"
+msgstr "Будь ласка перейдіть на наступну сторінку та оберіть новий пароль:"
+
+#: babybuddy/templates/registration/password_reset_email.html:8
+msgid "Your username, in case you’ve forgotten:"
+msgstr "Ваше ім'я користувача, у випадку якщо забули:"
+
+#: babybuddy/templates/registration/password_reset_email.html:9
+msgid "Thanks for using Baby Buddy!"
+msgstr "Дякуємо за використання Baby Buddy!"
+
+#: babybuddy/views.py:145
+msgid "User unlocked."
+msgstr "Користувача розблоковано."
+
+#: core/templates/core/bmi_list.html:69
+msgid "No BMI entries found."
+msgstr "Не знайдено записів ІМТ."
+
+#: core/templates/core/child_quick_switch.html:9
+msgid "Switch child"
+msgstr "Змінити дитину"
+
+#: core/templates/core/child_quick_switch.html:21
+msgid "Switch to…"
+msgstr "Змінити на..."
+
+#: core/templates/core/quick_timer_nav.html:20
+#: core/templates/core/timer_nav.html:30
+msgid "Quick Start Timer For…"
+msgstr "Швидкий таймер для..."
+
+#: core/templatetags/duration.py:116
+msgid " days ago"
+msgstr " днів тому"
+
+#: dashboard/templates/cards/sleep_recent.html:4
+msgid "Recent Sleep"
+msgstr "Недавній сон"
+
+#: dashboard/templates/cards/sleep_recent.html:23
+msgid "%(counter)s sleep"
+msgid_plural "%(counter)s sleeps"
+msgstr[0] "%(counter)s записів сну"
+msgstr[1] "%(counter)s записи сну"
+msgstr[2] "%(counter)s записів сну"
+msgstr[3] "%(counter)s записів сну"
+
+#: reports/graphs/temperature_change.py:26
+msgid "<b>Temperature</b>"
+msgstr "<b>Температура</b>"
+
+#: dashboard/templates/cards/pumping_last.html:4
+msgid "Last Pumping"
+msgstr "Останнє зціджування"
+
+#: babybuddy/settings/base.py:213
+msgid "Norwegian Bokmål"
+msgstr "Norwegian Bokmål"
+
+#: babybuddy/site_settings.py:25
+msgid "Default minimum nap start time"
+msgstr "Мінімальний час початку денного сну за умовчанням"
+
+#: babybuddy/site_settings.py:27
+msgid "The minimum default time that a sleep entry is consider a nap. If set the nap property will be preselected if the start time is within the bounds."
+msgstr "Мінімальний час за умовчанням після якого сон вважається денним. З цим налаштуванням денний сон буде обрано автоматично якщо тривалість сна знаходиться у відповідних межах."
+
+#: babybuddy/site_settings.py:33
+msgid "Default maximum nap start time"
+msgstr "Максимальний час початку денного сну за умовчанням"
+
+#: babybuddy/site_settings.py:35
+msgid "The maximum default time that a sleep entry is consider a nap. If set the nap property will be preselected if the start time is within the bounds."
+msgstr "Максимальний час за умовчанням до якого сон вважається денним. З цим налаштуванням денний сон буде обрано автоматично, якщо тривалість сна знаходиться у відповідних межах."
+
+#: babybuddy/templates/dbsettings/site_settings.html:4
+#: babybuddy/templates/dbsettings/site_settings.html:11
+msgid "Site Settings"
+msgstr "Налаштування сайту"
+
+#: core/models.py:562
+msgid "Nap settings"
+msgstr "Налаштування денного сну"
+
+#: dashboard/templates/cards/timer_list.html:8
+msgid "%(count)s timer"
+msgid_plural "%(count)s timers"
+msgstr[0] "%(count)s таймер"
+msgstr[1] "%(count)s таймери"
+msgstr[2] "%(count)s таймерів"
+msgstr[3] "%(count)s таймерів"
+
+#: core/fields.py:13
+msgid "Nap start max. value %(max)s must be greater than nap start min. value %(min)s."
+msgstr "Максимальний час початку денного сну %(max)s  повинен бути більшим за мінімальний час %(min)s."
+
+#: core/fields.py:27
+msgid "Nap start min. value %(min)s must be less than nap start min. value %(max)s."
+msgstr "Мінімальний час початку денного сну %(min)s  повинен бути меншим за максимальний час %(max)s."
+
+#: core/timeline.py:241
+msgid "Temperature: %(temperature).0f"
+msgstr "Температура: %(temperature).0f"
+
+#: core/timeline.py:329
+msgid "%(child)s had a temperature measurement."
+msgstr "У %(child)s виміряли температуру."
+
+#: dashboard/templates/cards/feeding_recent.html:32
+#: dashboard/templates/cards/sleep_recent.html:32
+msgid "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+msgstr "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+
+#: dashboard/templates/cards/feeding_recent.html:4
+msgid "Recent Feedings"
+msgstr "Нещодавні годування"
+
+#: core/models.py:450 core/models.py:874
+msgid "Girl"
+msgstr "Дівчинка"
+
+#: core/models.py:451 core/models.py:875
+msgid "Boy"
+msgstr "Хлопчик"
 
 #: reports/graphs/diaperchange_intervals.py:66
-#: reports/templates/reports/diaperchange_intervals.html:4
-#: reports/templates/reports/diaperchange_intervals.html:9
-msgid "Diaper Change Intervals"
-msgstr "Інтервали зміни підгузка"
+msgid "<b>Diaper Change Intervals</b>"
+msgstr "<b>Інтервали зміни підгузка</b>"
 
 #: reports/graphs/diaperchange_intervals.py:72
 msgid "Interval (hours)"
 msgstr "Інтервал (години)"
-
-#: reports/graphs/diaperchange_lifetimes.py:35
-#: reports/templates/reports/diaperchange_lifetimes.html:4
-#: reports/templates/reports/diaperchange_lifetimes.html:9
-#: reports/templates/reports/report_list.html:27
-msgid "Diaper Lifetimes"
-msgstr "Термін використання підгузка"
-
-#: reports/graphs/diaperchange_lifetimes.py:36
-msgid "Time between changes (hours)"
-msgstr "Час між змінами (години)"
-
-#: reports/graphs/diaperchange_types.py:48
-#: reports/templates/reports/diaperchange_types.html:4
-#: reports/templates/reports/diaperchange_types.html:9
-#: reports/templates/reports/report_list.html:23
-msgid "Diaper Change Types"
-msgstr "Що було в підгузках"
-
-#: reports/graphs/diaperchange_types.py:54
-msgid "Number of changes"
-msgstr "Кількість змін підгузків"
-
-#: reports/graphs/feeding_amounts.py:69
-#, fuzzy
-msgid "Total Feeding Amount by Type"
-msgstr "<b>Загальна кількість годуваннь за типом</b>"
-
-#: reports/graphs/feeding_amounts.py:72
-msgid "Feeding amount"
-msgstr "Кількість годувань"
-
-#: reports/graphs/feeding_duration.py:40
-msgid "Average duration"
-msgstr "Середня тривалість"
-
-#: reports/graphs/feeding_duration.py:48
-msgid "Total feedings"
-msgstr "Всього годувань"
-
-#: reports/graphs/feeding_duration.py:57
-#: reports/templates/reports/feeding_duration.html:4
-#: reports/templates/reports/feeding_duration.html:9
-msgid "Average Feeding Durations"
-msgstr "Середня тривалість годування"
-
-#: reports/graphs/feeding_duration.py:63
-msgid "Average duration (minutes)"
-msgstr "Середня тривалість (хвилини)"
-
-#: reports/graphs/feeding_duration.py:65
-msgid "Number of feedings"
-msgstr "Кількість годувань"
 
 #: reports/graphs/feeding_intervals.py:32
 #: reports/graphs/medication_intervals.py:37
@@ -2580,25 +2434,12 @@ msgid "Interval"
 msgstr "Інтервал"
 
 #: reports/graphs/feeding_intervals.py:41
-#, fuzzy
-msgid "Feeding intervals"
-msgstr "Інтервали годування"
+msgid "<b>Feeding intervals</b>"
+msgstr "<b>Інтервали годування</b>"
 
 #: reports/graphs/feeding_intervals.py:47
 msgid "Feeding interval (hours)"
 msgstr "Інтервал годування (години)"
-
-#: reports/graphs/feeding_pattern.py:178
-#: reports/templates/reports/feeding_pattern.html:4
-#: reports/templates/reports/feeding_pattern.html:9
-#: reports/templates/reports/report_list.html:37
-#, fuzzy
-msgid "Feeding Pattern"
-msgstr "Розклад сну"
-
-#: reports/graphs/feeding_pattern.py:195 reports/graphs/sleep_pattern.py:182
-msgid "Time of day"
-msgstr "Час доби"
 
 #: reports/graphs/height_change.py:53 reports/graphs/weight_change.py:51
 msgid "P3"
@@ -2620,95 +2461,11 @@ msgstr "П85"
 msgid "P97"
 msgstr "П97"
 
-#: reports/graphs/medication_frequency.py:30
-#, fuzzy
-#| msgid "Feeding frequency"
-msgid "Frequency"
-msgstr "Частота годувань"
-
-#: reports/graphs/medication_frequency.py:38
-#, fuzzy
-#| msgid "Feeding frequency"
-msgid "Medication frequency"
-msgstr "Частота годувань"
-
-#: reports/graphs/medication_frequency.py:44
-#, fuzzy
-#| msgid "Number of feedings"
-msgid "Number of medications"
-msgstr "Кількість годувань"
-
-#: reports/graphs/medication_intervals.py:46
-#, fuzzy
-msgid "Medication intervals"
-msgstr "Інтервали годування"
-
-#: reports/graphs/medication_intervals.py:52
-#, fuzzy
-#| msgid "Feeding interval (hours)"
-msgid "Medication interval (hours)"
-msgstr "Інтервал годування (години)"
-
-#: reports/graphs/pumping_amounts.py:59
-#, fuzzy
-msgid "Total Pumping Amount"
-msgstr "<b>Всього зціджено</b>"
-
-#: reports/graphs/pumping_amounts.py:62
-msgid "Pumping Amount"
-msgstr "Кількість зціджень"
-
-#: reports/graphs/sleep_pattern.py:165
-#: reports/templates/reports/report_list.html:63
-#: reports/templates/reports/sleep_pattern.html:4
-#: reports/templates/reports/sleep_pattern.html:9
-msgid "Sleep Pattern"
-msgstr "Розклад сну"
-
-#: reports/graphs/sleep_totals.py:48
-msgid "Total sleep"
-msgstr "Всього сну"
-
-#: reports/graphs/sleep_totals.py:58
-#: reports/templates/reports/report_list.html:65
-#: reports/templates/reports/sleep_totals.html:4
-#: reports/templates/reports/sleep_totals.html:9
-msgid "Sleep Totals"
-msgstr "Усього сну"
-
-#: reports/graphs/sleep_totals.py:64
-msgid "Hours of sleep"
-msgstr "Годин сну"
-
-#: reports/graphs/tummytime_duration.py:34
-msgid "Total duration"
-msgstr "Загальна тривалість"
-
-#: reports/graphs/tummytime_duration.py:41
-#: reports/graphs/tummytime_duration.py:60
-msgid "Number of sessions"
-msgstr "Кількість сеансів"
-
-#: reports/graphs/tummytime_duration.py:50
-#: reports/templates/reports/tummytime_duration.html:4
-#: reports/templates/reports/tummytime_duration.html:9
-msgid "Total Tummy Time Durations"
-msgstr "Загальна тривалість викладань на животик"
-
-#: reports/graphs/tummytime_duration.py:58
-msgid "Total duration (minutes)"
-msgstr "Загальна тривалість (хвилини)"
-
-#: reports/templates/reports/diaperchange_amounts.html:4
-#: reports/templates/reports/diaperchange_amounts.html:9
-msgid "Diaper Amounts"
-msgstr "Кількість підгузків"
-
-#: reports/templates/reports/feeding_amounts.html:4
-#: reports/templates/reports/feeding_amounts.html:9
-#: reports/templates/reports/report_list.html:31
-msgid "Feeding Amounts"
-msgstr "Кількість годувань"
+#: reports/graphs/diaperchange_intervals.py:66
+#: reports/templates/reports/diaperchange_intervals.html:4
+#: reports/templates/reports/diaperchange_intervals.html:9
+msgid "Diaper Change Intervals"
+msgstr "Інтервали зміни підгузка"
 
 #: reports/templates/reports/feeding_intervals.html:4
 #: reports/templates/reports/feeding_intervals.html:9
@@ -2716,53 +2473,9 @@ msgstr "Кількість годувань"
 msgid "Feeding Intervals"
 msgstr "Інтервали годування"
 
-#: reports/templates/reports/medication_frequency.html:4
-#: reports/templates/reports/medication_frequency.html:9
-#: reports/templates/reports/report_list.html:53
-#, fuzzy
-#| msgid "Feeding frequency"
-msgid "Medication Frequency"
-msgstr "Частота годувань"
-
-#: reports/templates/reports/medication_intervals.html:4
-#: reports/templates/reports/medication_intervals.html:9
-#: reports/templates/reports/report_list.html:55
-#, fuzzy
-#| msgid "Feeding Intervals"
-msgid "Medication Intervals"
-msgstr "Інтервали годування"
-
-#: reports/templates/reports/report_base.html:13
-msgid "There is not enough data to generate this report."
-msgstr "Недостатньо даних для створення звіту."
-
-#: reports/templates/reports/report_list.html:17
-msgid "Body Mass Index (BMI)"
-msgstr "Індекс Маси Тіла (ІМТ)"
-
 #: reports/templates/reports/report_list.html:25
 msgid "Diaper Intervals"
 msgstr "Інтервали зміни підгузка"
-
-#: reports/templates/reports/report_list.html:33
-msgid "Feeding Durations (Average)"
-msgstr "Тривалість годування (середня)"
-
-#: reports/templates/reports/report_list.html:47
-msgid "WHO Height Percentiles for Boys in cm"
-msgstr "Процентиль зросту для хлопчиків у см (ВООЗ)"
-
-#: reports/templates/reports/report_list.html:49
-msgid "WHO Height Percentiles for Girls in cm"
-msgstr "Процентиль зросту для дівчаток у см (ВООЗ)"
-
-#: reports/templates/reports/report_list.html:59
-msgid "Pumping Amounts"
-msgstr "Кількість зціджень"
-
-#: reports/templates/reports/report_list.html:73
-msgid "Tummy Time Durations (Sum)"
-msgstr "Час на животику (сума)"
 
 #: reports/templates/reports/report_list.html:79
 msgid "WHO Weight Percentiles for Boys in kg"
@@ -2772,365 +2485,571 @@ msgstr "Процентилі ваги для хлопчиків в кг (ВОО�
 msgid "WHO Weight Percentiles for Girls in kg"
 msgstr "Процентилі ваги для дівчаток в кг (ВООЗ)"
 
-#, python-format
-#~ msgid "Amount: %(amount).0f"
-#~ msgstr "Кількість: %(amount).0f"
-
-#, python-format
-#~ msgid "Temperature: %(temperature).0f"
-#~ msgstr "Температура: %(temperature).0f"
-
-#~ msgid ""
-#~ "This setting will only be used when a browser does not support refresh on "
-#~ "focus."
-#~ msgstr ""
-#~ "Це налаштування буде використовуватись у випадку, коли браузер не "
-#~ "підтримує оновлення при фокусі сторінки."
-
-#~ msgid "1 min."
-#~ msgstr "1 хв."
-
-#~ msgid "2 min."
-#~ msgstr "2 хв."
-
-#~ msgid "3 min."
-#~ msgstr "3 хв."
-
-#~ msgid "4 min."
-#~ msgstr "4 хв."
-
-#~ msgid "5 min."
-#~ msgstr "5 хв."
-
-#~ msgid "10 min."
-#~ msgstr "10 хв."
-
-#~ msgid "15 min."
-#~ msgstr "15 хв."
-
-#~ msgid "30 min."
-#~ msgstr "30 хв."
-
-#~ msgid "English"
-#~ msgstr "English"
-
-#~ msgid ""
-#~ "You do not have permission to access this resource.\n"
-#~ "        Contact a site administrator for assistance."
-#~ msgstr ""
-#~ "У вас немає прав доступу до цього ресурсу.\n"
-#~ "Зверніться за допомогою до адміністратора сайту."
-
-#~ msgid "<strong>Error:</strong> %(error)s"
-#~ msgstr "<strong>Помилка:</strong> %(error)s"
-
-#~ msgid ""
-#~ "<strong>Error:</strong> Some fields have errors. See below for details. "
-#~ msgstr ""
-#~ "<strong>Помилка:</strong> Деякі поля містять помилки. Подробиці наведено "
-#~ "нижче. "
-
-#~ msgid "Backend Admin"
-#~ msgstr "Бекенд адміністратор"
-
-#~ msgid ""
-#~ "<h1>Are you sure you want to delete <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
-#~ msgstr ""
-#~ "<h1>Ви дійсно хочете видалити <span class=\"text-info\">%(object)s</span>?"
-#~ "</h1>"
-
-#~ msgid "<h1>Update <span class=\"text-info\">%(object)s</span></h1>"
-#~ msgstr "<h1>Оновити <span class=\"text-info\">%(object)s</span></h1>"
-
-#~ msgid ""
-#~ "<strong>Error:</strong> Some fields have errors. See below for details."
-#~ msgstr ""
-#~ "<strong>Помилка:</strong> Деякі поля містять помилки. Подробиці наведено "
-#~ "нижче."
-
-#~ msgid ""
-#~ "Learn about and predict baby's needs without\n"
-#~ "            (<em>as much</em>) guess work by using Baby Buddy to track "
-#~ "&mdash;"
-#~ msgstr ""
-#~ "Навчіться розуміти і передбачувати потреби дитини використовуючи Baby "
-#~ "Buddy для відслідковування &mdash;"
-
-#~ msgid ""
-#~ "As the amount of entries grows, Baby Buddy will help\n"
-#~ "            parents and caregivers to identify small patterns in baby's "
-#~ "habits\n"
-#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly "
-#~ "and\n"
-#~ "            uses a dark theme to help weary moms and dads with 2AM "
-#~ "feedings and\n"
-#~ "            changings. To get started, just click the button below to add "
-#~ "your\n"
-#~ "            first (or second, third, etc.) child!"
-#~ msgstr ""
-#~ "Зі збільшенням кількості записів Baby Buddy допомагатиме батькам та "
-#~ "вихователям виявляти закономірності у звичках дітей за допомогою "
-#~ "статистики і графіків. Baby Buddy працює на мобільних пристроях і "
-#~ "використовує темне оформлення, щоб допомогти батькам з нічними "
-#~ "годуваннями і змінами памперсів. Щоб розпочати, натисніть кнопку нижче і "
-#~ "додайте вашу першу (другу, третю і т.д.) дитину!"
-
-#~ msgid ""
-#~ "<p class=\"mb-0\"><strong>Oh snap!</strong> The\n"
-#~ "                two passwords did not match. Please try again.</p>"
-#~ msgstr ""
-#~ "<p class=\"mb-0\"><strong>От халепа!</strong> Паролі не співпадають. "
-#~ "Спробуйте ще раз.</p>"
+#: core/templatetags/duration.py:106
+#: dashboard/templates/cards/breastfeeding.html:28
+#: dashboard/templates/cards/diaperchange_types.html:40
+msgid "%(days_ago)s days ago"
+msgstr "%(days_ago)s днів тому"
+
+#: core/fields.py:27
+msgid "Nap start min. value %(min)s must be less than nap start max. value %(max)s."
+msgstr "Мінімальний час початку денного сну %(min)s  повинен бути меншим за максимальний час %(max)s."
+
+#: core/models.py:194
+msgid "Birth time"
+msgstr "Час народження"
+
+#: core/models.py:473 core/templates/core/note_list.html:28
+msgid "Image"
+msgstr "Фото"
+
+#: dashboard/templates/cards/diaperchange_types.html:43
+msgid "changes"
+msgstr "зміни"
+
+#: reports/templates/reports/report_list.html:47
+msgid "WHO Height Percentiles for Boys in cm"
+msgstr "Процентиль зросту для хлопчиків у см (ВООЗ)"
+
+#: reports/templates/reports/report_list.html:49
+msgid "WHO Height Percentiles for Girls in cm"
+msgstr "Процентиль зросту для дівчаток у см (ВООЗ)"
+
+#: babybuddy/settings/base.py:194
+msgid "Brazilian Portuguese"
+msgstr "Португальська (Бразилія)"
+
+#: babybuddy/settings/base.py:208
+msgid "Hebrew"
+msgstr "Hebrew"
+
+#: babybuddy/settings/base.py:221
+msgid "Ukrainian"
+msgstr "Українська"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:60
+#: babybuddy/templates/babybuddy/nav-dropdown.html:271
+msgid "Bottle Feeding"
+msgstr "Годування сумішшю"
+
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:16
+#: core/templates/core/bmi_confirm_delete.html:15
+#: core/templates/core/child_confirm_delete.html:18
+#: core/templates/core/diaperchange_confirm_delete.html:15
+#: core/templates/core/feeding_confirm_delete.html:15
+#: core/templates/core/head_circumference_confirm_delete.html:15
+#: core/templates/core/height_confirm_delete.html:15
+#: core/templates/core/note_confirm_delete.html:15
+#: core/templates/core/pumping_confirm_delete.html:15
+#: core/templates/core/sleep_confirm_delete.html:15
+#: core/templates/core/tag_confirm_delete.html:18
+#: core/templates/core/temperature_confirm_delete.html:15
+#: core/templates/core/timer_confirm_delete.html:18
+#: core/templates/core/tummytime_confirm_delete.html:15
+#: core/templates/core/weight_confirm_delete.html:15
+msgid "<h1> Are you sure you want to delete <span class=\"text-info\">%(object)s</span>? </h1>"
+msgstr "<h1> Ви впевнені, що хочете видалити <span class=\"text-info\">%(object)s</span>? </h1>"
+
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:16
+msgid "<h1> Are you sure you want to unlock <span class=\"text-info\">%(object)s</span>? </h1>"
+msgstr "<h1> Ви впевнені, що хочете розблокувати <span class=\"text-info\">%(object)s</span>? </h1>"
+
+#: babybuddy/templates/babybuddy/user_form.html:31
+#: core/templates/core/bmi_form.html:22 core/templates/core/child_form.html:25
+#: core/templates/core/diaperchange_form.html:22
+#: core/templates/core/feeding_form.html:24
+#: core/templates/core/head_circumference_form.html:22
+#: core/templates/core/height_form.html:22
+#: core/templates/core/note_form.html:22
+#: core/templates/core/pumping_form.html:22
+#: core/templates/core/sleep_form.html:22 core/templates/core/tag_form.html:25
+#: core/templates/core/temperature_form.html:22
+#: core/templates/core/timer_form.html:21
+#: core/templates/core/tummytime_form.html:22
+#: core/templates/core/weight_form.html:22
+msgid "<h1> Update <span class=\"text-info\">%(object)s</span> </h1>"
+msgstr "<h1>Оновлення <span class=\"text-info\">%(object)s</span></h1>"
+
+#: core/templates/core/feeding_form.html:7
+#: core/templates/core/feeding_form.html:28
+msgid "Add a Bottle Feeding"
+msgstr "Додати годування сумішшю"
+
+#: core/templates/core/feeding_list.html:18
+msgid "Add Bottle Feeding"
+msgstr "Додати годування сумішшю"
+
+#: core/templates/forms/layouts/advanced.html:7
+msgid "Advanced Fields"
+msgstr "Розширені поля"
+
+#: dashboard/templates/cards/breastfeeding.html:4
+msgid "Breastfeeding"
+msgstr "Грудне годування"
+
+#: dashboard/templates/cards/breastfeeding.html:18
+msgid "left"
+msgstr "ліва"
+
+#: dashboard/templates/cards/breastfeeding.html:20
+msgid "right"
+msgstr "права"
+
+#: dashboard/templates/cards/breastfeeding.html:31
+msgid "feedings in"
+msgstr "годування в"
+
+#: dashboard/templates/cards/feeding_recent.html:30
+#: dashboard/templates/cards/sleep_recent.html:30
+msgid "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
+msgstr "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
+
+#: babybuddy/models.py:122 babybuddy/models.py:123 babybuddy/models.py:124
+#: babybuddy/models.py:125 babybuddy/models.py:126
+msgid "%(count)d Per Page"
+msgstr "%(count)s на сторінку"
+
+#: babybuddy/models.py:127
+msgid "Show All"
+msgstr "Показати все"
+
+#: babybuddy/models.py:130
+msgid "Items Per Page"
+msgstr "Записів на сторінку"
+
+#: babybuddy/settings/base.py:212
+msgid "Japanese"
+msgstr "Японська"
+
+#: babybuddy/templates/babybuddy/paginator.html:11
+msgid "First"
+msgstr "Перша"
+
+#: babybuddy/templates/babybuddy/paginator.html:43
+msgid "Last"
+msgstr "Остання"
+
+#: core/templates/core/tag_confirm_delete.html:4
+msgid "Delete a Tag"
+msgstr "Видалити тег"
+
+#: core/templates/core/tag_confirm_delete.html:22
+msgid "There is 1 item tagged with this tag."
+msgid_plural "There are %(count)s items tagged with this tag."
+msgstr[0] "Цим тегом позначено 1 елемент."
+msgstr[1] "Цим тегом позначено %(count)s елементи."
+msgstr[2] "Цим тегом позначено %(count)s елементів."
+msgstr[3] "Цим тегом позначено %(count)s елементів."
+
+#: core/templates/core/tag_confirm_delete.html:32
+msgid "<p class=\"mb-0\">This action will remove the tag from all items it is currently applied to.</p>"
+msgstr "<p class=\"mb-0\">Ця дія видалить тег з усіх елементів, до яких він наразі застосований.</p>"
+
+#: core/templates/core/tag_confirm_delete.html:35
+msgid "Delete Tag"
+msgstr "Видалити тег"
+
+#: core/templates/core/tag_detail.html:5 core/templates/core/tag_form.html:5
+msgid "Update a Tag"
+msgstr "Оновити тег"
+
+#. === 수유/기록 추가 폼 ===
+#: core/templates/core/tag_detail.html:7 core/templates/core/tag_form.html:7
+#: core/templates/core/tag_form.html:29
+msgid "Add a Tag"
+msgstr "Додати тег"
+
+#: core/templates/core/tag_detail.html:28
+msgid "Tag actions"
+msgstr "Дії з тегом"
+
+#: core/templates/core/tag_detail.html:46
+msgid "Tagged Measurements"
+msgstr "Виміри з тегом"
+
+#: core/templates/core/tag_detail.html:50
+msgid "BMI Measurements"
+msgstr "Виміри BMI"
+
+#: core/templates/core/tag_detail.html:55
+msgid "Head Circumference Measurements"
+msgstr "Виміри окружності голови"
+
+#: core/templates/core/tag_detail.html:60
+msgid "Height Measurements"
+msgstr "Виміри зросту"
+
+#: core/templates/core/tag_detail.html:65
+msgid "Temperature Measurements"
+msgstr "Виміри температури"
+
+#: core/templates/core/tag_detail.html:70
+msgid "Weight Measurements"
+msgstr "Виміри ваги"
+
+#: core/templates/core/tag_detail.html:76
+msgid "Tagged Activities"
+msgstr "Активності з тегами"
+
+#: core/templates/core/tag_detail.html:90
+msgid "Pumpings"
+msgstr "Зціджування"
+
+#: core/templates/core/tag_detail.html:95
+msgid "Sleeps"
+msgstr "Сон"
+
+#: core/templates/core/tag_detail.html:100
+msgid "Tummy Times"
+msgstr "Час на животику"
+
+#: core/templates/core/tag_list.html:14
+msgid "Add Tag"
+msgstr "Додати тег"
+
+#: core/templates/core/tag_list.html:26
+msgid "Items Tagged"
+msgstr "Записи з тегами"
+
+#: core/templates/core/tag_list.html:27
+msgid "Last Used"
+msgstr "Останнє використання"
+
+#: core/templates/core/tag_list.html:62
+msgid "No tags found."
+msgstr "Теги відсутні."
+
+#: core/timeline.py:203
+msgid "%(child)s had a feeding."
+msgstr "%(child)s поїв(ла)."
+
+#: reports/graphs/feeding_pattern.py:154
+msgid "<b>Feeding Pattern</b>"
+msgstr "<b>Розклад годувань</b>"
+
+#: reports/graphs/feeding_pattern.py:178
+#: reports/templates/reports/feeding_pattern.html:4
+#: reports/templates/reports/feeding_pattern.html:9
+#: reports/templates/reports/report_list.html:37
+msgid "Feeding Pattern"
+msgstr "Розклад годувань"
+
+#: babybuddy/models.py:31 babybuddy/models.py:36 babybuddy/models.py:41
+#: babybuddy/models.py:46 babybuddy/models.py:51 babybuddy/models.py:56
+#: babybuddy/models.py:61 babybuddy/models.py:66
+msgid "%(minutes)d minute"
+msgid_plural "%(minutes)d minutes"
+msgstr[0] "%(minutes)s хвилина"
+msgstr[1] "%(minutes)s хвилини"
+msgstr[2] "%(minutes)s хвилин"
+msgstr[3] "%(minutes)s хвилин"
+
+#: babybuddy/models.py:86 babybuddy/models.py:90 babybuddy/models.py:94
+msgid "%(days)d day"
+msgid_plural "%(days)d days"
+msgstr[0] "%(days)d день"
+msgstr[1] "%(days)d дні"
+msgstr[2] "%(days)d днів"
+msgstr[3] "%(days)d днів"
+
+#: babybuddy/models.py:98 babybuddy/models.py:102
+msgid "%(weeks)d week"
+msgid_plural "%(weeks)d weeks"
+msgstr[0] "%(weeks)d тиждень"
+msgstr[1] "%(weeks)d тижні"
+msgstr[2] "%(weeks)d тижнів"
+msgstr[3] "%(weeks)d тижнів"
+
+#: babybuddy/templates/babybuddy/messages.html:19
+#: babybuddy/templates/babybuddy/messages.html:24
+#: babybuddy/templates/babybuddy/user_settings_form.html:18
+#: babybuddy/templates/babybuddy/user_settings_form.html:23
+msgid "Error"
+msgstr "Помилка"
+
+#: babybuddy/templates/babybuddy/messages.html:25
+#: babybuddy/templates/babybuddy/user_settings_form.html:23
+msgid "Some fields have errors. See below for details."
+msgstr "Деякі поля містять помилки. Дивіться подробиці нижче."
+
+#: babybuddy/templates/error/403_csrf_bad_origin.html:11
+msgid "Add %(value)s to the %(variable)s environment variable. If multiple origins are required separate with commas."
+msgstr "Додайте %(value)s до змінної середовища %(variable)s. Якщо потрібно кілька origin, розділіть їх комами."
+
+#: babybuddy/templates/error/404.html:9
+msgid "The path %(path)s does not exist."
+msgstr "Шлях %(path)s не існує."
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "Oh no!"
+msgstr "О ні!"
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "The two passwords did not match."
+msgstr "Паролі не співпадають."
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "Please try again."
+msgstr "Будь-ласка спробуйте ще раз."
+
+#: babybuddy/templatetags/babybuddy.py:94
+msgid "Are you sure you want to delete %(name)s?"
+msgstr "Ви дійсно хочете видалити %(name)s?"
+
+#: babybuddy/templatetags/babybuddy.py:104
+msgid "Are you sure you want to unlock %(name)s?"
+msgstr "Ви дійсно хочете розблокувати %(name)s?"
+
+#: core/templates/core/tag_confirm_delete.html:29
+msgid "This action will remove the tag from all items it is currently applied to."
+msgstr "Ця дія видалить тег з усіх елементів, до яких він наразі застосований."
+
+#: core/templates/core/diaperchange_list.html:76
+#: core/templates/core/feeding_list.html:77
+#: core/templates/core/pumping_list.html:66
+#: core/templates/core/sleep_list.html:65
+#: core/templates/core/tummytime_list.html:66
+#: dashboard/templates/cards/diaperchange_last.html:9
+#: dashboard/templates/cards/feeding_last.html:9
+#: dashboard/templates/cards/medication_last.html:9
+#: dashboard/templates/cards/pumping_last.html:9
+#: dashboard/templates/cards/sleep_last.html:9
+#: dashboard/templates/cards/tummytime_last.html:9
+msgid "%(time_ago)s ago"
+msgstr "%(time_ago)s тому"
+
+#: reports/graphs/feeding_amounts.py:69
+msgid "Total Feeding Amount by Type"
+msgstr "Загальна кількість годуваннь за типом"
+
+#: reports/graphs/feeding_intervals.py:41
+msgid "Feeding intervals"
+msgstr "Інтервали годування"
+
+#: reports/graphs/pumping_amounts.py:59
+msgid "Total Pumping Amount"
+msgstr "Всього зціджено"
+
+#: babybuddy/settings/base.py:196
+msgid "Croatian"
+msgstr "Хорватська"
+
+#: babybuddy/settings/base.py:211
+msgid "Korean"
+msgstr "Корейська"
+
+#: babybuddy/settings/base.py:217
+msgid "Serbian"
+msgstr "Сербська"
+
+#: babybuddy/site_settings.py:49
+msgid "Time diff between feedings based on end"
+msgstr "Різниця часу між годуваннями за часом завершення"
+
+#: babybuddy/site_settings.py:51
+msgid "Use feeding end instead of start time for displaying time between feedings"
+msgstr "Використовувати час завершення годування замість часу початку для відображення часу між годуваннями"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:66
+#: babybuddy/templates/babybuddy/nav-dropdown.html:277
+#: babybuddy/templates/babybuddy/nav-dropdown.html:283 core/models.py:830
+#: core/models.py:859 core/templates/core/medication_confirm_delete.html:8
+#: core/templates/core/medication_form.html:12
+#: core/templates/core/medication_list.html:4
+#: core/templates/core/medication_list.html:7
+#: core/templates/core/medication_list.html:11
+msgid "Medication"
+msgstr "Ліки"
+
+#: core/forms.py:315
+msgid "Time Until Next Dosage"
+msgstr "Час до наступної дози"
+
+#: core/forms.py:319
+msgid "Optional: Hours until next dose can be given"
+msgstr "Необов'язково: кількість годин до наступної дози"
+
+#: core/models.py:83
+msgid "Conflicting entry"
+msgstr "Конфліктний запис"
+
+#: core/models.py:787 core/templates/core/medication_list.html:28
+msgid "Medication Name"
+msgstr "Назва ліків"
+
+#: core/models.py:788
+msgid "Name of the medication administered"
+msgstr "Назва прийнятих ліків"
+
+#: core/models.py:794 core/templates/core/medication_list.html:29
+#: core/timeline.py:254
+msgid "Dosage"
+msgstr "Дозування"
+
+#: core/models.py:795
+msgid "Amount of medication given"
+msgstr "Кількість прийнятих ліків"
+
+#: core/models.py:800
+msgid "MG"
+msgstr "МГ"
+
+#: core/models.py:801
+msgid "ML"
+msgstr "МЛ"
+
+#: core/models.py:802
+msgid "Tablets"
+msgstr "Таблетки"
+
+#: core/models.py:803
+msgid "Drops"
+msgstr "Краплі"
+
+#: core/models.py:808
+msgid "Dosage Unit"
+msgstr "Одиниця дозування"
+
+#: core/models.py:814
+msgid "Time Taken"
+msgstr "Час прийому"
+
+#: core/models.py:820 core/templates/core/medication_list.html:30
+msgid "Next Dose Interval"
+msgstr "Інтервал до наступної дози"
+
+#: core/models.py:821
+msgid "Time until next dose can be given"
+msgstr "Час до наступної дози"
+
+#: core/models.py:831
+msgid "Medications"
+msgstr "Ліки"
+
+#: core/templates/core/medication_confirm_delete.html:4
+msgid "Delete a Medication Entry"
+msgstr "Видалити запис про ліки"
+
+#: core/templates/core/medication_form.html:7
+#: core/templates/core/medication_form.html:17
+#: core/templates/core/medication_form.html:26
+msgid "Add a Medication Entry"
+msgstr "Додати запис про ліки"
+
+#: core/templates/core/medication_list.html:14
+msgid "Add Medication"
+msgstr "Додати ліки"
+
+#: core/templates/core/medication_list.html:67
+msgid "No interval set"
+msgstr "Інтервал не задано"
+
+#: core/templates/core/medication_list.html:81
+msgid "No medication entries found."
+msgstr "Не знайдено записів про ліки."
+
+#. === Timeline 이벤트 문자열 ===
+#: core/timeline.py:268
+msgid "%(child)s took %(medication)s."
+msgstr "%(child)s: прийом ліків %(medication)s."
+
+#: core/timeline.py:284
+msgid "%(child)s's %(medication)s dose wore off."
+msgstr "У %(child)s закінчилась дія дози %(medication)s."
+
+#: dashboard/templates/cards/medication_last.html:4
+msgid "Last Medication"
+msgstr "Останній прийом ліків"
+
+#: dashboard/templates/cards/medication_last.html:27
+msgid "Next dose ready"
+msgstr "Наступну дозу можна приймати"
+
+#: dashboard/templates/cards/medication_last.html:30
+msgid "Next dose at %(next_time)s"
+msgstr "Наступна доза о %(next_time)s"
+
+#: dashboard/templates/cards/pumping_recent.html:4
+msgid "Recent Pumpings"
+msgstr "Нещодавні зціджування"
+
+#: dashboard/templates/cards/pumping_recent.html:23
+msgid "%(counter)s pumping"
+msgid_plural "%(counter)s pumpings"
+msgstr[0] "%(counter)s зціджування"
+msgstr[1] "%(counter)s зціджування"
+msgstr[2] "%(counter)s зціджувань"
+msgstr[3] "%(counter)s зціджувань"
+
+#: reports/graphs/medication_frequency.py:30
+msgid "Frequency"
+msgstr "Частота"
+
+#: reports/graphs/medication_frequency.py:38
+msgid "Medication frequency"
+msgstr "Частота прийому ліків"
+
+#: reports/graphs/medication_frequency.py:44
+msgid "Number of medications"
+msgstr "Кількість прийомів ліків"
+
+#: reports/graphs/medication_intervals.py:46
+msgid "Medication intervals"
+msgstr "Інтервали прийому ліків"
+
+#: reports/graphs/medication_intervals.py:52
+msgid "Medication interval (hours)"
+msgstr "Інтервал прийому ліків (години)"
+
+#: reports/templates/reports/medication_frequency.html:4
+#: reports/templates/reports/medication_frequency.html:9
+#: reports/templates/reports/report_list.html:53
+msgid "Medication Frequency"
+msgstr "Частота прийому ліків"
+
+#: reports/templates/reports/medication_intervals.html:4
+#: reports/templates/reports/medication_intervals.html:9
+#: reports/templates/reports/report_list.html:55
+msgid "Medication Intervals"
+msgstr "Інтервали прийому ліків"
+
+#: babybuddy/settings/base.py:199
+msgid "Chinese (traditional)"
+msgstr "Китайська (традиційна)"
+
+#: babybuddy/settings/base.py:200
+msgid "Chinese (Taiwan)"
+msgstr "Китайська (Тайвань)"
+
+#: babybuddy/templates/babybuddy/welcome.html:14
+msgid "Learn about and predict baby's needs without (<em>as much</em>) guess work by using Baby Buddy to track —"
+msgstr "Розумійте та передбачайте потреби дитини без (<em>зайвих</em>) здогадок, відстежуючи їх за допомогою Baby Buddy —"
+
+#: core/models.py:267
+msgid "Gray"
+msgstr "Сірі"
+
+#: core/models.py:269
+msgid "Orange"
+msgstr "Помаранчеві"
+
+#: core/models.py:270
+msgid "Red"
+msgstr "Червоні"
+
+#: core/models.py:271
+msgid "White"
+msgstr "Білі"
+
+#: dashboard/templates/cards/notes_recent.html:4
+msgid "Recent Notes"
+msgstr "Нещодавні нотатки"
+
+#: dashboard/templates/cards/notes_recent.html:8
+msgid "recent"
+msgstr "останні"
+
+#: dashboard/templates/cards/notes_recent.html:23
+msgid "No notes"
+msgstr "Немає нотаток"
 
-#~ msgid ""
-#~ "<p>We've emailed you instructions for setting your\n"
-#~ "            password, if an account exists with the email you entered. "
-#~ "You\n"
-#~ "            should receive them shortly.</p>\n"
-#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure "
-#~ "you've\n"
-#~ "            entered the address you registered with, and check your spam\n"
-#~ "            folder.</p>"
-#~ msgstr ""
-#~ "<p>Ми відправили вам листа з інструкціями щодо зміни пароля. Якщо ви "
-#~ "ввели електронну адресу існуючого акаунта, лист має незабаром надійти.</"
-#~ "p>\n"
-#~ "<p class=\"mb-0\">Якщо ви не отримали листа, переконайтесь, що ви ввели "
-#~ "адресу, яку використовували при реєстрації, а також перевірте спам.</p>"
-
-#~ msgid ""
-#~ "<p class=\"mb-0\">Enter your account email address in the\n"
-#~ "        form below. If the address is valid, you will receive "
-#~ "instructions for\n"
-#~ "        resetting your password.</p>"
-#~ msgstr ""
-#~ "<p class=\"mb-0\">Введіть електронну адресу вашого облікового запису у "
-#~ "форму нижче. Якщо адреса правильна, ви отримаєте інструкції щодо скидання "
-#~ "пароля.</p>"
-
-#~ msgid "Wet and/or solid is required."
-#~ msgstr "Необхідно вказати твердий або рідкий стул."
-
-#~ msgid "Only \"Bottle\" method is allowed with \"Formula\" type."
-#~ msgstr ""
-#~ "З типом \"Формула\" дозволено використовувати лише метод \"Пляшка\"."
-
-#~ msgid "Add a Change"
-#~ msgstr "Додати перевдягання"
-
-#~ msgid "Stopped"
-#~ msgstr "Зупинено"
-
-#~ msgid "%(timer)s created by %(object.user)s"
-#~ msgstr "%(timer)s створено користувачем %(object.user)s"
-
-#~ msgid "Active Timers"
-#~ msgstr "Активні таймери"
-
-#~ msgid "%(child)s had a diaper change."
-#~ msgstr "%(child)s мав зміну підгузків."
-
-#~ msgid "%(timer)s stopped."
-#~ msgstr "%(timer)s зупинено."
-
-#~ msgid "%(time)s ago"
-#~ msgstr "%(time)s тому"
-
-#~ msgid "%(key)s days ago"
-#~ msgstr "%(key)s днів тому"
-
-#~ msgid "Today's Sleep"
-#~ msgstr "Сьогоднішній сон"
-
-#~ msgid "None yet today"
-#~ msgstr "Жодного на сьогодні"
-
-#~ msgid "%(count)s sleep entries"
-#~ msgstr "%(count)s записів сну"
-
-#~ msgid "Last Slept"
-#~ msgstr "Останній сон"
-
-#~ msgid "%(count)s nap%(plural)s"
-#~ msgstr "%(count)s разів лягав спати"
-
-#~ msgid "%(count)s active timer%(plural)s"
-#~ msgstr "%(count)s активних таймерів"
-
-#~ msgid "Started by %(instance.user)s at %(start)s"
-#~ msgstr "Запущено %(instance.user)s о %(start)"
-
-#~ msgid "<b>Diaper Lifetimes</b>"
-#~ msgstr "<b>Тривалість використання підгузка</b>"
-
-#~ msgid "<b>Diaper Change Types</b>"
-#~ msgstr "<b>Що було в підгузках</b>"
-
-#~ msgid "<b>Average Feeding Durations</b>"
-#~ msgstr "<b>Середня тривалість годування</b>"
-
-#~ msgid "<b>Sleep Pattern</b>"
-#~ msgstr "<b>Режим сну</b>"
-
-#~ msgid "<b>Sleep Totals</b>"
-#~ msgstr "<b>Всього сну</b>"
-
-#~ msgid "<b>Weight</b>"
-#~ msgstr "<b>Вага</b>"
-
-#~ msgid "There is no enough data to generate this report."
-#~ msgstr "Недостатньо даних для створення звіту."
-
-#~ msgid ""
-#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try "
-#~ "again."
-#~ msgstr ""
-#~ "<strong>От халепа!</strong> Паролі не співпадають. Спробуйте ще раз."
-
-#~ msgid "Total feeding amount"
-#~ msgstr "Усього годувань"
-
-#~ msgid "<b>Total Feeding Amounts</b>"
-#~ msgstr "<b>Усього годувань</b>"
-
-#~ msgid "Delete All Inactive Timers"
-#~ msgstr "Видалити всі неактивні таймери"
-
-#~ msgid "Delete Inactive"
-#~ msgstr "Видалити неактивні"
-
-#~ msgid "Are you sure you want to delete %(number)s inactive timer%(plural)s?"
-#~ msgstr "Ви впевнені, що хочете видалити %(number)s неактивних таймерів?"
-
-#~ msgid "Delete Inactive Timers"
-#~ msgstr "Видалити неактивні таймери"
-
-#~ msgid "All inactive timers deleted."
-#~ msgstr "Всі неактивні таймери були видалені."
-
-#~ msgid "No inactive timers exist."
-#~ msgstr "Неактивних таймерів немає."
-
-#~ msgid "%(n)s feeding%(plural)s ago"
-#~ msgstr "%(n)s годувань тому"
-
-#~ msgid "<b>Diaper Change Amounts</b>"
-#~ msgstr "<b>Кількість змін підгузків</b>"
-
-#~ msgid "1 day"
-#~ msgstr "1 день"
-
-#~ msgid "2 days"
-#~ msgstr "2 дні"
-
-#~ msgid "3 days"
-#~ msgstr "3 дні"
-
-#~ msgid "1 week"
-#~ msgstr "1 тиждень"
-
-#~ msgid "4 weeks"
-#~ msgstr "4 тижні"
-
-#~ msgid "Delete timer"
-#~ msgstr "Видалити таймер"
-
-#~ msgid "{}, {}"
-#~ msgstr "{}, {}"
-
-#~ msgid "0 days"
-#~ msgstr "0 днів"
-
-#~ msgid "Contents: %(contents)s"
-#~ msgstr "Стул: %(contents)s"
-
-#~ msgid "<div>%(since)s ago</div> <small>%(time)s</small>"
-#~ msgstr "<div>%(since)s тому</div> <small>%(time)s</small>"
-
-#~ msgid "Today's Feeding"
-#~ msgstr "Сьогоднішні годування"
-
-#~ msgid "%(count)s feeding entries"
-#~ msgstr "%(count)s записів годувань"
-
-#~ msgid "<b>Total Tummy Time Durations</b>"
-#~ msgstr "<b>Загальна тривалість викладань на животик</b>"
-
-#~ msgid "Napping"
-#~ msgstr "Денний сон"
-
-#~ msgid "<b>BMI</b>"
-#~ msgstr "<b>ІМТ</b>"
-
-#~ msgid "<b>Total Feeding Amount by Type</b>"
-#~ msgstr "<b>Загальна кількість годуваннь за типом</b>"
-
-#~ msgid "<b>Head Circumference</b>"
-#~ msgstr "<b>Окружність голови</b>"
-
-#~ msgid "<b>Height</b>"
-#~ msgstr "<b>Зріст</b>"
-
-#~ msgid ""
-#~ "Add <samp>%(origin)s</samp> to the <code>CSRF_TRUSTED_ORIGINS</code> "
-#~ "environment variable. If multiple origins are required separate with "
-#~ "commas."
-#~ msgstr ""
-#~ "Додати <samp>%(origin)s</samp> в змінну середовища "
-#~ "<code>CSRF_TRUSTED_ORIGINS</code>. Якщо використовується декілька адрес, "
-#~ "розділіть їх комами."
-
-#~ msgid "The path <code>%(request_path)s</code> does not exist."
-#~ msgstr "Шлях <code>%(request_path)s</code> не існує."
-
-#~ msgid "<div class=\"text-center small text-muted\"> %(since)s </div>"
-#~ msgstr "<div class=\"text-center small text-muted\"> %(since)s </div>"
-
-#~ msgid "<b>Total Pumping Amount</b>"
-#~ msgstr "<b>Всього зціджено</b>"
-
-#~ msgid "Are you sure you want to delete %(number)s inactive timer?"
-#~ msgid_plural "Are you sure you want to delete %(number)s inactive timers?"
-#~ msgstr[0] "Ви дійсно хочете видалити %(number)s неактивний таймер?"
-#~ msgstr[1] "Ви дійсно хочете видалити %(number)s неактивні таймери?"
-#~ msgstr[2] "Ви дійсно хочете видалити %(number)s неактивних таймерів?"
-#~ msgstr[3] "Ви дійсно хочете видалити %(number)s неактивних таймерів?"
-
-#~ msgid "%(count)s active timer"
-#~ msgid_plural "%(count)s active timers"
-#~ msgstr[0] "%(count)s активний таймер"
-#~ msgstr[1] "%(count)s активних таймери"
-#~ msgstr[2] "%(count)s активних таймерів"
-#~ msgstr[3] "%(count)s активних таймерів"
-
-#~ msgid ""
-#~ "<h1>Are you sure you want to unlock <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
-#~ msgstr ""
-#~ "<h1>Ви дійсно хочете розблокувати <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
-
-#~ msgid " days ago"
-#~ msgstr " днів тому"
-
-#~ msgid "<b>Temperature</b>"
-#~ msgstr "<b>Температура</b>"
-
-#~ msgid ""
-#~ "Nap start min. value %(min)s must be less than nap start min. value %"
-#~ "(max)s."
-#~ msgstr ""
-#~ "Мінімальний час початку денного сну %(min)s  повинен бути меншим за "
-#~ "максимальний час %(max)s."
-
-#~ msgid ""
-#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
-#~ msgstr ""
-#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
-
-#~ msgid "<b>Diaper Change Intervals</b>"
-#~ msgstr "<b>Інтервали зміни підгузка</b>"
-
-#~ msgid "<b>Feeding intervals</b>"
-#~ msgstr "<b>Інтервали годування</b>"
