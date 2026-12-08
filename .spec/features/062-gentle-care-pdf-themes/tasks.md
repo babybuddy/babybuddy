@@ -122,3 +122,14 @@ Lint completo (`uv run --frozen npm exec -- gulp lint`) aprovado no Docker
 Jatobá após formatação djlint/Prettier. Três testes de integração dos temas
 reexecutados e aprovados após formatar o template. Hook local sem node_modules;
 a mesma verificação foi executada no ambiente Docker antes do commit.
+
+Publicação confirmada em 2026-12-07: tag v3.7.0 no commit c69e2467,
+workflow Container Release 47948823837 com imagem e deploy aprovados.
+Consulta autenticada de produção confirmou os rótulos Tema atual, Caderninho azul
+e Caderninho rosa; períodos 7/30/90/180/365 e máximo de 365 dias. OpenAPI também
+confirma o parâmetro theme. Sem criação de relatórios ou alteração de registros
+familiares na verificação. APK 3.7.1+54 já publicado na API (AppRelease 14).
+Ajuste somente de formatação de dois testes para Python 3.14 publicado em master
+no commit 3bc71525; 12 testes correspondentes passaram no Jatobá.
+Matriz CI 47949136459: testes completos e lint aprovados em Python 3.11, 3.12,
+3.13 e 3.14. Validação física no Android continua não realizada.
