@@ -143,6 +143,13 @@ terraform init
 terraform apply -var project_id=<project-id> -var project_name=<project-name> -var billing_account=<billing-account-id>
 ```
 
+## Weeny Cloud
+
+[Deploy Baby Buddy on Weeny Cloud](https://weeny.cloud/deploy/baby-buddy) using
+the LinuxServer.io image with persistent SQLite storage and uploads. Open the
+private HTTPS address and sign in as `admin` with the password generated during
+deployment. The deployment page shows how to retrieve it from your server.
+
 ## Manual
 
 There are many ways to deploy Baby Buddy manually to any server/VPS. The basic
