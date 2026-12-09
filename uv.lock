@@ -345,6 +345,7 @@ dependencies = [
     { name = "requests" },
     { name = "s3transfer" },
     { name = "segno" },
+    { name = "sentry-sdk" },
     { name = "six" },
     { name = "sqlparse" },
     { name = "tablib" },
@@ -432,6 +433,7 @@ requires-dist = [
     { name = "requests", specifier = "==2.34.2" },
     { name = "s3transfer", marker = "python_full_version >= '3.10'", specifier = "==0.19.2" },
     { name = "segno", marker = "python_full_version >= '3.5'", specifier = "==1.6.6" },
+    { name = "sentry-sdk", specifier = "==2.77.0" },
     { name = "six", marker = "python_full_version >= '2.7'", specifier = "==1.17.0" },
     { name = "sqlparse", marker = "python_full_version >= '3.10'", specifier = "==0.6.0" },
     { name = "tablib", marker = "python_full_version >= '3.10'", specifier = "==3.10.0" },
@@ -3165,6 +3167,19 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/1c/2e/b396f750c53f570055bf5a9fc1ace09bed2dff013c73b7afec5702a581ba/segno-1.6.6.tar.gz", hash = "sha256:e60933afc4b52137d323a4434c8340e0ce1e58cec71439e46680d4db188f11b3", size = 1628586, upload-time = "2025-03-12T22:12:53.324Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d6/02/12c73fd423eb9577b97fc1924966b929eff7074ae6b2e15dd3d30cb9e4ae/segno-1.6.6-py3-none-any.whl", hash = "sha256:28c7d081ed0cf935e0411293a465efd4d500704072cdb039778a2ab8736190c7", size = 76503, upload-time = "2025-03-12T22:12:48.106Z" },
+]
+
+[[package]]
+name = "sentry-sdk"
+version = "2.77.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/22/68/d1e94ac6c96d47d7870510d1b46364cd1e9f106d22731c7064921d054460/sentry_sdk-2.77.0.tar.gz", hash = "sha256:23ae3aa73b440ad45f335a7e10218df73dce1a951d6e2743da7a03ad1f173870", size = 1098577, upload-time = "2026-11-25T13:07:42.49Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d9/70/ce31a111a455c72d3b1c0036b2a77c06e6e3c587dc2877f92d14b4d53b5c/sentry_sdk-2.77.0-py3-none-any.whl", hash = "sha256:994e09dc433129323511c424c31f6f1a3c7ae2950c7b224d3cdea85d7b20d11e", size = 560729, upload-time = "2026-11-25T13:07:41.018Z" },
 ]
 
 [[package]]

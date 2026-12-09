@@ -436,3 +436,7 @@ globals().update(task_settings(os.environ))
 PDF_REPORT_ROOT = os.environ.get(
     "PDF_REPORT_ROOT", os.path.join(BASE_DIR, "data", "reports")
 )
+
+# Each self-hosted installation selects its own Bugsink project.
+if os.environ.get("BUGSINK_DSN"):
+    MIDDLEWARE.append("babybuddy.bugsink.validation_reports")
