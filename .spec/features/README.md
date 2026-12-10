@@ -129,3 +129,5 @@ scope may be recorded as `draft`, with explicit open questions.
 - [060 — Diaper Brand Weight Limits](060-diaper-brand-weight-limits/spec.md): marca e limites por criança no perfil, referência personalizada na previsão; implementação local e validação automatizada, sem publicação.
 
 - [062 — Gentle Care PDF Themes](062-gentle-care-pdf-themes/spec.md): temas atual/azul/rosa na API e Nuxt, até 365 dias e relógio de sono de 24 horas com médias dos últimos 90 dias; validado no Jatobá e publicado na API 3.7.0; catálogo autenticado confirmado em produção.
+
+- [063 — Token Authenticated MCP Server](063-token-authenticated-mcp-server/spec.md) — consultas MCP com token, implementadas e validadas localmente.

@@ -96,3 +96,7 @@ api.add_router("", app_releases_router)
 from .offline import router as offline_router
 
 api.add_router("", offline_router)
+
+from .mcp import router as mcp_router
+
+api.add_router("", mcp_router)

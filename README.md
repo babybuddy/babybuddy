@@ -174,3 +174,7 @@ The following organizations and services support Baby Buddy contributors in vari
 _Some of the links below use referral codes -- all referral proceeds are treated as contributions to the Baby Buddy project._
 
 [![POEditor](https://poeditor.com/public/images/ui/logos/logo_dark.svg)](https://poeditor.com/)
+
+## MCP
+
+See [Connecting an MCP client](docs/mcp.md) for read-only token-authenticated access.
