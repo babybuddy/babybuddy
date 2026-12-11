@@ -89,3 +89,20 @@ Submit.
 From the top navigation bar select the plus sign to add an activity. Select
 Weight. If necessary, modify the child or date the child was weighed. Input the
 weight and enter any notes about the instance. When ready, select Submit.
+
+## Baths
+
+Choose **Activities → Bath**, **Bath** in the mobile quick-add menu, or the add
+button on the child's **Last Bath** card. Select the child and when the bath
+happened. Notes and tags are optional.
+
+**Activities → Baths** shows the newest entries first and can filter by child
+or tag. Use the row actions to edit or delete an entry when your role allows
+it. Baths also appear on the timeline for the day they happened.
+
+API clients can list or create baths at `/api/baths/` and read, edit, or delete
+a specific entry at `/api/baths/{id}/`. Send the child ID and optionally
+`time` (an ISO 8601 timestamp, defaulting to the server's current time),
+`notes`, and `tags` (a list of tag names). Filter with `child`, `date`,
+`date_min`, `date_max`, or `tags` (comma-separated tag names). The list is ordered newest first by
+default.

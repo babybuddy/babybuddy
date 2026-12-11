@@ -97,6 +97,18 @@ class MedicationFilter(TimeFieldFilter, TagsFieldFilter):
         fields = sorted(TimeFieldFilter.Meta.fields + ["name", "dosage_unit"])
 
 
+class BathFilter(TimeFieldFilter, TagsFieldFilter):
+    tags = CharInFilter(
+        field_name="tags__name",
+        label="tag",
+        help_text="A list of tag names, comma separated",
+        distinct=True,
+    )
+
+    class Meta(TimeFieldFilter.Meta):
+        model = models.Bath
+
+
 class NoteFilter(TimeFieldFilter, TagsFieldFilter):
     class Meta(TimeFieldFilter.Meta):
         model = models.Note

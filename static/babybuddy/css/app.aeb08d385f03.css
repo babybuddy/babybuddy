@@ -12140,24 +12140,30 @@ textarea.form-control-lg {
   height: 2rem;
 }
 
+.card-bath,
 .card-feeding,
 .card-pumping {
   border-color: #37abe9;
 }
-.card-feeding .card-header, .card-feeding .card-header a,
+.card-bath .card-header, .card-bath .card-header a,
+.card-feeding .card-header,
+.card-feeding .card-header a,
 .card-pumping .card-header,
 .card-pumping .card-header a {
   background-color: #37abe9;
   color: #f8f9fa;
 }
+.card-bath .card-body,
 .card-feeding .card-body,
 .card-pumping .card-body {
   color: #37abe9;
 }
+.card-bath .card-body .last-feeding-method,
 .card-feeding .card-body .last-feeding-method,
 .card-pumping .card-body .last-feeding-method {
   font-size: 2em;
 }
+.card-bath .progress,
 .card-feeding .progress,
 .card-pumping .progress {
   height: 2rem;
@@ -12243,8 +12249,8 @@ textarea.form-control-lg {
 
 @font-face {
   font-family: "babybuddy";
-  src: url("../font/babybuddy.3f3159e3e810.eot?42677879");
-  src: url("../font/babybuddy.3f3159e3e810.eot?42677879#iefix") format("embedded-opentype"), url("../font/babybuddy.1d55d3b08eea.woff2?42677879") format("woff2"), url("../font/babybuddy.6f39cdaae2af.woff?42677879") format("woff"), url("../font/babybuddy.00fa6f7a308d.ttf?42677879") format("truetype"), url("../font/babybuddy.a9ba7a940cd7.svg?42677879#babybuddy") format("svg");
+  src: url("../font/babybuddy.917ee2bd4e02.eot?64832264");
+  src: url("../font/babybuddy.917ee2bd4e02.eot?64832264#iefix") format("embedded-opentype"), url("../font/babybuddy.b5f40ca8ddb1.woff2?64832264") format("woff2"), url("../font/babybuddy.816ea6b64d18.woff?64832264") format("woff"), url("../font/babybuddy.21a399de1505.ttf?64832264") format("truetype"), url("../font/babybuddy.9ec3fba016be.svg?64832264#babybuddy") format("svg");
   font-weight: normal;
   font-style: normal;
 }
@@ -12254,7 +12260,7 @@ textarea.form-control-lg {
 @media screen and (-webkit-min-device-pixel-ratio:0) {
   @font-face {
     font-family: 'babybuddy';
-    src: url("../font/babybuddy.a9ba7a940cd7.svg?42677879#babybuddy") format('svg');
+    src: url("../font/babybuddy.9ec3fba016be.svg?64832264#babybuddy") format('svg');
   }
 }
 */
@@ -12424,6 +12430,9 @@ textarea.form-control-lg {
 .icon-temperature:before {
   content: "\f2c8";
 } /* '' */
+.icon-bath:before {
+  content: "\f2cd";
+} /* '' */
 .icon-pumping:before {
   content: "\f4a7";
 } /* '' */

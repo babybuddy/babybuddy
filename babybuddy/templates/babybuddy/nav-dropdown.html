@@ -44,6 +44,13 @@
                     </a>
                     <div class="dropdown-menu dropdown-menu-end"
                          aria-labelledby="nav-quick-add-link">
+                        {% if perms.core.add_bath %}
+                            <a class="dropdown-item p-2"
+                               href="{% url 'core:bath-add' %}{% if request.resolver_match.url_name == 'dashboard-child' %}?child={{ object.slug|urlencode }}{% endif %}">
+                                <i class="icon-bath" aria-hidden="true"></i>
+                                {% trans "Bath" %}
+                            </a>
+                        {% endif %}
                         {% if perms.core.add_diaperchange %}
                             <a class="dropdown-item p-2" href="{% url 'core:diaperchange-add' %}">
                                 <i class="icon-diaperchange" aria-hidden="true"></i>
@@ -269,6 +276,18 @@
                                 <a class="dropdown-item ps-5{% if request.path == '/feedings/bottle/add/' %} active{% endif %}"
                                    href="{% url 'core:bottle-feeding-add' %}"><i class="icon-add" aria-hidden="true"></i>
                                     {% trans "Bottle Feeding" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.view_bath %}
+                                <a class="dropdown-item{% if request.path == '/baths/' %} active{% endif %}"
+                                   href="{% url 'core:bath-list' %}"><i class="icon-bath" aria-hidden="true"></i>
+                                    {% trans "Baths" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_bath %}
+                                <a class="dropdown-item ps-5{% if request.path == '/baths/add/' %} active{% endif %}"
+                                   href="{% url 'core:bath-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                    {% trans "Bath" %}
                                 </a>
                             {% endif %}
                             {% if perms.core.view_medication %}

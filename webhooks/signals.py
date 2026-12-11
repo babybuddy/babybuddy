@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 #: every measurement that merely shifted a curve.
 WATCHED = (
     core_models.AppData,
+    core_models.Bath,
     core_models.BMI,
     core_models.Child,
     core_models.DiaperChange,

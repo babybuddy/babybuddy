@@ -51,6 +51,12 @@ class MedicationFilter(TagFilter):
         fields = ["child", "name", "dosage_unit"]
 
 
+class BathFilter(TagFilter):
+    class Meta:
+        model = models.Bath
+        fields = ["child"]
+
+
 class NoteFilter(TagFilter):
     class Meta:
         model = models.Note

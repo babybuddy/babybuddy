@@ -258,6 +258,20 @@ class MedicationSerializer(CoreModelSerializer, TaggableSerializer):
         )
 
 
+class BathSerializer(CoreModelSerializer, TaggableSerializer):
+    class Meta:
+        model = models.Bath
+        fields = ("id", "child", "time", "notes", "tags")
+
+    @transaction.atomic
+    def create(self, validated_data):
+        return super().create(validated_data)
+
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        return super().update(instance, validated_data)
+
+
 class NoteSerializer(CoreModelSerializer, TaggableSerializer):
     class Meta:
         model = models.Note

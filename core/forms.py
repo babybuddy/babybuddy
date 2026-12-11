@@ -514,6 +514,21 @@ class PumpingForm(CoreModelForm, TaggableModelForm):
         }
 
 
+class BathForm(CoreModelForm, TaggableModelForm):
+    def __init__(self, *args, **kwargs):
+        kwargs.pop("timer", None)
+        super().__init__(*args, **kwargs)
+
+    class Meta:
+        model = models.Bath
+        fields = ["child", "time", "notes", "tags"]
+        widgets = {
+            "child": ChildRadioSelect,
+            "time": DateTimeInput(),
+            "notes": forms.Textarea(attrs={"rows": 5}),
+        }
+
+
 class NoteForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.Note

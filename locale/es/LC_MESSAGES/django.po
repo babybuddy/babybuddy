@@ -3080,3 +3080,31 @@ msgstr ""
 
 #~ msgid "<b>Temperature</b>"
 #~ msgstr "<b>Temperatura</b>"
+
+msgid "Bath"
+msgstr "Baño"
+
+msgid "Baths"
+msgstr "Baños"
+
+msgid "Add a Bath"
+msgstr "Añadir un baño"
+
+msgid "Add Bath"
+msgstr "Añadir baño"
+
+msgid "Update a Bath"
+msgstr "Actualizar un baño"
+
+msgid "Delete a Bath"
+msgstr "Eliminar un baño"
+
+msgid "No baths found."
+msgstr "No se encontraron baños."
+
+msgid "Last Bath"
+msgstr "Último baño"
+
+#, python-format
+msgid "%(child)s had a bath."
+msgstr "%(child)s se bañó."
