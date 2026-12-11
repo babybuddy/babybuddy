@@ -50,6 +50,7 @@ app_patterns = [
 ]
 
 urlpatterns = [
+    path("", include("babybuddy.mcp_oauth_urls")),
     path("admin/", admin.site.urls),
     path("api/v2/", api_v2.urls),
     path("", include("api.urls", namespace="api")),

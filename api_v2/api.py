@@ -100,3 +100,7 @@ api.add_router("", offline_router)
 from .mcp import router as mcp_router
 
 api.add_router("", mcp_router)
+
+from babybuddy.mcp_oauth import MissingCredential, challenge
+
+api.add_exception_handler(MissingCredential, challenge)

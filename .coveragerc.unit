@@ -8,6 +8,8 @@ source =
     core.migrations.0063_child_diaper_brand_limits
     careplans.treatment_management
     api_v2.mcp
+    babybuddy.mcp_oauth
+    babybuddy.mcp_oauth_urls
     api_v2.treatment_management
     core.medications.domain.treatment_mode
     dashboard.workspace.tag_usage

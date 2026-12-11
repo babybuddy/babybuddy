@@ -34,6 +34,20 @@ on every call. Credentials, direct database queries and internal application
 tables are outside the catalog. Data returned to a client, including notes and
 attachments, becomes visible to that client and any model it forwards data to.
 
+## Connect from ChatGPT Web
+
+Create a custom MCP server named **Baby**. Enter the public HTTPS address
+(e.g. `https://babybuddy.gcl.app.br/api/v2/mcp/`) and select **OAuth**.
+Choose dynamic client registration (DCR) if prompted. Leave the optional static
+client ID and secret empty. Sign in to Baby Buddy and approve read access.
+Install the resulting plugin and select **@Baby** in a conversation.
+
+The server returns a Bearer challenge with public discovery metadata on HTTP 401.
+Registration is limited to ChatGPT callbacks. Authorization uses PKCE S256 and
+checks the requested resource. Rotating refresh tokens support ongoing use.
+Review and revoke access at `/api/v2/oauth/connections/` on your instance.
+Choosing “No authentication” does not grant access to data.
+
 ## Separate MCP server with write tools
 
 Baby Buddy has a [Model Context Protocol](https://modelcontextprotocol.io) (MCP)

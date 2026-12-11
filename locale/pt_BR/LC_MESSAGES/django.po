@@ -6928,3 +6928,9 @@ msgstr "Marcações de assadura: leve %(mild)s, moderada %(moderate)s, intensa %
 
 msgid "Given"
 msgstr "Dada"
+
+msgid "Read Baby Buddy data available to your account"
+msgstr "Consultar os dados do Baby Buddy disponíveis para sua conta"
+
+msgid "Keep this connection active"
+msgstr "Manter esta conexão ativa"

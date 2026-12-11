@@ -14,6 +14,7 @@ from rest_framework.exceptions import AuthenticationFailed
 
 from api.authentication import TokenAuthentication
 from babybuddy.connected_app_models import ConnectedApp
+from babybuddy import mcp_oauth
 
 VERSION = "2025-06-18"
 # Only reviewed reads. Account secrets and event streams are excluded.
@@ -32,7 +33,15 @@ PATHS = """
 
 
 class Token(HttpBearer):
+    def __call__(self, request):
+        user = super().__call__(request)
+        if user is None:
+            raise mcp_oauth.MissingCredential
+        return user
+
     def authenticate(self, request, token):
+        if token.startswith(mcp_oauth.PREFIX):
+            return mcp_oauth.authenticate(request)
         try:
             user, credential = TokenAuthentication().authenticate_credentials(token)
         except AuthenticationFailed:
@@ -115,6 +124,11 @@ def read(request, path, schema, arguments):
         or set(schema["required"]) - arguments.keys()
     ):
         raise ValueError
+    if getattr(request, "mcp_delegated", False) and arguments.get("kind") == "users":
+        return {
+            "isError": True,
+            "content": [{"type": "text", "text": "Permission denied"}],
+        }
     arguments = dict(arguments)
     offset = arguments.pop("offset", 0)
     if type(offset) is not int or not 0 <= offset < 2**53:
@@ -128,11 +142,16 @@ def read(request, path, schema, arguments):
         elif value is not None:
             query[key] = str(value)
     inner = copy(request)
-    inner.path_info = request.path_info.removesuffix("mcp/") + path.lstrip("/")
-    inner.path = request.path.removesuffix("mcp/") + path.lstrip("/")
+    inner.path_info = request.path_info.rstrip("/").removesuffix("mcp") + path.lstrip(
+        "/"
+    )
+    inner.path = request.path.rstrip("/").removesuffix("mcp") + path.lstrip("/")
     inner.method, inner.GET, inner.user = "GET", query, request.auth
     inner.session = (
-        {"connected_app": True} if getattr(request, "audit_app", None) else {}
+        {"connected_app": True}
+        if getattr(request, "audit_app", None)
+        or getattr(request, "mcp_delegated", False)
+        else {}
     )
     inner.resolver_match = match = resolve(inner.path_info)
     response = match.func(inner, **match.kwargs)
@@ -153,7 +172,8 @@ def read(request, path, schema, arguments):
     }
 
 
-@router.post("/mcp/")
+@router.post("/mcp", url_name="mcp-no-slash", include_in_schema=False)
+@router.post("/mcp/", url_name="mcp")
 def endpoint(request, payload: Message):
     base = {"jsonrpc": "2.0", "id": payload.id}
 
