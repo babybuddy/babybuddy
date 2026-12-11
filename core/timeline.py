@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils import timezone, timesince
 from django.utils.translation import gettext as _
 
+from babybuddy.features import can_show_feature
 from core.models import (
     DiaperChange,
     Feeding,
@@ -24,8 +25,7 @@ def get_objects(date, child=None, user=None):
     Create a time-sorted dictionary of all events for a child.
     :param date: a DateTime instance for the day to be summarized.
     :param child: Child instance to filter results for (no filter if `None`).
-    :param user: User the timeline is rendered for. Event types the user has no
-        `view` permission for are left out. All types are included if `None`.
+    :param user: User whose view permissions and visibility preferences apply.
     :returns: a list of the day's events.
     """
     min_date = date
@@ -33,7 +33,7 @@ def get_objects(date, child=None, user=None):
     events = []
 
     def permitted(model_name):
-        return user is None or user.has_perm(f"core.view_{model_name}")
+        return user is None or can_show_feature(user, model_name)
 
     if permitted("diaperchange"):
         _add_diaper_changes(min_date, max_date, events, child)

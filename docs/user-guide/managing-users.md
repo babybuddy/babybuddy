@@ -194,3 +194,12 @@ python manage.py createuser --username <username> --email <email>
 ```shell
 python manage.py createuser --help
 ```
+
+## Feature visibility
+
+Open **User → Settings → Hidden features**, select any activities or
+measurements you want to hide, and save. New accounts show all features by
+default. Your choices apply to the navigation, quick-add menus, dashboards,
+timeline, and report listings for your account. Clear a selection to show
+the feature again. Permissions continue to govern access through direct
+links and the API.
