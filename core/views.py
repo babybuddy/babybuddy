@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
+from django.core import exceptions
 from django.db.models import Count
 from django.db.models.functions import Lower
 from django.forms import Form, ValidationError
@@ -12,6 +13,11 @@ from django.views.generic.base import RedirectView, TemplateView
 from django.views.generic.detail import DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView, FormView
 
+from babybuddy.activity_features import (
+    FEATURE_DISABLED_MESSAGE,
+    Feature,
+    feature_enabled,
+)
 from babybuddy.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from babybuddy.views import BabyBuddyFilterView, BabyBuddyPaginatedView
 from core import filters, forms, models, timeline
@@ -70,6 +76,8 @@ class CoreAddView(
             for parameter in ["child", "timer"]:
                 if parameter in self.request.GET:
                     kwargs[parameter] = self.request.GET[parameter]
+            if kwargs.get("timer") and not feature_enabled(self.request, Feature.TIMER):
+                raise exceptions.PermissionDenied(FEATURE_DISABLED_MESSAGE)
         return kwargs
 
 

@@ -9,5 +9,9 @@
 {% endblock %}
 {% block content %}
     <h1>{% trans "Site Settings" %}</h1>
+    {% if request.user.is_superuser %}
+        <a class="btn btn-secondary mb-3"
+           href="{% url 'babybuddy:site-features' %}">{% trans "Feature controls" %}</a>
+    {% endif %}
     {% include "babybuddy/form.html" %}
 {% endblock %}

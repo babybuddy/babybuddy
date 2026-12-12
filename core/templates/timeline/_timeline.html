@@ -59,7 +59,7 @@
                                 </small>
                             </div>
                         {% endif %}
-                        {% if object.edit_link %}
+                        {% if object.edit_link and object.model_name not in site_disabled_features %}
                             <div>
                                 <small><a href="{{ object.edit_link }}">{% trans "Edit" %}</a></small>
                             </div>

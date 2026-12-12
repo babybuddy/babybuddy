@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 
 import collections
 
+from babybuddy.activity_features import feature_enabled
 from core import models
 from core.templatetags.misc import feeding_time_diff_base
 
@@ -25,7 +26,10 @@ def _can_view(context, model_name):
     included by the dashboard template, which guards the single-model cards;
     this is for the cards that combine several models in one place.
     """
-    return context["request"].user.has_perm(f"core.view_{model_name}")
+    request = context["request"]
+    return request.user.has_perm(f"core.view_{model_name}") and feature_enabled(
+        request, model_name
+    )
 
 
 def _can_change(context, model_name):
@@ -35,7 +39,10 @@ def _can_change(context, model_name):
     rather than reading `perms`: a card is rendered through an inclusion tag,
     which does not carry the page's `perms` into the card's own template.
     """
-    return context["request"].user.has_perm(f"core.change_{model_name}")
+    request = context["request"]
+    return request.user.has_perm(f"core.change_{model_name}") and feature_enabled(
+        request, model_name
+    )
 
 
 def _filter_data_age(context, keyword="end"):

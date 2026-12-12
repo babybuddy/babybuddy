@@ -9,7 +9,7 @@
 {% block content %}
     <h1>
         {% trans "Tags" %}
-        {% if perms.core.add_bmi %}
+        {% if perms.core.add_tag %}
             <a href="{% url 'core:tag-add' %}" class="btn btn-sm btn-success">
                 <i class="icon-tag" aria-hidden="true"></i> {% trans "Add Tag" %}
             </a>
