@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
 import datetime
+import inspect
 import io
 import tempfile
+import zoneinfo
+from unittest import mock
 
 from django.contrib.auth import get_user_model
+from django import forms
+from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
@@ -13,7 +18,10 @@ from django.utils.formats import get_format, reset_format_cache
 from faker import Faker
 from PIL import Image
 
+from babybuddy.widgets import DateTimeInput
+from core import forms as core_forms
 from core import models
+from core.fields import LocalDateTimeField
 
 
 class FormsTestCaseBase(TestCase):
@@ -1260,3 +1268,157 @@ class MedicationFormsTestCase(FormsTestCaseBase):
         self.assertFormError(
             page.context["form"], "time", "Date/time can not be in the future."
         )
+
+
+class DSTAmbiguousTimeTestCase(FormsTestCaseBase):
+    tz = zoneinfo.ZoneInfo("America/Chicago")
+
+    def clean_time(self, value, now, field=None):
+        field = field or LocalDateTimeField()
+        with timezone.override(self.tz), mock.patch(
+            "django.utils.timezone.now", return_value=now
+        ):
+            try:
+                return field.clean(value)
+            except ValidationError as e:
+                self.fail(f"{value} was rejected: {e.messages}")
+
+    @staticmethod
+    def utc(*args):
+        return datetime.datetime(*args, tzinfo=datetime.timezone.utc)
+
+    def test_base_field_error_shape(self):
+        with timezone.override(self.tz):
+            with self.assertRaises(ValidationError) as cm:
+                forms.DateTimeField().clean("2020-11-01T01:06:00")
+        self.assertEqual(cm.exception.code, "ambiguous_timezone")
+        self.assertEqual(
+            cm.exception.params["datetime"], datetime.datetime(2020, 11, 1, 1, 6)
+        )
+
+    def test_ambiguous_after_both_occurrences(self):
+        result = self.clean_time("2020-11-01T01:06:00", self.utc(2020, 11, 1, 8))
+        self.assertEqual(result, self.utc(2020, 11, 1, 7, 6))
+
+    def test_ambiguous_during_first_pass(self):
+        result = self.clean_time("2020-11-01T01:06:00", self.utc(2020, 11, 1, 6, 10))
+        self.assertEqual(result, self.utc(2020, 11, 1, 6, 6))
+
+    def test_ambiguous_now_equals_later_occurrence(self):
+        result = self.clean_time("2020-11-01T01:06:00", self.utc(2020, 11, 1, 7, 6))
+        self.assertEqual(result, self.utc(2020, 11, 1, 7, 6))
+
+    def test_nonexistent(self):
+        result = self.clean_time("2020-03-08T02:30:00", self.utc(2020, 3, 9))
+        self.assertEqual(result, self.utc(2020, 3, 8, 8, 30))
+        local = result.astimezone(self.tz)
+        self.assertEqual((local.hour, local.minute), (3, 30))
+        self.assertEqual(local.tzname(), "CDT")
+
+    def test_unambiguous_unchanged(self):
+        result = self.clean_time("2020-11-01T03:06:00", self.utc(2020, 11, 2))
+        self.assertEqual(result, self.utc(2020, 11, 1, 9, 6))
+
+    def test_invalid_and_empty(self):
+        with timezone.override(self.tz):
+            with self.assertRaises(ValidationError) as cm:
+                LocalDateTimeField().clean("not a time")
+            self.assertIsNone(LocalDateTimeField(required=False).clean(""))
+        self.assertEqual(cm.exception.code, "invalid")
+
+    def test_post_diaper_change(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+        with mock.patch(
+            "django.utils.timezone.now", return_value=self.utc(2020, 11, 1, 8)
+        ):
+            response = self.c.post(
+                "/changes/add/",
+                {
+                    "child": self.child.id,
+                    "time": "2020-11-01T01:06:00",
+                    "wet": True,
+                    "solid": False,
+                },
+                follow=True,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/changes/")
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.utc(2020, 11, 1, 7, 6))
+
+    def test_ambiguous_matching_initial_keeps_its_occurrence(self):
+        field = LocalDateTimeField()
+        field.initial_hint = self.utc(2020, 11, 1, 6, 15, 0, 500)
+        now = self.utc(2020, 11, 1, 10)
+        self.assertEqual(
+            self.clean_time("2020-11-01T01:15:00", now, field),
+            self.utc(2020, 11, 1, 6, 15),
+        )
+        self.assertEqual(
+            self.clean_time("2020-11-01T01:06:00", now, field),
+            self.utc(2020, 11, 1, 7, 6),
+        )
+
+    def test_post_timer_stop_keeps_first_pass_start(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+        timer = models.Timer.objects.create(
+            user=self.user, start=self.utc(2020, 11, 1, 6, 15)
+        )
+        with mock.patch(
+            "django.utils.timezone.now", return_value=self.utc(2020, 11, 1, 10)
+        ):
+            response = self.c.post(
+                "/sleep/add/?timer={}".format(timer.id),
+                {
+                    "child": self.child.id,
+                    "start": "2020-11-01T01:15:00",
+                    "end": "2020-11-01T03:59:00",
+                },
+                follow=True,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/sleep/")
+        sleep = models.Sleep.objects.get(child=self.child)
+        self.assertEqual(sleep.start, self.utc(2020, 11, 1, 6, 15))
+        self.assertEqual(sleep.end, self.utc(2020, 11, 1, 9, 59))
+
+    def test_post_edit_unchanged_keeps_first_pass_time(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+        change = models.DiaperChange.objects.create(
+            child=self.child, time=self.utc(2020, 11, 1, 6, 6), wet=True, solid=False
+        )
+        with mock.patch(
+            "django.utils.timezone.now", return_value=self.utc(2020, 11, 1, 8)
+        ):
+            response = self.c.post(
+                "/changes/{}/".format(change.id),
+                {
+                    "child": self.child.id,
+                    "time": "2020-11-01T01:06:00",
+                    "wet": True,
+                    "solid": False,
+                },
+                follow=True,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/changes/")
+        change.refresh_from_db()
+        self.assertEqual(change.time, self.utc(2020, 11, 1, 6, 6))
+
+    def test_all_core_datetime_fields_wired(self):
+        checked = 0
+        for _name, form_class in inspect.getmembers(core_forms, inspect.isclass):
+            if not issubclass(form_class, forms.ModelForm):
+                continue
+            if form_class.__module__ != core_forms.__name__:
+                continue
+            for name, field in form_class.base_fields.items():
+                if isinstance(field.widget, DateTimeInput):
+                    checked += 1
+                    self.assertIsInstance(
+                        field, LocalDateTimeField, f"{form_class.__name__}.{name}"
+                    )
+        self.assertGreater(checked, 10)

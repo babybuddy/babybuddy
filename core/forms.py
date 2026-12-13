@@ -11,6 +11,7 @@ from taggit.forms import TagField, TagWidgetMixin
 
 from babybuddy.widgets import DateInput, DateTimeInput, TimeInput
 from core import models
+from core.fields import LocalDateTimeField
 from core.models import Timer
 from core.widgets import TagsEditor, ChildRadioSelect, PillRadioSelect
 
@@ -102,6 +103,9 @@ class CoreModelForm(forms.ModelForm):
         super(CoreModelForm, self).__init__(*args, **kwargs)
         self.accept_decimal_comma()
         self.add_timer_field()
+        for name, field in self.fields.items():
+            if isinstance(field, LocalDateTimeField):
+                field.initial_hint = self.get_initial_for_field(field, name)
 
     def accept_decimal_comma(self):
         """
@@ -316,6 +320,7 @@ class BottleFeedingForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.Feeding
         fields = ["child", "start", "type", "amount", "notes", "tags"]
+        field_classes = {"start": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -373,6 +378,7 @@ class DiaperChangeForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.DiaperChange
         fields = ["child", "time", "wet", "solid", "color", "amount", "notes", "tags"]
+        field_classes = {"time": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect(),
             "color": PillRadioSelect(),
@@ -391,6 +397,7 @@ class FeedingForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.Feeding
         fields = ["child", "start", "end", "type", "method", "amount", "notes", "tags"]
+        field_classes = {"start": LocalDateTimeField, "end": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -475,6 +482,7 @@ class MedicationForm(CoreModelForm, TaggableModelForm):
             "notes",
             "tags",
         ]
+        field_classes = {"time": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "dosage_unit": PillRadioSelect(),
@@ -506,6 +514,7 @@ class PumpingForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.Pumping
         fields = ["child", "start", "end", "amount", "notes", "tags"]
+        field_classes = {"start": LocalDateTimeField, "end": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -520,6 +529,7 @@ class NoteForm(CoreModelForm, TaggableModelForm):
         fields = ["child", "note", "time", "tags"]
         if settings.BABY_BUDDY["ALLOW_UPLOADS"]:
             fields.insert(2, "image")
+        field_classes = {"time": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "time": DateTimeInput(),
@@ -538,6 +548,7 @@ class SleepForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.Sleep
         fields = ["child", "start", "end", "nap", "notes", "tags"]
+        field_classes = {"start": LocalDateTimeField, "end": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -577,6 +588,7 @@ class TemperatureForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.Temperature
         fields = ["child", "temperature", "time", "notes", "tags"]
+        field_classes = {"time": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "time": DateTimeInput(),
@@ -588,6 +600,7 @@ class TimerForm(CoreModelForm):
     class Meta:
         model = models.Timer
         fields = ["child", "name", "start"]
+        field_classes = {"start": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -619,6 +632,7 @@ class TummyTimeForm(CoreModelForm, TaggableModelForm):
     class Meta:
         model = models.TummyTime
         fields = ["child", "start", "end", "milestone", "notes", "tags"]
+        field_classes = {"start": LocalDateTimeField, "end": LocalDateTimeField}
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
