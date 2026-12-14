@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-from django.conf.urls.static import static
 from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import include, path, reverse_lazy
+from django.urls import get_script_prefix, include, path, reverse_lazy
 
 from . import views
 
@@ -57,5 +56,21 @@ urlpatterns = [
     path("", include("reports.urls", namespace="reports")),
 ]
 
-if settings.DEBUG:  # pragma: no cover
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Media files (e.g., Child pictures, Note images) are ALWAYS served through
+# Baby Buddy, and only to logged-in users. There is no setting to change this
+# and no debug-mode exception: the authenticated route is registered
+# unconditionally, so media is never served without authentication. The web
+# server must forward media requests here instead of serving them itself (see
+# the deployment guide).
+# Django prepends the active script prefix to settings.MEDIA_URL on access,
+# but the media route is matched against the request path with that prefix (a
+# subdirectory mount, stripped by the web server) and the leading slash
+# (consumed by the root resolver) removed, so strip both.
+media_url = settings.MEDIA_URL.removeprefix(get_script_prefix()).lstrip("/")
+urlpatterns += [
+    path(
+        f"{media_url}<path:path>",
+        views.AuthenticatedMediaView.as_view(),
+        name="authenticated-media",
+    ),
+]

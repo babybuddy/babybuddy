@@ -1,21 +1,28 @@
 # -*- coding: utf-8 -*-
 import json
+import mimetypes
+import os
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.mixins import LoginRequiredMixin as DjangoLoginRequiredMixin
 from django.contrib.auth.views import LogoutView as LogoutViewBase
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.exceptions import BadRequest
+from django.core.exceptions import BadRequest, SuspiciousFileOperation
 from django.forms import Form
-from django.http import HttpResponseForbidden
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseForbidden
 from django.middleware.csrf import REASON_BAD_ORIGIN
 from django.shortcuts import redirect, render
 from django.template import loader
 from django.urls import reverse, reverse_lazy
 from django.utils import translation
+from django.utils._os import safe_join
+from django.utils.cache import get_conditional_response, patch_cache_control
 from django.utils.decorators import method_decorator
+from django.utils.http import http_date
 from django.utils.text import format_lazy
 from django.utils.translation import gettext as _, gettext_lazy
 from django.views import csrf
@@ -298,3 +305,63 @@ class Welcome(LoginRequiredMixin, TemplateView):
     """
 
     template_name = "babybuddy/welcome.html"
+
+
+class AuthenticatedMediaView(DjangoLoginRequiredMixin, View):
+    """
+    Serve a file from ``MEDIA_ROOT`` to logged-in users.
+
+    Authentication only: no per-model view permissions, consistent with Baby
+    Buddy's instance-wide model (no per-user data ownership).
+
+    No ``never_cache``: media is ``private, no-cache`` so shared caches never
+    store it, while browsers revalidate through the login check.
+    """
+
+    def get(self, request, path):
+        try:
+            joined = safe_join(settings.MEDIA_ROOT, path)
+        except SuspiciousFileOperation:
+            raise Http404("Media file not found.") from None
+        # Containment checks the RESOLVED root: MEDIA_ROOT may be a symlink, but
+        # anything resolving outside it is rejected.
+        media_root = os.path.realpath(settings.MEDIA_ROOT)
+        full_path = os.path.realpath(joined)
+        if full_path != media_root and not full_path.startswith(media_root + os.sep):
+            raise Http404("Media file not found.")
+        if not os.path.isfile(full_path):
+            raise Http404("Media file not found.")
+        stat_result = os.stat(full_path)
+        # Nanosecond mtime so same-second, same-size changes get a new ETag;
+        # Last-Modified stays whole-second per RFC 9110.
+        etag = f'"{stat_result.st_mtime_ns}-{stat_result.st_size}"'
+        last_modified = int(stat_result.st_mtime)
+        content_type, _ = mimetypes.guess_type(full_path)
+        # Evaluate conditional preconditions BEFORE opening the file, so a
+        # 304/412 response never leaves an open file handle behind.
+        conditional = get_conditional_response(
+            request, etag=etag, last_modified=last_modified
+        )
+        if conditional is not None:
+            conditional["ETag"] = etag
+            conditional["Last-Modified"] = http_date(last_modified)
+            patch_cache_control(conditional, private=True, no_cache=True)
+            return conditional
+        # HEAD returns the same metadata as GET with an empty body, and never
+        # opens the file.
+        if request.method == "HEAD":
+            response = HttpResponse()
+            response["Content-Length"] = stat_result.st_size
+            response["Content-Type"] = content_type or "application/octet-stream"
+            response["ETag"] = etag
+            response["Last-Modified"] = http_date(last_modified)
+            patch_cache_control(response, private=True, no_cache=True)
+            return response
+        response = FileResponse(
+            open(full_path, "rb"),
+            content_type=content_type or "application/octet-stream",
+        )
+        response["ETag"] = etag
+        response["Last-Modified"] = http_date(last_modified)
+        patch_cache_control(response, private=True, no_cache=True)
+        return response

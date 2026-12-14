@@ -17,6 +17,7 @@ from django.http import (
     HttpResponseRedirect,
     HttpResponse,
     StreamingHttpResponse,
+    FileResponse,
 )
 from django.urls.base import set_script_prefix, get_script_prefix
 
@@ -143,6 +144,20 @@ class HomeAssistant:
         self.home_assistant_support_enabled = settings.ENABLE_HOME_ASSISTANT_SUPPORT
         self.original_script_prefix = get_script_prefix()
 
+    @staticmethod
+    def _is_authenticated_media_raster_image(response, request):
+        # Exempt only raster images on the authenticated-media route (no URLs
+        # to rewrite); everything else keeps the diagnostic.
+        resolver_match = getattr(request, "resolver_match", None)
+        if not (
+            isinstance(response, FileResponse)
+            and resolver_match is not None
+            and resolver_match.url_name == "authenticated-media"
+        ):
+            return False
+        content_type = response.get("Content-Type", "").split(";")[0].strip().lower()
+        return content_type.startswith("image/") and content_type != "image/svg+xml"
+
     def __call__(self, request: HttpRequest):
         if self.home_assistant_support_enabled:
             request.is_homeassistant_ingress_request = (
@@ -184,15 +199,17 @@ class HomeAssistant:
                         )
                     )
                     response["Location"] = new_url
-            elif isinstance(response, StreamingHttpResponse):
-                # Pray that the response works
+            elif isinstance(response, StreamingHttpResponse) and not (
+                self._is_authenticated_media_raster_image(response, request)
+            ):
+                # Pray that the response works.
                 logging.error(
                     "HomeAssistant middleware: StreamingHttpResponse is not "
                     "supported. Resulting URLs to home assistant ingress might "
                     "be incorrect."
                 )
             elif isinstance(response, HttpResponse):
-                if response["Content-Type"].lower().startswith("text/html"):
+                if response.get("Content-Type", "").lower().startswith("text/html"):
                     # Filter /static and /media URLs, I did not find a better
                     # way that would be compatible with external third-party apps.
                     content = response.content.decode()

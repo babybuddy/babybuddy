@@ -4,6 +4,7 @@ from django.test import TestCase
 from django.test import Client as HttpClient
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
+from django.urls import set_script_prefix
 
 from faker import Faker
 
@@ -87,4 +88,30 @@ class HomeAssistantMiddlewareTestCase(TestCase):
             "csrftoken",
             response.cookies,
             "Ingress HTML rewrite must preserve CSRF Set-Cookie",
+        )
+
+    def test_ingress_static_file_keeps_streaming_diagnostic(self):
+        """
+        A raster PNG passes the content gate, so the route guard is the sole
+        determinant — a text/css asset would fail the gate independently.
+        """
+        # Isolate from any script prefix leaked by a prior ingress test (the
+        # HomeAssistant middleware sets it and does not reset it).
+        set_script_prefix("/")
+        with self.assertLogs(level="ERROR") as logs:
+            response = self.c.get(
+                "/static/babybuddy/img/core/child-placeholder.png",
+                headers={
+                    "X-Hass-Source": "core.ingress",
+                    "X-Ingress-Path": "/magic/sub/url",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(
+            response["Content-Type"].startswith("image/"),
+            "static asset must be a raster image to pin the route guard",
+        )
+        self.assertTrue(
+            any("StreamingHttpResponse is not" in message for message in logs.output),
+            "WhiteNoise static assets must keep the streaming diagnostic",
         )
