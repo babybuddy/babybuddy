@@ -85,7 +85,7 @@ msgid ""
 "If supported by browser, the dashboard will only refresh when visible, and "
 "also when receiving focus."
 msgstr ""
-"إذا كان المتصفح يدعم ذلك، فلن تتحدّث لوحة التحكم إلا عندما تكون مرئية، وعند "
+"إذا كان المتصفح يدعم ذلك، فلن تُحدَّث لوحة التحكم إلا عندما تكون مرئية، وعند "
 "حصولها على التركيز أيضًا."
 
 #: babybuddy/models.py:28
