@@ -11,7 +11,7 @@ from taggit.forms import TagField, TagWidgetMixin
 
 from babybuddy.widgets import DateInput, DateTimeInput, TimeInput
 from core import models
-from core.fields import LocalDateTimeField
+from core.fields import LocalDateTimeField, decode_hint, hint_input_name
 from core.models import Timer
 from core.widgets import TagsEditor, ChildRadioSelect, PillRadioSelect
 
@@ -105,7 +105,8 @@ class CoreModelForm(forms.ModelForm):
         self.add_timer_field()
         for name, field in self.fields.items():
             if isinstance(field, LocalDateTimeField):
-                field.initial_hint = self.get_initial_for_field(field, name)
+                rendered = decode_hint(self.data.get(hint_input_name(self, name)))
+                field.initial_hint = rendered or self.get_initial_for_field(field, name)
 
     def accept_decimal_comma(self):
         """

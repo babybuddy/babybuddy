@@ -2,8 +2,33 @@
 import datetime
 
 from django import forms
+from django.core import signing
+from django.utils.html import format_html
 from django.utils import timezone
 from django.utils.translation import gettext as _
+
+HINT_SALT = "core.fields.LocalDateTimeField.hint"
+
+
+def encode_hint(instant):
+    """Sign an aware datetime so a later request can trust it as a hint."""
+    return signing.dumps(
+        instant.astimezone(datetime.timezone.utc).isoformat(), salt=HINT_SALT
+    )
+
+
+def hint_input_name(form, name):
+    """Name of the hidden input that carries the signed hint for a form field."""
+    return f"{form.add_initial_prefix(name)}-hint"
+
+
+def decode_hint(token):
+    """Return the aware datetime signed by `encode_hint`, or None if unusable."""
+    try:
+        instant = datetime.datetime.fromisoformat(signing.loads(token, salt=HINT_SALT))
+    except (signing.BadSignature, ValueError, TypeError):
+        return None
+    return instant if timezone.is_aware(instant) else None
 
 
 class NapStartMaxTimeField(forms.TimeField):
@@ -34,6 +59,30 @@ class NapStartMinTimeField(forms.TimeField):
             )
 
 
+class LocalDateTimeBoundField(forms.BoundField):
+    """
+    Render a signed copy of the displayed instant next to the datetime input.
+
+    The visible value has no offset, so a later POST cannot tell which
+    occurrence of a repeated hour the user was shown. `CoreModelForm` reads the
+    hidden value back as the field's `initial_hint`.
+    """
+
+    def __str__(self):
+        html = super().__str__()
+        instant = self.initial if not self.form.is_bound else self.field.initial_hint
+        if not (isinstance(instant, datetime.datetime) and timezone.is_aware(instant)):
+            return html
+        return format_html(
+            '{}<input type="hidden" name="{}" value="{}">',
+            html,
+            hint_input_name(self.form, self.name),
+            encode_hint(instant),
+        )
+
+    __html__ = __str__
+
+
 class LocalDateTimeField(forms.DateTimeField):
     """
     A DateTimeField that accepts local times that are ambiguous or do not exist.
@@ -44,9 +93,15 @@ class LocalDateTimeField(forms.DateTimeField):
     later occurrence, or as the earlier one when the later is in the future.
     A nonexistent time (the skipped hour when clocks go forward) is read with
     the offset in effect before the transition.
+
+    `initial_hint` is set by the form: the instant a signed hidden input says
+    was rendered, or else the form's current initial value.
     """
 
     initial_hint = None
+
+    def get_bound_field(self, form, field_name):
+        return LocalDateTimeBoundField(form, self, field_name)
 
     def to_python(self, value):
         try:
