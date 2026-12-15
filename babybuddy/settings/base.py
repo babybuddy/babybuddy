@@ -209,6 +209,7 @@ LANGUAGES = [
     ("de", _("German")),
     ("he", _("Hebrew")),
     ("hu", _("Hungarian")),
+    ("id", _("Indonesian")),
     ("it", _("Italian")),
     ("ko", _("Korean")),
     ("ja", _("Japanese")),
