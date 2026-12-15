@@ -35,6 +35,7 @@ const config = {
     ],
     graph: [
       "node_modules/plotly.js/dist/plotly-cartesian.js",
+      "node_modules/plotly.js/dist/plotly-locale-ar.js",
       "node_modules/plotly.js/dist/plotly-locale-ca.js",
       "node_modules/plotly.js/dist/plotly-locale-cs.js",
       "node_modules/plotly.js/dist/plotly-locale-de.js",
