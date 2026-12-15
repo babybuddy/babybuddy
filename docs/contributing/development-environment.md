@@ -20,7 +20,7 @@ To debug in devenv + vscode/codespaces:
 ### Requirements
 
 - Python 3.10+, pip, pipenv
-- NodeJS 24.x and NPM 10.x (NVM recommended)
+- NodeJS 24.x and NPM 11.x (NVM recommended)
 - Gulp
 - Possibly `libpq-dev`
   - This is necessary if `psycopg2` can't find an appropriate prebuilt binary.
@@ -32,7 +32,7 @@ To debug in devenv + vscode/codespaces:
 2. Install required Python packages, including dev packages
 
    ```shell
-   pipenv install --three --dev
+   pipenv install --dev
    ```
 
    If this fails, install `libpq-dev` (e.g. `sudo apt install libpq-dev`) and try again.
