@@ -1994,7 +1994,7 @@ msgstr "<b>ІМТ</b>"
 
 #: reports/graphs/feeding_amounts.py:69
 msgid "<b>Total Feeding Amount by Type</b>"
-msgstr "<b>Загальна кількість годуваннь за типом</b>"
+msgstr "<b>Загальний обсяг їжі за типом</b>"
 
 #: reports/graphs/head_circumference_change.py:27
 msgid "<b>Head Circumference</b>"
@@ -2530,7 +2530,7 @@ msgstr "Українська"
 #: babybuddy/templates/babybuddy/nav-dropdown.html:60
 #: babybuddy/templates/babybuddy/nav-dropdown.html:271
 msgid "Bottle Feeding"
-msgstr "Годування сумішшю"
+msgstr "Годування з пляшечки"
 
 #: babybuddy/templates/babybuddy/user_confirm_delete.html:16
 #: core/templates/core/bmi_confirm_delete.html:15
@@ -2573,11 +2573,11 @@ msgstr "<h1>Оновлення <span class=\"text-info\">%(object)s</span></h1>"
 #: core/templates/core/feeding_form.html:7
 #: core/templates/core/feeding_form.html:28
 msgid "Add a Bottle Feeding"
-msgstr "Додати годування сумішшю"
+msgstr "Додати годування з пляшечки"
 
 #: core/templates/core/feeding_list.html:18
 msgid "Add Bottle Feeding"
-msgstr "Додати годування сумішшю"
+msgstr "Додати годування з пляшечки"
 
 #: core/templates/forms/layouts/advanced.html:7
 msgid "Advanced Fields"
@@ -2636,7 +2636,7 @@ msgstr "Видалити тег"
 #: core/templates/core/tag_confirm_delete.html:22
 msgid "There is 1 item tagged with this tag."
 msgid_plural "There are %(count)s items tagged with this tag."
-msgstr[0] "Цим тегом позначено 1 елемент."
+msgstr[0] "Цим тегом позначено %(count)s елемент."
 msgstr[1] "Цим тегом позначено %(count)s елементи."
 msgstr[2] "Цим тегом позначено %(count)s елементів."
 msgstr[3] "Цим тегом позначено %(count)s елементів."
@@ -2820,7 +2820,7 @@ msgstr "%(time_ago)s тому"
 
 #: reports/graphs/feeding_amounts.py:69
 msgid "Total Feeding Amount by Type"
-msgstr "Загальна кількість годуваннь за типом"
+msgstr "Загальний обсяг їжі за типом"
 
 #: reports/graphs/feeding_intervals.py:41
 msgid "Feeding intervals"
