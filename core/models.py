@@ -304,6 +304,7 @@ class DiaperChange(models.Model):
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["-time"]
+        indexes = [models.Index(fields=["child", "time"])]
         verbose_name = _("Diaper Change")
         verbose_name_plural = _("Diaper Changes")
 
@@ -377,6 +378,7 @@ class Feeding(models.Model):
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["-start"]
+        indexes = [models.Index(fields=["child", "start"])]
         verbose_name = _("Feeding")
         verbose_name_plural = _("Feedings")
 
@@ -541,6 +543,7 @@ class Pumping(models.Model):
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["-start"]
+        indexes = [models.Index(fields=["child", "start"])]
         verbose_name = _("Pumping")
         verbose_name_plural = _("Pumping")
 
@@ -585,6 +588,7 @@ class Sleep(models.Model):
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["-start"]
+        indexes = [models.Index(fields=["child", "start"])]
         verbose_name = _("Sleep")
         verbose_name_plural = _("Sleep")
 
@@ -750,6 +754,7 @@ class TummyTime(models.Model):
     class Meta:
         default_permissions = ("view", "add", "change", "delete")
         ordering = ["-start"]
+        indexes = [models.Index(fields=["child", "start"])]
         verbose_name = _("Tummy Time")
         verbose_name_plural = _("Tummy Time")
 

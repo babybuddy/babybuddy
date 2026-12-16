@@ -1,5 +1,5 @@
 {% extends "babybuddy/page.html" %}
-{% load datetime duration misc i18n widget_tweaks %}
+{% load datetime duration i18n widget_tweaks %}
 {% block title %}
     {% trans "Feedings" %}
 {% endblock %}
@@ -40,7 +40,7 @@
             </thead>
             <tbody>
                 {% for feeding in object_list %}
-                    {% with prev_feeding=object_list|next:forloop.counter0 %}
+                    {% with previous_time=feeding.previous_time %}
                         <tr>
                             <td>
                                 <div class="btn-group btn-group-sm"
@@ -71,9 +71,8 @@
                             <td>{% if feeding.amount %}{{ feeding.amount }}{% endif %}</td>
                             <td>{{ feeding.duration|duration_string }}</td>
                             <td>
-                                {% if prev_feeding %}
-                                    {% feeding_time_diff_base prev_feeding as diff_base %}
-                                    {% blocktrans trimmed with time_ago=diff_base|timesince:feeding.start %}
+                                {% if previous_time %}
+                                    {% blocktrans trimmed with time_ago=previous_time|timesince:feeding.start %}
                                         {{ time_ago }} ago
                                     {% endblocktrans %}
                                 {% endif %}
