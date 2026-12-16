@@ -1,5 +1,18 @@
 # Application
 
+## Feature controls
+
+Superusers can open **Site → Settings → Feature controls** to disable logging
+for selected activities and measurements across the site. All features are
+enabled by default.
+
+Disabling a feature hides its dashboard cards, menu entries, and report
+shortcuts. Existing records remain read-only in the app, Django admin, and REST
+API. Users with view permission can still access history through the timeline
+where applicable, direct links, or the API. Imports for disabled features are
+also disabled. Clear a selection and save to show the feature and enable logging
+again.
+
 ## `DEBUG`
 
 _Default:_ `False`

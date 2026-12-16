@@ -33,65 +33,67 @@
             </div>
             <div class="d-lg-none d-md-none d-flex ms-auto p-0 me-2">
                 {% quick_timer_nav %}
-                <div class="dropdown show">
-                    <a class="text-success"
-                       href="#"
-                       role="button"
-                       id="nav-quick-add-link"
-                       data-bs-toggle="dropdown"
-                       aria-haspopup="true"
-                       aria-expanded="false"><i class="icon-2x icon-add" aria-hidden="true"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-end"
-                         aria-labelledby="nav-quick-add-link">
-                        {% if perms.core.add_diaperchange %}
-                            <a class="dropdown-item p-2" href="{% url 'core:diaperchange-add' %}">
-                                <i class="icon-diaperchange" aria-hidden="true"></i>
-                                {% trans "Diaper Change" %}
-                            </a>
-                        {% endif %}
-                        {% if perms.core.add_feeding %}
-                            <a class="dropdown-item p-2" href="{% url 'core:feeding-add' %}">
-                                <i class="icon-feeding" aria-hidden="true"></i>
-                                {% trans "Feeding" %}
-                            </a>
-                            <a class="dropdown-item p-2" href="{% url 'core:bottle-feeding-add' %}">
-                                <i class="icon-feeding" aria-hidden="true"></i>
-                                {% trans "Bottle Feeding" %}
-                            </a>
-                        {% endif %}
-                        {% if perms.core.add_medication %}
-                            <a class="dropdown-item p-2" href="{% url 'core:medication-add' %}">
-                                <i class="icon-medication" aria-hidden="true"></i>
-                                {% trans "Medication" %}
-                            </a>
-                        {% endif %}
-                        {% if perms.core.add_pumping %}
-                            <a class="dropdown-item p-2" href="{% url 'core:pumping-add' %}">
-                                <i class="icon-pumping" aria-hidden="true"></i>
-                                {% trans "Pumping" %}
-                            </a>
-                        {% endif %}
-                        {% if perms.core.add_note %}
-                            <a class="dropdown-item p-2" href="{% url 'core:note-add' %}">
-                                <i class="icon-note" aria-hidden="true"></i>
-                                {% trans "Note" %}
-                            </a>
-                        {% endif %}
-                        {% if perms.core.add_sleep %}
-                            <a class="dropdown-item p-2" href="{% url 'core:sleep-add' %}">
-                                <i class="icon-sleep" aria-hidden="true"></i>
-                                {% trans "Sleep" %}
-                            </a>
-                        {% endif %}
-                        {% if perms.core.add_tummytime %}
-                            <a class="dropdown-item p-2" href="{% url 'core:tummytime-add' %}">
-                                <i class="icon-tummytime" aria-hidden="true"></i>
-                                {% trans "Tummy Time" %}
-                            </a>
-                        {% endif %}
+                {% if activity_menus.quick_add %}
+                    <div class="dropdown show">
+                        <a class="text-success"
+                           href="#"
+                           role="button"
+                           id="nav-quick-add-link"
+                           data-bs-toggle="dropdown"
+                           aria-haspopup="true"
+                           aria-expanded="false"><i class="icon-2x icon-add" aria-hidden="true"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end"
+                             aria-labelledby="nav-quick-add-link">
+                            {% if perms.core.add_diaperchange %}
+                                <a class="dropdown-item p-2" href="{% url 'core:diaperchange-add' %}">
+                                    <i class="icon-diaperchange" aria-hidden="true"></i>
+                                    {% trans "Diaper Change" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_feeding %}
+                                <a class="dropdown-item p-2" href="{% url 'core:feeding-add' %}">
+                                    <i class="icon-feeding" aria-hidden="true"></i>
+                                    {% trans "Feeding" %}
+                                </a>
+                                <a class="dropdown-item p-2" href="{% url 'core:bottle-feeding-add' %}">
+                                    <i class="icon-feeding" aria-hidden="true"></i>
+                                    {% trans "Bottle Feeding" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_medication %}
+                                <a class="dropdown-item p-2" href="{% url 'core:medication-add' %}">
+                                    <i class="icon-medication" aria-hidden="true"></i>
+                                    {% trans "Medication" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_pumping %}
+                                <a class="dropdown-item p-2" href="{% url 'core:pumping-add' %}">
+                                    <i class="icon-pumping" aria-hidden="true"></i>
+                                    {% trans "Pumping" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_note %}
+                                <a class="dropdown-item p-2" href="{% url 'core:note-add' %}">
+                                    <i class="icon-note" aria-hidden="true"></i>
+                                    {% trans "Note" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_sleep %}
+                                <a class="dropdown-item p-2" href="{% url 'core:sleep-add' %}">
+                                    <i class="icon-sleep" aria-hidden="true"></i>
+                                    {% trans "Sleep" %}
+                                </a>
+                            {% endif %}
+                            {% if perms.core.add_tummytime %}
+                                <a class="dropdown-item p-2" href="{% url 'core:tummytime-add' %}">
+                                    <i class="icon-tummytime" aria-hidden="true"></i>
+                                    {% trans "Tummy Time" %}
+                                </a>
+                            {% endif %}
+                        </div>
                     </div>
-                </div>
+                {% endif %}
             </div>
             <button class="navbar-toggler"
                     type="button"
@@ -154,174 +156,178 @@
                             {% endif %}
                         </div>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a id="nav-measurements-menu-link"
-                           class="nav-link dropdown-toggle"
-                           href="#"
-                           data-bs-toggle="dropdown"
-                           aria-haspopup="true"
-                           aria-expanded="false"><i class="icon-measurements" aria-hidden="true"></i>
-                            {% trans "Measurements" %}
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="nav-measurements-menu-link">
-                            {% if perms.core.view_bmi %}
-                                <a class="dropdown-item{% if request.path == '/bmi/' %} active{% endif %}"
-                                   href="{% url 'core:bmi-list' %}">
-                                    <i class="icon-bmi" aria-hidden="true"></i>
-                                    {% trans "BMI" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_bmi %}
-                                <a class="dropdown-item ps-5{% if request.path == '/bmi/add/' %} active{% endif %}"
-                                   href="{% url 'core:bmi-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "BMI entry" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_headcircumference %}
-                                <a class="dropdown-item{% if request.path == '/head-circumference/' %} active{% endif %}"
-                                   href="{% url 'core:head-circumference-list' %}">
-                                    <i class="icon-head-circumference" aria-hidden="true"></i>
-                                    {% trans "Head Circumference" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_headcircumference %}
-                                <a class="dropdown-item ps-5{% if request.path == '/head-circumference/add/' %} active{% endif %}"
-                                   href="{% url 'core:head-circumference-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Head Circumference entry" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_height %}
-                                <a class="dropdown-item{% if request.path == '/height/' %} active{% endif %}"
-                                   href="{% url 'core:height-list' %}">
-                                    <i class="icon-height" aria-hidden="true"></i>
-                                    {% trans "Height" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_height %}
-                                <a class="dropdown-item ps-5{% if request.path == '/height/add/' %} active{% endif %}"
-                                   href="{% url 'core:height-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Height entry" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_temperature %}
-                                <a class="dropdown-item{% if request.path == '/temperature/' %} active{% endif %}"
-                                   href="{% url 'core:temperature-list' %}">
-                                    <i class="icon-temperature" aria-hidden="true"></i>
-                                    {% trans "Temperature" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_temperature %}
-                                <a class="dropdown-item ps-5{% if request.path == '/temperature/add/' %} active{% endif %}"
-                                   href="{% url 'core:temperature-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Temperature reading" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_weight %}
-                                <a class="dropdown-item{% if request.path == '/weight/' %} active{% endif %}"
-                                   href="{% url 'core:weight-list' %}">
-                                    <i class="icon-weight" aria-hidden="true"></i>
-                                    {% trans "Weight" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_weight %}
-                                <a class="dropdown-item ps-5{% if request.path == '/weight/add/' %} active{% endif %}"
-                                   href="{% url 'core:weight-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Weight entry" %}
-                                </a>
-                            {% endif %}
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a id="nav-activity-menu-link"
-                           class="nav-link dropdown-toggle"
-                           href="#"
-                           data-bs-toggle="dropdown"
-                           aria-haspopup="true"
-                           aria-expanded="false"><i class="icon-activities" aria-hidden="true"></i>
-                            {% trans "Activities" %}
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="nav-activity-menu-link">
-                            {% if perms.core.view_diaperchange %}
-                                <a class="dropdown-item{% if request.path == '/changes/' %} active{% endif %}"
-                                   href="{% url 'core:diaperchange-list' %}"><i class="icon-diaperchange" aria-hidden="true"></i>
-                                    {% trans "Changes" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_diaperchange %}
-                                <a class="dropdown-item ps-5{% if request.path == '/changes/add/' %} active{% endif %}"
-                                   href="{% url 'core:diaperchange-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Change" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_feeding %}
-                                <a class="dropdown-item{% if request.path == '/feedings/' %} active{% endif %}"
-                                   href="{% url 'core:feeding-list' %}"><i class="icon-feeding" aria-hidden="true"></i>
-                                    {% trans "Feedings" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_feeding %}
-                                <a class="dropdown-item ps-5{% if request.path == '/feedings/add/' %} active{% endif %}"
-                                   href="{% url 'core:feeding-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Feeding" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_feeding %}
-                                <a class="dropdown-item ps-5{% if request.path == '/feedings/bottle/add/' %} active{% endif %}"
-                                   href="{% url 'core:bottle-feeding-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Bottle Feeding" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_medication %}
-                                <a class="dropdown-item{% if request.path == '/medication/' %} active{% endif %}"
-                                   href="{% url 'core:medication-list' %}"><i class="icon-medication" aria-hidden="true"></i>
-                                    {% trans "Medication" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_medication %}
-                                <a class="dropdown-item ps-5{% if request.path == '/medication/add/' %} active{% endif %}"
-                                   href="{% url 'core:medication-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Medication" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_pumping %}
-                                <a class="dropdown-item{% if request.path == '/pumping/' %} active{% endif %}"
-                                   href="{% url 'core:pumping-list' %}">
-                                    <i class="icon-pumping" aria-hidden="true"></i>
-                                    {% trans "Pumping" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_pumping %}
-                                <a class="dropdown-item ps-5{% if request.path == '/pumping/add/' %} active{% endif %}"
-                                   href="{% url 'core:pumping-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Pumping entry" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_sleep %}
-                                <a class="dropdown-item{% if request.path == '/sleep/' %} active{% endif %}"
-                                   href="{% url 'core:sleep-list' %}"><i class="icon-sleep" aria-hidden="true"></i>
-                                    {% trans "Sleep" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_sleep %}
-                                <a class="dropdown-item ps-5{% if request.path == '/sleep/add/' %} active{% endif %}"
-                                   href="{% url 'core:sleep-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Sleep entry" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.view_tummytime %}
-                                <a class="dropdown-item{% if request.path == '/tummy-time/' %} active{% endif %}"
-                                   href="{% url 'core:tummytime-list' %}"><i class="icon-tummytime" aria-hidden="true"></i>
-                                    {% trans "Tummy Time" %}
-                                </a>
-                            {% endif %}
-                            {% if perms.core.add_tummytime %}
-                                <a class="dropdown-item ps-5{% if request.path == '/tummy-time/add/' %} active{% endif %}"
-                                   href="{% url 'core:tummytime-add' %}"><i class="icon-add" aria-hidden="true"></i>
-                                    {% trans "Tummy Time entry" %}
-                                </a>
-                            {% endif %}
-                        </div>
-                    </li>
+                    {% if activity_menus.measurements %}
+                        <li class="nav-item dropdown">
+                            <a id="nav-measurements-menu-link"
+                               class="nav-link dropdown-toggle"
+                               href="#"
+                               data-bs-toggle="dropdown"
+                               aria-haspopup="true"
+                               aria-expanded="false"><i class="icon-measurements" aria-hidden="true"></i>
+                                {% trans "Measurements" %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="nav-measurements-menu-link">
+                                {% if perms.core.view_bmi %}
+                                    <a class="dropdown-item{% if request.path == '/bmi/' %} active{% endif %}"
+                                       href="{% url 'core:bmi-list' %}">
+                                        <i class="icon-bmi" aria-hidden="true"></i>
+                                        {% trans "BMI" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_bmi %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/bmi/add/' %} active{% endif %}"
+                                       href="{% url 'core:bmi-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "BMI entry" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_headcircumference %}
+                                    <a class="dropdown-item{% if request.path == '/head-circumference/' %} active{% endif %}"
+                                       href="{% url 'core:head-circumference-list' %}">
+                                        <i class="icon-head-circumference" aria-hidden="true"></i>
+                                        {% trans "Head Circumference" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_headcircumference %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/head-circumference/add/' %} active{% endif %}"
+                                       href="{% url 'core:head-circumference-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Head Circumference entry" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_height %}
+                                    <a class="dropdown-item{% if request.path == '/height/' %} active{% endif %}"
+                                       href="{% url 'core:height-list' %}">
+                                        <i class="icon-height" aria-hidden="true"></i>
+                                        {% trans "Height" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_height %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/height/add/' %} active{% endif %}"
+                                       href="{% url 'core:height-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Height entry" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_temperature %}
+                                    <a class="dropdown-item{% if request.path == '/temperature/' %} active{% endif %}"
+                                       href="{% url 'core:temperature-list' %}">
+                                        <i class="icon-temperature" aria-hidden="true"></i>
+                                        {% trans "Temperature" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_temperature %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/temperature/add/' %} active{% endif %}"
+                                       href="{% url 'core:temperature-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Temperature reading" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_weight %}
+                                    <a class="dropdown-item{% if request.path == '/weight/' %} active{% endif %}"
+                                       href="{% url 'core:weight-list' %}">
+                                        <i class="icon-weight" aria-hidden="true"></i>
+                                        {% trans "Weight" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_weight %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/weight/add/' %} active{% endif %}"
+                                       href="{% url 'core:weight-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Weight entry" %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endif %}
+                    {% if activity_menus.activities %}
+                        <li class="nav-item dropdown">
+                            <a id="nav-activity-menu-link"
+                               class="nav-link dropdown-toggle"
+                               href="#"
+                               data-bs-toggle="dropdown"
+                               aria-haspopup="true"
+                               aria-expanded="false"><i class="icon-activities" aria-hidden="true"></i>
+                                {% trans "Activities" %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="nav-activity-menu-link">
+                                {% if perms.core.view_diaperchange %}
+                                    <a class="dropdown-item{% if request.path == '/changes/' %} active{% endif %}"
+                                       href="{% url 'core:diaperchange-list' %}"><i class="icon-diaperchange" aria-hidden="true"></i>
+                                        {% trans "Changes" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_diaperchange %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/changes/add/' %} active{% endif %}"
+                                       href="{% url 'core:diaperchange-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Change" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_feeding %}
+                                    <a class="dropdown-item{% if request.path == '/feedings/' %} active{% endif %}"
+                                       href="{% url 'core:feeding-list' %}"><i class="icon-feeding" aria-hidden="true"></i>
+                                        {% trans "Feedings" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_feeding %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/feedings/add/' %} active{% endif %}"
+                                       href="{% url 'core:feeding-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Feeding" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_feeding %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/feedings/bottle/add/' %} active{% endif %}"
+                                       href="{% url 'core:bottle-feeding-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Bottle Feeding" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_medication %}
+                                    <a class="dropdown-item{% if request.path == '/medication/' %} active{% endif %}"
+                                       href="{% url 'core:medication-list' %}"><i class="icon-medication" aria-hidden="true"></i>
+                                        {% trans "Medication" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_medication %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/medication/add/' %} active{% endif %}"
+                                       href="{% url 'core:medication-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Medication" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_pumping %}
+                                    <a class="dropdown-item{% if request.path == '/pumping/' %} active{% endif %}"
+                                       href="{% url 'core:pumping-list' %}">
+                                        <i class="icon-pumping" aria-hidden="true"></i>
+                                        {% trans "Pumping" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_pumping %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/pumping/add/' %} active{% endif %}"
+                                       href="{% url 'core:pumping-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Pumping entry" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_sleep %}
+                                    <a class="dropdown-item{% if request.path == '/sleep/' %} active{% endif %}"
+                                       href="{% url 'core:sleep-list' %}"><i class="icon-sleep" aria-hidden="true"></i>
+                                        {% trans "Sleep" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_sleep %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/sleep/add/' %} active{% endif %}"
+                                       href="{% url 'core:sleep-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Sleep entry" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.view_tummytime %}
+                                    <a class="dropdown-item{% if request.path == '/tummy-time/' %} active{% endif %}"
+                                       href="{% url 'core:tummytime-list' %}"><i class="icon-tummytime" aria-hidden="true"></i>
+                                        {% trans "Tummy Time" %}
+                                    </a>
+                                {% endif %}
+                                {% if perms.core.add_tummytime %}
+                                    <a class="dropdown-item ps-5{% if request.path == '/tummy-time/add/' %} active{% endif %}"
+                                       href="{% url 'core:tummytime-add' %}"><i class="icon-add" aria-hidden="true"></i>
+                                        {% trans "Tummy Time entry" %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endif %}
                     {% if perms.core.view_timer %}
                         {% timer_nav %}
                     {% endif %}
