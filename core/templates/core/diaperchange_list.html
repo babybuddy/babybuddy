@@ -1,5 +1,5 @@
 {% extends "babybuddy/page.html" %}
-{% load bootstrap datetime misc i18n widget_tweaks %}
+{% load bootstrap datetime i18n widget_tweaks %}
 {% block title %}
     {% trans "Diaper Changes" %}
 {% endblock %}
@@ -35,7 +35,7 @@
             </thead>
             <tbody>
                 {% for change in object_list %}
-                    {% with prev_change=object_list|next:forloop.counter0 %}
+                    {% with previous_time=change.previous_time %}
                         <tr>
                             <td>
                                 <div class="btn-group btn-group-sm"
@@ -72,8 +72,8 @@
                             <td>{{ change.get_color_display }}</td>
                             <td>{{ change.amount|default_if_none:"" }}</td>
                             <td>
-                                {% if prev_change %}
-                                    {% blocktrans trimmed with time_ago=prev_change.time|timesince:change.time %}
+                                {% if previous_time %}
+                                    {% blocktrans trimmed with time_ago=previous_time|timesince:change.time %}
                                         {{ time_ago }} ago
                                     {% endblocktrans %}
                                 {% endif %}

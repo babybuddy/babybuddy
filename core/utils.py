@@ -2,6 +2,7 @@
 import datetime
 import random
 
+from django.db.models import OuterRef, Subquery
 from django.utils import timezone
 from django.utils.translation import ngettext
 
@@ -27,6 +28,23 @@ COLORS = [
     "#7f7f00",
     "#007f7f",
 ]
+
+
+def annotate_previous(queryset, time_field, value_field=None):
+    """Order entries newest first and annotate the same child's previous time.
+
+    Always find the previous entry by time_field, even when the value to
+    display comes from another field, such as the end of a feeding.
+    """
+    ordering = (f"-{time_field}", "-pk")
+    # Search the child's full history, including entries hidden by list filters.
+    previous = queryset.model.objects.filter(
+        child_id=OuterRef("child_id"),
+        **{f"{time_field}__lt": OuterRef(time_field)},
+    ).order_by(*ordering)
+    return queryset.order_by(*ordering).annotate(
+        previous_time=Subquery(previous.values(value_field or time_field)[:1])
+    )
 
 
 def duration_string(duration, precision="s"):
