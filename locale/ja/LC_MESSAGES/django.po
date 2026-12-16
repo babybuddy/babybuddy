@@ -58,7 +58,7 @@ msgstr "無効"
 #, python-format
 msgid "%(minutes)d minute"
 msgid_plural "%(minutes)d minutes"
-msgstr[0] ""
+msgstr[0] "%(minutes)d分"
 
 #: babybuddy/models.py:72
 msgid "Hide Empty Dashboard Cards"
@@ -80,13 +80,13 @@ msgstr "すべてのデータを表示"
 #, python-format
 msgid "%(days)d day"
 msgid_plural "%(days)d days"
-msgstr[0] ""
+msgstr[0] "%(days)d日"
 
 #: babybuddy/models.py:98 babybuddy/models.py:102
 #, python-format
 msgid "%(weeks)d week"
 msgid_plural "%(weeks)d weeks"
-msgstr[0] ""
+msgstr[0] "%(weeks)d週間"
 
 #: babybuddy/models.py:110
 msgid "Language"
@@ -100,11 +100,11 @@ msgstr "タイムゾーン"
 #: babybuddy/models.py:125 babybuddy/models.py:126
 #, python-format
 msgid "%(count)d Per Page"
-msgstr ""
+msgstr "%(count)d件/ページ"
 
 #: babybuddy/models.py:127
 msgid "Show All"
-msgstr ""
+msgstr "すべて表示"
 
 #: babybuddy/models.py:130
 msgid "Items Per Page"
@@ -125,7 +125,7 @@ msgstr "カタルーニャ語"
 
 #: babybuddy/settings/base.py:196
 msgid "Croatian"
-msgstr ""
+msgstr "クロアチア語"
 
 #: babybuddy/settings/base.py:197
 msgid "Czech"
@@ -187,11 +187,11 @@ msgstr "イタリア語"
 
 #: babybuddy/settings/base.py:211
 msgid "Korean"
-msgstr ""
+msgstr "韓国語"
 
 #: babybuddy/settings/base.py:212
 msgid "Japanese"
-msgstr ""
+msgstr "日本語"
 
 #: babybuddy/settings/base.py:213
 msgid "Norwegian Bokmål"
@@ -211,7 +211,7 @@ msgstr "ロシア語"
 
 #: babybuddy/settings/base.py:217
 msgid "Serbian"
-msgstr ""
+msgstr "セルビア語"
 
 #: babybuddy/settings/base.py:218
 msgid "Spanish"
@@ -255,12 +255,12 @@ msgstr ""
 
 #: babybuddy/site_settings.py:49
 msgid "Time diff between feedings based on end"
-msgstr ""
+msgstr "終了時刻を基準にした授乳間隔"
 
 #: babybuddy/site_settings.py:51
 msgid ""
 "Use feeding end instead of start time for displaying time between feedings"
-msgstr ""
+msgstr "授乳間隔の表示には、開始時刻ではなく授乳の終了時刻を使用します"
 
 #: babybuddy/templates/admin/base_site.html:4
 #: babybuddy/templates/admin/base_site.html:8
@@ -294,12 +294,12 @@ msgstr "登録"
 #: babybuddy/templates/babybuddy/user_settings_form.html:18
 #: babybuddy/templates/babybuddy/user_settings_form.html:23
 msgid "Error"
-msgstr ""
+msgstr "エラー"
 
 #: babybuddy/templates/babybuddy/messages.html:25
 #: babybuddy/templates/babybuddy/user_settings_form.html:23
 msgid "Some fields have errors. See below for details."
-msgstr ""
+msgstr "一部のフィールドにエラーがあります。詳細は以下をご確認ください。"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:50 core/models.py:286
 #: core/models.py:290
@@ -632,7 +632,7 @@ msgstr "チャット / サポート"
 
 #: babybuddy/templates/babybuddy/paginator.html:11
 msgid "First"
-msgstr ""
+msgstr "最初"
 
 #: babybuddy/templates/babybuddy/paginator.html:18
 #: core/templates/core/diaperchange_list.html:32
@@ -667,7 +667,7 @@ msgstr "次"
 
 #: babybuddy/templates/babybuddy/paginator.html:43
 msgid "Last"
-msgstr ""
+msgstr "最後"
 
 #: babybuddy/templates/babybuddy/user_add_device.html:13
 msgid "Authentication Methods"
@@ -947,7 +947,7 @@ msgstr "修正方法"
 msgid ""
 "Add %(value)s to the %(variable)s environment variable. If multiple origins "
 "are required separate with commas."
-msgstr ""
+msgstr "%(variable)s 環境変数に %(value)s を追加してください。複数のオリジンが必要な場合は、カンマで区切ってください。"
 
 #: babybuddy/templates/error/404.html:4 babybuddy/templates/error/404.html:7
 msgid "Page Not Found"
@@ -956,7 +956,7 @@ msgstr "ページが見つかりません"
 #: babybuddy/templates/error/404.html:9
 #, python-format
 msgid "The path %(path)s does not exist."
-msgstr ""
+msgstr "パス %(path)s は存在しません。"
 
 #: babybuddy/templates/error/500.html:4 babybuddy/templates/error/500.html:7
 msgid "Server Error"
@@ -996,15 +996,15 @@ msgstr "パスワードのリセット"
 
 #: babybuddy/templates/registration/password_reset_confirm.html:12
 msgid "Oh no!"
-msgstr ""
+msgstr "大変です！"
 
 #: babybuddy/templates/registration/password_reset_confirm.html:12
 msgid "The two passwords did not match."
-msgstr ""
+msgstr "2つのパスワードが一致しませんでした。"
 
 #: babybuddy/templates/registration/password_reset_confirm.html:12
 msgid "Please try again."
-msgstr ""
+msgstr "もう一度お試しください。"
 
 #: babybuddy/templates/registration/password_reset_confirm.html:17
 msgid "Enter your new password in each field below."
@@ -1071,12 +1071,12 @@ msgstr ""
 #: babybuddy/templatetags/babybuddy.py:94
 #, python-format
 msgid "Are you sure you want to delete %(name)s?"
-msgstr ""
+msgstr "%(name)s を削除してもよろしいですか？"
 
 #: babybuddy/templatetags/babybuddy.py:104
 #, python-format
 msgid "Are you sure you want to unlock %(name)s?"
-msgstr ""
+msgstr "%(name)s のロックを解除してもよろしいですか？"
 
 #: babybuddy/views.py:55
 msgid "Forbidden"
@@ -1268,7 +1268,7 @@ msgstr "茶色"
 
 #: core/models.py:267
 msgid "Gray"
-msgstr ""
+msgstr "グレー"
 
 #: core/models.py:268
 msgid "Green"
@@ -1282,11 +1282,11 @@ msgstr "おむつ交換"
 
 #: core/models.py:270
 msgid "Red"
-msgstr ""
+msgstr "赤"
 
 #: core/models.py:271
 msgid "White"
-msgstr ""
+msgstr "白"
 
 #: core/models.py:272
 msgid "Yellow"
@@ -1458,7 +1458,7 @@ msgstr "次回の投与間隔"
 
 #: core/models.py:821
 msgid "Time until next dose can be given"
-msgstr ""
+msgstr "次に服用できるまでの時間"
 
 #: core/models.py:831
 msgid "Medications"
@@ -1743,18 +1743,18 @@ msgstr "睡眠記録が見つかりません。"
 
 #: core/templates/core/tag_confirm_delete.html:4
 msgid "Delete a Tag"
-msgstr ""
+msgstr "タグを削除"
 
 #: core/templates/core/tag_confirm_delete.html:22
 #, python-format
 msgid "There is 1 item tagged with this tag."
 msgid_plural "There are %(count)s items tagged with this tag."
-msgstr[0] ""
+msgstr[0] "このタグが付けられたアイテムは %(count)s 件あります。"
 
 #: core/templates/core/tag_confirm_delete.html:29
 msgid ""
 "This action will remove the tag from all items it is currently applied to."
-msgstr ""
+msgstr "この操作により、現在タグが適用されているすべてのアイテムからこのタグが削除されます。"
 
 #: core/templates/core/tag_confirm_delete.html:35
 msgid "Delete Tag"
@@ -1762,7 +1762,7 @@ msgstr "タグを削除"
 
 #: core/templates/core/tag_detail.html:5 core/templates/core/tag_form.html:5
 msgid "Update a Tag"
-msgstr ""
+msgstr "タグを更新"
 
 #: core/templates/core/tag_detail.html:7 core/templates/core/tag_form.html:7
 #: core/templates/core/tag_form.html:29
@@ -1771,7 +1771,7 @@ msgstr "タグを追加"
 
 #: core/templates/core/tag_detail.html:28
 msgid "Tag actions"
-msgstr ""
+msgstr "タグの操作"
 
 #: core/templates/core/tag_detail.html:32
 #: core/templates/timeline/_timeline.html:64
@@ -2068,7 +2068,7 @@ msgstr "%(child)sの授乳が終わりました。"
 #: core/timeline.py:203
 #, python-format
 msgid "%(child)s had a feeding."
-msgstr ""
+msgstr "%(child)sが授乳しました。"
 
 #: core/timeline.py:225
 #, python-format
@@ -2441,7 +2441,7 @@ msgstr "交換回数"
 
 #: reports/graphs/feeding_amounts.py:69
 msgid "Total Feeding Amount by Type"
-msgstr ""
+msgstr "タイプ別総授乳量"
 
 #: reports/graphs/feeding_amounts.py:72
 msgid "Feeding amount"
@@ -2476,7 +2476,7 @@ msgstr "間隔"
 
 #: reports/graphs/feeding_intervals.py:41
 msgid "Feeding intervals"
-msgstr ""
+msgstr "授乳間隔"
 
 #: reports/graphs/feeding_intervals.py:47
 msgid "Feeding interval (hours)"
@@ -2487,7 +2487,7 @@ msgstr "授乳間隔（時間）"
 #: reports/templates/reports/feeding_pattern.html:9
 #: reports/templates/reports/report_list.html:37
 msgid "Feeding Pattern"
-msgstr ""
+msgstr "授乳パターン"
 
 #: reports/graphs/feeding_pattern.py:195 reports/graphs/sleep_pattern.py:182
 msgid "Time of day"
@@ -2535,7 +2535,7 @@ msgstr "投薬間隔（時間）"
 
 #: reports/graphs/pumping_amounts.py:59
 msgid "Total Pumping Amount"
-msgstr ""
+msgstr "合計搾乳量"
 
 #: reports/graphs/pumping_amounts.py:62
 msgid "Pumping Amount"
