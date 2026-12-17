@@ -41,8 +41,9 @@ environment variable to the `[uwsgi]` configuration block.
 ### NGINX
 
 Alter the NGINX `server` configuration to include the desired subdirectory path in the
-app (Baby Buddy root) and media `location` declarations _and_ add a new declaration for
-the static `location`.
+app (Baby Buddy root) `location` declaration _and_ add a new declaration for
+the static `location`. The media `location` block must be **removed**, not
+relocated (see the warning below).
 
 ```diff
 -    location / {
@@ -57,5 +58,14 @@ the static `location`.
 
 ```diff
 -    location /media {
-+    location /babybuddy/media {
+-        alias /var/www/babybuddy/data/media;
+-    }
 ```
+
+!!! warning "Authenticated media serving"
+
+    Remove the media `location` block entirely, as shown above, rather than
+    relocating it, so that requests for media files fall through to the
+    `location /babybuddy` block. The web server must not serve the media
+    directory itself, or media would be served without authentication. See
+    [Serving media files](deployment.md#serving-media-files) for details.

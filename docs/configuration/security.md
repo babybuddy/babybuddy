@@ -66,6 +66,34 @@ Each entry must contain both the scheme (http, https) and fully-qualified domain
 - [`ALLOWED_HOSTS`](#allowed_hosts)
 - [`SECURE_PROXY_SSL_HEADER`](#secure_proxy_ssl_header)
 
+## Media file access
+
+Baby Buddy serves media files (e.g., Child pictures and Note images) through
+the application, and only to logged-in users; there is no setting to change
+this, and no debug-mode exception.
+
+The web server must _not_ serve the media directory itself; requests for
+media files must be forwarded to Baby Buddy. See the [serving media
+files](../setup/deployment.md#serving-media-files) section of the deployment
+guide for the required web server configuration, including notes for the
+LinuxServer.io Docker image and subdirectory installs.
+
+API token authentication is not supported for media requests.
+
+Media files are resolved strictly under `MEDIA_ROOT`; a symlink that resolves
+to a location outside the media directory is not served (the media root
+itself may be a symlink, as in the LinuxServer.io image).
+
+This applies only to the default filesystem storage. With Amazon S3 storage
+(see [`AWS_STORAGE_BUCKET_NAME`](storage.md#aws_storage_bucket_name)), media
+files are served directly from the bucket and are not protected by the
+application's login check; secure the bucket (or use presigned URLs) instead.
+
+**See also**
+
+- [`ALLOW_UPLOADS`](storage.md#allow_uploads)
+- [Django's documentation on the `MEDIA_URL` setting](https://docs.djangoproject.com/en/5.0/ref/settings/#media-url)
+
 ## `PROXY_HEADER`
 
 _Default:_ `HTTP_REMOTE_USER`

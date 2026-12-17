@@ -281,15 +281,15 @@ and any number of children).
         uwsgi_pass babybuddy;
         include uwsgi_params;
      }
-
-     location /media {
-        alias /var/www/babybuddy/data/media;
-     }
     }
     ```
 
     See the [nginx documentation](https://nginx.org/en/docs/) for more advanced
     configuration details.
+
+    Note the deliberate _absence_ of a `location /media` block: a static
+    media block would serve media without authentication. See [Serving media
+    files](#serving-media-files) for details.
 
     See [Subdirectory configuration](subdirectory.md) for additional configuration
     required if Baby Buddy will be hosted in a subdirectory of another server.
@@ -304,3 +304,61 @@ and any number of children).
 14. That's it (hopefully)!
 
 See [HTTPS/SSL configuration](ssl.md) for information on how to secure Baby Buddy.
+
+## Serving media files
+
+Baby Buddy serves media files (e.g., Child pictures and Note images) through
+the application, and only to logged-in users; there is no setting to change
+this. See the [security configuration reference](../configuration/security.md#media-file-access)
+for details.
+
+The web server must therefore forward media requests to Baby Buddy instead of
+serving them itself: the configuration must _not_ contain a static
+`location /media` block, so media requests fall through to the `location /`
+block and are handled by the application, as in the complete configuration
+below.
+
+```nginx
+upstream babybuddy {
+ server unix:///var/run/uwsgi/app/babybuddy/socket;
+}
+
+server {
+ listen 80;
+ server_name babybuddy.example.com;
+
+ location / {
+    uwsgi_pass babybuddy;
+    include uwsgi_params;
+ }
+}
+```
+
+### LinuxServer.io Docker image
+
+If you use the [LinuxServer.io Baby Buddy image](https://docs.linuxserver.io/images/docker-babybuddy),
+the nginx configuration lives outside the container's application directory,
+in `/config/nginx/site-confs/default.conf`. It contains a block that serves
+the media directory without authentication:
+
+```nginx
+location ^~ /media/ {
+    root /app/www/public;
+}
+```
+
+Remove this block (or comment it out) so that requests for media files fall
+through to the proxy rule that serves the rest of the application, then
+restart the container for the change to take effect. Upgrade Baby Buddy to a
+build containing the authenticated media route **first**, and only then
+remove the block; removing it before the upgrade would 404 every image until
+the upgrade lands.
+
+### Subdirectory installs
+
+If Baby Buddy is hosted in a subdirectory, the [subdirectory configuration](subdirectory.md)
+relocates the media `location` block to `location /babybuddy/media`. That
+block must be **removed entirely** (not relocated), so that requests for
+media files fall through to the `location /babybuddy` block that proxies the
+application; leaving it in place would keep serving media without
+authentication.
