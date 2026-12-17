@@ -124,15 +124,10 @@ class ReleaseUnitTests(SimpleTestCase):
         services.set_status(self.user, 1, "withdrawn")
         with self.assertRaises(ValidationError):
             services.set_status(self.user, 1, "draft")
-        for cert, version in [("b", 37), ("a", 39)]:
-            previous.first.return_value = SimpleNamespace(
-                certificate_sha256=cert, version_code=version
-            )
-            with self.assertRaises(ValidationError):
-                services.set_status(self.user, 1, "published")
-        previous.first.return_value = SimpleNamespace(
-            certificate_sha256="a", version_code=37
-        )
+        previous.first.return_value = SimpleNamespace(version_code=39)
+        with self.assertRaises(ValidationError):
+            services.set_status(self.user, 1, "published")
+        previous.first.return_value = SimpleNamespace(version_code=37)
         services.set_status(self.user, 1, "published")
 
     @patch.object(services, "AppRelease")

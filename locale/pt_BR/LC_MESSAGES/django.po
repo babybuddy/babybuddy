@@ -6556,8 +6556,8 @@ msgstr "Esta versão já foi enviada."
 msgid "Invalid release status."
 msgstr "Estado de publicação inválido."
 
-msgid "Publish a newer APK with the same signing certificate."
-msgstr "Publique um APK mais recente com o mesmo certificado de assinatura."
+msgid "Publish a newer APK."
+msgstr "Publique um APK mais recente."
 
 msgid "Loading…"
 msgstr "Carregando…"

@@ -111,13 +111,9 @@ def set_status(user, release_id, status):
                 .exclude(pk=release.pk)
                 .first()
             )
-            if previous and (
-                previous.certificate_sha256 != release.certificate_sha256
-                or previous.version_code >= release.version_code
-            ):
-                raise ValidationError(
-                    _("Publish a newer APK with the same signing certificate.")
-                )
+            # A new signing key starts a separate update stream in latest().
+            if previous and previous.version_code >= release.version_code:
+                raise ValidationError(_("Publish a newer APK."))
             if release.status != "published":
                 release.published_at = timezone.now()
         release.status = status

@@ -13,3 +13,6 @@ parser em https://github.com/androguard/androguard/releases. Licença Apache-2.0
 https://github.com/androguard/androguard. Não introduzir SDK Android ou Java no
 runtime distroless. A publicação bloqueia as linhas existentes em ordem estável
 antes de verificar o histórico, evitando decisões concorrentes sobre versões.
+
+Keep the global version check and lock order. Compare signing certificates
+during update discovery instead of requiring the preceding upload's key.

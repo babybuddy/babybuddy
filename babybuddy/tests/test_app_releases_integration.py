@@ -101,6 +101,32 @@ class ReleaseIntegrationTests(TestCase):
             403,
         )
 
+    def test_key_change_keeps_update_discovery_separate(self):
+        self.client.force_login(self.staff)
+        for version, key in [(38, "a"), (40, "b"), (39, "c")]:
+            self.metadata.update(version_code=version, certificate_sha256=key * 64)
+            release = self.upload().json()
+            response = self.client.post(
+                f"/api/v2/app-releases/{release['id']}/status/",
+                {"status": "published"},
+                content_type="application/json",
+            )
+            self.assertEqual(response.status_code, 422 if version == 39 else 200)
+
+        self.client.force_login(self.reader)
+        for installed, key, expected in [
+            (37, "a", 38),
+            (38, "a", None),
+            (39, "b", 40),
+            (40, "b", None),
+            (37, "c", None),
+        ]:
+            result = self.client.get(
+                "/api/v2/app-updates/",
+                {"version_code": installed, "certificate_sha256": key * 64},
+            ).json()["release"]
+            self.assertEqual(result and result["version_code"], expected)
+
     def test_real_apk_roundtrip_when_fixture_is_available(self):
         import os
 

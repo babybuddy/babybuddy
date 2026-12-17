@@ -71,3 +71,12 @@ APK de publicação: 3.2.0+38, SHA256
 `20b22fe33fc9fa0d6ca59c68b56735453a9d26a7aef7498b50ce8e955d7cfe25`.
 Acesso administrativo para upload foi solicitado, pois não há navegador conectado
 nem acesso SSH de produção confirmado nesta sessão.
+
+### Signing certificate change (3.8.2)
+
+Jatobá Podman, apkcert.ppQGDG, localhost/bb-api-check:066, uv sync --frozen
+--no-install-project. Ran uv run --no-sync coverage run --source=babybuddy.app_releases
+manage.py test babybuddy.tests.test_app_releases_unit (8 passed, 82/82 lines)
+and uv run --no-sync manage.py test babybuddy.tests.test_app_releases_integration
+(3 passed with APK_TEST_PATH pointing to 3.7.11+64). Confirmed certificate
+separation, rollback rejection and real APK upload/download integrity.

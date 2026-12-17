@@ -33,3 +33,9 @@ A primeira versão Android com o atualizador precisa de instalação manual. Uma
 atualização da API não altera APKs antigos. Publicar o backend é uma etapa
 separada da implementação local; não foi autorizado substituir a instalação da
 família como ambiente de validação.
+
+## Signing key changes
+
+Staff may publish a higher version code signed with a new key. Update discovery
+must only offer releases signed by the installed certificate. Devices using
+the previous key do not automatically migrate to the new key.
