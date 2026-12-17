@@ -1,19 +1,30 @@
 # -*- coding: utf-8 -*-
 import datetime
+import html.parser
+import inspect
 import io
 import tempfile
+import zoneinfo
+from unittest import mock
 
 from django.contrib.auth import get_user_model
+from django import forms
+from django.core.exceptions import ValidationError
+from django.core import signing
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.test import Client as HttpClient
 from django.utils import timezone
 from django.utils.formats import get_format, reset_format_cache
+from django.utils.html import conditional_escape
 from faker import Faker
 from PIL import Image
 
+from babybuddy.widgets import DateTimeInput
+from core import forms as core_forms
 from core import models
+from core.fields import HINT_SALT, LocalDateTimeField, decode_hint, encode_hint
 
 
 class FormsTestCaseBase(TestCase):
@@ -1260,3 +1271,365 @@ class MedicationFormsTestCase(FormsTestCaseBase):
         self.assertFormError(
             page.context["form"], "time", "Date/time can not be in the future."
         )
+
+
+class DSTAmbiguousTimeTestCase(FormsTestCaseBase):
+    tz = zoneinfo.ZoneInfo("America/Chicago")
+
+    def clean_time(self, value, now, field=None):
+        field = field or LocalDateTimeField()
+        with timezone.override(self.tz), mock.patch(
+            "django.utils.timezone.now", return_value=now
+        ):
+            try:
+                return field.clean(value)
+            except ValidationError as e:
+                self.fail(f"{value} was rejected: {e.messages}")
+
+    @staticmethod
+    def utc(*args):
+        return datetime.datetime(*args, tzinfo=datetime.timezone.utc)
+
+    def test_base_field_error_shape(self):
+        with timezone.override(self.tz):
+            with self.assertRaises(ValidationError) as cm:
+                forms.DateTimeField().clean("2020-11-01T01:06:00")
+        self.assertEqual(cm.exception.code, "ambiguous_timezone")
+        self.assertEqual(
+            cm.exception.params["datetime"], datetime.datetime(2020, 11, 1, 1, 6)
+        )
+
+    def test_ambiguous_after_both_occurrences(self):
+        result = self.clean_time("2020-11-01T01:06:00", self.utc(2020, 11, 1, 8))
+        self.assertEqual(result, self.utc(2020, 11, 1, 7, 6))
+
+    def test_ambiguous_during_first_pass(self):
+        result = self.clean_time("2020-11-01T01:06:00", self.utc(2020, 11, 1, 6, 10))
+        self.assertEqual(result, self.utc(2020, 11, 1, 6, 6))
+
+    def test_ambiguous_now_equals_later_occurrence(self):
+        result = self.clean_time("2020-11-01T01:06:00", self.utc(2020, 11, 1, 7, 6))
+        self.assertEqual(result, self.utc(2020, 11, 1, 7, 6))
+
+    def test_nonexistent(self):
+        result = self.clean_time("2020-03-08T02:30:00", self.utc(2020, 3, 9))
+        self.assertEqual(result, self.utc(2020, 3, 8, 8, 30))
+        local = result.astimezone(self.tz)
+        self.assertEqual((local.hour, local.minute), (3, 30))
+        self.assertEqual(local.tzname(), "CDT")
+
+    def test_unambiguous_unchanged(self):
+        result = self.clean_time("2020-11-01T03:06:00", self.utc(2020, 11, 2))
+        self.assertEqual(result, self.utc(2020, 11, 1, 9, 6))
+
+    def test_invalid_and_empty(self):
+        with timezone.override(self.tz):
+            with self.assertRaises(ValidationError) as cm:
+                LocalDateTimeField().clean("not a time")
+            self.assertIsNone(LocalDateTimeField(required=False).clean(""))
+        self.assertEqual(cm.exception.code, "invalid")
+
+    def test_post_diaper_change(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+        with mock.patch(
+            "django.utils.timezone.now", return_value=self.utc(2020, 11, 1, 8)
+        ):
+            response = self.c.post(
+                "/changes/add/",
+                {
+                    "child": self.child.id,
+                    "time": "2020-11-01T01:06:00",
+                    "wet": True,
+                    "solid": False,
+                },
+                follow=True,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/changes/")
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.utc(2020, 11, 1, 7, 6))
+
+    def test_ambiguous_matching_initial_keeps_its_occurrence(self):
+        field = LocalDateTimeField()
+        field.initial_hint = self.utc(2020, 11, 1, 6, 15, 0, 500)
+        now = self.utc(2020, 11, 1, 10)
+        self.assertEqual(
+            self.clean_time("2020-11-01T01:15:00", now, field),
+            self.utc(2020, 11, 1, 6, 15),
+        )
+        self.assertEqual(
+            self.clean_time("2020-11-01T01:06:00", now, field),
+            self.utc(2020, 11, 1, 7, 6),
+        )
+
+    def test_post_timer_stop_keeps_first_pass_start(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+        timer = models.Timer.objects.create(
+            user=self.user, start=self.utc(2020, 11, 1, 6, 15)
+        )
+        with mock.patch(
+            "django.utils.timezone.now", return_value=self.utc(2020, 11, 1, 10)
+        ):
+            response = self.c.post(
+                "/sleep/add/?timer={}".format(timer.id),
+                {
+                    "child": self.child.id,
+                    "start": "2020-11-01T01:15:00",
+                    "end": "2020-11-01T03:59:00",
+                },
+                follow=True,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/sleep/")
+        sleep = models.Sleep.objects.get(child=self.child)
+        self.assertEqual(sleep.start, self.utc(2020, 11, 1, 6, 15))
+        self.assertEqual(sleep.end, self.utc(2020, 11, 1, 9, 59))
+
+    def test_post_edit_unchanged_keeps_first_pass_time(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+        change = models.DiaperChange.objects.create(
+            child=self.child, time=self.utc(2020, 11, 1, 6, 6), wet=True, solid=False
+        )
+        with mock.patch(
+            "django.utils.timezone.now", return_value=self.utc(2020, 11, 1, 8)
+        ):
+            response = self.c.post(
+                "/changes/{}/".format(change.id),
+                {
+                    "child": self.child.id,
+                    "time": "2020-11-01T01:06:00",
+                    "wet": True,
+                    "solid": False,
+                },
+                follow=True,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertRedirects(response, "/changes/")
+        change.refresh_from_db()
+        self.assertEqual(change.time, self.utc(2020, 11, 1, 6, 6))
+
+    def test_all_core_datetime_fields_wired(self):
+        checked = 0
+        for _name, form_class in inspect.getmembers(core_forms, inspect.isclass):
+            if not issubclass(form_class, forms.ModelForm):
+                continue
+            if form_class.__module__ != core_forms.__name__:
+                continue
+            for name, field in form_class.base_fields.items():
+                if isinstance(field.widget, DateTimeInput):
+                    checked += 1
+                    self.assertIsInstance(
+                        field, LocalDateTimeField, f"{form_class.__name__}.{name}"
+                    )
+        self.assertGreater(checked, 10)
+
+
+class RenderedInputs(html.parser.HTMLParser):
+    """Collect (name, value, type) for every <input> in a rendered page."""
+
+    def __init__(self, page):
+        super().__init__()
+        self.inputs = []
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "input":
+            attrs = dict(attrs)
+            if attrs.get("name"):
+                self.inputs.append(
+                    (attrs["name"], attrs.get("value", ""), attrs.get("type"))
+                )
+
+    def hints(self):
+        return {n: v for n, v, t in self.inputs if t == "hidden" and "-hint" in n}
+
+    def hidden(self):
+        return {n: v for n, v, t in self.inputs if t == "hidden"}
+
+    def value(self, name):
+        return next(v for n, v, _t in self.inputs if n == name)
+
+
+class DSTRenderedInstantTestCase(FormsTestCaseBase):
+    """GET a form, then POST what it rendered after the clock moved."""
+
+    CDT_0106 = datetime.datetime(2026, 11, 1, 6, 6, tzinfo=datetime.timezone.utc)
+    CST_0107 = datetime.datetime(2026, 11, 1, 7, 7, tzinfo=datetime.timezone.utc)
+
+    def setUp(self):
+        self.user.settings.timezone = "America/Chicago"
+        self.user.settings.save()
+
+    def get(self, url, now):
+        with mock.patch("django.utils.timezone.now", return_value=now):
+            response = self.c.get(url)
+        self.assertEqual(response.status_code, 200)
+        return RenderedInputs(response.content.decode())
+
+    def post(self, url, data, now, follow=True):
+        with mock.patch("django.utils.timezone.now", return_value=now):
+            return self.c.post(url, data, follow=follow)
+
+    def diaper_data(self, page, **extra):
+        data = page.hidden()
+        data.update(
+            {"child": self.child.id, "time": page.value("time"), "wet": True}, **extra
+        )
+        return data
+
+    def test_timer_stop_unchanged_end_keeps_rendered_instant(self):
+        start = datetime.datetime(2026, 11, 1, 5, 30, tzinfo=datetime.timezone.utc)
+        timer = models.Timer.objects.create(user=self.user, start=start)
+        url = "/sleep/add/?timer={}".format(timer.id)
+        page = self.get(url, self.CDT_0106)
+        data = page.hidden()
+        data.update(
+            {
+                "child": self.child.id,
+                "start": page.value("start"),
+                "end": page.value("end"),
+            }
+        )
+        self.assertEqual(data["end"], "2026-11-01T01:06:00")
+        response = self.post(url, data, self.CST_0107)
+        self.assertRedirects(response, "/sleep/")
+        sleep = models.Sleep.objects.get(child=self.child)
+        self.assertEqual(sleep.start, start)
+        self.assertEqual(sleep.end, self.CDT_0106)
+
+    def test_add_form_default_time_keeps_rendered_instant(self):
+        page = self.get("/changes/add/", self.CDT_0106)
+        response = self.post("/changes/add/", self.diaper_data(page), self.CST_0107)
+        self.assertRedirects(response, "/changes/")
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.CDT_0106)
+
+    def test_rendered_precision_with_microseconds(self):
+        now = self.CDT_0106.replace(second=30, microsecond=500000)
+        page = self.get("/changes/add/", now)
+        self.assertEqual(page.value("time"), "2026-11-01T01:06:30")
+        self.post("/changes/add/", self.diaper_data(page), self.CST_0107)
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.CDT_0106.replace(second=30))
+
+    def test_tampered_token_falls_back(self):
+        page = self.get("/changes/add/", self.CDT_0106)
+        data = self.diaper_data(page)
+        for name, value in page.hints().items():
+            data[name] = value[:-1] + ("A" if value[-1] != "A" else "B")
+        self.post("/changes/add/", data, self.CST_0107)
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.CST_0107.replace(minute=6))
+
+    def test_missing_token_falls_back(self):
+        page = self.get("/changes/add/", self.CDT_0106)
+        data = self.diaper_data(page)
+        for name in page.hints():
+            del data[name]
+        response = self.post("/changes/add/", data, self.CST_0107)
+        self.assertRedirects(response, "/changes/")
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.CST_0107.replace(minute=6))
+
+    def test_edited_time_ignores_token(self):
+        page = self.get("/changes/add/", self.CDT_0106)
+        data = self.diaper_data(page, time="2026-11-01T01:20:00")
+        now = self.CST_0107.replace(minute=30)
+        self.post("/changes/add/", data, now)
+        change = models.DiaperChange.objects.get(child=self.child)
+        # The token's occurrence would give 06:20 UTC; the plain rule gives 07:20.
+        self.assertEqual(change.time, self.CST_0107.replace(minute=20))
+
+    def test_invalid_post_rerenders_same_instant(self):
+        page = self.get("/changes/add/", self.CDT_0106)
+        data = self.diaper_data(page)
+        del data["child"]
+        response = self.post("/changes/add/", data, self.CST_0107)
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(models.DiaperChange.objects.exists())
+        again = RenderedInputs(response.content.decode())
+        self.assertEqual(
+            {decode_hint(v) for v in again.hints().values()}, {self.CDT_0106}
+        )
+        response = self.post(
+            "/changes/add/", self.diaper_data(again), self.CST_0107.replace(minute=9)
+        )
+        self.assertRedirects(response, "/changes/")
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, self.CDT_0106)
+
+    def test_outside_dst_unchanged(self):
+        rendered = datetime.datetime(2026, 11, 2, 15, 0, tzinfo=datetime.timezone.utc)
+        page = self.get("/changes/add/", rendered)
+        self.post("/changes/add/", self.diaper_data(page), rendered.replace(minute=1))
+        change = models.DiaperChange.objects.get(child=self.child)
+        self.assertEqual(change.time, rendered)
+
+    def test_hidden_inputs_rendered_once_per_field(self):
+        page = self.get("/changes/add/", self.CDT_0106)
+        self.assertEqual(len(page.hints()), 1)
+        self.assertIn("initial-time", page.hidden())
+        change = models.DiaperChange.objects.create(
+            child=self.child, time=self.CDT_0106, wet=True, solid=False
+        )
+        page = self.get("/changes/{}/".format(change.id), self.CST_0107)
+        self.assertEqual(len(page.hints()), 1)
+
+
+class HintTokenTestCase(TestCase):
+    CDT_0106 = datetime.datetime(2026, 11, 1, 6, 6, tzinfo=datetime.timezone.utc)
+
+    def test_round_trip(self):
+        self.assertEqual(decode_hint(encode_hint(self.CDT_0106)), self.CDT_0106)
+
+    def test_unusable_tokens_decode_to_none(self):
+        naive = signing.dumps("2026-11-01T01:06:00", salt=HINT_SALT)
+        tokens = [
+            None,
+            "",
+            "garbage",
+            encode_hint(self.CDT_0106)[:-1] + "x",
+            signing.dumps("2026-11-01T06:06:00+00:00", salt="other"),
+            signing.dumps(12345, salt=HINT_SALT),
+            signing.dumps("not a date", salt=HINT_SALT),
+            naive,
+        ]
+        for token in tokens:
+            self.assertIsNone(decode_hint(token), token)
+
+    def test_hint_input_rendered_by_html_protocol(self):
+        form = core_forms.DiaperChangeForm(initial={"time": self.CDT_0106})
+        self.assertIn("initial-time-hint", conditional_escape(form["time"]))
+
+    def test_no_hint_input_without_aware_initial(self):
+        form = core_forms.DiaperChangeForm(initial={"time": None})
+        self.assertNotIn("-hint", str(form["time"]))
+
+    def test_prefixed_forms_resolve_their_own_instant(self):
+        tz = zoneinfo.ZoneInfo("America/Chicago")
+        instants = {
+            "a": self.CDT_0106,
+            "b": self.CDT_0106 + datetime.timedelta(hours=1),
+        }
+        data = {}
+        with timezone.override(tz):
+            for prefix, instant in instants.items():
+                form = core_forms.DiaperChangeForm(
+                    initial={"time": instant}, prefix=prefix
+                )
+                page = RenderedInputs(str(form["time"]))
+                self.assertEqual(list(page.hints()), [f"initial-{prefix}-time-hint"])
+                data.update(page.hidden())
+                data[f"{prefix}-time"] = "2026-11-01T01:06:00"
+            for prefix, instant in instants.items():
+                form = core_forms.DiaperChangeForm(data=dict(data), prefix=prefix)
+                with mock.patch(
+                    "django.utils.timezone.now",
+                    return_value=instant + datetime.timedelta(hours=3),
+                ):
+                    self.assertEqual(
+                        form.fields["time"].clean(data[f"{prefix}-time"]), instant
+                    )
