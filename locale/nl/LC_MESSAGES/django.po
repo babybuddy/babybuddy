@@ -141,13 +141,11 @@ msgstr "Chinees (vereenvoudigd)"
 
 #: babybuddy/settings/base.py:199
 msgid "Chinese (traditional)"
-msgstr ""
+msgstr "Chinees (traditioneel)"
 
 #: babybuddy/settings/base.py:200
-#, fuzzy
-#| msgid "Chinese (simplified)"
 msgid "Chinese (Taiwan)"
-msgstr "Chinees (vereenvoudigd)"
+msgstr "Chinees (Taiwan)"
 
 #: babybuddy/settings/base.py:201
 msgid "Danish"
@@ -883,16 +881,10 @@ msgid "Welcome to Baby Buddy!"
 msgstr "Welkom bij Baby Buddy!"
 
 #: babybuddy/templates/babybuddy/welcome.html:14
-#, fuzzy
-#| msgid ""
-#| "Learn about and predict baby's needs without (<em>as much</em>) guess "
-#| "work by using Baby Buddy to track &mdash;"
 msgid ""
 "Learn about and predict baby's needs without (<em>as much</em>) guess work "
 "by using Baby Buddy to track —"
-msgstr ""
-"Leer de behoeften van je baby beter kennen en voorspellen met <em>minder</"
-"em> giswerk door met Baby Buddy het volgende bij te houden &mdash;"
+msgstr "Leer de behoeften van je baby kennen en voorspellen zonder (<em>al te veel</em>) giswerk door met Baby Buddy het volgende bij te houden —"
 
 #: babybuddy/templates/babybuddy/welcome.html:27 core/models.py:287
 #: core/templates/core/diaperchange_confirm_delete.html:8
@@ -1280,25 +1272,23 @@ msgstr "Bruin"
 
 #: core/models.py:267
 msgid "Gray"
-msgstr ""
+msgstr "Grijs"
 
 #: core/models.py:268
 msgid "Green"
 msgstr "Groen"
 
 #: core/models.py:269
-#, fuzzy
-#| msgid "Change"
 msgid "Orange"
-msgstr "Verschoning"
+msgstr "Oranje"
 
 #: core/models.py:270
 msgid "Red"
-msgstr ""
+msgstr "Rood"
 
 #: core/models.py:271
 msgid "White"
-msgstr ""
+msgstr "Wit"
 
 #: core/models.py:272
 msgid "Yellow"
@@ -1762,7 +1752,7 @@ msgstr "Tag verwijderen"
 msgid "There is 1 item tagged with this tag."
 msgid_plural "There are %(count)s items tagged with this tag."
 msgstr[0] "Er is 1 item met deze tag."
-msgstr[1] "Er zijn %(count)d items met deze tag."
+msgstr[1] "Er zijn %(count)s items met deze tag."
 
 #: core/templates/core/tag_confirm_delete.html:29
 msgid ""
@@ -2246,22 +2236,16 @@ msgid "Next dose at %(next_time)s"
 msgstr "Volgende dosis om %(next_time)s"
 
 #: dashboard/templates/cards/notes_recent.html:4
-#, fuzzy
-#| msgid "Recent Feedings"
 msgid "Recent Notes"
-msgstr "Recente voedingen"
+msgstr "Recente notities"
 
 #: dashboard/templates/cards/notes_recent.html:8
-#, fuzzy
-#| msgid "most recent"
 msgid "recent"
-msgstr "meest recent"
+msgstr "recent"
 
 #: dashboard/templates/cards/notes_recent.html:23
-#, fuzzy
-#| msgid "Notes"
 msgid "No notes"
-msgstr "Notities"
+msgstr "Geen notities"
 
 #: dashboard/templates/cards/pumping_last.html:4
 msgid "Last Pumping"
