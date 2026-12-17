@@ -1,5 +1,5 @@
 {% extends "babybuddy/page.html" %}
-{% load babybuddy duration i18n timers %}
+{% load babybuddy duration i18n timers features %}
 {% get_child_count as CHILD_COUNT %}
 {% block title %}{{ object }}{% endblock %}
 {% block breadcrumbs %}
@@ -9,6 +9,7 @@
     <li class="breadcrumb-item fw-bold">{{ object }}</li>
 {% endblock %}
 {% block content %}
+    {% feature_access as activity %}
     <div class="p-5 mb-4 bg rounded-3 text-center">
         <div class="container-fluid py-1">
             <h1 id="timer-status" class="display-1">
@@ -27,28 +28,28 @@
                 {% endblocktrans %}
             </p>
             <div id="timer-entry-actions" class="d-grid gap-4 mb-4">
-                {% if perms.core.add_feeding %}
+                {% if activity.feeding.add %}
                     <a class="btn btn-success btn-lg"
                        href="{% instance_add_url 'core:feeding-add' %}"
                        role="button"><i class="icon-feeding" aria-hidden="true"></i>
                         {% trans "Feeding" %}
                     </a>
                 {% endif %}
-                {% if perms.core.add_pumping %}
+                {% if activity.pumping.add %}
                     <a class="btn btn-success btn-lg"
                        href="{% instance_add_url 'core:pumping-add' %}"
                        role="button"><i class="icon-pumping" aria-hidden="true"></i>
                         {% trans "Pumping" %}
                     </a>
                 {% endif %}
-                {% if perms.core.add_sleep %}
+                {% if activity.sleep.add %}
                     <a class="btn btn-success btn-lg"
                        href="{% instance_add_url 'core:sleep-add' %}"
                        role="button"><i class="icon-sleep" aria-hidden="true"></i>
                         {% trans "Sleep" %}
                     </a>
                 {% endif %}
-                {% if perms.core.add_tummytime %}
+                {% if activity.tummytime.add %}
                     <a class="btn btn-success btn-lg"
                        href="{% instance_add_url 'core:tummytime-add' %}"
                        role="button"><i class="icon-tummytime" aria-hidden="true"></i>

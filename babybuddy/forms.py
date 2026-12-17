@@ -6,6 +6,7 @@ from django.contrib.auth.forms import PasswordChangeForm, UserCreationForm
 from django.contrib.auth.models import Group
 from django.utils.translation import gettext_lazy as _
 
+from babybuddy.features import Feature
 from .models import Settings
 from .widgets import DateTimeInput
 
@@ -129,12 +130,23 @@ class UserPasswordForm(PasswordChangeForm):
 
 
 class UserSettingsForm(forms.ModelForm):
+    hidden_features = forms.MultipleChoiceField(
+        choices=Feature.choices,
+        required=False,
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "form-check-input"}),
+    )
+
+    def clean_hidden_features(self):
+        selected = set(self.cleaned_data["hidden_features"])
+        return [feature.value for feature in Feature if feature in selected]
+
     class Meta:
         model = Settings
         fields = [
             "dashboard_refresh_rate",
             "dashboard_hide_empty",
             "dashboard_hide_age",
+            "hidden_features",
             "language",
             "timezone",
             "pagination_count",
