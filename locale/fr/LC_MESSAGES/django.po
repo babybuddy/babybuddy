@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Baby Buddy\n"
@@ -7,8 +8,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: POEditor.com\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: POEditor.com\n"
 
 #: babybuddy/admin.py:12 babybuddy/admin.py:13
 #: babybuddy/templates/babybuddy/nav-dropdown.html:345
@@ -45,8 +46,8 @@ msgid ""
 "If supported by browser, the dashboard will only refresh when visible, and "
 "also when receiving focus."
 msgstr ""
-"S'il est pris en charge par le navigateur, le tableau de bord ne s'actualise "
-"que lorsqu'il est visible et également lors de la réception du focus."
+"S'il est pris en charge par le navigateur, le tableau de bord ne s'actualise"
+" que lorsqu'il est visible et également lors de la réception du focus."
 
 #: babybuddy/models.py:28
 msgid "disabled"
@@ -142,13 +143,12 @@ msgstr "Chinois (simplifié)"
 
 #: babybuddy/settings/base.py:199
 msgid "Chinese (traditional)"
-msgstr ""
+msgstr "Chinois (traditionnel)"
 
 #: babybuddy/settings/base.py:200
-#, fuzzy
 #| msgid "Chinese (simplified)"
 msgid "Chinese (Taiwan)"
-msgstr "Chinois (simplifié)"
+msgstr "Chinois (Taïwan)"
 
 #: babybuddy/settings/base.py:201
 msgid "Danish"
@@ -364,8 +364,9 @@ msgstr "Note"
 #: babybuddy/templates/babybuddy/welcome.html:47 core/models.py:567
 #: core/models.py:568 core/models.py:571
 #: core/templates/core/sleep_confirm_delete.html:8
-#: core/templates/core/sleep_form.html:12 core/templates/core/sleep_list.html:4
-#: core/templates/core/sleep_list.html:7 core/templates/core/sleep_list.html:11
+#: core/templates/core/sleep_form.html:12
+#: core/templates/core/sleep_list.html:4 core/templates/core/sleep_list.html:7
+#: core/templates/core/sleep_list.html:11
 #: core/templates/core/timer_detail.html:45
 msgid "Sleep"
 msgstr "Sommeil"
@@ -394,8 +395,9 @@ msgstr "Chronologie"
 #: babybuddy/templates/babybuddy/nav-dropdown.html:133 core/models.py:215
 #: core/templates/core/child_confirm_delete.html:8
 #: core/templates/core/child_detail.html:6
-#: core/templates/core/child_form.html:12 core/templates/core/child_list.html:4
-#: core/templates/core/child_list.html:7 core/templates/core/child_list.html:11
+#: core/templates/core/child_form.html:12
+#: core/templates/core/child_list.html:4 core/templates/core/child_list.html:7
+#: core/templates/core/child_list.html:11
 #: dashboard/templates/dashboard/child.html:8
 #: reports/templates/reports/base.html:6
 msgid "Children"
@@ -542,7 +544,7 @@ msgstr "Changements de couches"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:253
 msgid "Change"
-msgstr "Nouveau changement de couche"
+msgstr "Changer"
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:259
 #: babybuddy/templates/babybuddy/welcome.html:37 core/models.py:360
@@ -886,10 +888,9 @@ msgid "Welcome to Baby Buddy!"
 msgstr "Bienvenue sur Baby Buddy !"
 
 #: babybuddy/templates/babybuddy/welcome.html:14
-#, fuzzy
 #| msgid ""
-#| "Learn about and predict baby's needs without (<em>as much</em>) guess "
-#| "work by using Baby Buddy to track &mdash;"
+#| "Learn about and predict baby's needs without (<em>as much</em>) guess work "
+#| "by using Baby Buddy to track &mdash;"
 msgid ""
 "Learn about and predict baby's needs without (<em>as much</em>) guess work "
 "by using Baby Buddy to track —"
@@ -921,11 +922,12 @@ msgstr ""
 "habitudes de bébé à l'aide du tableau de bord et des graphiques. Baby Buddy "
 "est compatible avec les appareils mobiles et utilise un thème sombre pour "
 "aider les mamans et les papas épuisés à s'alimenter et à changer de "
-"nourriture. Pour commencer, cliquez simplement sur le bouton ci-dessous pour "
-"ajouter votre premier (ou deuxième, troisième, etc.) enfant!"
+"nourriture. Pour commencer, cliquez simplement sur le bouton ci-dessous pour"
+" ajouter votre premier (ou deuxième, troisième, etc.) enfant!"
 
 #: babybuddy/templates/babybuddy/welcome.html:76
-#: core/templates/core/child_form.html:7 core/templates/core/child_form.html:20
+#: core/templates/core/child_form.html:7
+#: core/templates/core/child_form.html:20
 #: core/templates/core/child_form.html:29
 msgid "Add a Child"
 msgstr "Ajouter un enfant"
@@ -1058,8 +1060,8 @@ msgid ""
 "You're receiving this email because you requested a password reset for your "
 "user account at %(site_name)s."
 msgstr ""
-"Vous recevez cet e-mail car vous avez demandé une réinitialisation de mot de "
-"passe de votre compte sur %(site_name)s."
+"Vous recevez cet e-mail car vous avez demandé une réinitialisation de mot de"
+" passe de votre compte sur %(site_name)s."
 
 #: babybuddy/templates/registration/password_reset_email.html:4
 msgid "Please go to the following page and choose a new password:"
@@ -1081,8 +1083,8 @@ msgstr "Mot de passe oublié"
 
 #: babybuddy/templates/registration/password_reset_form.html:9
 msgid ""
-"Enter your account email address in the form below. If the address is valid, "
-"you will receive instructions for resetting your password."
+"Enter your account email address in the form below. If the address is valid,"
+" you will receive instructions for resetting your password."
 msgstr ""
 "Entrez l'adresse email de votre compte dans le formulaire ci-dessous. Si "
 "l'adresse est valide, vous recevrez des instructions pour réinitialiser "
@@ -1197,7 +1199,7 @@ msgstr "Une autre entrée coupe la période spécifiée."
 
 #: core/models.py:83
 msgid "Conflicting entry"
-msgstr ""
+msgstr "Entrée en conflit"
 
 #: core/models.py:98
 msgid "Date/time can not be in the future."
@@ -1223,11 +1225,13 @@ msgstr "Dernière utilisation"
 #: core/templates/core/weight_list.html:24 reports/graphs/bmi_change.py:28
 #: reports/graphs/diaperchange_amounts.py:37
 #: reports/graphs/diaperchange_intervals.py:67
-#: reports/graphs/diaperchange_types.py:49 reports/graphs/feeding_amounts.py:70
-#: reports/graphs/feeding_duration.py:58 reports/graphs/feeding_intervals.py:42
+#: reports/graphs/diaperchange_types.py:49
+#: reports/graphs/feeding_amounts.py:70 reports/graphs/feeding_duration.py:58
+#: reports/graphs/feeding_intervals.py:42
 #: reports/graphs/feeding_pattern.py:181
 #: reports/graphs/head_circumference_change.py:28
-#: reports/graphs/height_change.py:89 reports/graphs/medication_frequency.py:39
+#: reports/graphs/height_change.py:89
+#: reports/graphs/medication_frequency.py:39
 #: reports/graphs/medication_intervals.py:47
 #: reports/graphs/pumping_amounts.py:60 reports/graphs/sleep_pattern.py:168
 #: reports/graphs/sleep_totals.py:59 reports/graphs/tummytime_duration.py:51
@@ -1289,25 +1293,24 @@ msgstr "Brun"
 
 #: core/models.py:267
 msgid "Gray"
-msgstr ""
+msgstr "Gris"
 
 #: core/models.py:268
 msgid "Green"
 msgstr "Verte"
 
 #: core/models.py:269
-#, fuzzy
 #| msgid "Change"
 msgid "Orange"
-msgstr "Nouveau changement de couche"
+msgstr "Orange"
 
 #: core/models.py:270
 msgid "Red"
-msgstr ""
+msgstr "Rouge"
 
 #: core/models.py:271
 msgid "White"
-msgstr ""
+msgstr "Blanc"
 
 #: core/models.py:272
 msgid "Yellow"
@@ -1417,8 +1420,9 @@ msgstr "Chronomètre"
 #: core/models.py:653 core/templates/core/timer_confirm_delete.html:8
 #: core/templates/core/timer_detail.html:7
 #: core/templates/core/timer_form.html:8 core/templates/core/timer_list.html:4
-#: core/templates/core/timer_list.html:7 core/templates/core/timer_list.html:11
-#: core/templates/core/timer_nav.html:9 core/templates/core/timer_nav.html:49
+#: core/templates/core/timer_list.html:7
+#: core/templates/core/timer_list.html:11 core/templates/core/timer_nav.html:9
+#: core/templates/core/timer_nav.html:49
 #: dashboard/templates/cards/timer_list.html:4
 msgid "Timers"
 msgstr "Chronomètres"
@@ -1475,11 +1479,11 @@ msgstr "Date de prise"
 
 #: core/models.py:820 core/templates/core/medication_list.html:30
 msgid "Next Dose Interval"
-msgstr ""
+msgstr "Intervalle avant la prochaine dose"
 
 #: core/models.py:821
 msgid "Time until next dose can be given"
-msgstr ""
+msgstr "Temps avant de pouvoir donner la prochaine dose"
 
 #: core/models.py:831
 msgid "Medications"
@@ -1556,8 +1560,8 @@ msgstr "Ajouter un changement de couche"
 
 #: core/templates/core/diaperchange_form.html:17
 #: core/templates/core/feeding_form.html:19
-#: core/templates/core/note_form.html:17 core/templates/core/sleep_form.html:17
-#: core/templates/core/tag_form.html:20
+#: core/templates/core/note_form.html:17
+#: core/templates/core/sleep_form.html:17 core/templates/core/tag_form.html:20
 #: core/templates/core/tummytime_form.html:17
 #: core/templates/core/widget_tag_editor.html:35
 msgid "Add"
@@ -1676,7 +1680,7 @@ msgstr "Ajouter un médicament"
 
 #: core/templates/core/medication_list.html:67
 msgid "No interval set"
-msgstr ""
+msgstr "Aucun intervalle défini"
 
 #: core/templates/core/medication_list.html:81
 msgid "No medication entries found."
@@ -1739,7 +1743,8 @@ msgstr "Supprimer une période de sommeil"
 msgid "Update a Sleep Entry"
 msgstr "Mettre à jour une période de sommeil"
 
-#: core/templates/core/sleep_form.html:7 core/templates/core/sleep_form.html:26
+#: core/templates/core/sleep_form.html:7
+#: core/templates/core/sleep_form.html:26
 msgid "Add a Sleep Entry"
 msgstr "Ajouter une période de sommeil"
 
@@ -1904,7 +1909,8 @@ msgid "Restart timer"
 msgstr "Heure de début"
 
 #: core/templates/core/timer_form.html:25
-#: core/templates/core/timer_list.html:14 core/templates/core/timer_nav.html:14
+#: core/templates/core/timer_list.html:14
+#: core/templates/core/timer_nav.html:14
 msgid "Start Timer"
 msgstr "Démarrer un chronomètre"
 
@@ -2194,7 +2200,6 @@ msgid "right"
 msgstr "droit"
 
 #: dashboard/templates/cards/breastfeeding.html:31
-#, fuzzy
 msgid "feedings in"
 msgstr "repas en"
 
@@ -2211,9 +2216,8 @@ msgid "solid"
 msgstr "solide"
 
 #: dashboard/templates/cards/diaperchange_types.html:43
-#, fuzzy
 msgid "changes"
-msgstr "Changements de couches"
+msgstr "changes"
 
 #: dashboard/templates/cards/feeding_last.html:4
 msgid "Last Feeding"
@@ -2251,7 +2255,7 @@ msgstr "Dernière prise de médicament"
 
 #: dashboard/templates/cards/medication_last.html:27
 msgid "Next dose ready"
-msgstr ""
+msgstr "Prochaine dose prête"
 
 #: dashboard/templates/cards/medication_last.html:30
 #, python-format
@@ -2259,22 +2263,19 @@ msgid "Next dose at %(next_time)s"
 msgstr "Prochaine dose à %(next_time)s"
 
 #: dashboard/templates/cards/notes_recent.html:4
-#, fuzzy
 #| msgid "Recent Sleep"
 msgid "Recent Notes"
-msgstr "Compteur de sommeil"
+msgstr "Notes récentes"
 
 #: dashboard/templates/cards/notes_recent.html:8
-#, fuzzy
 #| msgid "most recent"
 msgid "recent"
-msgstr "le plus récent"
+msgstr "récent"
 
 #: dashboard/templates/cards/notes_recent.html:23
-#, fuzzy
 #| msgid "Notes"
 msgid "No notes"
-msgstr "Notes"
+msgstr "Aucune note"
 
 #: dashboard/templates/cards/pumping_last.html:4
 msgid "Last Pumping"
@@ -2308,7 +2309,7 @@ msgstr[1] "%(count)s siestes"
 
 #: dashboard/templates/cards/sleep_recent.html:4
 msgid "Recent Sleep"
-msgstr "Compteur de sommeil"
+msgstr "Sommeils récents"
 
 #: dashboard/templates/cards/sleep_recent.html:23
 #, python-format
@@ -2439,7 +2440,8 @@ msgid "Change amount"
 msgstr "Nombre de changements de couches"
 
 #: reports/graphs/diaperchange_intervals.py:56
-#: reports/graphs/diaperchange_types.py:41 reports/graphs/feeding_amounts.py:58
+#: reports/graphs/diaperchange_types.py:41
+#: reports/graphs/feeding_amounts.py:58
 msgid "Total"
 msgstr "Total"
 
@@ -2687,12 +2689,125 @@ msgstr "Percentiles de poids de l'OMS pour les garçons en kg"
 msgid "WHO Weight Percentiles for Girls in kg"
 msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 
+msgid "A user cannot be both read only and caregiver."
+msgstr "Un utilisateur ne peut pas être à la fois en lecture seule et aidant."
+
+msgid "A user cannot be both staff and caregiver."
+msgstr ""
+"Un utilisateur ne peut pas être à la fois membre du personnel et aidant."
+
+msgid "Access expires"
+msgstr "Expiration de l’accès"
+
+msgid "Any JSON value of up to 64 KiB."
+msgstr "Toute valeur JSON jusqu’à 64 Kio."
+
+msgid "App"
+msgstr "Application"
+
+msgid "App data"
+msgstr "Données d’application"
+
+msgid "Arabic"
+msgstr "Arabe"
+
+msgid "Attempts"
+msgstr "Tentatives"
+
+msgid "Caregiver"
+msgstr "Aidant"
+
+msgid "Created"
+msgstr "Créé le"
+
+msgid "Due date"
+msgstr "Date prévue"
+
+msgid "Event ID"
+msgstr "ID de l’événement"
+
+msgid "Indonesian"
+msgstr "Indonésien"
+
+msgid "Last delivery"
+msgstr "Dernière livraison"
+
+msgid "Last error"
+msgstr "Dernière erreur"
+
+msgid "Next attempt"
+msgstr "Prochaine tentative"
+
+msgid "Object ID"
+msgstr "ID de l’objet"
+
+msgid "Percentiles plotted by corrected age"
+msgstr "Percentiles tracés selon l’âge corrigé"
+
+msgid "Secret"
+msgstr "Secret"
+
+msgid "The application the value belongs to, e.g. \"my-app\"."
+msgstr ""
+"L’application à laquelle appartient la valeur, par exemple « my-app »."
+
+msgid "The kind of change, e.g. \"feeding.created\"."
+msgstr "Le type de changement, par exemple « feeding.created »."
+
+msgid "This field may not be null."
+msgstr "Ce champ ne peut pas être nul."
+
+msgid "This timer does not exist."
+msgstr "Ce chronomètre n’existe pas."
+
+msgid "This timer has already been stopped."
+msgstr "Ce chronomètre a déjà été arrêté."
+
+msgid "This timer no longer exists."
+msgstr "Ce chronomètre n’existe plus."
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Updated"
+msgstr "Mis à jour le"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "Value must contain valid Unicode."
+msgstr "La valeur doit contenir de l’Unicode valide."
+
+msgid "Webhook endpoint"
+msgstr "Point de terminaison webhook"
+
+msgid "Webhook endpoints"
+msgstr "Points de terminaison webhook"
+
+msgid "Webhook event"
+msgstr "Événement webhook"
+
+msgid "Webhook events"
+msgstr "Événements webhook"
+
+msgid "You do not have permission to change tags."
+msgstr "Vous n’avez pas la permission de modifier les étiquettes."
+
+msgid "You do not have permission to consume timers."
+msgstr "Vous n’avez pas la permission d’utiliser les chronomètres."
+
+msgid "You do not have permission to create tags."
+msgstr "Vous n’avez pas la permission de créer des étiquettes."
+
+msgid "Your access has expired."
+msgstr "Votre accès a expiré."
+
 #~ msgid ""
 #~ "This setting will only be used when a browser does not support refresh on "
 #~ "focus."
 #~ msgstr ""
-#~ "Ce paramètre ne sera utilisé que lorsqu'un navigateur ne prend pas en "
-#~ "charge l'actualisation lors du focus."
+#~ "Ce paramètre ne sera utilisé que lorsqu'un navigateur ne prend pas en charge"
+#~ " l'actualisation lors du focus."
 
 #~ msgid "1 min."
 #~ msgstr "1 min"
@@ -2741,11 +2856,11 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 #~ msgstr "Administration système"
 
 #~ msgid ""
-#~ "<h1>Are you sure you want to delete <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
+#~ "<h1>Are you sure you want to delete <span class=\"text-"
+#~ "info\">%(object)s</span>?</h1>"
 #~ msgstr ""
-#~ "<h1>Êtes-vous sûr(e) de vouloir supprimer <span class=\"text-info\">%"
-#~ "(object)s</span> ?</h1>"
+#~ "<h1>Êtes-vous sûr(e) de vouloir supprimer <span class=\"text-"
+#~ "info\">%(object)s</span> ?</h1>"
 
 #~ msgid "<h1>Update <span class=\"text-info\">%(object)s</span></h1>"
 #~ msgstr "<h1>Mettre à jour <span class=\"text-info\">%(object)s</span></h1>"
@@ -2758,32 +2873,27 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 
 #~ msgid ""
 #~ "Learn about and predict baby's needs without\n"
-#~ "            (<em>as much</em>) guess work by using Baby Buddy to track "
-#~ "&mdash;"
+#~ "            (<em>as much</em>) guess work by using Baby Buddy to track &mdash;"
 #~ msgstr ""
 #~ "Apprendre et prédire les besoins de bébé devient (<em>un peu plus</em>) "
 #~ "facile avec Baby Buddy &mdash;"
 
 #~ msgid ""
 #~ "As the amount of entries grows, Baby Buddy will help\n"
-#~ "            parents and caregivers to identify small patterns in baby's "
-#~ "habits\n"
-#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly "
-#~ "and\n"
-#~ "            uses a dark theme to help weary moms and dads with 2AM "
-#~ "feedings and\n"
-#~ "            changings. To get started, just click the button below to add "
-#~ "your\n"
+#~ "            parents and caregivers to identify small patterns in baby's habits\n"
+#~ "            using the dashboard and graphs. Baby Buddy is mobile-friendly and\n"
+#~ "            uses a dark theme to help weary moms and dads with 2AM feedings and\n"
+#~ "            changings. To get started, just click the button below to add your\n"
 #~ "            first (or second, third, etc.) child!"
 #~ msgstr ""
-#~ "Au fur et à mesure que le nombre d'entrées augmente, Baby Buddy aidera "
-#~ "les parents et les éducateurs à identifier de petites tendances dans les "
+#~ "Au fur et à mesure que le nombre d'entrées augmente, Baby Buddy aidera les "
+#~ "parents et les éducateurs à identifier de petites tendances dans les "
 #~ "habitudes de bébé avec l'aide du tableau de bord et des graphiques. Baby "
-#~ "Buddy est compatible avec les appareils mobiles et utilise un thème "
-#~ "sombre pour aider les mamans et les papas épuisés qui donnent à manger et "
-#~ "changent leur bébé à 2 heures du matin. Pour commencer, cliquez "
-#~ "simplement sur le bouton ci-dessous pour ajouter votre premier (ou "
-#~ "deuxième, troisième, etc.) enfant !"
+#~ "Buddy est compatible avec les appareils mobiles et utilise un thème sombre "
+#~ "pour aider les mamans et les papas épuisés qui donnent à manger et changent "
+#~ "leur bébé à 2 heures du matin. Pour commencer, cliquez simplement sur le "
+#~ "bouton ci-dessous pour ajouter votre premier (ou deuxième, troisième, etc.) "
+#~ "enfant !"
 
 #~ msgid ""
 #~ "<p class=\"mb-0\"><strong>Oh snap!</strong> The\n"
@@ -2794,38 +2904,29 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 
 #~ msgid ""
 #~ "<p>We've emailed you instructions for setting your\n"
-#~ "            password, if an account exists with the email you entered. "
-#~ "You\n"
+#~ "            password, if an account exists with the email you entered. You\n"
 #~ "            should receive them shortly.</p>\n"
-#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure "
-#~ "you've\n"
+#~ "        <p class=\"mb-0\">If you don't receive an email, please make sure you've\n"
 #~ "            entered the address you registered with, and check your spam\n"
 #~ "            folder.</p>"
 #~ msgstr ""
-#~ "<p>Les instructions pour définir votre mot de passe vous ont été envoyées "
-#~ "par email, si un compte existe avec l'email saisi, vous devriez le "
-#~ "recevoir rapidement.</p>\n"
-#~ "        <p class=\"mb-0\">Si vous ne recevez pas d'e-mail, assurez-vous "
-#~ "d'avoir entré l'adresse avec laquelle vous vous êtes inscrit et vérifiez "
-#~ "votre dossier de courrier indésirable.</p>"
+#~ "<p>Les instructions pour définir votre mot de passe vous ont été envoyées par email, si un compte existe avec l'email saisi, vous devriez le recevoir rapidement.</p>\n"
+#~ "        <p class=\"mb-0\">Si vous ne recevez pas d'e-mail, assurez-vous d'avoir entré l'adresse avec laquelle vous vous êtes inscrit et vérifiez votre dossier de courrier indésirable.</p>"
 
 #~ msgid ""
 #~ "<p class=\"mb-0\">Enter your account email address in the\n"
-#~ "        form below. If the address is valid, you will receive "
-#~ "instructions for\n"
+#~ "        form below. If the address is valid, you will receive instructions for\n"
 #~ "        resetting your password.</p>"
 #~ msgstr ""
-#~ "<p class=\"mb-0\">Entrez l'adresse email de votre compte dans le "
-#~ "formulaire ci-dessous. Si l'adresse est valide, vous recevrez des "
-#~ "instructions pour réinitialiser votre mot de passe.</p>"
+#~ "<p class=\"mb-0\">Entrez l'adresse email de votre compte dans le formulaire "
+#~ "ci-dessous. Si l'adresse est valide, vous recevrez des instructions pour "
+#~ "réinitialiser votre mot de passe.</p>"
 
 #~ msgid "Wet and/or solid is required."
 #~ msgstr "Humide et / ou solide est requis."
 
 #~ msgid "Only \"Bottle\" method is allowed with \"Formula\" type."
-#~ msgstr ""
-#~ "Seule la méthode \"Biberon\" est autorisée avec le type \"Lait "
-#~ "artificiel\"."
+#~ msgstr "Seule la méthode \"Biberon\" est autorisée avec le type \"Lait artificiel\"."
 
 #~ msgid "Add a Change"
 #~ msgstr "Ajouter un changement de couche"
@@ -2894,8 +2995,7 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 #~ msgstr "Il n'y a pas assez de données pour générer ce rapport."
 
 #~ msgid ""
-#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try "
-#~ "again."
+#~ "<strong>Oh snap!</strong> The two passwords did not match. Please try again."
 #~ msgstr ""
 #~ "<strong>Oh non !</strong> Les deux mots de passe ne correspondent pas. "
 #~ "Veuillez réessayer."
@@ -2914,8 +3014,8 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 
 #~ msgid "Are you sure you want to delete %(number)s inactive timer%(plural)s?"
 #~ msgstr ""
-#~ "Voulez-vous vraiment supprimer %(number)s chronomètre%(plural)s  inactif%"
-#~ "(plural)s ?"
+#~ "Voulez-vous vraiment supprimer %(number)s chronomètre%(plural)s  "
+#~ "inactif%(plural)s ?"
 
 #~ msgid "Delete Inactive Timers"
 #~ msgstr "Supprimer les chronomètres inactifs"
@@ -2994,8 +3094,7 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 
 #~ msgid ""
 #~ "Add <samp>%(origin)s</samp> to the <code>CSRF_TRUSTED_ORIGINS</code> "
-#~ "environment variable. If multiple origins are required separate with "
-#~ "commas."
+#~ "environment variable. If multiple origins are required separate with commas."
 #~ msgstr ""
 #~ "Ajoutez <samp>%(origin)s</samp> à la variable d'environnement "
 #~ "<code>CSRF_TRUSTED_ORIGINS</code>. Si plusieurs origines sont requises, "
@@ -3013,8 +3112,7 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 #~ msgid "Are you sure you want to delete %(number)s inactive timer?"
 #~ msgid_plural "Are you sure you want to delete %(number)s inactive timers?"
 #~ msgstr[0] "Voulez-vous vraiment supprimer %(number)s chronomètre inactif ?"
-#~ msgstr[1] ""
-#~ "Voulez-vous vraiment supprimer %(number)s chronomètres inactifs ?"
+#~ msgstr[1] "Voulez-vous vraiment supprimer %(number)s chronomètres inactifs ?"
 
 #~ msgid "%(count)s active timer"
 #~ msgid_plural "%(count)s active timers"
@@ -3022,11 +3120,11 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 #~ msgstr[1] "%(count)s chronomètre%(plural)s actifs"
 
 #~ msgid ""
-#~ "<h1>Are you sure you want to unlock <span class=\"text-info\">%(object)s</"
-#~ "span>?</h1>"
+#~ "<h1>Are you sure you want to unlock <span class=\"text-"
+#~ "info\">%(object)s</span>?</h1>"
 #~ msgstr ""
-#~ "<h1>Êtes-vous sûr(e) de vouloir déverrouiller <span class=\"text-info\">%"
-#~ "(object)s</span> ?</h1>"
+#~ "<h1>Êtes-vous sûr(e) de vouloir déverrouiller <span class=\"text-"
+#~ "info\">%(object)s</span> ?</h1>"
 
 #~ msgid " days ago"
 #~ msgstr "il y a %(key)s jours"
@@ -3035,19 +3133,16 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 #~ msgstr "Température"
 
 #~ msgid ""
-#~ "Nap start min. value %(min)s must be less than nap start min. value %"
-#~ "(max)s."
+#~ "Nap start min. value %(min)s must be less than nap start min. value %(max)s."
 #~ msgstr ""
-#~ "L'heure minimale de début de sieste %(min)s doit être inférieure à "
-#~ "l'heure maximale de début de sieste %(max)s"
+#~ "L'heure minimale de début de sieste %(min)s doit être inférieure à l'heure "
+#~ "maximale de début de sieste %(max)s"
 
 #~ msgid "Temperature: %(temperature).0f"
 #~ msgstr "Température : %(temperature).0f"
 
-#~ msgid ""
-#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
-#~ msgstr ""
-#~ "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+#~ msgid "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
+#~ msgstr "<div class=\"text-center small text-body-secondary\"> %(since)s </div>"
 
 #~ msgid "<b>Diaper Change Intervals</b>"
 #~ msgstr "<b>Fréquence de changement des couches</b>"
@@ -3056,32 +3151,31 @@ msgstr "Percentiles de poids de l'OMS pour les filles en kg"
 #~ msgstr "<b>Fréquence d'alimentation</b>"
 
 #~ msgid ""
-#~ "<h1> Are you sure you want to delete <span class=\"text-info\">%"
-#~ "(object)s</span>? </h1>"
+#~ "<h1> Are you sure you want to delete <span class=\"text-"
+#~ "info\">%(object)s</span>? </h1>"
 #~ msgstr ""
-#~ "<h1>Voulez-vous vraiment supprimer <span class=\"text-info\">%(object)s</"
-#~ "span> ?</h1>\n"
+#~ "<h1>Voulez-vous vraiment supprimer <span class=\"text-"
+#~ "info\">%(object)s</span> ?</h1>\n"
 
 #~ msgid ""
-#~ "<h1> Are you sure you want to unlock <span class=\"text-info\">%"
-#~ "(object)s</span>? </h1>"
+#~ "<h1> Are you sure you want to unlock <span class=\"text-"
+#~ "info\">%(object)s</span>? </h1>"
 #~ msgstr ""
-#~ "<h1>Voulez-vous vraiment déverrouiller <span class=\"text-info\">%"
-#~ "(object)s</span> ?</h1>"
+#~ "<h1>Voulez-vous vraiment déverrouiller <span class=\"text-"
+#~ "info\">%(object)s</span> ?</h1>"
 
 #~ msgid "<h1> Update <span class=\"text-info\">%(object)s</span> </h1>"
 #~ msgstr "<h1>Mettre à jour<span class=\"text-info\">%(object)s</span> </h1>"
 
 #~ msgid "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
-#~ msgstr ""
-#~ "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
+#~ msgstr "<div class=\"text-center small text-body-secondary\">%(since)s</div>"
 
 #~ msgid ""
 #~ "<p class=\"mb-0\">This action will remove the tag from all items it is "
 #~ "currently applied to.</p>"
 #~ msgstr ""
-#~ "<p class=\"mb-0\">Cette action supprimera l'étiquette de tous les "
-#~ "éléments auxquels elle est actuellement associée.</p>"
+#~ "<p class=\"mb-0\">Cette action supprimera l'étiquette de tous les éléments "
+#~ "auxquels elle est actuellement associée.</p>"
 
 #~ msgid "<b>Feeding Pattern</b>"
 #~ msgstr "<b>Rythme alimentaire</b>"
