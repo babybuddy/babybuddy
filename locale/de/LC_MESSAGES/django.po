@@ -55,11 +55,11 @@ msgstr "deaktiviert"
 #: babybuddy/models.py:31 babybuddy/models.py:36 babybuddy/models.py:41
 #: babybuddy/models.py:46 babybuddy/models.py:51 babybuddy/models.py:56
 #: babybuddy/models.py:61 babybuddy/models.py:66
-#, fuzzy, python-format
+#, python-format
 msgid "%(minutes)d minute"
 msgid_plural "%(minutes)d minutes"
-msgstr[0] "%(minutes)s Minute"
-msgstr[1] "%(minutes)s Minuten"
+msgstr[0] "%(minutes)d Minute"
+msgstr[1] "%(minutes)d Minuten"
 
 #: babybuddy/models.py:72
 msgid "Hide Empty Dashboard Cards"
@@ -79,11 +79,11 @@ msgid "show all data"
 msgstr "alle Daten anzeigen"
 
 #: babybuddy/models.py:86 babybuddy/models.py:90 babybuddy/models.py:94
-#, fuzzy, python-format
+#, python-format
 msgid "%(days)d day"
 msgid_plural "%(days)d days"
-msgstr[0] "Vor %(days_ago)s Tagen"
-msgstr[1] "Vor %(days_ago)s Tagen"
+msgstr[0] "%(days)d Tag"
+msgstr[1] "%(days)d Tage"
 
 #: babybuddy/models.py:98 babybuddy/models.py:102
 #, python-format
@@ -102,9 +102,9 @@ msgstr "Zeitzone"
 
 #: babybuddy/models.py:122 babybuddy/models.py:123 babybuddy/models.py:124
 #: babybuddy/models.py:125 babybuddy/models.py:126
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d Per Page"
-msgstr "%(count)s Timer pro Seite"
+msgstr "%(count)d pro Seite"
 
 #: babybuddy/models.py:127
 msgid "Show All"
@@ -141,13 +141,11 @@ msgstr "Chinesisch (vereinfacht)"
 
 #: babybuddy/settings/base.py:199
 msgid "Chinese (traditional)"
-msgstr ""
+msgstr "Chinesisch (traditionell)"
 
 #: babybuddy/settings/base.py:200
-#, fuzzy
-#| msgid "Chinese (simplified)"
 msgid "Chinese (Taiwan)"
-msgstr "Chinesisch (vereinfacht)"
+msgstr "Chinesisch (Taiwan)"
 
 #: babybuddy/settings/base.py:201
 msgid "Danish"
@@ -301,17 +299,13 @@ msgstr "Speichern"
 #: babybuddy/templates/babybuddy/messages.html:24
 #: babybuddy/templates/babybuddy/user_settings_form.html:18
 #: babybuddy/templates/babybuddy/user_settings_form.html:23
-#, fuzzy
 msgid "Error"
 msgstr "Fehler"
 
 #: babybuddy/templates/babybuddy/messages.html:25
 #: babybuddy/templates/babybuddy/user_settings_form.html:23
-#, fuzzy
 msgid "Some fields have errors. See below for details."
-msgstr ""
-"<strong>Fehler:</strong> Gewisse Felder sind fehlerhaft. Details sind unten "
-"ersichtlich."
+msgstr "Einige Felder sind fehlerhaft. Details siehe unten."
 
 #: babybuddy/templates/babybuddy/nav-dropdown.html:50 core/models.py:286
 #: core/models.py:290
@@ -887,16 +881,10 @@ msgid "Welcome to Baby Buddy!"
 msgstr "Willkommen bei Baby Buddy!"
 
 #: babybuddy/templates/babybuddy/welcome.html:14
-#, fuzzy
-#| msgid ""
-#| "Learn about and predict baby's needs without (<em>as much</em>) guess "
-#| "work by using Baby Buddy to track &mdash;"
 msgid ""
 "Learn about and predict baby's needs without (<em>as much</em>) guess work "
 "by using Baby Buddy to track —"
-msgstr ""
-"Lerne und sehe die Bedürfnisse deines Babys voraus, ohne (<em>allzu viel</"
-"em>)Spekulation, indem du Baby Buddy verwendest &mdash;"
+msgstr "Lerne die Bedürfnisse deines Babys kennen und sieh sie ohne (<em>allzu viel</em>) Rätselraten voraus, indem du mit Baby Buddy Folgendes festhältst —"
 
 #: babybuddy/templates/babybuddy/welcome.html:27 core/models.py:287
 #: core/templates/core/diaperchange_confirm_delete.html:8
@@ -957,22 +945,20 @@ msgid "How to Fix"
 msgstr "Wie reparieren"
 
 #: babybuddy/templates/error/403_csrf_bad_origin.html:11
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Add %(value)s to the %(variable)s environment variable. If multiple origins "
 "are required separate with commas."
-msgstr ""
-"Füge <samp>%(origin)s</samp> zur <code>CSRF_TRUSTED_ORIGINS</code> "
-"Umgebungsvariable hinzu. Teile mehrere Ursprünge mit Kommas."
+msgstr "Füge %(value)s zur Umgebungsvariable %(variable)s hinzu. Trenne mehrere Ursprünge mit Kommas."
 
 #: babybuddy/templates/error/404.html:4 babybuddy/templates/error/404.html:7
 msgid "Page Not Found"
 msgstr "Seite nicht gefunden"
 
 #: babybuddy/templates/error/404.html:9
-#, fuzzy, python-format
+#, python-format
 msgid "The path %(path)s does not exist."
-msgstr "Der Pfad <code>%(request_path)s</code> existiert nicht."
+msgstr "Der Pfad %(path)s existiert nicht."
 
 #: babybuddy/templates/error/500.html:4 babybuddy/templates/error/500.html:7
 msgid "Server Error"
@@ -1086,16 +1072,14 @@ msgstr ""
 "Adresse gültig ist, erhältst du Anweisungen um das Passwort zurückzusetzen."
 
 #: babybuddy/templatetags/babybuddy.py:94
-#, fuzzy, python-format
+#, python-format
 msgid "Are you sure you want to delete %(name)s?"
-msgstr ""
-"Bist du dicher, dass du %(number)s inaktive Timer%(plural)s löschen möchtest?"
+msgstr "Bist du sicher, dass du %(name)s löschen möchtest?"
 
 #: babybuddy/templatetags/babybuddy.py:104
-#, fuzzy, python-format
+#, python-format
 msgid "Are you sure you want to unlock %(name)s?"
-msgstr ""
-"Bist du dicher, dass du %(number)s inaktive Timer%(plural)s löschen möchtest?"
+msgstr "Bist du sicher, dass du %(name)s entsperren möchtest?"
 
 #: babybuddy/views.py:55
 msgid "Forbidden"
@@ -1146,12 +1130,10 @@ msgstr ""
 "als der minimale Wert für den Beginn des Nickerchens %(min)s."
 
 #: core/fields.py:27
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Nap start min. value %(min)s must be less than nap start max. value %(max)s."
-msgstr ""
-"Der minimale Wert für den Beginn des Nickerchens %(min)s muss kleiner sein "
-"als der minimale Wert für den Beginn des Nickerchens %(max)s."
+msgstr "Der minimale Wert für den Beginn des Nickerchens %(min)s muss kleiner sein als der maximale Wert für den Beginn des Nickerchens %(max)s."
 
 #: core/filters.py:11 core/models.py:122 core/models.py:141
 msgid "Tag"
@@ -1287,25 +1269,23 @@ msgstr "Braun"
 
 #: core/models.py:267
 msgid "Gray"
-msgstr ""
+msgstr "Grau"
 
 #: core/models.py:268
 msgid "Green"
 msgstr "Grün"
 
 #: core/models.py:269
-#, fuzzy
-#| msgid "Change"
 msgid "Orange"
-msgstr "Wechsel"
+msgstr "Orange"
 
 #: core/models.py:270
 msgid "Red"
-msgstr ""
+msgstr "Rot"
 
 #: core/models.py:271
 msgid "White"
-msgstr ""
+msgstr "Weiß"
 
 #: core/models.py:272
 msgid "Yellow"
@@ -1580,9 +1560,9 @@ msgstr "Inhalte"
 #: dashboard/templates/cards/pumping_last.html:9
 #: dashboard/templates/cards/sleep_last.html:9
 #: dashboard/templates/cards/tummytime_last.html:9
-#, fuzzy, python-format
+#, python-format
 msgid "%(time_ago)s ago"
-msgstr "vor %(time)s"
+msgstr "vor %(time_ago)s"
 
 #: core/templates/core/diaperchange_list.html:93
 msgid "No diaper changes found."
@@ -1773,12 +1753,9 @@ msgstr[0] "Es ist 1 Eintrag mit diesem Tag getaggt,"
 msgstr[1] "Es sind %(count)s Einträge mit diesem Tag getaggt."
 
 #: core/templates/core/tag_confirm_delete.html:29
-#, fuzzy
 msgid ""
 "This action will remove the tag from all items it is currently applied to."
-msgstr ""
-"<p class=\"mb-0\">Diese Aktion wird den Tag von allen Einträgen entfernen, "
-"bei denen er aktuell hinzugefügt ist.</p>"
+msgstr "Diese Aktion entfernt den Tag von allen Einträgen, denen er aktuell zugewiesen ist."
 
 #: core/templates/core/tag_confirm_delete.html:35
 msgid "Delete Tag"
@@ -1832,17 +1809,14 @@ msgid "Tagged Activities"
 msgstr "Aktivitäten mit Tag"
 
 #: core/templates/core/tag_detail.html:90
-#, fuzzy
 msgid "Pumpings"
-msgstr "Abpumpen"
+msgstr "Abpumpvorgänge"
 
 #: core/templates/core/tag_detail.html:95
-#, fuzzy
 msgid "Sleeps"
-msgstr "Schlafen"
+msgstr "Schlafphasen"
 
 #: core/templates/core/tag_detail.html:100
-#, fuzzy
 msgid "Tummy Times"
 msgstr "Bauchzeiten"
 
@@ -2093,9 +2067,9 @@ msgid "%(child)s finished feeding."
 msgstr "%(child)s hat fertig gegessen."
 
 #: core/timeline.py:203
-#, fuzzy, python-format
+#, python-format
 msgid "%(child)s had a feeding."
-msgstr "%(child)s hat begonnen zu essen."
+msgstr "%(child)s hat gegessen."
 
 #: core/timeline.py:225
 #, python-format
@@ -2259,22 +2233,16 @@ msgid "Next dose at %(next_time)s"
 msgstr "Nächste Verabreichung um %(next_time)s"
 
 #: dashboard/templates/cards/notes_recent.html:4
-#, fuzzy
-#| msgid "Recent Sleep"
 msgid "Recent Notes"
-msgstr "Kürzlicher Schlaf"
+msgstr "Neueste Notizen"
 
 #: dashboard/templates/cards/notes_recent.html:8
-#, fuzzy
-#| msgid "most recent"
 msgid "recent"
-msgstr "letztes Mal"
+msgstr "zuletzt"
 
 #: dashboard/templates/cards/notes_recent.html:23
-#, fuzzy
-#| msgid "Notes"
 msgid "No notes"
-msgstr "Notizen"
+msgstr "Keine Notizen"
 
 #: dashboard/templates/cards/pumping_last.html:4
 msgid "Last Pumping"
@@ -2476,7 +2444,6 @@ msgid "Number of changes"
 msgstr "Anzahl Wechsel"
 
 #: reports/graphs/feeding_amounts.py:69
-#, fuzzy
 msgid "Total Feeding Amount by Type"
 msgstr "Gesamtnahrungsmenge pro Typ"
 
@@ -2512,7 +2479,6 @@ msgid "Interval"
 msgstr "Intervall"
 
 #: reports/graphs/feeding_intervals.py:41
-#, fuzzy
 msgid "Feeding intervals"
 msgstr "Mahlzeitenintervalle"
 
@@ -2524,7 +2490,6 @@ msgstr "Mahlzeitenintervall (Stunden)"
 #: reports/templates/reports/feeding_pattern.html:4
 #: reports/templates/reports/feeding_pattern.html:9
 #: reports/templates/reports/report_list.html:37
-#, fuzzy
 msgid "Feeding Pattern"
 msgstr "Mahlzeitenrhythmus"
 
@@ -2573,9 +2538,8 @@ msgid "Medication interval (hours)"
 msgstr "Einnahmeintervall (Stunden)"
 
 #: reports/graphs/pumping_amounts.py:59
-#, fuzzy
 msgid "Total Pumping Amount"
-msgstr "<b>Gesamte abgepumpte Menge</b>"
+msgstr "Gesamte abgepumpte Menge"
 
 #: reports/graphs/pumping_amounts.py:62
 msgid "Pumping Amount"
