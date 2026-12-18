@@ -37,6 +37,7 @@ class APIRoutingTests(SimpleTestCase):
                 "/api/v2/app-releases/{release_id}/status/",
                 "/api/v2/app-releases/{release_id}/download/",
                 "/api/v2/health/",
+                "/api/v2/mcp/",
                 "/api/v2/offline/capabilities/",
                 "/api/v2/offline/operations/{key}/",
                 "/api/v2/children/{child_id}/diaper-inventory/",
@@ -116,6 +117,24 @@ class APIRoutingTests(SimpleTestCase):
         )
         self.assertIn("200", schema["paths"]["/api/v2/health/"]["get"]["responses"])
         self.assertEqual(reverse("api:openapi-schema"), "/api/schema")
+
+    def test_mcp_documents_one_bearer_authenticated_json_endpoint(self):
+        schema = self.client.get("/api/v2/openapi.json").json()
+        path = reverse("api-v2:mcp")
+        alias = reverse("api-v2:mcp-no-slash")
+        self.assertEqual(path, "/api/v2/mcp/")
+        self.assertEqual(alias, path.rstrip("/"))
+        self.assertNotIn(alias, schema["paths"])
+        self.assertEqual(set(schema["paths"][path]), {"post"})
+        operation = schema["paths"][path]["post"]
+        self.assertEqual(operation["security"], [{"Token": []}])
+        self.assertEqual(
+            schema["components"]["securitySchemes"]["Token"],
+            {"type": "http", "scheme": "bearer"},
+        )
+        body = operation["requestBody"]
+        self.assertTrue(body["required"])
+        self.assertIn("application/json", body["content"])
 
     def test_documentation_is_available_under_the_new_prefix(self):
         response = self.client.get("/api/v2/docs")
