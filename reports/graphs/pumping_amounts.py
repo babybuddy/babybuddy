@@ -21,7 +21,7 @@ def pumping_amounts(objects):
     date_totals = {}
     for object in objects:
         date_s = timezone.localtime(object.start)
-        date_s = str(date_s.date())
+        date_s = date_s.date()
         if curr_date != date_s:
             date_totals[date_s] = 0.0
             curr_date = date_s
@@ -32,7 +32,7 @@ def pumping_amounts(objects):
     index_x, index_y = 0, -1
     for object in objects:
         date_s = timezone.localtime(object.start)
-        date_s = str(date_s.date())
+        date_s = date_s.date()
         if date_s not in dates:
             dates.append(date_s)
             index_y += 1
@@ -58,6 +58,9 @@ def pumping_amounts(objects):
     layout_args = utils.default_graph_layout_options()
     layout_args["title"] = "<b>" + _("Total Pumping Amount") + "</b>"
     layout_args["xaxis"]["title"] = _("Date")
+    layout_args["xaxis"]["type"] = "date"
+    layout_args["xaxis"]["autorange"] = True
+    layout_args["xaxis"]["autorangeoptions"] = utils.autorangeoptions(dates[::-1])
     layout_args["xaxis"]["rangeselector"] = utils.rangeselector_date()
     layout_args["yaxis"]["title"] = _("Pumping Amount")
 
