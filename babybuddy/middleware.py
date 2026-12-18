@@ -20,7 +20,7 @@ from django.http import (
 )
 from django.urls.base import set_script_prefix, get_script_prefix
 
-from .models import access_expired
+from .models import access_expired, activate_user_timezone
 
 
 class UserLanguageMiddleware:
@@ -64,13 +64,15 @@ class UserTimezoneMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        user = request.user
-        if hasattr(user, "settings") and user.settings.timezone:
-            try:
-                timezone.activate(user.settings.timezone)
-            except ValueError:
-                pass
-        return self.get_response(request)
+        activate_user_timezone(request.user)
+        try:
+            return self.get_response(request)
+        finally:
+            # The active timezone is thread-local. Always reset it so it
+            # does not leak into the next request on this thread, e.g. a
+            # token-authenticated API request, which this middleware cannot
+            # identify because DRF authentication runs inside the view.
+            timezone.deactivate()
 
 
 class RollingSessionMiddleware:
