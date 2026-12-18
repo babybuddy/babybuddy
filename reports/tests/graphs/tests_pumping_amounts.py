@@ -31,3 +31,4 @@ class PumpingAmountsTestCase(TestCase):
         html, js = pumping_amounts(models.Pumping.objects.filter(child=c))
         self.assertIsNotNone(html)
         self.assertIsNotNone(js)
+        self.assertIn("maxallowed", js)
