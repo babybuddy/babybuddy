@@ -168,6 +168,28 @@ class Settings(models.Model):
         return None
 
 
+def activate_user_timezone(user):
+    """
+    Activate the user's configured timezone, if any.
+
+    The active timezone is thread-local, so callers must deactivate it when
+    the request finishes (see ``UserTimezoneMiddleware``); otherwise it leaks
+    into the next request served by the same thread.
+    :param user: The user to check.
+    """
+    try:
+        user_timezone = user.settings.timezone
+    except (AttributeError, Settings.DoesNotExist):
+        return
+    if user_timezone:
+        try:
+            timezone.activate(user_timezone)
+        except (KeyError, ValueError):
+            # An unknown timezone name must not break the request; the
+            # default timezone stays active.
+            pass
+
+
 def access_expired(user):
     """
     Check if a user's access has expired.

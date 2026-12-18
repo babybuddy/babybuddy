@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import json
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from babybuddy.models import get_user_model
 from api import serializers
@@ -471,7 +472,15 @@ class BMIAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         obj = self.model.objects.get(pk=response.data["id"])
         self.assertEqual(str(obj.bmi), data["bmi"])
-        self.assertEqual(str(obj.date), timezone.localdate().strftime("%Y-%m-%d"))
+        # The default date is "today" in the logged-in user's timezone,
+        # which the middleware activates only for the request itself.
+        admin_timezone = ZoneInfo(
+            get_user_model().objects.get(username="admin").settings.timezone
+        )
+        self.assertEqual(
+            str(obj.date),
+            timezone.localdate(timezone=admin_timezone).strftime("%Y-%m-%d"),
+        )
 
     def test_patch(self):
         endpoint = "{}{}/".format(self.endpoint, 2)
@@ -771,7 +780,15 @@ class HeadCircumferenceAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         obj = self.model.objects.get(pk=response.data["id"])
         self.assertEqual(str(obj.head_circumference), data["head_circumference"])
-        self.assertEqual(str(obj.date), timezone.localdate().strftime("%Y-%m-%d"))
+        # The default date is "today" in the logged-in user's timezone,
+        # which the middleware activates only for the request itself.
+        admin_timezone = ZoneInfo(
+            get_user_model().objects.get(username="admin").settings.timezone
+        )
+        self.assertEqual(
+            str(obj.date),
+            timezone.localdate(timezone=admin_timezone).strftime("%Y-%m-%d"),
+        )
 
     def test_patch(self):
         endpoint = "{}{}/".format(self.endpoint, 2)
@@ -821,7 +838,15 @@ class HeightAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         obj = self.model.objects.get(pk=response.data["id"])
         self.assertEqual(str(obj.height), data["height"])
-        self.assertEqual(str(obj.date), timezone.localdate().strftime("%Y-%m-%d"))
+        # The default date is "today" in the logged-in user's timezone,
+        # which the middleware activates only for the request itself.
+        admin_timezone = ZoneInfo(
+            get_user_model().objects.get(username="admin").settings.timezone
+        )
+        self.assertEqual(
+            str(obj.date),
+            timezone.localdate(timezone=admin_timezone).strftime("%Y-%m-%d"),
+        )
 
     def test_patch(self):
         endpoint = "{}{}/".format(self.endpoint, 2)
