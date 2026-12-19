@@ -112,6 +112,7 @@ class AccessExpiryTestCase(APITestCase):
                 "dashboard_refresh_rate": "",
                 "dashboard_hide_empty": False,
                 "dashboard_hide_age": "",
+                "statistics_combine_window": "",
                 "language": "en-US",
                 "timezone": "UTC",
                 "pagination_count": 25,

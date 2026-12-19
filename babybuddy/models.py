@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import operator
 import zoneinfo
 
 from django.conf import settings
@@ -7,6 +8,7 @@ from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
+from django.utils.functional import lazy
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext_lazy
@@ -100,6 +102,78 @@ class Settings(models.Model):
             (
                 timezone.timedelta(weeks=4),
                 ngettext_lazy("%(weeks)d week", "%(weeks)d weeks", 4) % {"weeks": 4},
+            ),
+        ],
+    )
+    statistics_combine_window = models.DurationField(
+        verbose_name=_("Statistics combine window"),
+        help_text=_(
+            "Feedings and diaper changes within this much time of each other "
+            "are combined when calculating the average frequencies shown in "
+            "the Statistics card, e.g. a bottle feeding followed shortly by "
+            "a breastfeeding. Disabled by default: each entry counts on its "
+            "own unless a window is chosen."
+        ),
+        blank=True,
+        null=True,
+        default=None,
+        choices=[
+            (None, _("disabled")),
+            (
+                timezone.timedelta(minutes=5),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(minutes)d minute", "%(minutes)d minutes", 5),
+                    {"minutes": 5},
+                ),
+            ),
+            (
+                timezone.timedelta(minutes=10),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(minutes)d minute", "%(minutes)d minutes", 10),
+                    {"minutes": 10},
+                ),
+            ),
+            (
+                timezone.timedelta(minutes=15),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(minutes)d minute", "%(minutes)d minutes", 15),
+                    {"minutes": 15},
+                ),
+            ),
+            (
+                timezone.timedelta(minutes=20),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(minutes)d minute", "%(minutes)d minutes", 20),
+                    {"minutes": 20},
+                ),
+            ),
+            (
+                timezone.timedelta(minutes=30),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(minutes)d minute", "%(minutes)d minutes", 30),
+                    {"minutes": 30},
+                ),
+            ),
+            (
+                timezone.timedelta(minutes=45),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(minutes)d minute", "%(minutes)d minutes", 45),
+                    {"minutes": 45},
+                ),
+            ),
+            (
+                timezone.timedelta(hours=1),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(hours)d hour", "%(hours)d hours", 1),
+                    {"hours": 1},
+                ),
+            ),
+            (
+                timezone.timedelta(hours=2),
+                lazy(operator.mod, str)(
+                    ngettext_lazy("%(hours)d hour", "%(hours)d hours", 2),
+                    {"hours": 2},
+                ),
             ),
         ],
     )

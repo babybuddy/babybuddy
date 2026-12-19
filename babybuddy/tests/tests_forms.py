@@ -473,6 +473,62 @@ class FormsTestCase(TestCase):
             self.user.settings.dashboard_hide_age, datetime.timedelta(days=1)
         )
 
+    def test_user_settings_statistics_combine_window(self):
+        self.c.login(**self.credentials)
+
+        params = self.settings_template.copy()
+        params["statistics_combine_window"] = "0:15:00"
+
+        page = self.c.post("/user/settings/", data=params, follow=True)
+        self.assertEqual(page.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertEqual(
+            self.user.settings.statistics_combine_window,
+            datetime.timedelta(minutes=15),
+        )
+
+    def test_user_settings_page_shows_combine_window(self):
+        self.c.login(**self.credentials)
+
+        page = self.c.get("/user/settings/")
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, "Statistics combine window")
+        self.assertContains(page, 'name="statistics_combine_window"')
+
+    def test_user_settings_statistics_combine_window_disabled(self):
+        self.c.login(**self.credentials)
+
+        # A previously chosen window is cleared by submitting the disabled
+        # option (which posts an empty value).
+        self.user.settings.statistics_combine_window = datetime.timedelta(minutes=15)
+        self.user.settings.save()
+
+        params = self.settings_template.copy()
+        params["statistics_combine_window"] = ""
+
+        page = self.c.post("/user/settings/", data=params, follow=True)
+        self.assertEqual(page.status_code, 200)
+        self.user.settings.refresh_from_db()
+        self.assertIsNone(self.user.settings.statistics_combine_window)
+
+    def test_user_settings_statistics_combine_window_invalid(self):
+        self.c.login(**self.credentials)
+
+        # "0:07:00" is not one of the offered choices, so the form must
+        # reject it and leave the stored value untouched.
+        params = self.settings_template.copy()
+        params["statistics_combine_window"] = "0:07:00"
+
+        page = self.c.post("/user/settings/", data=params, follow=True)
+        self.assertEqual(page.status_code, 200)
+        self.assertFormError(
+            page.context["settings_form"],
+            "statistics_combine_window",
+            "Select a valid choice. 0:07:00 is not one of the available choices.",
+        )
+        self.user.settings.refresh_from_db()
+        self.assertIsNone(self.user.settings.statistics_combine_window)
+
     def test_csrf_error_handling(self):
         c = HttpClient(enforce_csrf_checks=True)
         c.login(**self.credentials)

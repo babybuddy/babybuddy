@@ -2,6 +2,7 @@
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
+from django.utils import timezone
 
 from babybuddy.models import Settings
 
@@ -23,3 +24,16 @@ class SettingsTestCase(TestCase):
         user.settings.language = "fr"
         user.save()
         self.assertEqual(user.settings.language, "fr")
+
+    def test_statistics_combine_window(self):
+        credentials = {"username": "Combine", "password": "User"}
+        user = get_user_model().objects.create_user(is_superuser=True, **credentials)
+        # The field defaults to disabled: combining is off unless chosen.
+        self.assertIsNone(user.settings.statistics_combine_window)
+
+        user.settings.statistics_combine_window = timezone.timedelta(minutes=15)
+        user.save()
+        user.settings.refresh_from_db()
+        self.assertEqual(
+            user.settings.statistics_combine_window, timezone.timedelta(minutes=15)
+        )

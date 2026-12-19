@@ -20,6 +20,7 @@ class SettingsInline(admin.StackedInline):
                     "dashboard_refresh_rate",
                     "dashboard_hide_empty",
                     "dashboard_hide_age",
+                    "statistics_combine_window",
                 )
             },
         ),
