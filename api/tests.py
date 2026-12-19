@@ -608,6 +608,7 @@ class DiaperChangeAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "color": "",
                 "amount": 2.25,
                 "notes": "stinky",
+                "reusable": False,
                 "tags": [],
             },
         )
