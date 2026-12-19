@@ -11,6 +11,7 @@ import collections
 
 from core import models
 from core.templatetags.misc import feeding_time_diff_base
+from core.utils import timezone_aware_duration
 
 register = template.Library()
 
@@ -45,6 +46,15 @@ def _filter_data_age(context, keyword="end"):
         start_time = now - context["request"].user.settings.dashboard_hide_age
         filter[keyword + "__range"] = (start_time, now)
     return filter
+
+
+def _combine_window(context):
+    """
+    The maximum gap between two consecutive feedings or diaper changes for
+    them to be combined into a single event when calculating average
+    frequencies. None disables combining, and every entry counts on its own.
+    """
+    return context["request"].user.settings.statistics_combine_window
 
 
 @register.inclusion_tag("cards/diaperchange_last.html", takes_context=True)
@@ -492,7 +502,9 @@ def card_statistics(context, child):
     stats = []
 
     changes = (
-        _diaperchange_statistics(child) if _can_view(context, "diaperchange") else None
+        _diaperchange_statistics(child, _combine_window(context))
+        if _can_view(context, "diaperchange")
+        else None
     )
     if changes:
         for item in changes:
@@ -504,7 +516,11 @@ def card_statistics(context, child):
                 }
             )
 
-    feedings = _feeding_statistics(child) if _can_view(context, "feeding") else None
+    feedings = (
+        _feeding_statistics(child, _combine_window(context))
+        if _can_view(context, "feeding")
+        else None
+    )
     if feedings:
         for item in feedings:
             stats.append(
@@ -598,10 +614,13 @@ def card_statistics(context, child):
     return {"stats": stats, "empty": empty, "hide_empty": _hide_empty(context)}
 
 
-def _diaperchange_statistics(child):
+def _diaperchange_statistics(child, combine_window=None):
     """
     Averaged Diaper Change data.
     :param child: an instance of the Child model.
+    :param combine_window: consecutive diaper changes starting within this
+        gap of each other are combined into a single event and the interval
+        between them is not counted. None disables combining.
     :returns: a dictionary of statistics.
     """
     changes = [
@@ -630,13 +649,13 @@ def _diaperchange_statistics(child):
 
     for instance in instances:
         if last_instance:
-            for timespan in changes:
-                last_time = timezone.localtime(last_instance.time)
-                if timespan["start"] is None or last_time > timespan["start"]:
-                    timespan["btwn_total"] += (
-                        timezone.localtime(instance.time) - last_time
-                    )
-                    timespan["btwn_count"] += 1
+            last_time = timezone.localtime(last_instance.time)
+            gap = timezone_aware_duration(last_instance.time, instance.time)
+            if combine_window is None or gap > combine_window:
+                for timespan in changes:
+                    if timespan["start"] is None or last_time > timespan["start"]:
+                        timespan["btwn_total"] += gap
+                        timespan["btwn_count"] += 1
         last_instance = instance
 
     for timespan in changes:
@@ -645,10 +664,13 @@ def _diaperchange_statistics(child):
     return changes
 
 
-def _feeding_statistics(child):
+def _feeding_statistics(child, combine_window=None):
     """
     Averaged Feeding data.
     :param child: an instance of the Child model.
+    :param combine_window: consecutive feedings starting within this gap of
+        the previous feeding ending are combined into a single event and the
+        interval between them is not counted. None disables combining.
     :returns: a dictionary of statistics.
     """
     feedings = [
@@ -674,16 +696,37 @@ def _feeding_statistics(child):
     if len(instances) == 0:
         return False
     last_instance = None
+    # Latest end of the current combining session. Feeding sessions can
+    # contain entries that end at different times (e.g. a short bottle logged
+    # inside a longer breastfeed), so the gap to the next feeding must be
+    # measured from the session's LATEST end, not the previous row's end.
+    session_end = None
 
     for instance in instances:
         if last_instance:
-            for timespan in feedings:
-                start = timezone.localtime(instance.start)
-                last_start = timezone.localtime(last_instance.start)
-                last_end = timezone.localtime(last_instance.end)
-                if timespan["start"] is None or last_start > timespan["start"]:
-                    timespan["btwn_total"] += start - last_end
-                    timespan["btwn_count"] += 1
+            last_start = timezone.localtime(last_instance.start)
+            if combine_window is None:
+                # Disabled: reference the previous instance's end exactly as
+                # before this feature, but measure the elapsed gap in UTC so a
+                # daylight-saving change cannot skew it.
+                gap = timezone_aware_duration(last_instance.end, instance.start)
+                combined = False
+            else:
+                # Enabled: measure from the session's latest end so a nested
+                # feeding cannot pull the reference backward.
+                gap = timezone_aware_duration(session_end, instance.start)
+                combined = gap <= combine_window
+                if combined:
+                    session_end = max(session_end, instance.end)
+            if not combined:
+                for timespan in feedings:
+                    if timespan["start"] is None or last_start > timespan["start"]:
+                        timespan["btwn_total"] += gap
+                        timespan["btwn_count"] += 1
+                # Counted (or the first of a new session): start a fresh one.
+                session_end = instance.end
+        else:
+            session_end = instance.end
         last_instance = instance
 
     for timespan in feedings:
