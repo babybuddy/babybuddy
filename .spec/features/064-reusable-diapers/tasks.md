@@ -35,3 +35,17 @@ PostgreSQL. Medição separada: 38 testes unitários aprovados, `coverage run
 18/18 linhas executáveis alteradas cobertas (100%), incluindo migração.
 Nenhum cálculo clínico novo; o consumo de estoque exclui reutilizáveis.
 Publicação e verificação do servidor em andamento.
+
+Tag v3.8.3 publicada no commit 1649e805. Workflow Container Release
+50476831794 concluiu imagem e implantação com sucesso. API /api/v2/health/
+retornou 200 e status ok após implantação. Teste de contrato DRF atualizado no
+commit fe748505 para o campo adicional: 8 testes DiaperChangeAPITestCase passaram.
+A matriz completa foi reiniciada em 50477268154. Consulta autenticada de produção
+não validada: credencial configurada retornou 401; nenhum registro familiar criado.
+O aplicativo já oferecia esta opção antes do servidor. Para entregas futuras com
+dependência de API, publicar e verificar o suporte do servidor antes de distribuir
+o aplicativo que expõe a função.
+
+CI 50477268154: lint e suíte completa aprovados nas quatro versões de Python
+3.11, 3.12, 3.13 e 3.14. Publicação do servidor concluída; teste de salvamento
+na conta de produção permanece não realizado por falta de acesso autenticado.

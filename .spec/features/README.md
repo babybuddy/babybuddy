@@ -134,4 +134,4 @@ scope may be recorded as `draft`, with explicit open questions.
 
 - [064 — ChatGPT MCP Authorization](064-chatgpt-mcp-authorization/spec.md) — OAuth com consentimento para o MCP.
 
-- [064 — Reusable Diapers](064-reusable-diapers/spec.md): suporte à fralda ecológica no servidor, sem consumir estoque de descartáveis; publicação em andamento.
+- [064 — Reusable Diapers](064-reusable-diapers/spec.md): suporte à fralda ecológica no servidor, sem consumir estoque de descartáveis; API 3.8.3 publicada, testes completos aprovados.
