@@ -96,7 +96,7 @@ def projection(child_id):
     now = timezone.now()
     # Earliest observation defines the first partial day; all observations are
     # needed only within the bounded window for counts.
-    entries = DiaperChange.objects.filter(child=child, time__lte=now)
+    entries = DiaperChange.objects.filter(child=child, time__lte=now, reusable=False)
     first = entries.order_by("time").values_list("time", flat=True).first()
     times = list(
         entries.filter(time__gte=now - timezone.timedelta(days=16)).values_list(

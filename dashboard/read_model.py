@@ -29,6 +29,7 @@ SOURCES = (
     ("notes", models.Note, "time", "note"),
 )
 VALUE_FIELDS = (
+    "reusable",
     "rash_cream",
     "rash_severity",
     "intensity",

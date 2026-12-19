@@ -69,6 +69,24 @@ class BathCareIntegration(TestCase):
             403,
         )
 
+    def test_reusable_diaper_and_legacy_edit(self):
+        values = {
+            "child": self.child.pk,
+            "time": (timezone.now() - timedelta(minutes=1)).isoformat(),
+            "wet": True,
+            "solid": False,
+            "reusable": True,
+        }
+        response = self.post("changes", values)
+        self.assertEqual(response.status_code, 200, response.content)
+        pk = response.json()["id"]
+        self.assertTrue(DiaperChange.objects.get(pk=pk).reusable)
+        del values["reusable"]
+        self.assertEqual(self.post("changes", values, f"{pk}/").status_code, 200)
+        self.assertTrue(DiaperChange.objects.get(pk=pk).reusable)
+        values["reusable"] = "invalid"
+        self.assertEqual(self.post("changes", values).status_code, 422)
+
     def test_diaper_new_and_legacy_payloads(self):
         values = {
             "child": self.child.pk,

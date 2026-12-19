@@ -37,6 +37,23 @@ class BathCareUnits(SimpleTestCase):
             bath.time = None
             bath.clean()
 
+    def test_reusable_default_choice_and_omitted_edit(self):
+        for data, expected in [
+            ({}, False),
+            ({"reusable": True}, True),
+            ({"reusable": "false"}, False),
+        ]:
+            form = CreamForm(data)
+            self.assertTrue(form.is_valid(), form.errors)
+            self.assertIs(form.cleaned_data["reusable"], expected)
+        form = CreamForm({}, instance=DiaperChange(pk=1, reusable=True))
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertTrue(form.cleaned_data["reusable"])
+        from importlib import import_module
+
+        migration = import_module("core.migrations.0064_diaperchange_reusable")
+        self.assertIs(migration.Migration.operations[0].field.default, False)
+
     def test_cream_choices_unknown_and_historical_values(self):
         self.assertEqual(CreamForm().initial["rash_cream"], "false")
         self.assertEqual(

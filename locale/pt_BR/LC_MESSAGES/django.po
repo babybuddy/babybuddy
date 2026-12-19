@@ -6934,3 +6934,6 @@ msgstr "Consultar os dados do Baby Buddy disponíveis para sua conta"
 
 msgid "Keep this connection active"
 msgstr "Manter esta conexão ativa"
+
+msgid "Reusable diaper"
+msgstr "Fralda ecológica"

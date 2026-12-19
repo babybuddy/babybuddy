@@ -56,3 +56,18 @@ class DiaperCareFields(forms.Form):
         if "rash_cream" not in self.data and self.instance.pk:
             return self.instance.rash_cream
         return self.cleaned_data["rash_cream"]
+
+    reusable = CreamChoiceField(
+        label=_("Reusable diaper"),
+        choices=[("false", _("No")), ("true", _("Yes"))],
+        coerce=cream_value,
+        empty_value=False,
+        required=False,
+        initial="false",
+        widget=PillRadioSelect,
+    )
+
+    def clean_reusable(self):
+        if "reusable" not in self.data and self.instance.pk:
+            return self.instance.reusable
+        return self.cleaned_data["reusable"]

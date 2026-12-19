@@ -264,6 +264,7 @@ class TrackingTests(SimpleTestCase):
             objects = Mock()
             pk = None
             child_id = 1
+            reusable = False
 
         child.objects.using.return_value.select_for_update.return_value.filter.return_value.order_by.return_value = (
             []
@@ -277,9 +278,17 @@ class TrackingTests(SimpleTestCase):
         Entry.objects.using.return_value.filter.return_value.values.return_value.first.return_value = {
             "child_id": 1,
             "inventory_stock_id": 2,
+            "reusable": False,
         }
         entry.save(update_fields=["notes"])
         move.assert_not_called()
+        entry.reusable = True
+        entry.save(update_fields=["notes"])
+        move.assert_not_called()
+        entry.save(update_fields=["reusable"])
+        move.assert_called_once_with(2, 1, "restore", "default", 9)
+        move.reset_mock()
+        entry.reusable = False
         entry.child_id = 3
         select.return_value = 4
         entry.save(update_fields=["child"])

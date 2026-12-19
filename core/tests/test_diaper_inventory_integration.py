@@ -38,6 +38,27 @@ class InventoryIntegrationTests(TestCase):
     def balance(self, size="size_03"):
         return DiaperStock.objects.get(child=self.child, size=size).balance
 
+    def test_reusable_toggles_do_not_consume_twice(self):
+        self.old.delete()
+        before = summary(self.user, self.child.pk)["daily_average"]
+        self.assertIsNone(before)
+        entry = self.change(reusable=True)
+        self.assertEqual(self.balance(), 24)
+        self.assertEqual(summary(self.user, self.child.pk)["daily_average"], before)
+        entry.reusable = False
+        entry.save(update_fields=["reusable"])
+        entry.save()
+        self.assertEqual(self.balance(), 23)
+        configure(self.user, self.child.pk, "size_04", 3)
+        entry.reusable = True
+        entry.save(update_fields=["notes"])
+        self.assertEqual(self.balance(), 23)
+        entry.save()
+        entry.save()
+        self.assertEqual(self.balance(), 24)
+        entry.delete()
+        self.assertEqual(self.balance(), 24)
+
     def test_create_edit_delete_and_size_change(self):
         entry = self.change()
         self.assertEqual(self.balance(), 23)

@@ -375,6 +375,7 @@ class DiaperChange(DiaperInventoryTracking, models.Model):
     )
     wet = models.BooleanField(verbose_name=_("Wet"))
     solid = models.BooleanField(verbose_name=_("Solid"))
+    reusable = models.BooleanField(_("Reusable diaper"), default=False)
     rash_cream = models.BooleanField(
         blank=True, null=True, verbose_name=_("Used diaper rash cream?")
     )

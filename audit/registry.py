@@ -11,7 +11,7 @@ FIELDS = {
     "core.pumping": "child_id start end duration amount left_amount right_amount notes",
     "core.sleep": "child_id start end nap duration notes",
     "core.tummytime": "child_id start end duration milestone notes",
-    "core.diaperchange": "child_id time wet solid rash_cream color amount notes",
+    "core.diaperchange": "child_id time wet solid reusable rash_cream color amount notes",
     "core.bath": "child_id time notes",
     "core.note": "child_id note time image",
     "core.noteattachment": "note_id file original_name size content_type",

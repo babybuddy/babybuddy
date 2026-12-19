@@ -53,7 +53,7 @@ class DiaperInventoryTracking:
                 type(self)
                 .objects.using(using)
                 .filter(pk=self.pk)
-                .values("child_id", "inventory_stock_id")
+                .values("child_id", "inventory_stock_id", "reusable")
                 .first()
                 if self.pk
                 else None
@@ -72,7 +72,7 @@ class DiaperInventoryTracking:
                 type(self)
                 .objects.using(using)
                 .filter(pk=self.pk)
-                .values("child_id", "inventory_stock_id")
+                .values("child_id", "inventory_stock_id", "reusable")
                 .first()
                 if old
                 else None
@@ -87,9 +87,18 @@ class DiaperInventoryTracking:
                 )
             )
             previous = old["inventory_stock_id"] if old else None
-            target = (
-                stock_for_change(self, using) if not old or changed_child else previous
+            fields = kwargs.get("update_fields")
+            reusable = (
+                old["reusable"]
+                if old and fields is not None and "reusable" not in fields
+                else self.reusable
             )
+            if reusable:
+                target = None
+            elif not old or changed_child or old["reusable"]:
+                target = stock_for_change(self, using)
+            else:
+                target = previous
             self.inventory_stock_id = target
             if kwargs.get("update_fields") is not None:
                 kwargs["update_fields"] = set(kwargs["update_fields"]) | {
