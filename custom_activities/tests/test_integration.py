@@ -102,3 +102,37 @@ class ActivityPersistenceTests(TestCase):
                 name="Ball play",
                 category_name="Movement",
             )
+
+    def test_weekly_activity_shared_decision(self):
+        from django.contrib.auth import get_user_model
+        from unittest.mock import patch
+        from custom_activities import schedules
+        from custom_activities.domain import ActivityConflict
+
+        user = get_user_model().objects.create_superuser(
+            "weekly", "weekly@example.org", "test"
+        )
+        other = get_user_model().objects.create_superuser(
+            "second", "second@example.org", "test"
+        )
+        args = (self.child.pk, self.definition.pk)
+        with patch(
+            "custom_activities.schedules.timezone.now", return_value=self.started
+        ):
+            schedules.save(user, *args, [0, 4], "08:00", "America/Sao_Paulo", 0)
+            slot = schedules.agenda(user, self.child.pk)[0]["planned_at"]
+            self.assertEqual(slot.hour, 8)
+            self.assertFalse(ActivityEntry.objects.exists())
+            first = schedules.handle(user, *args, 1, slot, "start")
+            self.assertEqual(first, schedules.handle(other, *args, 1, slot, "start"))
+            self.assertEqual(ActivityEntry.objects.get().started_at, self.started)
+            with self.assertRaises(ActivityConflict):
+                schedules.handle(other, *args, 1, slot, "skip")
+            friday = schedules.agenda(other, self.child.pk)[0]["planned_at"]
+            self.assertEqual(friday.weekday(), 4)
+        with patch("custom_activities.schedules.timezone.now", return_value=friday):
+            schedules.handle(other, *args, 1, friday, "skip")
+            self.assertEqual(
+                schedules.agenda(user, self.child.pk)[0]["planned_at"].weekday(), 0
+            )
+            self.assertEqual(ActivityEntry.objects.count(), 1)

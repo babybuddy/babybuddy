@@ -62,6 +62,8 @@ class APIRoutingTests(SimpleTestCase):
                 "/api/v2/custom-activities/definitions/{pk}/",
                 "/api/v2/custom-activities/entries/",
                 "/api/v2/custom-activities/start/",
+                "/api/v2/custom-activities/schedules/",
+                "/api/v2/custom-activities/schedules/decision/",
                 "/api/v2/custom-activities/entries/{pk}/finish/",
                 "/api/v2/reports/",
                 "/api/v2/reports/{report_id}/",

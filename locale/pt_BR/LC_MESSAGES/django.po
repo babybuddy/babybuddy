@@ -6937,3 +6937,36 @@ msgstr "Manter esta conexão ativa"
 
 msgid "Reusable diaper"
 msgstr "Fralda ecológica"
+
+msgid "Repeat weekly"
+msgstr "Repetir semanalmente"
+
+msgid "Next activity"
+msgstr "Próxima atividade"
+
+msgid "Repetition paused"
+msgstr "Repetição pausada"
+
+msgid "Start scheduled activity"
+msgstr "Iniciar atividade programada"
+
+msgid "Skip today"
+msgstr "Pular hoje"
+
+msgid "Pause repetition"
+msgstr "Pausar repetição"
+
+msgid "Checklist"
+msgstr "Lista de tarefas"
+
+msgid "Not completed"
+msgstr "Pendente"
+
+msgid "Task name"
+msgstr "Nome da tarefa"
+
+msgid "Add task"
+msgstr "Adicionar tarefa"
+
+msgid "Remove task"
+msgstr "Remover tarefa"

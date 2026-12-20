@@ -310,6 +310,63 @@ describe("custom activity records", () => {
       storageKey: "unit",
     });
   }
+  it("adds a named task without question controls and removes it", async () => {
+    const w = mounted(FieldsEditor, { modelValue: [], t });
+    await button(w, "Add task").trigger("click");
+    const added = w.emitted("update:modelValue")[0][0];
+    expect(added[0]).toMatchObject({ kind: "task", required: false });
+    await w.setProps({ modelValue: added });
+    expect(w.find("select").exists()).toBe(false);
+    await w.get("input").setValue("Stretch");
+    expect(w.emitted("update:modelValue").at(-1)[0][0].label).toBe("Stretch");
+    await button(w, "Remove task").trigger("click");
+    expect(w.emitted("update:modelValue").at(-1)[0]).toEqual([]);
+  });
+  it("checks tasks while running, restores the draft and keeps new entries independent", async () => {
+    const request = vi.fn().mockResolvedValue({});
+    const item = {
+      ...row,
+      fields: ["First", "Second"].map((id) => ({
+        id,
+        label: id,
+        kind: "task" as const,
+        required: false,
+        options: [],
+      })),
+    };
+    const w = card(item, request);
+    expect(w.text()).toContain("0 / 2");
+    await w.get("input").setValue(true);
+    expect(w.text()).toContain("1 / 2");
+    expect(w.find("form").exists()).toBe(false);
+    await w.get("input").setValue(false);
+    expect(w.text()).toContain("0 / 2");
+    await w.get("input").setValue(true);
+    const restored = card(item, request);
+    expect(restored.text()).toContain("1 / 2");
+    expect(card({ ...item, id: 6 }).text()).toContain("0 / 2");
+    await button(restored, "Finish activity").trigger("click");
+    expect(restored.findAll("input[type=checkbox]")).toHaveLength(2);
+    await restored.get("form").trigger("submit");
+    await flushPromises();
+    expect(request).toHaveBeenCalledWith(
+      "custom-activities/entries/5/finish",
+      expect.objectContaining({ answers: { First: true } }),
+    );
+    expect(sessionStorage.getItem("unit:finish:5")).toBeNull();
+    const history = card({
+      ...item,
+      ended_at: records.server_now,
+      answers: { First: true, Second: false },
+    });
+    expect(history.findAll("dd").map((d: any) => d.text())).toEqual([
+      "Completed",
+      "Not completed",
+    ]);
+    expect(history.find("input").exists()).toBe(false);
+    sessionStorage.setItem("unit:finish:5", "invalid");
+    expect(card(item).text()).toContain("Unable to restore");
+  });
   it("finishes with fixed timestamp, persists fields and clears draft on success", async () => {
     const request = vi.fn().mockResolvedValue({});
     const w = card(row, request);

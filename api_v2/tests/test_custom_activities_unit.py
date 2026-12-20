@@ -174,3 +174,37 @@ class CustomActivityTransportTests(SimpleTestCase):
             self.assertEqual(labels["Start time"], "Hora de início")
         with override("en"):
             self.assertEqual(messages()["Custom activities"], "Custom activities")
+
+    def test_weekly_routes(self):
+        path = "/custom-activities/schedules/"
+        data = dict(
+            child_id=3,
+            definition_id=5,
+            version=0,
+            at="08:00",
+            zone="UTC",
+            weekdays=[0, 4],
+        )
+        with patch.object(api.schedules, "save") as save:
+            self.assertEqual(self.post(path, data).status_code, 200)
+            save.assert_called_once()
+            self.assertEqual(
+                self.post(path, {**data, "weekdays": [7]}).status_code, 422
+            )
+            self.assertEqual(self.post(path, {**data, "at": "24:00"}).status_code, 422)
+        with patch.object(api.schedules, "agenda", return_value=[]):
+            self.assertEqual(
+                self.client.get(path + "?child_id=3", user=self.user).json(), []
+            )
+        with patch.object(api.schedules, "handle", return_value=9):
+            response = self.post(
+                path + "decision/",
+                dict(
+                    child_id=3,
+                    definition_id=5,
+                    version=1,
+                    planned_at="2026-12-21T08:00:00Z",
+                    action="start",
+                ),
+            )
+            self.assertEqual(response.json(), {"entry_id": 9})

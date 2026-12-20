@@ -2,7 +2,7 @@ import type { Values } from "./workspace";
 export interface ActivityField {
   id: string;
   label: string;
-  kind: "text" | "multiline" | "number" | "boolean" | "choice";
+  kind: "text" | "multiline" | "number" | "boolean" | "choice" | "task";
   required: boolean;
   options: { id: string; label: string }[];
 }

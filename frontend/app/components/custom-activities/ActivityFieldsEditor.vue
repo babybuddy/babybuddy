@@ -12,13 +12,13 @@ const kinds = {
   boolean: "Yes or no",
   choice: "Single choice",
 };
-function add() {
+function add(kind: "text" | "task") {
   emit("update:modelValue", [
     ...props.modelValue,
     {
       id: "field_" + countdownRequestId().replaceAll("-", ""),
       label: "",
-      kind: "text",
+      kind,
       required: false,
       options: [],
     },
@@ -59,7 +59,7 @@ function label(index: number, at: number, value: string) {
       class="activity-panel"
     >
       <label
-        >{{ t("Field label")
+        >{{ t(field.kind === "task" ? "Task name" : "Field label")
         }}<input
           :value="field.label"
           required
@@ -68,7 +68,7 @@ function label(index: number, at: number, value: string) {
             change(index, 'label', ($event.target as HTMLInputElement).value)
           "
       /></label>
-      <label
+      <label v-if="field.kind !== 'task'"
         >{{ t("Field type")
         }}<select
           :value="field.kind"
@@ -81,7 +81,7 @@ function label(index: number, at: number, value: string) {
           </option>
         </select></label
       >
-      <label class="activity-check"
+      <label v-if="field.kind !== 'task'" class="activity-check"
         ><input
           type="checkbox"
           :checked="field.required"
@@ -123,15 +123,22 @@ function label(index: number, at: number, value: string) {
             modelValue.filter((_, i) => i !== index),
           )
         "
-        >{{ t("Remove field") }}</Button
+        >{{ t(field.kind === "task" ? "Remove task" : "Remove field") }}</Button
       >
     </fieldset>
     <Button
       type="button"
       variant="outline"
       :disabled="modelValue.length >= 20"
-      @click="add"
+      @click="add('text')"
       >{{ t("Add field") }}</Button
+    >
+    <Button
+      type="button"
+      variant="outline"
+      :disabled="modelValue.length >= 20"
+      @click="add('task')"
+      >{{ t("Add task") }}</Button
     >
   </section>
 </template>

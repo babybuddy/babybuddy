@@ -135,3 +135,6 @@ scope may be recorded as `draft`, with explicit open questions.
 - [064 — ChatGPT MCP Authorization](064-chatgpt-mcp-authorization/spec.md) — OAuth com consentimento para o MCP.
 
 - [064 — Reusable Diapers](064-reusable-diapers/spec.md): suporte à fralda ecológica no servidor, sem consumir estoque de descartáveis; API 3.8.3 publicada, testes completos aprovados.
+
+- [065 — Recurring Activities](065-recurring-activities/spec.md) — agenda semanal por atividade personalizada e criança implementada localmente na web e API.
+- [066 — Activity Checklists](066-activity-checklists/spec.md) — listas de tarefas por realização de atividade personalizada.

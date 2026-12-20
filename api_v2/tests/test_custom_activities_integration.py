@@ -44,6 +44,38 @@ class CustomActivityApiTests(TestCase):
         self.assertEqual(response.status_code, 200, response.content)
         return response.json(), data
 
+    def test_checklist_is_specific_to_each_entry(self):
+        activity, data = self.setup_activity()
+        data["fields"] = [
+            {"id": key, "label": key, "kind": "task"} for key in ("First", "Second")
+        ]
+        revision = self.post(
+            f"definitions/{activity['id']}", data | {"version": 1}
+        ).json()
+
+        def begin():
+            return self.post(
+                "start",
+                {
+                    "child_id": self.child.pk,
+                    "revision_id": revision["revision_id"],
+                    "started_at": timezone.now().isoformat(),
+                    "request_id": str(uuid4()),
+                },
+            ).json()
+
+        entry = begin()
+        finished = self.post(
+            f"entries/{entry['id']}/finish",
+            {
+                "version": 1,
+                "ended_at": timezone.now().isoformat(),
+                "answers": {"First": True},
+            },
+        ).json()
+        self.assertEqual(finished["answers"], {"First": True, "Second": False})
+        self.assertEqual(begin()["answers"], {})
+
     def test_full_flow_replay_and_historical_revision(self):
         activity, data = self.setup_activity()
         started = (timezone.now() - timedelta(minutes=20)).isoformat()

@@ -86,6 +86,19 @@ class ActivityDefinitionTests(TestCase):
     def field(self, kind="text", **kwargs):
         return {"id": "answer", "label": "Answer", "kind": kind, **kwargs}
 
+    def test_optional_checklist_tasks(self):
+        fields = [self.field("task")]
+        self.assertEqual(validate_answers(fields, {}), {"answer": False})
+        for status in (True, False):
+            self.assertEqual(
+                validate_answers(fields, {"answer": status}), {"answer": status}
+            )
+        for invalid in ("yes", 1, None, ""):
+            with self.assertRaises(InvalidActivity):
+                validate_answers(fields, {"answer": invalid})
+        with self.assertRaises(InvalidActivity):
+            validate_fields([self.field("task", required=True)])
+
     def test_name_normalization_and_age_limits(self):
         self.assertEqual(normalized_name("  BALL Play  "), "ball play")
         self.assertEqual(normalized_name("ＣＡＴ"), "cat")

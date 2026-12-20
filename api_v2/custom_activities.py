@@ -12,8 +12,8 @@ from django.views.decorators.csrf import csrf_protect
 from ninja import Router, Schema
 from ninja.errors import HttpError
 from .offline import idempotent
-from pydantic import ConfigDict, Field
-from custom_activities import services
+from pydantic import AwareDatetime, ConfigDict, Field
+from custom_activities import schedules, services
 from custom_activities.domain import ActivityConflict, InvalidActivity
 
 router = Router(tags=["Custom activities"])
@@ -60,7 +60,7 @@ class OptionInput(StrictSchema):
 class ActivityField(StrictSchema):
     id: str = Field(min_length=1, max_length=64)
     label: str = Field(min_length=1, max_length=120)
-    kind: Literal["text", "multiline", "number", "boolean", "choice"]
+    kind: Literal["text", "multiline", "number", "boolean", "choice", "task"]
     required: bool = False
     options: list[OptionInput] = Field(default_factory=list, max_length=30)
 
@@ -257,3 +257,51 @@ def start(request, payload: StartInput):
 @idempotent
 def finish(request, pk: int, payload: FinishInput):
     return services.finish(request.user, pk, payload.model_dump())
+
+
+class ScheduleKey(StrictSchema):
+    definition_id: int = Field(gt=0)
+    version: int = Field(ge=0)
+
+
+class WeeklyRule(ScheduleKey):
+    weekdays: list[Literal[0, 1, 2, 3, 4, 5, 6]] = Field(min_length=1, max_length=7)
+    at: str = Field(pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")
+    zone: str = Field(min_length=1, max_length=100)
+
+
+class ScheduleInput(WeeklyRule):
+    paused: bool = False
+    child_id: int = Field(gt=0)
+
+
+class ScheduleOutput(WeeklyRule):
+    planned_at: datetime | None
+    today: bool
+
+
+class Decision(ScheduleKey):
+    child_id: int = Field(gt=0)
+    action: Literal["start", "skip"]
+    planned_at: AwareDatetime
+
+
+@router.get("/custom-activities/schedules/", response=list[ScheduleOutput])
+@errors
+def weekly_agenda(request, child_id: int):
+    return schedules.agenda(request.user, child_id)
+
+
+@router.post("/custom-activities/schedules/", response=bool)
+@csrf_protect
+@errors
+def save_schedule(request, payload: ScheduleInput):
+    schedules.save(request.user, **payload.model_dump())
+    return True
+
+
+@router.post("/custom-activities/schedules/decision/", response=dict[str, int | None])
+@csrf_protect
+@errors
+def decide(request, payload: Decision):
+    return {"entry_id": schedules.handle(request.user, **payload.model_dump())}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { Button } from "../ui/button";
 import ActivityIcon from "../ActivityIcon.vue";
 import ActivityAnswers from "./ActivityAnswers.vue";
@@ -31,37 +31,48 @@ const editing = ref(false),
   endedAt = ref("");
 const { saving, errors, run } = useMutation(props.t);
 const key = props.storageKey + ":finish:" + props.item.id;
-function edit() {
+const tasks = computed(() =>
+  props.item.fields.filter((field) => field.kind === "task"),
+);
+const questions = computed(() =>
+  props.item.fields.filter((field) => field.kind !== "task"),
+);
+const completed = computed(
+  () => tasks.value.filter((field) => answers.value[field.id] === true).length,
+);
+function restoreDraft() {
   try {
     const saved = sessionStorage.getItem(key);
-    const draft = saved
-      ? JSON.parse(saved)
-      : {
-          notes: "",
-          answers: {},
-          ended_at: new Date(
-            Math.max(now.value, Date.parse(props.item.started_at)),
-          ).toISOString(),
-        };
-    notes.value = draft.notes;
-    answers.value = draft.answers;
-    endedAt.value =
-      draft.ended_at ||
-      new Date(
-        Math.max(now.value, Date.parse(props.item.started_at)),
-      ).toISOString();
-    errors.value = {};
-    editing.value = true;
+    if (saved) {
+      const draft = JSON.parse(saved);
+      answers.value = draft.answers ?? {};
+      notes.value = draft.notes ?? "";
+      endedAt.value = draft.ended_at ?? "";
+    }
+    return true;
   } catch {
     errors.value = {
       __all__: [props.t("Unable to restore the activity draft.")],
     };
+    return false;
   }
+}
+if (!props.item.ended_at && props.canChange && tasks.value.length) {
+  restoreDraft();
+}
+function edit() {
+  // Running checklists already hold the latest answers, even if storage failed.
+  if (!tasks.value.length && !restoreDraft()) return;
+  endedAt.value ||= new Date(
+    Math.max(now.value, Date.parse(props.item.started_at)),
+  ).toISOString();
+  errors.value = {};
+  editing.value = true;
 }
 watch(
   [notes, answers, endedAt],
   () => {
-    if (editing.value) {
+    if (editing.value || tasks.value.length) {
       try {
         sessionStorage.setItem(
           key,
@@ -151,18 +162,20 @@ async function finish() {
         ><dt>{{ field.label }}</dt>
         <dd>
           {{
-            field.kind === "boolean" &&
-            typeof item.answers[field.id] === "boolean"
-              ? t(item.answers[field.id] ? "Yes" : "No")
-              : field.kind === "choice"
-                ? field.options.find(
-                    (option) => option.id === item.answers[field.id],
-                  )?.label
-                : field.kind === "number" && item.answers[field.id] != null
-                  ? new Intl.NumberFormat(language, {
-                      maximumFractionDigits: 6,
-                    }).format(Number(item.answers[field.id]))
-                  : item.answers[field.id]
+            field.kind === "task"
+              ? t(item.answers[field.id] ? "Completed" : "Not completed")
+              : field.kind === "boolean" &&
+                  typeof item.answers[field.id] === "boolean"
+                ? t(item.answers[field.id] ? "Yes" : "No")
+                : field.kind === "choice"
+                  ? field.options.find(
+                      (option) => option.id === item.answers[field.id],
+                    )?.label
+                  : field.kind === "number" && item.answers[field.id] != null
+                    ? new Intl.NumberFormat(language, {
+                        maximumFractionDigits: 6,
+                      }).format(Number(item.answers[field.id]))
+                    : item.answers[field.id]
           }}
         </dd></template
       >
@@ -175,6 +188,19 @@ async function finish() {
     >
       {{ messages.join(" ") }}
     </p>
+    <section v-if="tasks.length && !item.ended_at && canChange">
+      <h4>
+        {{ t("Checklist") }} ·
+        {{ new Intl.NumberFormat(language).format(completed) }} /
+        {{ new Intl.NumberFormat(language).format(tasks.length) }}
+      </h4>
+      <ActivityAnswers
+        v-model="answers"
+        :fields="tasks"
+        :t="t"
+        :disabled="saving"
+      />
+    </section>
     <Button v-if="!item.ended_at && canChange && !editing" @click="edit">{{
       t("Finish activity")
     }}</Button>
@@ -182,7 +208,7 @@ async function finish() {
       <p>{{ t("End time") }}: {{ localDate(endedAt, language, timeZone) }}</p>
       <ActivityAnswers
         v-model="answers"
-        :fields="item.fields"
+        :fields="questions"
         :t="t"
         :disabled="saving"
       />

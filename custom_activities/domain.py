@@ -83,7 +83,7 @@ class ActivityPeriod:
         )
 
 
-FIELD_KINDS = frozenset({"text", "multiline", "number", "boolean", "choice"})
+FIELD_KINDS = frozenset({"text", "multiline", "number", "boolean", "choice", "task"})
 
 
 def validate_fields(fields: list[dict]) -> None:
@@ -114,6 +114,7 @@ def validate_fields(fields: list[dict]) -> None:
             or len(label) > 120
             or not isinstance(kind, str)
             or kind not in FIELD_KINDS
+            or (kind == "task" and field.get("required"))
             or type(field.get("required", False)) is not bool
         ):
             raise InvalidActivity("Invalid field identity, label, kind or requirement.")
@@ -149,7 +150,9 @@ def validate_answers(fields: list[dict], answers: dict) -> dict:
     result = {}
     for field in fields:
         key = field["id"]
-        value = answers.get(key)
+        value = answers.get(key, False) if field["kind"] == "task" else answers.get(key)
+        if field["kind"] == "task" and type(value) is not bool:
+            raise InvalidActivity("Invalid task status.")
         if value is None or (isinstance(value, str) and not value.strip()):
             if field.get("required", False):
                 raise InvalidActivity(f"An answer is required for {key}.")

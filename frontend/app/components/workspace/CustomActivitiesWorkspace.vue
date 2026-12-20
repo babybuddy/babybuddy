@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { Button } from "../ui/button";
+import WeeklyActivity, {
+  type Rule,
+} from "../custom-activities/WeeklyActivity.vue";
 import ActivityIcon from "../ActivityIcon.vue";
 import ActivityCatalogEditor from "../custom-activities/ActivityCatalogEditor.vue";
 import ActivityRecordCard from "../custom-activities/ActivityRecordCard.vue";
@@ -24,6 +27,7 @@ const props = defineProps<{
   username: string;
   refreshKey?: number;
 }>();
+const rules = ref<Rule[]>([]);
 const catalog = ref<Catalog | null>(null),
   records = ref<Realizations | null>(null),
   tab = ref("catalog"),
@@ -68,6 +72,15 @@ async function reload() {
   loading.value = true;
   try {
     const next = await props.request<Catalog>("custom-activities");
+    const schedules =
+      props.childId &&
+      next.permissions.entries.view &&
+      next.permissions.definitions.view
+        ? await props.request<Rule[]>(
+            "custom-activities/schedules?child_id=" +
+              encodeURIComponent(props.childId),
+          )
+        : [];
     const result = next.permissions.entries.view
       ? await props.request<Realizations>(
           "custom-activities/entries?" +
@@ -79,6 +92,7 @@ async function reload() {
         )
       : null;
     if (current !== generation) return;
+    rules.value = Array.isArray(schedules) ? schedules : [];
     catalog.value = next;
     records.value = result;
     if (result) offset = Date.parse(result.server_now) - Date.now();
@@ -108,6 +122,7 @@ watch(
   () => {
     editor.value = null;
     detail.value = null;
+    rules.value = [];
     page.value = 1;
     errors.value = {};
   },
@@ -337,6 +352,30 @@ async function start(row: Definition) {
                 >{{ t("Start activity") }}</Button
               >
             </div>
+            <WeeklyActivity
+              v-if="
+                childId &&
+                catalog.permissions.entries.view &&
+                !row.archived &&
+                !row.category_archived
+              "
+              :key="childId + '-' + row.id"
+              :rule="rules.find((item) => item.definition_id === row.id)"
+              :definition-id="row.id"
+              :child-id="childId"
+              :language="language"
+              :time-zone="timeZone"
+              :request="request"
+              :t="t"
+              :edit="catalog.permissions.definitions.change"
+              :record="catalog.permissions.entries.add"
+              @refresh="
+                (started) => {
+                  if (started) choose('running');
+                  void reload();
+                }
+              "
+            />
           </article>
         </div>
         <section

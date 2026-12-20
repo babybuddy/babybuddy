@@ -79,3 +79,34 @@ class ActivityEntry(models.Model):
                 name="custom_activity_ordered_times",
             )
         ]
+
+
+class WeeklySchedule(models.Model):
+    child = models.ForeignKey("core.Child", on_delete=models.CASCADE)
+    definition = models.ForeignKey(ActivityDefinition, on_delete=models.CASCADE)
+    paused = models.BooleanField(default=False)
+    weekdays = models.JSONField(default=list)
+    at = models.TimeField()
+    zone = models.CharField(max_length=100)
+    version = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["child", "definition"], name="weekly_child_activity"
+            )
+        ]
+
+
+class ScheduledOccurrence(models.Model):
+    schedule = models.ForeignKey(WeeklySchedule, on_delete=models.CASCADE)
+    day = models.DateField()
+    planned_at = models.DateTimeField()
+    entry = models.OneToOneField(ActivityEntry, null=True, on_delete=models.SET_NULL)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["schedule", "day"], name="weekly_activity_day"
+            )
+        ]

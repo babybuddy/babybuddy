@@ -295,6 +295,18 @@ def messages():
         "Start activity": _("Start activity"),
         "Finish activity": _("Finish activity"),
         "Finish and save": _("Finish and save"),
+        "Checklist": _("Checklist"),
+        "Not completed": _("Not completed"),
+        "Task name": _("Task name"),
+        "Add task": _("Add task"),
+        "Remove task": _("Remove task"),
+        "Repeat weekly": _("Repeat weekly"),
+        "Next activity": _("Next activity"),
+        "Repetition paused": _("Repetition paused"),
+        "Start scheduled activity": _("Start scheduled activity"),
+        "Skip today": _("Skip today"),
+        "Pause repetition": _("Pause repetition"),
+        "Time": _("Time"),
         "Select a child to start an activity.": _(
             "Select a child to start an activity."
         ),
