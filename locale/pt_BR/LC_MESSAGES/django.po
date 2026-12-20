@@ -6970,3 +6970,6 @@ msgstr "Adicionar tarefa"
 
 msgid "Remove task"
 msgstr "Remover tarefa"
+
+msgid "Download for Android"
+msgstr "Baixar app para Android"

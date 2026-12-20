@@ -177,3 +177,27 @@ class ReleaseUnitTests(SimpleTestCase):
 
         with self.assertRaises(Http404):
             api.download(request, 3)
+
+    @patch.object(services, "AppRelease")
+    def test_public_download_uses_latest_published_only(self, model):
+        from django.http import Http404
+
+        query = model.objects.filter.return_value.order_by.return_value
+        query.first.return_value = None
+        self.assertIsNone(services.latest_version())
+        with self.assertRaises(Http404):
+            api.latest_apk(None)
+        model.objects.filter.assert_called_with(status="published")
+        model.objects.filter.return_value.order_by.assert_called_with("-version_code")
+        release = MagicMock(version_name="4.1")
+        release.file.open.return_value = BytesIO(b"current")
+        query.first.return_value = release
+        self.assertEqual(services.latest_version(), "4.1")
+        response = api.latest_apk(None)
+        self.assertIn("babybuddy-4.1.apk", response["Content-Disposition"])
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertEqual(b"".join(response.streaming_content), b"current")
+        response.close()
+        release.file.open.side_effect = FileNotFoundError
+        with self.assertRaises(Http404):
+            api.latest_apk(None)

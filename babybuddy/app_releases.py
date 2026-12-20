@@ -125,6 +125,18 @@ def set_status(user, release_id, status):
     return release
 
 
+def latest_published():
+    """Select a fresh install independently of any installed signing key."""
+    return (
+        AppRelease.objects.filter(status="published").order_by("-version_code").first()
+    )
+
+
+def latest_version():
+    release = latest_published()
+    return release.version_name if release else None
+
+
 def latest(version_code, certificate):
     return AppRelease.objects.filter(
         status="published",

@@ -1,5 +1,7 @@
 [run]
 source =
+    babybuddy.app_release_messages
+    babybuddy.app_releases
     core.diaper_brand_limits
     core.diaper_brand_validation
     core.diaper_brand_forms

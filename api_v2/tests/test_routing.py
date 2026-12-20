@@ -34,6 +34,7 @@ class APIRoutingTests(SimpleTestCase):
             {
                 "/api/v2/app-updates/",
                 "/api/v2/app-releases/",
+                "/api/v2/app-releases/latest/download/",
                 "/api/v2/app-releases/{release_id}/status/",
                 "/api/v2/app-releases/{release_id}/download/",
                 "/api/v2/health/",

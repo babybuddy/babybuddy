@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Heart } from "lucide-vue-next";
+import { Download, Heart } from "lucide-vue-next";
 import { Button } from "../ui/button";
 import type { Translate } from "../../lib/workspace";
 const props = defineProps<{
+  androidVersion?: string | null;
   busy: boolean;
   error: string;
   ready: boolean;
@@ -57,6 +58,24 @@ async function submit() {
         ><a href="#/reset">{{ t("Forgot password?") }}</a>
       </form>
       <p v-if="sandbox" class="workspace-muted">{{ t("Local workspace") }}</p>
+      <Button
+        v-if="androidVersion"
+        as="a"
+        variant="outline"
+        class="android-download mt-5 h-auto w-full whitespace-normal py-3"
+        href="/api/v2/app-releases/latest/download/"
+        download
+      >
+        <Download aria-hidden="true" />
+        <span>{{ t("Download for Android") }} · {{ androidVersion }}</span>
+      </Button>
     </section>
   </div>
 </template>
+<style scoped>
+.login-card a.android-download {
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+</style>

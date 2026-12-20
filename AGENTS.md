@@ -2,6 +2,46 @@
 
 These instructions apply to the entire Baby Buddy repository.
 
+## Android release delivery
+
+- Always publish every delivery APK to the production Baby Buddy API after
+  building, signing and validating it on Jatobá, unless the user explicitly
+  requests a test-only or unpublished build. A preview link alone is incomplete.
+- Verify the published status, the update offered to the previous build and
+  the SHA-256 of the authenticated download against the signed artifact.
+  Report any failure and distinguish APK publication from web deployment.
+
+## Visual quality is required for every interface change
+
+- Design for clarity and visual polish from the start. Use the established
+  design system, deliberate spacing, typography, aligned controls and a
+  clear hierarchy. Give interactive choices distinct selected and focus
+  states. Preserve keyboard access, accessibility and comfortable tap targets.
+- Inspect the actual rendered flow before presenting it as ready. Check
+  narrow and wide layouts, supported light and dark themes, empty and filled
+  states, scrolling and the primary action. Fix visual issues and inspect
+  again. Record evidence and explicitly identify any unverified states.
+
+## Web interface changes
+
+- Make all Baby Buddy web interface changes exclusively in the new Nuxt
+  frontend. Treat the classic Django interface as read-only. Inspect it for
+  workflow comparisons, but do not modify its templates, styles or scripts.
+
+## Mandatory system review before changes
+
+- Before editing, read the system overview, project instructions and relevant
+  specifications. Trace the complete workflow across the Android app, web UI,
+  API, business rules, storage and tests. Check all entry points, including
+  shared navigation and parent screens, even when changing a single screen.
+- Search both repositories for existing controls, components, state, services
+  and validations. Identify where each choice is made and which source owns it.
+  For example, use the child selected in the main selector for scheduling.
+  Do not repeat that selection or label in the weekly schedule.
+- Before implementing, briefly state what already exists, what will be reused
+  and what is missing. Extend the existing implementation whenever possible.
+  Explain any necessary duplication and verify the affected flows together.
+
 ## Language and naming
 
 - Communicate with the user in Brazilian Portuguese. Planning and specification

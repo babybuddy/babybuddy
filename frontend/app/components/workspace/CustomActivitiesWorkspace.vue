@@ -5,7 +5,9 @@ import WeeklyActivity, {
   type Rule,
 } from "../custom-activities/WeeklyActivity.vue";
 import ActivityIcon from "../ActivityIcon.vue";
-import ActivityCatalogEditor from "../custom-activities/ActivityCatalogEditor.vue";
+import ActivityCatalogEditor, {
+  type ScheduleInput,
+} from "../custom-activities/ActivityCatalogEditor.vue";
 import ActivityRecordCard from "../custom-activities/ActivityRecordCard.vue";
 import { useMutation } from "../../composables/useMutation";
 import { countdownRequestId } from "../../lib/countdowns";
@@ -41,6 +43,7 @@ const catalog = ref<Catalog | null>(null),
 const editor = ref<{
     kind: "categories" | "areas" | "definitions";
     row?: Classification | Definition;
+    confirmed?: { id: number; version: number; payload: string };
   } | null>(null),
   detail = ref<Definition | null>(null);
 const { saving, errors, run } = useMutation(props.t);
@@ -144,18 +147,41 @@ function choose(value: string) {
   detail.value = null;
   errors.value = {};
 }
-async function save(value: object) {
+async function save(value: object, schedule?: ScheduleInput) {
   const target = editor.value!;
+  const child = Number(props.childId);
   generation++;
   loading.value = false;
   await run(
-    () =>
-      props.request(
-        `custom-activities/${target.kind === "definitions" ? "definitions" : "catalog/" + target.kind}${target.row ? "/" + target.row.id : ""}`,
-        value,
-      ),
+    async () => {
+      const payload = JSON.stringify(value);
+      const prior = target.confirmed;
+      const id = prior?.id ?? target.row?.id;
+      const path =
+        target.kind === "definitions"
+          ? "definitions"
+          : "catalog/" + target.kind;
+      if (!prior || prior.payload !== payload) {
+        const result = await props.request<Definition>(
+          "custom-activities/" + path + (id ? "/" + id : ""),
+          prior ? { ...value, version: prior.version } : value,
+        );
+        if (schedule)
+          target.confirmed = {
+            id: result.id,
+            version: result.version,
+            payload,
+          };
+      }
+      if (schedule)
+        await props.request("custom-activities/schedules", {
+          child_id: child,
+          definition_id: target.confirmed!.id,
+          ...schedule,
+        });
+    },
     () => {
-      editor.value = null;
+      if (editor.value === target) editor.value = null;
       void reload();
     },
   );
@@ -247,6 +273,18 @@ async function start(row: Definition) {
         v-if="editor"
         :key="editor.kind + ':' + (editor.row?.id ?? 'new')"
         :kind="editor.kind"
+        :schedule="
+          editor.kind === 'definitions' &&
+          childId &&
+          catalog.permissions.entries.view &&
+          catalog.permissions.definitions.change
+            ? {
+                language,
+                zone: timeZone,
+                rule: rules.find((r) => r.definition_id === editor?.row?.id),
+              }
+            : undefined
+        "
         :row="editor.row"
         :catalog="catalog"
         :t="t"
@@ -514,6 +552,11 @@ async function start(row: Definition) {
   </section>
 </template>
 <style>
+body:has(.custom-activities .activity-editor) .theme-toggle {
+  position: static;
+  width: fit-content;
+  margin: 12px 18px 12px auto;
+}
 .custom-activities .activity-tabs {
   margin: 20px 0;
   flex-wrap: wrap;

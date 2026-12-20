@@ -1,4 +1,4 @@
-"""Authenticated release distribution and staff-only publication."""
+"""Public latest APK, authenticated versioned downloads and staff-only publication."""
 
 from datetime import datetime
 from django.http import FileResponse, Http404
@@ -80,10 +80,22 @@ def status(request, release_id: int, payload: StatusInput):
     return serialize(services.set_status(request.user, release_id, payload.status))
 
 
+@router.get("/app-releases/latest/download/", auth=None, url_name="latest-apk")
+def latest_apk(request) -> FileResponse:
+    release = services.latest_published()
+    if release is None:
+        raise Http404
+    return apk_response(release)
+
+
 @router.get("/app-releases/{release_id}/download/", url_name="app-release-download")
 @errors
 def download(request, release_id: int):
     release = AppRelease.objects.get(pk=release_id, status="published")
+    return apk_response(release)
+
+
+def apk_response(release: AppRelease) -> FileResponse:
     try:
         stream = release.file.open("rb")
     except FileNotFoundError as error:

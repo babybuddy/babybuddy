@@ -138,3 +138,6 @@ scope may be recorded as `draft`, with explicit open questions.
 
 - [065 — Recurring Activities](065-recurring-activities/spec.md) — agenda semanal por atividade personalizada e criança implementada localmente na web e API.
 - [066 — Activity Checklists](066-activity-checklists/spec.md) — listas de tarefas por realização de atividade personalizada.
+
+- [067 — Login Android Download](067-login-android-download/spec.md) — download sem login do APK publicado mais recente.
+- [068 — Activity Editor Schedule](068-activity-editor-schedule/spec.md)

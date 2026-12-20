@@ -160,3 +160,36 @@ class ReleaseIntegrationTests(TestCase):
         self.assertEqual(digest.hexdigest(), release["sha256"])
         self.assertEqual(size, release["size"])
         self.assertEqual(AppRelease.objects.count(), 1)
+
+    def test_anonymous_login_download_tracks_publication_and_withdrawal(self):
+        url = "/api/v2/app-releases/latest/download/"
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertIsNone(self.client.get("/api/v2/session/").json()["android_version"])
+        for code, status in [
+            (5, "published"),
+            (9, "draft"),
+            (7, "published"),
+            (10, "withdrawn"),
+        ]:
+            AppRelease.objects.create(
+                **(self.metadata | {"version_code": code, "version_name": f"1.{code}"}),
+                status=status,
+                file=SimpleUploadedFile("app.apk", str(code).encode()),
+                size=1,
+                sha256="b" * 64,
+            )
+        self.assertEqual(
+            self.client.get("/api/v2/session/").json()["android_version"], "1.7"
+        )
+        self.assertEqual(self.client.get("/api/v2/app-releases/").status_code, 401)
+        row = AppRelease.objects.get(version_code=7)
+        self.assertEqual(
+            self.client.get(f"/api/v2/app-releases/{row.pk}/download/").status_code, 401
+        )
+        for code in [7, 5]:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(b"".join(response.streaming_content), str(code).encode())
+            response.close()
+            AppRelease.objects.filter(version_code=code).update(status="withdrawn")
+        self.assertEqual(self.client.get(url).status_code, 404)

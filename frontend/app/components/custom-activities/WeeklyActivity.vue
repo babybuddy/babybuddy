@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { weekday } from "./weeklyDay";
+import WeeklyFields from "./WeeklyFields.vue";
 import { ref } from "vue";
 import { Button } from "../ui/button";
 import type { Translate, Request } from "../../lib/workspace";
@@ -37,12 +39,6 @@ function open() {
   zone.value = props.rule?.zone ?? props.timeZone;
   editing.value = true;
 }
-function weekday(index: number) {
-  return new Intl.DateTimeFormat(props.language, {
-    weekday: "short",
-    timeZone: "UTC",
-  }).format(Date.UTC(2024, 0, 1 + index));
-}
 function submit(action: "save" | "pause" | "start" | "skip") {
   const save = action === "save" || action === "pause";
   const data = save
@@ -80,9 +76,8 @@ function submit(action: "save" | "pause" | "start" | "skip") {
 <template>
   <div>
     <p v-if="rule?.planned_at">
-      {{ rule.weekdays.map(weekday).join(", ") }} · {{ rule.at }} ({{
-        rule.zone
-      }})<br />
+      {{ rule.weekdays.map((i) => weekday(language, i)).join(", ") }} ·
+      {{ rule.at }} ({{ rule.zone }})<br />
       {{ t("Next activity") }} ·
       {{
         new Intl.DateTimeFormat(language, {
@@ -106,16 +101,13 @@ function submit(action: "save" | "pause" | "start" | "skip") {
     }}</Button>
     <fieldset v-if="edit && editing" :disabled="saving">
       <legend>{{ t("Repeat weekly") }}</legend>
-      <div class="workspace-actions">
-        <label v-for="n in 7" :key="n"
-          ><input v-model="days" type="checkbox" :value="n - 1" />
-          {{ weekday(n - 1) }}</label
-        >
-      </div>
-      <label
-        >{{ t("Time") }} <input v-model="at" type="time" required />
-        {{ zone }}</label
-      >
+      <WeeklyFields
+        v-model:days="days"
+        v-model:at="at"
+        :language="language"
+        :zone="zone"
+        :t="t"
+      />
       <div class="workspace-actions">
         <Button :disabled="!at || !days.length" @click="submit('save')">{{
           t("Save")

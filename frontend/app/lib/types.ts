@@ -1,4 +1,5 @@
 export interface Session {
+  android_version?: string | null;
   languages?: { code: string; label: string }[];
   username: string | null;
   csrf_token: string;

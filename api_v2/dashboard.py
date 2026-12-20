@@ -2,6 +2,8 @@
 
 from typing import Literal
 
+from babybuddy import app_releases
+
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.core.exceptions import PermissionDenied
@@ -37,6 +39,7 @@ class LanguageInput(Schema):
 
 
 class SessionOutput(Schema):
+    android_version: str | None = None
     user_id: int | None = None
     offline_sync_version: int = 1
     care_events_supported: bool = True
@@ -232,6 +235,9 @@ def session(request):
             {"code": code.lower(), "label": str(label)}
             for code, label in settings.LANGUAGES
         ],
+        "android_version": (
+            None if user.is_authenticated else app_releases.latest_version()
+        ),
         "username": user.get_username() if user.is_authenticated else None,
         "user_id": user.pk if user.is_authenticated else None,
         "csrf_token": get_token(request),

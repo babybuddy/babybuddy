@@ -657,7 +657,17 @@ describe("account and authentication workflows", () => {
     });
     await findButton(wrapper, "Retry").trigger("click");
     expect(wrapper.emitted("retry")).toBeTruthy();
-    await wrapper.setProps({ ready: true });
+    expect(wrapper.find("a[download]").exists()).toBe(false);
+    await wrapper.setProps({ ready: true, androidVersion: "3.7.13" });
+    const apk = wrapper.get("a[download]");
+    expect(apk.attributes("href")).toBe(
+      "/api/v2/app-releases/latest/download/",
+    );
+    expect(apk.text()).toContain("Download for Android");
+    expect(apk.text()).toContain("3.7.13");
+    expect(wrapper.find("form a[download]").exists()).toBe(false);
+    await wrapper.setProps({ androidVersion: null });
+    expect(wrapper.find("a[download]").exists()).toBe(false);
     await wrapper.get('[name="username"]').setValue("user");
     await wrapper.get('[name="password"]').setValue("secret");
     await wrapper.get("form").trigger("submit");

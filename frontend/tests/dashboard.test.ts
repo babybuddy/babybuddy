@@ -37,6 +37,16 @@ it("connects authenticated, anonymous and password-reset routes with session act
   const wrapper = mount(App);
   await flushPromises();
   expect(state.care.load).toHaveBeenCalled();
+  state.care.session.value = {
+    username: null,
+    android_version: "3.7.13",
+    language: "en",
+    languages: [],
+  };
+  await flushPromises();
+  expect(wrapper.get("a[download]").text()).toContain("3.7.13");
+  state.care.session.value = null;
+  await flushPromises();
   state.care.error.value = "Network";
   await flushPromises();
   await wrapper.get('button[type="button"]').trigger("click");

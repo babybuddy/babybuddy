@@ -5,6 +5,7 @@ from django.utils.translation import gettext as _
 
 def messages():
     return {
+        "Download for Android": _("Download for Android"),
         "Loading…": _("Loading…"),
         "Size": _("Size"),
         "App updates": _("App updates"),

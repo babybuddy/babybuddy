@@ -447,6 +447,49 @@ describe("custom activity records", () => {
 });
 
 describe("activity workspace", () => {
+  it("keeps the selected child and retries the schedule without recreating the activity", async () => {
+    const { w, request } = setup();
+    await flushPromises();
+    await button(w, "New activity").trigger("click");
+    const form = w.get("form.activity-panel");
+    const toggle = form.get(".activity-weekly input");
+    await toggle.setValue(true);
+    expect(
+      form.get("button[type=submit]").attributes("disabled"),
+    ).toBeDefined();
+    const inputs = form.findAll(".activity-weekly input");
+    for (const i of [5, 1]) await inputs[i]!.setValue(true);
+    request
+      .mockResolvedValueOnce({ id: 42, version: 1 } as never)
+      .mockRejectedValueOnce(new Error("offline"));
+    await form.trigger("submit");
+    await flushPromises();
+    await form.trigger("submit");
+    await flushPromises();
+    expect(
+      request.mock.calls.filter(
+        ([url]) => url === "custom-activities/definitions",
+      ),
+    ).toHaveLength(1);
+    expect(request).toHaveBeenCalledWith("custom-activities/schedules", {
+      definition_id: 42,
+      child_id: 1,
+      weekdays: [0, 4],
+      at: "08:00",
+      zone: "UTC",
+      version: 0,
+      paused: false,
+    });
+  });
+  it("keeps tasks available without selecting a child", async () => {
+    const { w } = setup();
+    await flushPromises();
+    await w.setProps({ childId: "" });
+    await flushPromises();
+    await button(w, "New activity").trigger("click");
+    expect(w.find(".activity-weekly").exists()).toBe(false);
+    expect(w.text()).toContain("Add task");
+  });
   function setup(customCatalog = catalog) {
     const request = vi.fn((path: string) =>
       Promise.resolve(
@@ -754,4 +797,38 @@ it("keeps retry identity after a network failure and clears a rejected start", a
   await button(w, "Start activity").trigger("click");
   await flushPromises();
   expect(sessionStorage.getItem(key)).toBeNull();
+});
+it("edits time and pauses using the original weekly rule", async () => {
+  const rule = {
+    definition_id: 3,
+    weekdays: [2],
+    at: "08:00",
+    version: 2,
+    zone: "UTC",
+    planned_at: "2026-12-23T08:00:00Z",
+    today: false,
+  };
+  const w = mounted(CatalogEditor, {
+    kind: "definitions",
+    row: definition,
+    catalog,
+    t,
+    busy: false,
+    schedule: { language: "en", zone: "UTC", rule },
+  });
+  await w.get("input[type=time]").setValue("09:30");
+  await w.get("form").trigger("submit");
+  expect(w.emitted("save")[0][1]).toMatchObject({
+    at: "09:30",
+    paused: false,
+    version: 2,
+  });
+  await w.get(".activity-weekly input").setValue(false);
+  await w.get("form").trigger("submit");
+  expect(w.emitted("save")[1][1]).toMatchObject({
+    at: "08:00",
+    paused: true,
+    version: 2,
+    weekdays: [2],
+  });
 });

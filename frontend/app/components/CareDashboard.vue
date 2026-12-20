@@ -47,6 +47,7 @@ onMounted(load);
     :busy="busy"
     :error="error"
     :ready="!!session"
+    :android-version="session?.android_version"
     :sandbox="!!session?.sandbox"
     :t="t"
     :sign-in="signIn"

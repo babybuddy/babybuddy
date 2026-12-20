@@ -182,11 +182,15 @@ class DashboardEndpointUnitTests(SimpleTestCase):
     def setUp(self):
         self.request = RequestFactory().get("/")
         self.request.user = AnonymousUser()
+        self.enterContext(
+            patch("babybuddy.app_releases.latest_version", return_value="3.7.13")
+        )
 
     def test_session_exposes_catalog_and_csrf_without_authentication(self):
         with override_settings(LOCAL_SANDBOX=True):
             result = dashboard.session(self.request)
         self.assertIsNone(result["username"])
+        self.assertEqual(result["android_version"], "3.7.13")
         self.assertTrue(result["csrf_token"])
         self.assertTrue(result["sandbox"])
         self.assertIn("Overview", result["messages"])

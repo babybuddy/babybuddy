@@ -17,7 +17,9 @@ class LoginLanguageTests(SimpleTestCase):
         request = RequestFactory().post("/api/v2/session/language/")
         request.user = AnonymousUser()
         request._dont_enforce_csrf_checks = True
-        with patch("api_v2.dashboard.get_token", return_value="csrf"):
+        with patch("babybuddy.app_releases.latest_version", return_value=None), patch(
+            "api_v2.dashboard.get_token", return_value="csrf"
+        ):
             response = select_language(request, LanguageInput(language="pt-br"))
         data = json.loads(response.content)
         self.assertEqual(data["language"], "pt-br")
