@@ -26,36 +26,38 @@
                     {{ timer }} created by {{ user }}
                 {% endblocktrans %}
             </p>
-            <div id="timer-entry-actions" class="d-grid gap-4 mb-4">
-                {% if perms.core.add_feeding %}
-                    <a class="btn btn-success btn-lg"
-                       href="{% instance_add_url 'core:feeding-add' %}"
-                       role="button"><i class="icon-feeding" aria-hidden="true"></i>
-                        {% trans "Feeding" %}
-                    </a>
-                {% endif %}
-                {% if perms.core.add_pumping %}
-                    <a class="btn btn-success btn-lg"
-                       href="{% instance_add_url 'core:pumping-add' %}"
-                       role="button"><i class="icon-pumping" aria-hidden="true"></i>
-                        {% trans "Pumping" %}
-                    </a>
-                {% endif %}
-                {% if perms.core.add_sleep %}
-                    <a class="btn btn-success btn-lg"
-                       href="{% instance_add_url 'core:sleep-add' %}"
-                       role="button"><i class="icon-sleep" aria-hidden="true"></i>
-                        {% trans "Sleep" %}
-                    </a>
-                {% endif %}
-                {% if perms.core.add_tummytime %}
-                    <a class="btn btn-success btn-lg"
-                       href="{% instance_add_url 'core:tummytime-add' %}"
-                       role="button"><i class="icon-tummytime" aria-hidden="true"></i>
-                        {% trans "Tummy Time" %}
-                    </a>
-                {% endif %}
-            </div>
+            {% if "timer" not in site_disabled_features %}
+                <div id="timer-entry-actions" class="d-grid gap-4 mb-4">
+                    {% if perms.core.add_feeding %}
+                        <a class="btn btn-success btn-lg"
+                           href="{% instance_add_url 'core:feeding-add' %}"
+                           role="button"><i class="icon-feeding" aria-hidden="true"></i>
+                            {% trans "Feeding" %}
+                        </a>
+                    {% endif %}
+                    {% if perms.core.add_pumping %}
+                        <a class="btn btn-success btn-lg"
+                           href="{% instance_add_url 'core:pumping-add' %}"
+                           role="button"><i class="icon-pumping" aria-hidden="true"></i>
+                            {% trans "Pumping" %}
+                        </a>
+                    {% endif %}
+                    {% if perms.core.add_sleep %}
+                        <a class="btn btn-success btn-lg"
+                           href="{% instance_add_url 'core:sleep-add' %}"
+                           role="button"><i class="icon-sleep" aria-hidden="true"></i>
+                            {% trans "Sleep" %}
+                        </a>
+                    {% endif %}
+                    {% if perms.core.add_tummytime %}
+                        <a class="btn btn-success btn-lg"
+                           href="{% instance_add_url 'core:tummytime-add' %}"
+                           role="button"><i class="icon-tummytime" aria-hidden="true"></i>
+                            {% trans "Tummy Time" %}
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
             <div id="timer-actions"
                  class="center-block"
                  role="group"
