@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 
 import collections
 
+from babybuddy.features import can_show_feature
 from core import models
 from core.templatetags.misc import feeding_time_diff_base
 
@@ -25,7 +26,7 @@ def _can_view(context, model_name):
     included by the dashboard template, which guards the single-model cards;
     this is for the cards that combine several models in one place.
     """
-    return context["request"].user.has_perm(f"core.view_{model_name}")
+    return can_show_feature(context["request"].user, model_name)
 
 
 def _can_change(context, model_name):

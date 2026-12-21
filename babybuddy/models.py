@@ -13,6 +13,8 @@ from django.utils.translation import ngettext_lazy
 
 from rest_framework.authtoken.models import Token
 
+from babybuddy.features import validate_hidden_features
+
 
 class Settings(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
@@ -102,6 +104,13 @@ class Settings(models.Model):
                 ngettext_lazy("%(weeks)d week", "%(weeks)d weeks", 4) % {"weeks": 4},
             ),
         ],
+    )
+    hidden_features = models.JSONField(
+        blank=True,
+        default=list,
+        validators=[validate_hidden_features],
+        verbose_name=_("Hidden features"),
+        help_text=_("Select the activities and measurements you want to hide."),
     )
     language = models.CharField(
         choices=settings.LANGUAGES,

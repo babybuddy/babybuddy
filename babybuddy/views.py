@@ -248,7 +248,7 @@ class UserSettings(LoginRequiredMixin, View):
         return render(
             request,
             self.template_name,
-            {"user_form": form_user, "settings_form": form_settings},
+            {"form_user": form_user, "form_settings": form_settings},
         )
 
 
