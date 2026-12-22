@@ -1,0 +1,2863 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Baby Buddy\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 06:26+0000\n"
+"PO-Revision-Date: 2026-12-16 06:26+0000\n"
+"Last-Translator: Baby Buddy contributors\n"
+"Language-Team: Indonesian\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: POEditor.com\n"
+
+#: api/authentication.py:15 babybuddy/middleware.py:260
+msgid "Your access has expired."
+msgstr "Akses Anda telah berakhir."
+
+#: babybuddy/admin.py:12 babybuddy/admin.py:13
+#: babybuddy/templates/babybuddy/nav-dropdown.html:345
+#: babybuddy/templates/babybuddy/nav-dropdown.html:358
+#: babybuddy/templates/babybuddy/user_settings_form.html:8
+#: babybuddy/templates/dbsettings/site_settings.html:8
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: babybuddy/admin.py:17 babybuddy/templates/babybuddy/nav-dropdown.html:110
+#: babybuddy/templates/babybuddy/user_settings_form.html:60
+#: dashboard/templates/dashboard/child.html:4
+#: dashboard/templates/dashboard/child.html:11
+#: dashboard/templates/dashboard/child_button_group.html:8
+#: dashboard/templates/dashboard/dashboard.html:4
+#: dashboard/templates/dashboard/dashboard.html:7
+msgid "Dashboard"
+msgstr "Dasbor"
+
+#: babybuddy/forms.py:16 babybuddy/templates/babybuddy/user_list.html:20
+msgid "Read only"
+msgstr "Hanya baca"
+
+#: babybuddy/forms.py:17
+msgid "Restricts user to viewing data only."
+msgstr "Membatasi pengguna agar hanya dapat melihat data."
+
+#: babybuddy/forms.py:21 babybuddy/templates/babybuddy/user_list.html:21
+msgid "Caregiver"
+msgstr "Pengasuh"
+
+#: babybuddy/forms.py:23
+msgid ""
+"Allows adding and editing care entries (feedings, diaper changes, sleep, "
+"timers, medication, temperature, weight, notes and tummy time) for every "
+"child. Cannot delete entries or reach pumping, height, BMI, head "
+"circumference, user management or settings."
+msgstr ""
+"Pengasuh dapat menambahkan dan mengedit entri perawatan untuk semua anak "
+"(pemberian makan, penggantian popok, tidur, timer, obat, suhu, berat badan, "
+"catatan, dan waktu tengkurap). Pengasuh tidak dapat menghapus entri atau "
+"mengakses fitur pemompaan ASI, tinggi badan, IMT, lingkar kepala, "
+"pengelolaan pengguna, atau pengaturan."
+
+#: babybuddy/forms.py:31 babybuddy/models.py:139
+msgid "Access expires"
+msgstr "Akses berakhir pada"
+
+#: babybuddy/forms.py:33 babybuddy/models.py:136
+msgid ""
+"Optional. After this time the user can no longer sign in or use the API."
+msgstr ""
+"Opsional. Setelah waktu ini, pengguna tidak dapat lagi masuk atau "
+"menggunakan API."
+
+#: babybuddy/forms.py:74
+msgid "A user cannot be both read only and caregiver."
+msgstr ""
+"Pengguna dengan akses hanya baca tidak dapat sekaligus menjadi pengasuh."
+
+#: babybuddy/forms.py:79
+msgid "A user cannot be both staff and caregiver."
+msgstr "Pengguna tidak dapat menjadi staf sekaligus pengasuh."
+
+#: babybuddy/models.py:20
+msgid "Refresh rate"
+msgstr "Kecepatan penyegaran"
+
+#: babybuddy/models.py:22
+msgid ""
+"If supported by browser, the dashboard will only refresh when visible, and "
+"also when receiving focus."
+msgstr ""
+"Jika didukung oleh browser, dashboard hanya akan menyegarkan saat terlihat, "
+"dan juga saat menerima fokus."
+
+#: babybuddy/models.py:28
+msgid "disabled"
+msgstr "dinonaktifkan"
+
+#: babybuddy/models.py:31 babybuddy/models.py:36 babybuddy/models.py:41
+#: babybuddy/models.py:46 babybuddy/models.py:51 babybuddy/models.py:56
+#: babybuddy/models.py:61 babybuddy/models.py:66
+#, python-format
+msgid "%(minutes)d minute"
+msgid_plural "%(minutes)d minutes"
+msgstr[0] "%(minutes)d menit"
+
+#: babybuddy/models.py:72
+msgid "Hide Empty Dashboard Cards"
+msgstr "Sembunyikan Kartu Dashboard Kosong"
+
+#: babybuddy/models.py:75
+msgid "Hide data older than"
+msgstr "Sembunyikan data lebih lama dari"
+
+#: babybuddy/models.py:77
+msgid "This setting controls which data will be shown in the dashboard."
+msgstr ""
+"Pengaturan ini mengontrol data mana yang akan ditampilkan di dashboard."
+
+#: babybuddy/models.py:83
+msgid "show all data"
+msgstr "tampilkan semua data"
+
+#: babybuddy/models.py:86 babybuddy/models.py:90 babybuddy/models.py:94
+#, python-format
+msgid "%(days)d day"
+msgid_plural "%(days)d days"
+msgstr[0] "%(days)d hari"
+
+#: babybuddy/models.py:98 babybuddy/models.py:102
+#, python-format
+msgid "%(weeks)d week"
+msgid_plural "%(weeks)d weeks"
+msgstr[0] "%(weeks)d minggu"
+
+#: babybuddy/models.py:110
+msgid "Language"
+msgstr "Bahasa"
+
+#: babybuddy/models.py:118
+msgid "Timezone"
+msgstr "Zona waktu"
+
+#: babybuddy/models.py:122 babybuddy/models.py:123 babybuddy/models.py:124
+#: babybuddy/models.py:125 babybuddy/models.py:126
+#, python-format
+msgid "%(count)d Per Page"
+msgstr "%(count)d per Halaman"
+
+#: babybuddy/models.py:127
+msgid "Show All"
+msgstr "Tampilkan Semua"
+
+#: babybuddy/models.py:130
+msgid "Items Per Page"
+msgstr "Item per Halaman"
+
+#: babybuddy/models.py:143
+#, python-brace-format
+msgid "{user}'s Settings"
+msgstr "Pengaturan {user}"
+
+#: babybuddy/settings/base.py:195
+msgid "Arabic"
+msgstr "Bahasa Arab"
+
+#: babybuddy/settings/base.py:196
+msgid "Brazilian Portuguese"
+msgstr "Portugis Brasil"
+
+#: babybuddy/settings/base.py:197
+msgid "Catalan"
+msgstr "Katalan"
+
+#: babybuddy/settings/base.py:198
+msgid "Croatian"
+msgstr "Kroasia"
+
+#: babybuddy/settings/base.py:199
+msgid "Czech"
+msgstr "Ceko"
+
+#: babybuddy/settings/base.py:200
+msgid "Chinese (simplified)"
+msgstr "Bahasa Mandarin (Sederhana)"
+
+#: babybuddy/settings/base.py:201
+msgid "Chinese (traditional)"
+msgstr "Bahasa Tionghoa (Tradisional)"
+
+#: babybuddy/settings/base.py:202
+msgid "Chinese (Taiwan)"
+msgstr "Bahasa Tionghoa (Taiwan)"
+
+#: babybuddy/settings/base.py:203
+msgid "Danish"
+msgstr "Denmark"
+
+#: babybuddy/settings/base.py:204
+msgid "Dutch"
+msgstr "Belanda"
+
+#: babybuddy/settings/base.py:205
+msgid "English (US)"
+msgstr "Inggris (AS)"
+
+#: babybuddy/settings/base.py:206
+msgid "English (UK)"
+msgstr "Inggris (Britania Raya)"
+
+#: babybuddy/settings/base.py:207
+msgid "French"
+msgstr "Prancis"
+
+#: babybuddy/settings/base.py:208
+msgid "Finnish"
+msgstr "Finlandia"
+
+#: babybuddy/settings/base.py:209
+msgid "German"
+msgstr "Jerman"
+
+#: babybuddy/settings/base.py:210
+msgid "Hebrew"
+msgstr "Ibrani"
+
+#: babybuddy/settings/base.py:211
+msgid "Hungarian"
+msgstr "Hongaria"
+
+#: babybuddy/settings/base.py:212
+msgid "Indonesian"
+msgstr "Bahasa Indonesia"
+
+#: babybuddy/settings/base.py:213
+msgid "Italian"
+msgstr "Italia"
+
+#: babybuddy/settings/base.py:214
+msgid "Korean"
+msgstr "Korea"
+
+#: babybuddy/settings/base.py:215
+msgid "Japanese"
+msgstr "Jepang"
+
+#: babybuddy/settings/base.py:216
+msgid "Norwegian Bokmål"
+msgstr "Bahasa Norwegia Bokmål"
+
+#: babybuddy/settings/base.py:217
+msgid "Polish"
+msgstr "Polandia"
+
+#: babybuddy/settings/base.py:218
+msgid "Portuguese"
+msgstr "Portugis"
+
+#: babybuddy/settings/base.py:219
+msgid "Russian"
+msgstr "Rusia"
+
+#: babybuddy/settings/base.py:220
+msgid "Serbian"
+msgstr "Serbia"
+
+#: babybuddy/settings/base.py:221
+msgid "Spanish"
+msgstr "Spanyol"
+
+#: babybuddy/settings/base.py:222
+msgid "Swedish"
+msgstr "Swedia"
+
+#: babybuddy/settings/base.py:223
+msgid "Turkish"
+msgstr "Turki"
+
+#: babybuddy/settings/base.py:224
+msgid "Ukrainian"
+msgstr "Ukraina"
+
+#: babybuddy/site_settings.py:25
+msgid "Default minimum nap start time"
+msgstr "Waktu mulai tidur siang paling awal secara default"
+
+#: babybuddy/site_settings.py:27
+msgid ""
+"The minimum default time that a sleep entry is consider a nap. If set the "
+"nap property will be preselected if the start time is within the bounds."
+msgstr ""
+"Batas waktu paling awal secara default agar catatan tidur dianggap sebagai "
+"tidur siang. Jika diatur, opsi tidur siang akan dipilih secara otomatis "
+"apabila waktu mulai berada dalam rentang yang ditentukan."
+
+#: babybuddy/site_settings.py:33
+msgid "Default maximum nap start time"
+msgstr "Waktu mulai tidur siang paling akhir secara default"
+
+#: babybuddy/site_settings.py:35
+msgid ""
+"The maximum default time that a sleep entry is consider a nap. If set the "
+"nap property will be preselected if the start time is within the bounds."
+msgstr ""
+"Batas waktu paling akhir secara default agar catatan tidur dianggap sebagai "
+"tidur siang. Jika diatur, opsi tidur siang akan dipilih secara otomatis "
+"apabila waktu mulai berada dalam rentang yang ditentukan."
+
+#: babybuddy/site_settings.py:49
+msgid "Time diff between feedings based on end"
+msgstr "Selisih waktu antarsesi pemberian makan berdasarkan waktu selesai"
+
+#: babybuddy/site_settings.py:51
+msgid ""
+"Use feeding end instead of start time for displaying time between feedings"
+msgstr ""
+"Gunakan waktu selesai pemberian makan alih-alih waktu mulai untuk "
+"menampilkan jarak waktu antarsesi pemberian makan"
+
+#: babybuddy/templates/admin/base_site.html:4
+#: babybuddy/templates/admin/base_site.html:8
+#: babybuddy/templates/babybuddy/nav-dropdown.html:363
+msgid "Database Admin"
+msgstr "Admin Basis Data"
+
+#: babybuddy/templates/babybuddy/base.html:50
+msgid "Home"
+msgstr "Beranda"
+
+#: babybuddy/templates/babybuddy/filter.html:20
+msgid "Filter"
+msgstr "Filter"
+
+#: babybuddy/templates/babybuddy/filter.html:21
+msgid "Reset"
+msgstr "Atur Ulang"
+
+#: babybuddy/templates/babybuddy/filter.html:32
+msgid "Filters"
+msgstr "Filter"
+
+#: babybuddy/templates/babybuddy/form.html:19
+#: babybuddy/templates/babybuddy/user_settings_form.html:90
+msgid "Submit"
+msgstr "Kirim"
+
+#: babybuddy/templates/babybuddy/messages.html:19
+#: babybuddy/templates/babybuddy/messages.html:24
+#: babybuddy/templates/babybuddy/user_settings_form.html:18
+#: babybuddy/templates/babybuddy/user_settings_form.html:23
+msgid "Error"
+msgstr "Kesalahan"
+
+#: babybuddy/templates/babybuddy/messages.html:25
+#: babybuddy/templates/babybuddy/user_settings_form.html:23
+msgid "Some fields have errors. See below for details."
+msgstr "Beberapa kolom berisi kesalahan. Lihat detailnya di bawah ini."
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:50 core/models.py:307
+#: core/models.py:311
+msgid "Diaper Change"
+msgstr "Penggantian Popok"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:56
+#: babybuddy/templates/babybuddy/nav-dropdown.html:265 core/models.py:380
+#: core/models.py:384 core/templates/core/timer_detail.html:34
+msgid "Feeding"
+msgstr "Makanan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:60
+#: babybuddy/templates/babybuddy/nav-dropdown.html:271
+msgid "Bottle Feeding"
+msgstr "Pemberian Susu dengan Botol"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:66
+#: babybuddy/templates/babybuddy/nav-dropdown.html:277
+#: babybuddy/templates/babybuddy/nav-dropdown.html:283 core/models.py:859
+#: core/models.py:888 core/templates/core/medication_confirm_delete.html:8
+#: core/templates/core/medication_form.html:12
+#: core/templates/core/medication_list.html:4
+#: core/templates/core/medication_list.html:7
+#: core/templates/core/medication_list.html:11
+msgid "Medication"
+msgstr "Obat"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:72
+#: babybuddy/templates/babybuddy/nav-dropdown.html:290 core/models.py:544
+#: core/models.py:545 core/models.py:548
+#: core/templates/core/pumping_confirm_delete.html:8
+#: core/templates/core/pumping_form.html:12
+#: core/templates/core/pumping_list.html:4
+#: core/templates/core/pumping_list.html:7
+#: core/templates/core/pumping_list.html:11
+#: core/templates/core/timer_detail.html:41
+#: reports/templates/reports/pumping_amounts.html:4
+#: reports/templates/reports/pumping_amounts.html:9
+msgid "Pumping"
+msgstr "Pemompaan ASI"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:78
+#: babybuddy/templates/babybuddy/nav-dropdown.html:152 core/models.py:489
+#: core/models.py:503 core/models.py:507 core/templates/core/note_list.html:29
+msgid "Note"
+msgstr "Catatan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:84
+#: babybuddy/templates/babybuddy/nav-dropdown.html:302
+#: babybuddy/templates/babybuddy/welcome.html:47 core/models.py:588
+#: core/models.py:589 core/models.py:592
+#: core/templates/core/sleep_confirm_delete.html:8
+#: core/templates/core/sleep_form.html:12 core/templates/core/sleep_list.html:4
+#: core/templates/core/sleep_list.html:7 core/templates/core/sleep_list.html:11
+#: core/templates/core/timer_detail.html:48
+msgid "Sleep"
+msgstr "Tidur"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:90
+#: babybuddy/templates/babybuddy/nav-dropdown.html:314
+#: babybuddy/templates/babybuddy/welcome.html:57 core/models.py:753
+#: core/models.py:754 core/models.py:757
+#: core/templates/core/timer_detail.html:55
+#: core/templates/core/tummytime_confirm_delete.html:8
+#: core/templates/core/tummytime_form.html:12
+#: core/templates/core/tummytime_list.html:4
+#: core/templates/core/tummytime_list.html:7
+#: core/templates/core/tummytime_list.html:11
+msgid "Tummy Time"
+msgstr "Tummy Time"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:116
+#: core/templates/timeline/timeline.html:4
+#: core/templates/timeline/timeline.html:7
+#: dashboard/templates/dashboard/child_button_group.html:13
+msgid "Timeline"
+msgstr "Linimasa"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:126
+#: babybuddy/templates/babybuddy/nav-dropdown.html:133 core/models.py:236
+#: core/templates/core/child_confirm_delete.html:8
+#: core/templates/core/child_detail.html:6
+#: core/templates/core/child_form.html:12 core/templates/core/child_list.html:4
+#: core/templates/core/child_list.html:7 core/templates/core/child_list.html:11
+#: dashboard/templates/dashboard/child.html:8
+#: reports/templates/reports/base.html:6
+msgid "Children"
+msgstr "Anak-anak"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:139 core/models.py:174
+#: core/models.py:235 core/models.py:276 core/models.py:333 core/models.py:403
+#: core/models.py:435 core/models.py:487 core/models.py:516 core/models.py:564
+#: core/models.py:618 core/models.py:652 core/models.py:728 core/models.py:777
+#: core/models.py:808 core/models.py:937 core/templates/core/bmi_list.html:26
+#: core/templates/core/diaperchange_list.html:27
+#: core/templates/core/feeding_list.html:30
+#: core/templates/core/head_circumference_list.html:27
+#: core/templates/core/height_list.html:26
+#: core/templates/core/medication_list.html:26
+#: core/templates/core/note_list.html:26
+#: core/templates/core/pumping_list.html:26
+#: core/templates/core/sleep_list.html:27
+#: core/templates/core/temperature_list.html:27
+#: core/templates/core/timer_list.html:26
+#: core/templates/core/tummytime_list.html:26
+#: core/templates/core/weight_list.html:26
+msgid "Child"
+msgstr "Anak"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:146 core/models.py:180
+#: core/models.py:299 core/models.py:370 core/models.py:411 core/models.py:441
+#: core/models.py:504 core/models.py:536 core/models.py:579 core/models.py:626
+#: core/models.py:745 core/models.py:783 core/models.py:852
+#: core/templates/core/note_confirm_delete.html:8
+#: core/templates/core/note_form.html:12 core/templates/core/note_list.html:4
+#: core/templates/core/note_list.html:7 core/templates/core/note_list.html:11
+msgid "Notes"
+msgstr "Catatan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:164
+msgid "Measurements"
+msgstr "Pengukuran"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:171 core/models.py:176
+#: core/models.py:188 core/models.py:189 core/models.py:192
+#: core/templates/core/bmi_confirm_delete.html:8
+#: core/templates/core/bmi_form.html:12 core/templates/core/bmi_list.html:4
+#: core/templates/core/bmi_list.html:7 core/templates/core/bmi_list.html:11
+#: core/templates/core/bmi_list.html:28 reports/graphs/bmi_change.py:19
+#: reports/graphs/bmi_change.py:27 reports/graphs/bmi_change.py:30
+#: reports/templates/reports/bmi_change.html:4
+#: reports/templates/reports/bmi_change.html:9
+msgid "BMI"
+msgstr "IMT"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:177
+msgid "BMI entry"
+msgstr "Catatan IMT"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:184 core/models.py:406
+#: core/models.py:419 core/models.py:420 core/models.py:423
+#: core/templates/core/head_circumference_confirm_delete.html:8
+#: core/templates/core/head_circumference_form.html:12
+#: core/templates/core/head_circumference_list.html:4
+#: core/templates/core/head_circumference_list.html:7
+#: core/templates/core/head_circumference_list.html:11
+#: core/templates/core/head_circumference_list.html:29
+#: reports/graphs/head_circumference_change.py:19
+#: reports/graphs/head_circumference_change.py:27
+#: reports/graphs/head_circumference_change.py:30
+#: reports/templates/reports/head_circumference_change.html:4
+#: reports/templates/reports/head_circumference_change.html:9
+#: reports/templates/reports/report_list.html:41
+msgid "Head Circumference"
+msgstr "Lingkar kepala"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:190
+msgid "Head Circumference entry"
+msgstr "Entri lingkar kepala"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:197 core/models.py:437
+#: core/models.py:449 core/models.py:450 core/models.py:453
+#: core/templates/core/height_confirm_delete.html:8
+#: core/templates/core/height_form.html:12
+#: core/templates/core/height_list.html:4
+#: core/templates/core/height_list.html:7
+#: core/templates/core/height_list.html:11
+#: core/templates/core/height_list.html:28 reports/graphs/height_change.py:47
+#: reports/graphs/height_change.py:108 reports/graphs/height_change.py:115
+#: reports/templates/reports/height_change.html:4
+#: reports/templates/reports/height_change.html:9
+#: reports/templates/reports/report_list.html:45
+msgid "Height"
+msgstr "Tinggi"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:203
+msgid "Height entry"
+msgstr "Entri tinggi"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:210 core/models.py:621
+#: core/models.py:634 core/models.py:635 core/models.py:638
+#: core/templates/core/temperature_confirm_delete.html:8
+#: core/templates/core/temperature_form.html:12
+#: core/templates/core/temperature_list.html:4
+#: core/templates/core/temperature_list.html:7
+#: core/templates/core/temperature_list.html:11
+#: core/templates/core/temperature_list.html:29 core/timeline.py:330
+#: reports/graphs/temperature_change.py:19
+#: reports/graphs/temperature_change.py:26
+#: reports/graphs/temperature_change.py:32
+#: reports/templates/reports/report_list.html:69
+#: reports/templates/reports/temperature_change.html:4
+#: reports/templates/reports/temperature_change.html:9
+msgid "Temperature"
+msgstr "Suhu"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:216
+msgid "Temperature reading"
+msgstr "Pembacaan suhu"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:223 core/models.py:779
+#: core/models.py:791 core/models.py:792 core/models.py:795
+#: core/templates/core/weight_confirm_delete.html:8
+#: core/templates/core/weight_form.html:12
+#: core/templates/core/weight_list.html:4
+#: core/templates/core/weight_list.html:7
+#: core/templates/core/weight_list.html:11
+#: core/templates/core/weight_list.html:28 reports/graphs/weight_change.py:45
+#: reports/graphs/weight_change.py:106 reports/graphs/weight_change.py:113
+#: reports/templates/reports/report_list.html:77
+#: reports/templates/reports/weight_change.html:4
+#: reports/templates/reports/weight_change.html:9
+msgid "Weight"
+msgstr "Berat"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:229
+msgid "Weight entry"
+msgstr "Entri berat"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:241
+msgid "Activities"
+msgstr "Aktivitas"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:247
+#: reports/graphs/diaperchange_lifetimes.py:27
+msgid "Changes"
+msgstr "Perubahan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:253
+msgid "Change"
+msgstr "Perubahan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:259
+#: babybuddy/templates/babybuddy/welcome.html:37 core/models.py:381
+#: core/templates/core/feeding_confirm_delete.html:8
+#: core/templates/core/feeding_form.html:14
+#: core/templates/core/feeding_list.html:4
+#: core/templates/core/feeding_list.html:7
+#: core/templates/core/feeding_list.html:11
+#: core/templates/core/tag_detail.html:85
+msgid "Feedings"
+msgstr "Pemberian makan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:296
+msgid "Pumping entry"
+msgstr "Catatan pemompaan ASI"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:308
+msgid "Sleep entry"
+msgstr "Entri tidur"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:320
+msgid "Tummy Time entry"
+msgstr "Entri Tummy Time"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:343
+#: babybuddy/templates/babybuddy/user_add_device.html:7
+#: babybuddy/templates/babybuddy/user_list.html:16
+#: babybuddy/templates/babybuddy/user_password_form.html:7
+#: babybuddy/templates/babybuddy/user_settings_form.html:7 core/models.py:665
+#: core/templates/core/timer_list.html:28
+msgid "User"
+msgstr "Pengguna"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:347
+msgid "Password"
+msgstr "Sandi"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:349
+#: babybuddy/templates/babybuddy/user_add_device.html:4
+#: babybuddy/templates/babybuddy/user_add_device.html:8
+#: babybuddy/templates/babybuddy/user_add_device.html:11
+msgid "Add a device"
+msgstr "Tambahkan perangkat"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:352
+msgid "Logout"
+msgstr "Keluar"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:354
+#: babybuddy/templates/dbsettings/site_settings.html:7
+msgid "Site"
+msgstr "Situs"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:355
+msgid "API Browser"
+msgstr "Penjelajah API"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:359 core/forms.py:253
+#: core/models.py:124 core/templates/core/bmi_list.html:29
+#: core/templates/core/diaperchange_list.html:33
+#: core/templates/core/feeding_list.html:39
+#: core/templates/core/head_circumference_list.html:30
+#: core/templates/core/height_list.html:29
+#: core/templates/core/medication_list.html:31
+#: core/templates/core/note_list.html:30
+#: core/templates/core/pumping_list.html:31
+#: core/templates/core/sleep_list.html:32
+#: core/templates/core/tag_confirm_delete.html:8
+#: core/templates/core/tag_detail.html:12 core/templates/core/tag_form.html:12
+#: core/templates/core/tag_list.html:4 core/templates/core/tag_list.html:7
+#: core/templates/core/tag_list.html:11
+#: core/templates/core/temperature_list.html:30
+#: core/templates/core/tummytime_list.html:31
+#: core/templates/core/weight_list.html:29
+msgid "Tags"
+msgstr "Tag"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:361
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:8
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:8
+#: babybuddy/templates/babybuddy/user_form.html:12
+#: babybuddy/templates/babybuddy/user_list.html:4
+#: babybuddy/templates/babybuddy/user_list.html:7
+msgid "Users"
+msgstr "Pengguna"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:365
+msgid "Support"
+msgstr "Dukungan"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:367
+msgid "Source Code"
+msgstr "Kode Sumber"
+
+#: babybuddy/templates/babybuddy/nav-dropdown.html:369
+msgid "Chat / Support"
+msgstr "Obrolan / Dukungan"
+
+#: babybuddy/templates/babybuddy/paginator.html:11
+msgid "First"
+msgstr "Pertama"
+
+#: babybuddy/templates/babybuddy/paginator.html:18
+#: core/templates/core/diaperchange_list.html:32
+#: core/templates/core/feeding_list.html:38
+#: core/templates/core/pumping_list.html:30
+#: core/templates/core/sleep_list.html:30
+#: core/templates/core/tummytime_list.html:29
+#: core/templates/timeline/_timeline.html:6
+#: core/templates/timeline/_timeline.html:8
+#: core/templates/timeline/_timeline.html:76
+#: core/templates/timeline/_timeline.html:78
+#: dashboard/templates/cards/feeding_last_method.html:35
+#: dashboard/templates/cards/feeding_recent.html:40
+#: dashboard/templates/cards/pumping_recent.html:40
+#: dashboard/templates/cards/sleep_recent.html:40
+#: dashboard/templates/cards/statistics.html:38
+msgid "Previous"
+msgstr "Sebelumnya"
+
+#: babybuddy/templates/babybuddy/paginator.html:35
+#: core/templates/timeline/_timeline.html:15
+#: core/templates/timeline/_timeline.html:17
+#: core/templates/timeline/_timeline.html:85
+#: core/templates/timeline/_timeline.html:87
+#: dashboard/templates/cards/feeding_last_method.html:42
+#: dashboard/templates/cards/feeding_recent.html:47
+#: dashboard/templates/cards/pumping_recent.html:47
+#: dashboard/templates/cards/sleep_recent.html:47
+#: dashboard/templates/cards/statistics.html:45
+msgid "Next"
+msgstr "Berikutnya"
+
+#: babybuddy/templates/babybuddy/paginator.html:43
+msgid "Last"
+msgstr "Terakhir"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:13
+msgid "Authentication Methods"
+msgstr "Metode Autentikasi"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:16
+#: babybuddy/templates/babybuddy/user_settings_form.html:80 core/models.py:944
+msgid "Key"
+msgstr "Kunci"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:23
+#: babybuddy/templates/babybuddy/user_settings_form.html:85
+msgid "Regenerate"
+msgstr "Regenerasi"
+
+#: babybuddy/templates/babybuddy/user_add_device.html:28
+msgid "Login QR code"
+msgstr "Kode QR Login"
+
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:4
+msgid "Delete User"
+msgstr "Hapus Pengguna"
+
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:11
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:17
+#: core/templates/core/bmi_confirm_delete.html:10
+#: core/templates/core/bmi_confirm_delete.html:16
+#: core/templates/core/child_confirm_delete.html:13
+#: core/templates/core/child_confirm_delete.html:30
+#: core/templates/core/diaperchange_confirm_delete.html:10
+#: core/templates/core/diaperchange_confirm_delete.html:16
+#: core/templates/core/feeding_confirm_delete.html:10
+#: core/templates/core/feeding_confirm_delete.html:16
+#: core/templates/core/head_circumference_confirm_delete.html:10
+#: core/templates/core/head_circumference_confirm_delete.html:16
+#: core/templates/core/height_confirm_delete.html:10
+#: core/templates/core/height_confirm_delete.html:16
+#: core/templates/core/medication_confirm_delete.html:10
+#: core/templates/core/medication_confirm_delete.html:16
+#: core/templates/core/note_confirm_delete.html:10
+#: core/templates/core/note_confirm_delete.html:16
+#: core/templates/core/pumping_confirm_delete.html:10
+#: core/templates/core/pumping_confirm_delete.html:16
+#: core/templates/core/sleep_confirm_delete.html:10
+#: core/templates/core/sleep_confirm_delete.html:16
+#: core/templates/core/tag_confirm_delete.html:13
+#: core/templates/core/tag_detail.html:38
+#: core/templates/core/temperature_confirm_delete.html:10
+#: core/templates/core/temperature_confirm_delete.html:16
+#: core/templates/core/timer_confirm_delete.html:13
+#: core/templates/core/timer_confirm_delete.html:19
+#: core/templates/core/tummytime_confirm_delete.html:10
+#: core/templates/core/tummytime_confirm_delete.html:16
+#: core/templates/core/weight_confirm_delete.html:10
+#: core/templates/core/weight_confirm_delete.html:16
+#: dashboard/templates/dashboard/child_button_group.html:31
+msgid "Delete"
+msgstr "Hapus"
+
+#: babybuddy/templates/babybuddy/user_confirm_delete.html:18
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:19
+#: core/templates/core/bmi_confirm_delete.html:17
+#: core/templates/core/child_confirm_delete.html:31
+#: core/templates/core/diaperchange_confirm_delete.html:17
+#: core/templates/core/feeding_confirm_delete.html:17
+#: core/templates/core/head_circumference_confirm_delete.html:18
+#: core/templates/core/height_confirm_delete.html:17
+#: core/templates/core/medication_confirm_delete.html:17
+#: core/templates/core/note_confirm_delete.html:17
+#: core/templates/core/pumping_confirm_delete.html:17
+#: core/templates/core/sleep_confirm_delete.html:17
+#: core/templates/core/tag_confirm_delete.html:36
+#: core/templates/core/temperature_confirm_delete.html:17
+#: core/templates/core/timer_confirm_delete.html:21
+#: core/templates/core/tummytime_confirm_delete.html:17
+#: core/templates/core/weight_confirm_delete.html:17
+msgid "Cancel"
+msgstr "Batal"
+
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:4
+msgid "Unlock User"
+msgstr "Buka Kunci Pengguna"
+
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:11
+#: babybuddy/templates/babybuddy/user_confirm_unlock.html:17
+#: babybuddy/templates/babybuddy/user_form.html:28
+msgid "Unlock"
+msgstr "Buka Kunci"
+
+#: babybuddy/templates/babybuddy/user_form.html:7
+#: babybuddy/templates/babybuddy/user_form.html:18
+#: babybuddy/templates/babybuddy/user_form.html:35
+#: babybuddy/templates/babybuddy/user_list.html:71
+msgid "Create User"
+msgstr "Buat Pengguna"
+
+#: babybuddy/templates/babybuddy/user_form.html:16
+#: babybuddy/templates/babybuddy/user_form.html:32
+#: core/templates/core/bmi_form.html:15 core/templates/core/child_form.html:18
+#: core/templates/core/diaperchange_form.html:15
+#: core/templates/core/feeding_form.html:17
+#: core/templates/core/head_circumference_form.html:15
+#: core/templates/core/height_form.html:15
+#: core/templates/core/medication_form.html:15
+#: core/templates/core/medication_form.html:23
+#: core/templates/core/note_form.html:15
+#: core/templates/core/pumping_form.html:15
+#: core/templates/core/sleep_form.html:15 core/templates/core/tag_form.html:18
+#: core/templates/core/temperature_form.html:15
+#: core/templates/core/timer_form.html:14
+#: core/templates/core/tummytime_form.html:15
+#: core/templates/core/weight_form.html:15
+msgid "Update"
+msgstr "Perbarui"
+
+#: babybuddy/templates/babybuddy/user_form.html:26
+msgid "User locked."
+msgstr "Pengguna terkunci."
+
+#: babybuddy/templates/babybuddy/user_list.html:17
+#: core/templates/core/child_list.html:26
+msgid "First Name"
+msgstr "Nama Depan"
+
+#: babybuddy/templates/babybuddy/user_list.html:18
+#: core/templates/core/child_list.html:27
+msgid "Last Name"
+msgstr "Nama Belakang"
+
+#: babybuddy/templates/babybuddy/user_list.html:19
+msgid "Email"
+msgstr "Surel"
+
+#: babybuddy/templates/babybuddy/user_list.html:22
+msgid "Staff"
+msgstr "Staf"
+
+#: babybuddy/templates/babybuddy/user_list.html:23 core/models.py:660
+#: webhooks/models.py:46
+msgid "Active"
+msgstr "Aktif"
+
+#: babybuddy/templates/babybuddy/user_list.html:24
+msgid "Locked"
+msgstr "Terkunci"
+
+#: babybuddy/templates/babybuddy/user_list.html:25
+#: core/templates/core/bmi_list.html:23 core/templates/core/bmi_list.html:38
+#: core/templates/core/child_list.html:29
+#: core/templates/core/child_list.html:53
+#: core/templates/core/diaperchange_list.html:24
+#: core/templates/core/diaperchange_list.html:43
+#: core/templates/core/feeding_list.html:27
+#: core/templates/core/feeding_list.html:49
+#: core/templates/core/head_circumference_list.html:24
+#: core/templates/core/head_circumference_list.html:39
+#: core/templates/core/height_list.html:23
+#: core/templates/core/height_list.html:38
+#: core/templates/core/medication_list.html:23
+#: core/templates/core/medication_list.html:40
+#: core/templates/core/note_list.html:23 core/templates/core/note_list.html:39
+#: core/templates/core/pumping_list.html:23
+#: core/templates/core/pumping_list.html:41
+#: core/templates/core/sleep_list.html:23
+#: core/templates/core/sleep_list.html:42 core/templates/core/tag_list.html:23
+#: core/templates/core/tag_list.html:36
+#: core/templates/core/temperature_list.html:24
+#: core/templates/core/temperature_list.html:39
+#: core/templates/core/tummytime_list.html:22
+#: core/templates/core/tummytime_list.html:41
+#: core/templates/core/weight_list.html:23
+#: core/templates/core/weight_list.html:38
+msgid "Actions"
+msgstr "Tindakan"
+
+#: babybuddy/templates/babybuddy/user_list.html:62
+msgid "No users found."
+msgstr "Tidak ditemukan pengguna."
+
+#: babybuddy/templates/babybuddy/user_password_form.html:4
+#: babybuddy/templates/babybuddy/user_password_form.html:8
+#: babybuddy/templates/babybuddy/user_password_form.html:11
+msgid "Change Password"
+msgstr "Ubah Sandi"
+
+#: babybuddy/templates/babybuddy/user_settings_form.html:4
+#: babybuddy/templates/babybuddy/user_settings_form.html:11
+msgid "User Settings"
+msgstr "Pengaturan Pengguna"
+
+#: babybuddy/templates/babybuddy/user_settings_form.html:27
+msgid "User Profile"
+msgstr "Profil Pengguna"
+
+#: babybuddy/templates/babybuddy/user_settings_form.html:78
+msgid "API"
+msgstr "API"
+
+#: babybuddy/templates/babybuddy/welcome.html:4
+#: babybuddy/templates/babybuddy/welcome.html:7
+msgid "Welcome!"
+msgstr "Selamat datang!"
+
+#: babybuddy/templates/babybuddy/welcome.html:12
+msgid "Welcome to Baby Buddy!"
+msgstr "Selamat datang di Baby Buddy!"
+
+#: babybuddy/templates/babybuddy/welcome.html:14
+msgid ""
+"Learn about and predict baby's needs without (<em>as much</em>) guess work "
+"by using Baby Buddy to track —"
+msgstr ""
+"Kenali dan prediksi kebutuhan bayi tanpa harus (<em>terlalu banyak</em>) "
+"menebak-nebak dengan menggunakan Baby Buddy untuk memantau —"
+
+#: babybuddy/templates/babybuddy/welcome.html:27 core/models.py:308
+#: core/templates/core/diaperchange_confirm_delete.html:8
+#: core/templates/core/diaperchange_form.html:12
+#: core/templates/core/diaperchange_list.html:4
+#: core/templates/core/diaperchange_list.html:7
+#: core/templates/core/diaperchange_list.html:11
+#: core/templates/core/tag_detail.html:80
+#: dashboard/templates/cards/diaperchange_types.html:4
+msgid "Diaper Changes"
+msgstr "Penggantian Popok"
+
+#: babybuddy/templates/babybuddy/welcome.html:64
+msgid ""
+"As the amount of entries grows, Baby Buddy will help parents and caregivers "
+"to identify small patterns in baby's habits using the dashboard and graphs. "
+"Baby Buddy is mobile-friendly and uses a dark theme to help weary moms and "
+"dads with 2AM feedings and changings. To get started, just click the button "
+"below to add your first (or second, third, etc.) child!"
+msgstr ""
+"Bersamaan dengan semakin banyaknya jumlah masukan, Baby Buddy akan membantu "
+"orang tua dan perawat untuk mengetahui pola-pola kecil dalam kebiasaan bayi "
+"dengan menggunakan dashboard dan grafik. Baby Buddy bisa digunakan di "
+"perangkat mobile dan menggunakan tema gelap untuk membantu ibu dan ayah yang "
+"sudah lelah saat memberi makan dan mengganti popok di jam 2 subuh. Untuk "
+"memulai, klik tombol dibawah untuk menambahkan anak pertama (atau kedua, "
+"ketiga, dst.)!"
+
+#: babybuddy/templates/babybuddy/welcome.html:76
+#: core/templates/core/child_form.html:7 core/templates/core/child_form.html:20
+#: core/templates/core/child_form.html:29
+msgid "Add a Child"
+msgstr "Tambahkan Anak"
+
+#: babybuddy/templates/dbsettings/site_settings.html:4
+#: babybuddy/templates/dbsettings/site_settings.html:11
+msgid "Site Settings"
+msgstr "Pengaturan Situs"
+
+#: babybuddy/templates/error/400.html:4 babybuddy/templates/error/400.html:7
+msgid "Bad Request"
+msgstr "Permintaan Tidak Valid"
+
+#: babybuddy/templates/error/403.html:4 babybuddy/templates/error/403.html:7
+msgid "Permission Denied"
+msgstr "Izin Ditolak"
+
+#: babybuddy/templates/error/403.html:9
+msgid ""
+"You do not have permission to access this resource. Contact a site "
+"administrator for assistance."
+msgstr ""
+"Anda tidak memiliki izin untuk mengakses ini. Hubungi administrator situs "
+"untuk memperoleh bantuan."
+
+#: babybuddy/templates/error/403_csrf_bad_origin.html:10
+msgid "How to Fix"
+msgstr "Cara Memperbaiki"
+
+#: babybuddy/templates/error/403_csrf_bad_origin.html:13
+#, python-format
+msgid ""
+"Add %(value)s to the %(variable)s environment variable. If multiple origins "
+"are required separate with commas."
+msgstr ""
+"Tambahkan %(value)s ke variabel lingkungan %(variable)s. Jika diperlukan "
+"beberapa asal, pisahkan dengan koma."
+
+#: babybuddy/templates/error/404.html:4 babybuddy/templates/error/404.html:7
+msgid "Page Not Found"
+msgstr "Halaman Tidak Ditemukan"
+
+#: babybuddy/templates/error/404.html:9
+#, python-format
+msgid "The path %(path)s does not exist."
+msgstr "Jalur %(path)s tidak ada."
+
+#: babybuddy/templates/error/500.html:4 babybuddy/templates/error/500.html:7
+msgid "Server Error"
+msgstr "Kesalahan Server"
+
+#: babybuddy/templates/error/base.html:16
+msgid "Return to Baby Buddy"
+msgstr "Kembali ke Baby Buddy"
+
+#: babybuddy/templates/error/lockout.html:4
+msgid "Too Many Login Attempts"
+msgstr "Terlalu Banyak Percobaan Masuk"
+
+#: babybuddy/templates/registration/login.html:18
+msgid "Login"
+msgstr "Masuk"
+
+#: babybuddy/templates/registration/login.html:21
+msgid "Forgot your password?"
+msgstr "Lupa sandi Anda?"
+
+#: babybuddy/templates/registration/password_reset_complete.html:4
+msgid "Password Reset Successfully!"
+msgstr "Pengaturan ulang sandi berhasil!"
+
+#: babybuddy/templates/registration/password_reset_complete.html:8
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Sandi Anda telah diatur. Silakan masuk."
+
+#: babybuddy/templates/registration/password_reset_complete.html:10
+msgid "Log in"
+msgstr "Masuk"
+
+#: babybuddy/templates/registration/password_reset_confirm.html:4
+msgid "Password Reset"
+msgstr "Atur Ulang Sandi"
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "Oh no!"
+msgstr "Aduh!"
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "The two passwords did not match."
+msgstr "Kedua kata sandi tidak cocok."
+
+#: babybuddy/templates/registration/password_reset_confirm.html:12
+msgid "Please try again."
+msgstr "Silakan coba lagi."
+
+#: babybuddy/templates/registration/password_reset_confirm.html:17
+msgid "Enter your new password in each field below."
+msgstr "Masukkan sandi baru Anda pada setiap kolom di bawah."
+
+#: babybuddy/templates/registration/password_reset_confirm.html:29
+#: babybuddy/templates/registration/password_reset_form.html:23
+msgid "Reset Password"
+msgstr "Atur Ulang Sandi"
+
+#: babybuddy/templates/registration/password_reset_done.html:4
+msgid "Reset Email Sent"
+msgstr "Email Reset Terkirim"
+
+#: babybuddy/templates/registration/password_reset_done.html:9
+msgid ""
+"We've emailed you instructions for setting your password, if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Kami telah mengirim instruksi untuk merubah password mu melalui email, jika "
+"terdapat akun dengan email yang kamu masukan. Kamu akan menerima nya segera."
+
+#: babybuddy/templates/registration/password_reset_done.html:16
+msgid ""
+"If you don't receive an email, please make sure you've entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Jika kamu tidak menerima email, pastikan kamu telah memasukan dengan email "
+"yang sama saat mendaftar, dan check di penyimpanan spam kamu."
+
+#: babybuddy/templates/registration/password_reset_email.html:3
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"user account at %(site_name)s."
+msgstr ""
+"Anda menerima email ini karena Anda meminta pengaturan ulang kata sandi "
+"untuk akun pengguna Anda di %(site_name)s."
+
+#: babybuddy/templates/registration/password_reset_email.html:4
+msgid "Please go to the following page and choose a new password:"
+msgstr "Silakan buka halaman berikut dan atur sandi baru:"
+
+#: babybuddy/templates/registration/password_reset_email.html:8
+msgid "Your username, in case you’ve forgotten:"
+msgstr "Nama pengguna Anda, jika Anda lupa:"
+
+#: babybuddy/templates/registration/password_reset_email.html:9
+msgid "Thanks for using Baby Buddy!"
+msgstr "Terima kasih telah menggunakan Baby Buddy!"
+
+#: babybuddy/templates/registration/password_reset_form.html:4
+msgid "Forgot Password"
+msgstr "Lupa Sandi"
+
+#: babybuddy/templates/registration/password_reset_form.html:9
+msgid ""
+"Enter your account email address in the form below. If the address is valid, "
+"you will receive instructions for resetting your password."
+msgstr ""
+"Masukkan alamat email akun Anda pada formulir di bawah ini. Jika alamat "
+"tersebut valid, Anda akan menerima petunjuk untuk mengatur ulang kata sandi "
+"Anda."
+
+#: babybuddy/templatetags/babybuddy.py:99
+#, python-format
+msgid "Are you sure you want to delete %(name)s?"
+msgstr "Anda yakin ingin menghapus %(name)s?"
+
+#: babybuddy/templatetags/babybuddy.py:109
+#, python-format
+msgid "Are you sure you want to unlock %(name)s?"
+msgstr "Anda yakin ingin membuka kunci %(name)s?"
+
+#: babybuddy/views.py:55
+msgid "Forbidden"
+msgstr "Akses Ditolak"
+
+#: babybuddy/views.py:56
+msgid "CSRF verification failed. Request aborted."
+msgstr "Verifikasi CSRF gagal. Permintaan dibatalkan."
+
+#: babybuddy/views.py:119
+#, python-format
+msgid "User %(username)s added!"
+msgstr "Pengguna %(username)s telah ditambahkan!"
+
+#: babybuddy/views.py:130
+#, python-format
+msgid "User %(username)s updated."
+msgstr "Pengguna %(username)s telah diperbarui."
+
+#: babybuddy/views.py:145
+msgid "User unlocked."
+msgstr "Kunci pengguna telah dibuka."
+
+#: babybuddy/views.py:169
+#, python-brace-format
+msgid "User {user} deleted."
+msgstr "Pengguna {user} telah dihapus."
+
+#: babybuddy/views.py:190
+msgid "Password updated."
+msgstr "Sandi telah diperbarui."
+
+#: babybuddy/views.py:204
+msgid "User API key regenerated."
+msgstr "Kunci API pengguna telah diregenerasi."
+
+#: babybuddy/views.py:245
+msgid "Settings saved!"
+msgstr "Pengaturan telah tersimpan!"
+
+#: core/fields.py:13
+#, python-format
+msgid ""
+"Nap start max. value %(max)s must be greater than nap start min. value "
+"%(min)s."
+msgstr ""
+"Nilai maksimum waktu mulai tidur siang %(max)s harus lebih besar daripada "
+"nilai minimum waktu mulai tidur siang %(min)s."
+
+#: core/fields.py:27
+#, python-format
+msgid ""
+"Nap start min. value %(min)s must be less than nap start max. value %(max)s."
+msgstr ""
+"Nilai min. waktu mulai tidur siang %(min)s harus lebih kecil dari nilai "
+"maks. waktu mulai tidur siang %(max)s."
+
+#: core/filters.py:11 core/models.py:123 core/models.py:152
+msgid "Tag"
+msgstr "Tag"
+
+#: core/forms.py:146 core/models.py:673 core/templates/core/timer_form.html:4
+msgid "Timer"
+msgstr "Timer"
+
+#: core/forms.py:189
+msgid "This timer does not exist."
+msgstr "Timer ini tidak ditemukan."
+
+#: core/forms.py:192 core/forms.py:213
+msgid "You do not have permission to consume timers."
+msgstr "Anda tidak memiliki izin untuk membuat entri dari timer."
+
+#: core/forms.py:209
+msgid "This timer no longer exists."
+msgstr "Timer ini sudah tidak ada."
+
+#: core/forms.py:258
+msgid ""
+"Click on the tags to add (+) or remove (-) tags or use the text editor to "
+"create new tags."
+msgstr ""
+"Klik tag untuk menambahkan (+) atau menghapus (-) tag, atau gunakan editor "
+"teks untuk membuat tag baru."
+
+#: core/forms.py:351
+msgid "Name does not match child name."
+msgstr "Nama tidak cocok dengan nama anak."
+
+#: core/forms.py:444
+msgid "Time Until Next Dosage"
+msgstr "Waktu hingga Dosis Berikutnya"
+
+#: core/forms.py:448
+msgid "Optional: Hours until next dose can be given"
+msgstr "Opsional: Jumlah jam hingga dosis berikutnya dapat diberikan"
+
+#: core/models.py:32
+msgid "Date can not be in the future."
+msgstr "Tanggal tidak boleh di masa depan."
+
+#: core/models.py:49
+msgid "Start time must come before end time."
+msgstr "Waktu mulai harus lebih awal dari waktu selesai."
+
+#: core/models.py:52
+msgid "Duration too long."
+msgstr "Durasi terlalu lama."
+
+#: core/models.py:99
+msgid "Date/time can not be in the future."
+msgstr "Tanggal/waktu tidak boleh di masa depan."
+
+#: core/models.py:109 core/models.py:296
+#: core/templates/core/diaperchange_list.html:30
+#: core/templates/core/tag_list.html:25
+msgid "Color"
+msgstr "Warna"
+
+#: core/models.py:115
+msgid "Last used"
+msgstr "Terakhir digunakan"
+
+#: core/models.py:131
+msgid "You do not have permission to change tags."
+msgstr "Anda tidak memiliki izin untuk mengubah tag."
+
+#: core/models.py:134
+msgid "You do not have permission to create tags."
+msgstr "Anda tidak memiliki izin untuk membuat tag."
+
+#: core/models.py:178 core/models.py:409 core/models.py:439 core/models.py:781
+#: core/templates/core/bmi_list.html:24
+#: core/templates/core/feeding_list.html:28
+#: core/templates/core/head_circumference_list.html:25
+#: core/templates/core/height_list.html:24
+#: core/templates/core/medication_list.html:24
+#: core/templates/core/pumping_list.html:24
+#: core/templates/core/weight_list.html:24 reports/graphs/bmi_change.py:28
+#: reports/graphs/diaperchange_amounts.py:37
+#: reports/graphs/diaperchange_intervals.py:77
+#: reports/graphs/diaperchange_types.py:49 reports/graphs/feeding_amounts.py:70
+#: reports/graphs/feeding_duration.py:58 reports/graphs/feeding_intervals.py:42
+#: reports/graphs/feeding_pattern.py:181
+#: reports/graphs/head_circumference_change.py:28
+#: reports/graphs/height_change.py:113
+#: reports/graphs/medication_frequency.py:39
+#: reports/graphs/medication_intervals.py:47
+#: reports/graphs/pumping_amounts.py:60 reports/graphs/sleep_pattern.py:168
+#: reports/graphs/sleep_totals.py:59 reports/graphs/tummytime_duration.py:51
+#: reports/graphs/weight_change.py:111
+msgid "Date"
+msgstr "Tanggal"
+
+#: core/models.py:200
+msgid "First name"
+msgstr "Nama depan"
+
+#: core/models.py:202
+msgid "Last name"
+msgstr "Nama belakang"
+
+#: core/models.py:204
+msgid "Birth date"
+msgstr "Tanggal lahir"
+
+#: core/models.py:205
+msgid "Birth time"
+msgstr "Waktu lahir"
+
+#: core/models.py:209
+msgid "Due date"
+msgstr "Hari perkiraan lahir"
+
+#: core/models.py:211
+msgid ""
+"Estimated due date. When set and later than the birth date (i.e. the child "
+"was born preterm), growth percentiles are plotted against corrected age."
+msgstr ""
+"Jika hari perkiraan lahir diisi dan jatuh setelah tanggal lahir anak "
+"(artinya anak lahir prematur), grafik persentil pertumbuhan akan menggunakan "
+"usia koreksi."
+
+#: core/models.py:222
+msgid "Slug"
+msgstr "Slug"
+
+#: core/models.py:225
+msgid "Picture"
+msgstr "Gambar"
+
+#: core/models.py:279 core/models.py:491 core/models.py:624
+#: core/templates/core/diaperchange_list.html:25
+#: core/templates/core/note_list.html:24
+#: core/templates/core/temperature_list.html:25
+#: reports/graphs/temperature_change.py:27
+msgid "Time"
+msgstr "Waktu"
+
+#: core/models.py:281 core/templates/core/diaperchange_list.html:66
+#: reports/graphs/diaperchange_intervals.py:57
+#: reports/graphs/diaperchange_types.py:36
+msgid "Wet"
+msgstr "Basah"
+
+#: core/models.py:282 core/templates/core/diaperchange_list.html:69
+#: reports/graphs/diaperchange_intervals.py:48
+#: reports/graphs/diaperchange_types.py:30
+msgid "Solid"
+msgstr "Padat"
+
+#: core/models.py:286
+msgid "Black"
+msgstr "Hitam"
+
+#: core/models.py:287
+msgid "Brown"
+msgstr "Cokelat"
+
+#: core/models.py:288
+msgid "Gray"
+msgstr "Abu-abu"
+
+#: core/models.py:289
+msgid "Green"
+msgstr "Hijau"
+
+#: core/models.py:290
+msgid "Orange"
+msgstr "Oranye"
+
+#: core/models.py:291
+msgid "Red"
+msgstr "Merah"
+
+#: core/models.py:292
+msgid "White"
+msgstr "Putih"
+
+#: core/models.py:293
+msgid "Yellow"
+msgstr "Kuning"
+
+#: core/models.py:298 core/models.py:369 core/models.py:535
+#: core/templates/core/diaperchange_list.html:31
+#: core/templates/core/pumping_list.html:28 core/timeline.py:172
+#: dashboard/templates/cards/pumping_last.html:29
+msgid "Amount"
+msgstr "Jumlah"
+
+#: core/models.py:339 core/models.py:522 core/models.py:570 core/models.py:658
+#: core/models.py:734
+msgid "Start time"
+msgstr "Waktu mulai"
+
+#: core/models.py:342 core/models.py:528 core/models.py:573 core/models.py:737
+msgid "End time"
+msgstr "Waktu selesai"
+
+#: core/models.py:345 core/models.py:533 core/models.py:577 core/models.py:740
+#: core/templates/core/feeding_list.html:37
+#: core/templates/core/pumping_list.html:29
+#: core/templates/core/sleep_list.html:29
+#: core/templates/core/tummytime_list.html:28
+msgid "Duration"
+msgstr "Durasi"
+
+#: core/models.py:349
+msgid "Breast milk"
+msgstr "Air Susu Ibu"
+
+#: core/models.py:350
+msgid "Formula"
+msgstr "Formula"
+
+#: core/models.py:351
+msgid "Fortified breast milk"
+msgstr "ASI yang difortifikasi"
+
+#: core/models.py:352
+msgid "Solid food"
+msgstr "Makanan padat"
+
+#: core/models.py:355 core/templates/core/feeding_list.html:33
+#: webhooks/models.py:92
+msgid "Type"
+msgstr "Tipe"
+
+#: core/models.py:359
+msgid "Bottle"
+msgstr "Botol"
+
+#: core/models.py:360
+msgid "Left breast"
+msgstr "Payudara Kiri"
+
+#: core/models.py:361
+msgid "Right breast"
+msgstr "Payudara Kanan"
+
+#: core/models.py:362
+msgid "Both breasts"
+msgstr "Kedua payudara"
+
+#: core/models.py:363
+msgid "Parent fed"
+msgstr "Disuapi oleh orang tua"
+
+#: core/models.py:364
+msgid "Self fed"
+msgstr "Makan sendiri"
+
+#: core/models.py:367 core/templates/core/feeding_list.html:32
+msgid "Method"
+msgstr "Metode"
+
+#: core/models.py:471 core/models.py:903
+msgid "Girl"
+msgstr "Perempuan"
+
+#: core/models.py:472 core/models.py:904
+msgid "Boy"
+msgstr "Laki-laki"
+
+#: core/models.py:494 core/templates/core/note_list.html:28
+msgid "Image"
+msgstr "Gambar"
+
+#: core/models.py:575 core/templates/core/sleep_list.html:31
+msgid "Nap"
+msgstr "Tidur singkat"
+
+#: core/models.py:583
+msgid "Nap settings"
+msgstr "Pengaturan tidur siang"
+
+#: core/models.py:655 core/templates/core/tag_list.html:24
+#: core/templates/core/timer_list.html:24 webhooks/models.py:29
+msgid "Name"
+msgstr "Nama"
+
+#: core/models.py:674 core/templates/core/timer_confirm_delete.html:8
+#: core/templates/core/timer_detail.html:7
+#: core/templates/core/timer_form.html:8 core/templates/core/timer_list.html:4
+#: core/templates/core/timer_list.html:7 core/templates/core/timer_list.html:11
+#: core/templates/core/timer_nav.html:9 core/templates/core/timer_nav.html:54
+#: dashboard/templates/cards/timer_list.html:4
+msgid "Timers"
+msgstr "Timer"
+
+#: core/models.py:677
+#, python-brace-format
+msgid "Timer #{id}"
+msgstr "Timer #{id}"
+
+#: core/models.py:743 core/templates/core/tummytime_list.html:30
+msgid "Milestone"
+msgstr "Tonggak"
+
+#: core/models.py:816 core/templates/core/medication_list.html:28
+msgid "Medication Name"
+msgstr "Nama Obat"
+
+#: core/models.py:817
+msgid "Name of the medication administered"
+msgstr "Nama obat yang diberikan"
+
+#: core/models.py:823 core/templates/core/medication_list.html:29
+#: core/timeline.py:259
+msgid "Dosage"
+msgstr "Dosis"
+
+#: core/models.py:824
+msgid "Amount of medication given"
+msgstr "Jumlah obat yang diberikan"
+
+#: core/models.py:829
+msgid "MG"
+msgstr "mg"
+
+#: core/models.py:830
+msgid "ML"
+msgstr "mL"
+
+#: core/models.py:831
+msgid "Tablets"
+msgstr "Tablet"
+
+#: core/models.py:832
+msgid "Drops"
+msgstr "Tetes"
+
+#: core/models.py:837
+msgid "Dosage Unit"
+msgstr "Satuan Dosis"
+
+#: core/models.py:843
+msgid "Time Taken"
+msgstr "Waktu Minum Obat"
+
+#: core/models.py:849 core/templates/core/medication_list.html:30
+msgid "Next Dose Interval"
+msgstr "Interval Dosis Berikutnya"
+
+#: core/models.py:850
+msgid "Time until next dose can be given"
+msgstr "Waktu hingga dosis berikutnya dapat diberikan"
+
+#: core/models.py:860
+msgid "Medications"
+msgstr "Obat-obatan"
+
+#: core/models.py:941
+msgid "App"
+msgstr "Aplikasi"
+
+#: core/models.py:942
+msgid "The application the value belongs to, e.g. \"my-app\"."
+msgstr "Aplikasi pemilik nilai ini, misalnya \"my-app\"."
+
+#: core/models.py:948
+msgid "Value"
+msgstr "Nilai"
+
+#: core/models.py:949
+msgid "Any JSON value of up to 64 KiB."
+msgstr "Nilai JSON apa pun dengan ukuran maksimal 64 KiB."
+
+#: core/models.py:951 webhooks/models.py:47 webhooks/models.py:96
+msgid "Created"
+msgstr "Dibuat"
+
+#: core/models.py:952
+msgid "Updated"
+msgstr "Diperbarui"
+
+#: core/models.py:968 core/models.py:969
+msgid "App data"
+msgstr "Data aplikasi"
+
+#: core/models.py:979
+msgid "This field may not be null."
+msgstr "Kolom ini tidak boleh bernilai null."
+
+#: core/models.py:990
+msgid "Value must contain valid Unicode."
+msgstr "Nilai harus berisi karakter Unicode yang valid."
+
+#: core/models.py:999
+#, python-format
+msgid "Value is %(size)s bytes as JSON. The limit is %(limit)s bytes."
+msgstr ""
+"Ukuran nilai dalam format JSON adalah %(size)s byte. Batasnya %(limit)s byte."
+
+#: core/templates/core/bmi_confirm_delete.html:4
+msgid "Delete a BMI Entry"
+msgstr "Hapus Catatan IMT"
+
+#: core/templates/core/bmi_form.html:7 core/templates/core/bmi_form.html:17
+#: core/templates/core/bmi_form.html:26
+msgid "Add a BMI Entry"
+msgstr "Tambahkan Catatan IMT"
+
+#: core/templates/core/bmi_list.html:14
+msgid "Add BMI"
+msgstr "Tambahkan IMT"
+
+#: core/templates/core/bmi_list.html:69
+msgid "No BMI entries found."
+msgstr "Tidak ada catatan IMT yang ditemukan."
+
+#: core/templates/core/child_confirm_delete.html:4
+msgid "Delete a Child"
+msgstr "Hapus Anak"
+
+#: core/templates/core/child_confirm_delete.html:21
+msgid "To confirm this action. Type the full name of the child below."
+msgstr "Untuk mengonfirmasi tindakan ini, ketik nama lengkap anak di bawah."
+
+#: core/templates/core/child_detail.html:23
+#: dashboard/templates/dashboard/dashboard.html:32
+msgid "Born"
+msgstr "Dilahirkan"
+
+#: core/templates/core/child_detail.html:25
+#: dashboard/templates/dashboard/dashboard.html:34
+msgid "Age"
+msgstr "Usia"
+
+#: core/templates/core/child_list.html:14
+msgid "Add Child"
+msgstr "Tambahkan Anak"
+
+#: core/templates/core/child_list.html:28
+msgid "Birth Date"
+msgstr "Tanggal Lahir"
+
+#: core/templates/core/child_list.html:71
+msgid "No children found."
+msgstr "Tidak ditemukan anak."
+
+#: core/templates/core/child_quick_switch.html:9
+msgid "Switch child"
+msgstr "Ganti anak"
+
+#: core/templates/core/child_quick_switch.html:21
+msgid "Switch to…"
+msgstr "Beralih ke…"
+
+#: core/templates/core/diaperchange_confirm_delete.html:4
+msgid "Delete a Diaper Change"
+msgstr "Hapus Penggantian Popok"
+
+#: core/templates/core/diaperchange_form.html:5
+msgid "Update a Diaper Change"
+msgstr "Perbarui Penggantian Popok"
+
+#: core/templates/core/diaperchange_form.html:7
+#: core/templates/core/diaperchange_form.html:26
+msgid "Add a Diaper Change"
+msgstr "Tambahkan Penggantian Popok"
+
+#: core/templates/core/diaperchange_form.html:17
+#: core/templates/core/feeding_form.html:19
+#: core/templates/core/note_form.html:17 core/templates/core/sleep_form.html:17
+#: core/templates/core/tag_form.html:20
+#: core/templates/core/tummytime_form.html:17
+#: core/templates/core/widget_tag_editor.html:35
+msgid "Add"
+msgstr "Tambahkan"
+
+#: core/templates/core/diaperchange_list.html:15
+msgid "Add Diaper Change"
+msgstr "Tambah Penggantian Popok"
+
+#: core/templates/core/diaperchange_list.html:29
+msgid "Contents"
+msgstr "Konten"
+
+#: core/templates/core/diaperchange_list.html:76
+#: core/templates/core/feeding_list.html:77
+#: core/templates/core/pumping_list.html:66
+#: core/templates/core/sleep_list.html:65
+#: core/templates/core/tummytime_list.html:66
+#: dashboard/templates/cards/diaperchange_last.html:18
+#: dashboard/templates/cards/feeding_last.html:18
+#: dashboard/templates/cards/medication_last.html:18
+#: dashboard/templates/cards/pumping_last.html:18
+#: dashboard/templates/cards/sleep_last.html:18
+#: dashboard/templates/cards/tummytime_last.html:9
+#, python-format
+msgid "%(time_ago)s ago"
+msgstr "%(time_ago)s yang lalu"
+
+#: core/templates/core/diaperchange_list.html:93
+msgid "No diaper changes found."
+msgstr "Tidak ditemukan penggantian popok."
+
+#: core/templates/core/feeding_confirm_delete.html:4
+msgid "Delete a Feeding"
+msgstr "Hapus Pemberian Makan"
+
+#: core/templates/core/feeding_form.html:5
+msgid "Update a Feeding"
+msgstr "Perbarui Pemberian Makan"
+
+#: core/templates/core/feeding_form.html:7
+#: core/templates/core/feeding_form.html:28
+msgid "Add a Bottle Feeding"
+msgstr "Tambahkan Pemberian Susu dengan Botol"
+
+#: core/templates/core/feeding_form.html:9
+#: core/templates/core/feeding_form.html:30
+msgid "Add a Feeding"
+msgstr "Tambahkan Pemberian Makan"
+
+#: core/templates/core/feeding_list.html:14
+msgid "Add Feeding"
+msgstr "Tambah Pemberian Makan"
+
+#: core/templates/core/feeding_list.html:18
+msgid "Add Bottle Feeding"
+msgstr "Tambahkan Pemberian Susu dengan Botol"
+
+#: core/templates/core/feeding_list.html:36
+msgid "Amt."
+msgstr "Jml."
+
+#: core/templates/core/feeding_list.html:94
+msgid "No feedings found."
+msgstr "Tidak ditemukan pemberian makan."
+
+#: core/templates/core/head_circumference_confirm_delete.html:4
+msgid "Delete a Head Circumference Entry"
+msgstr "Hapus Catatan Lingkar Kepala"
+
+#: core/templates/core/head_circumference_form.html:7
+#: core/templates/core/head_circumference_form.html:17
+#: core/templates/core/head_circumference_form.html:26
+msgid "Add a Head Circumference Entry"
+msgstr "Tambahkan Catatan Lingkar Kepala"
+
+#: core/templates/core/head_circumference_list.html:15
+msgid "Add Head Circumference"
+msgstr "Tambahkan Lingkar Kepala"
+
+#: core/templates/core/head_circumference_list.html:72
+msgid "No head circumference entries found."
+msgstr "Tidak ada catatan lingkar kepala yang ditemukan."
+
+#: core/templates/core/height_confirm_delete.html:4
+msgid "Delete a Height Entry"
+msgstr "Hapus Catatan Tinggi Badan"
+
+#: core/templates/core/height_form.html:7
+#: core/templates/core/height_form.html:17
+#: core/templates/core/height_form.html:26
+msgid "Add a Height Entry"
+msgstr "Tambahkan Catatan Tinggi Badan"
+
+#: core/templates/core/height_list.html:14
+msgid "Add Height"
+msgstr "Tambahkan Tinggi Badan"
+
+#: core/templates/core/height_list.html:71
+msgid "No height entries found."
+msgstr "Tidak ada catatan tinggi badan yang ditemukan."
+
+#: core/templates/core/medication_confirm_delete.html:4
+msgid "Delete a Medication Entry"
+msgstr "Hapus Entri Obat"
+
+#: core/templates/core/medication_form.html:7
+#: core/templates/core/medication_form.html:17
+#: core/templates/core/medication_form.html:26
+msgid "Add a Medication Entry"
+msgstr "Tambahkan Entri Obat"
+
+#: core/templates/core/medication_list.html:14
+msgid "Add Medication"
+msgstr "Tambahkan Obat"
+
+#: core/templates/core/medication_list.html:67
+msgid "No interval set"
+msgstr "Interval belum diatur"
+
+#: core/templates/core/medication_list.html:81
+msgid "No medication entries found."
+msgstr "Tidak ada entri obat yang ditemukan."
+
+#: core/templates/core/note_confirm_delete.html:4
+msgid "Delete a Note"
+msgstr "Hapus Catatan"
+
+#: core/templates/core/note_form.html:5
+msgid "Update a Note"
+msgstr "Perbarui Catatan"
+
+#: core/templates/core/note_form.html:7 core/templates/core/note_form.html:26
+msgid "Add a Note"
+msgstr "Tambahkan Catatan"
+
+#: core/templates/core/note_list.html:14
+msgid "Add Note"
+msgstr "Tambahkan Catatan"
+
+#: core/templates/core/note_list.html:71
+msgid "No notes found."
+msgstr "Tidak ditemukan catatan."
+
+#: core/templates/core/pumping_confirm_delete.html:4
+msgid "Delete a Pumping Entry"
+msgstr "Hapus Catatan Pemompaan ASI"
+
+#: core/templates/core/pumping_form.html:7
+#: core/templates/core/pumping_form.html:17
+#: core/templates/core/pumping_form.html:26
+msgid "Add a Pumping Entry"
+msgstr "Tambahkan Catatan Pemompaan ASI"
+
+#: core/templates/core/pumping_list.html:14
+msgid "Add Pumping Entry"
+msgstr "Tambah Catatan Pemompaan ASI"
+
+#: core/templates/core/pumping_list.html:83
+msgid "No pumping entries found."
+msgstr "Tidak ada catatan pemompaan ASI yang ditemukan."
+
+#: core/templates/core/quick_timer_nav.html:5
+#: core/templates/core/quick_timer_nav.html:40
+#: core/templates/core/timer_nav.html:47
+msgid "Quick Start Timer"
+msgstr "Mulai Timer Cepat"
+
+#: core/templates/core/quick_timer_nav.html:15
+#: core/templates/core/timer_nav.html:25
+msgid "Quick Start Timer For…"
+msgstr "Mulai Pengatur Waktu dengan Cepat untuk…"
+
+#: core/templates/core/sleep_confirm_delete.html:4
+msgid "Delete a Sleep Entry"
+msgstr "Hapus Entri Tidur"
+
+#: core/templates/core/sleep_form.html:5
+msgid "Update a Sleep Entry"
+msgstr "Perbarui Entri Tidur"
+
+#: core/templates/core/sleep_form.html:7 core/templates/core/sleep_form.html:26
+msgid "Add a Sleep Entry"
+msgstr "Tambahkan Entri Tidur"
+
+#: core/templates/core/sleep_list.html:14
+msgid "Add Sleep"
+msgstr "Tambahkan Waktu Tidur"
+
+#: core/templates/core/sleep_list.html:24
+#: core/templates/core/timer_form.html:16
+#: core/templates/core/timer_list.html:23
+#: core/templates/core/tummytime_list.html:23
+msgid "Start"
+msgstr "Mulai"
+
+#: core/templates/core/sleep_list.html:25
+#: core/templates/core/tummytime_list.html:24
+msgid "End"
+msgstr "Selesai"
+
+#: core/templates/core/sleep_list.html:83
+msgid "No sleep entries found."
+msgstr "Tidak ditemukan entri tidur."
+
+#: core/templates/core/tag_confirm_delete.html:4
+msgid "Delete a Tag"
+msgstr "Hapus Tag"
+
+#: core/templates/core/tag_confirm_delete.html:22
+#, python-format
+msgid "There is 1 item tagged with this tag."
+msgid_plural "There are %(count)s items tagged with this tag."
+msgstr[0] "Ada %(count)s item yang ditandai dengan tag ini."
+
+#: core/templates/core/tag_confirm_delete.html:29
+msgid ""
+"This action will remove the tag from all items it is currently applied to."
+msgstr ""
+"Tindakan ini akan menghapus tag dari semua item yang saat ini menggunakan "
+"tag tersebut."
+
+#: core/templates/core/tag_confirm_delete.html:35
+msgid "Delete Tag"
+msgstr "Hapus Tag"
+
+#: core/templates/core/tag_detail.html:5 core/templates/core/tag_form.html:5
+msgid "Update a Tag"
+msgstr "Perbarui Tag"
+
+#: core/templates/core/tag_detail.html:7 core/templates/core/tag_form.html:7
+#: core/templates/core/tag_form.html:29
+msgid "Add a Tag"
+msgstr "Tambahkan Tag"
+
+#: core/templates/core/tag_detail.html:28
+msgid "Tag actions"
+msgstr "Tindakan tag"
+
+#: core/templates/core/tag_detail.html:32
+#: core/templates/timeline/_timeline.html:64
+#: dashboard/templates/cards/diaperchange_last.html:10
+#: dashboard/templates/cards/feeding_last.html:10
+#: dashboard/templates/cards/medication_last.html:10
+#: dashboard/templates/cards/pumping_last.html:10
+#: dashboard/templates/cards/sleep_last.html:10
+#: dashboard/templates/dashboard/child_button_group.html:25
+msgid "Edit"
+msgstr "Edit"
+
+#: core/templates/core/tag_detail.html:46
+msgid "Tagged Measurements"
+msgstr "Pengukuran yang Ditandai"
+
+#: core/templates/core/tag_detail.html:50
+msgid "BMI Measurements"
+msgstr "Pengukuran IMT"
+
+#: core/templates/core/tag_detail.html:55
+msgid "Head Circumference Measurements"
+msgstr "Pengukuran Lingkar Kepala"
+
+#: core/templates/core/tag_detail.html:60
+msgid "Height Measurements"
+msgstr "Pengukuran Tinggi Badan"
+
+#: core/templates/core/tag_detail.html:65
+msgid "Temperature Measurements"
+msgstr "Pengukuran Suhu"
+
+#: core/templates/core/tag_detail.html:70
+msgid "Weight Measurements"
+msgstr "Pengukuran Berat Badan"
+
+#: core/templates/core/tag_detail.html:76
+msgid "Tagged Activities"
+msgstr "Aktivitas yang Ditandai"
+
+#: core/templates/core/tag_detail.html:90
+msgid "Pumpings"
+msgstr "Sesi Memompa ASI"
+
+#: core/templates/core/tag_detail.html:95
+msgid "Sleeps"
+msgstr "Sesi Tidur"
+
+#: core/templates/core/tag_detail.html:100
+msgid "Tummy Times"
+msgstr "Sesi Tengkurap"
+
+#: core/templates/core/tag_list.html:14
+msgid "Add Tag"
+msgstr "Tambahkan Tag"
+
+#: core/templates/core/tag_list.html:26
+msgid "Items Tagged"
+msgstr "Item yang Ditandai"
+
+#: core/templates/core/tag_list.html:27
+msgid "Last Used"
+msgstr "Terakhir Digunakan"
+
+#: core/templates/core/tag_list.html:62
+msgid "No tags found."
+msgstr "Tidak ada tag yang ditemukan."
+
+#: core/templates/core/temperature_confirm_delete.html:4
+msgid "Delete a Temperature Reading"
+msgstr "Hapus Hasil Pengukuran Suhu"
+
+#: core/templates/core/temperature_form.html:7
+#: core/templates/core/temperature_form.html:17
+msgid "Add a Temperature Reading"
+msgstr "Tambahkan Hasil Pengukuran Suhu"
+
+#: core/templates/core/temperature_form.html:26
+msgid "Add a Temperature Entry"
+msgstr "Tambahkan Catatan Suhu"
+
+#: core/templates/core/temperature_list.html:15
+msgid "Add Temperature Reading"
+msgstr "Tambahkan Hasil Pengukuran Suhu"
+
+#: core/templates/core/temperature_list.html:72
+msgid "No temperature entries found."
+msgstr "Tidak ada catatan suhu yang ditemukan."
+
+#: core/templates/core/timer_confirm_delete.html:4
+#, python-format
+msgid "Delete %(object)s"
+msgstr "Hapus %(object)s"
+
+#: core/templates/core/timer_detail.html:21
+msgid "This timer has already been stopped."
+msgstr "Timer ini sudah dihentikan."
+
+#: core/templates/core/timer_detail.html:23
+msgid "Started"
+msgstr "Dimulai"
+
+#: core/templates/core/timer_detail.html:25
+#, python-format
+msgid "%(timer)s created by %(user)s"
+msgstr "%(timer)s dibuat oleh %(user)s"
+
+#: core/templates/core/timer_detail.html:62
+msgid "Timer actions"
+msgstr "Aksi Timer"
+
+#: core/templates/core/timer_detail.html:77
+msgid "Restart timer"
+msgstr "Mulai ulang timer"
+
+#: core/templates/core/timer_form.html:25
+#: core/templates/core/timer_list.html:14 core/templates/core/timer_nav.html:14
+msgid "Start Timer"
+msgstr "Mulai Timer"
+
+#: core/templates/core/timer_list.html:49
+msgid "No timer entries found."
+msgstr "Tidak ada entri timer yang ditemukan."
+
+#: core/templates/core/timer_nav.html:19
+msgid "View Timers"
+msgstr "Lihat Timer"
+
+#: core/templates/core/timer_nav.html:58
+#: dashboard/templates/cards/breastfeeding.html:8
+#: dashboard/templates/cards/diaperchange_last.html:24
+#: dashboard/templates/cards/diaperchange_types.html:8
+#: dashboard/templates/cards/feeding_last.html:26
+#: dashboard/templates/cards/feeding_last_method.html:47
+#: dashboard/templates/cards/feeding_recent.html:18
+#: dashboard/templates/cards/feeding_recent.html:52
+#: dashboard/templates/cards/medication_last.html:24
+#: dashboard/templates/cards/notes_recent.html:11
+#: dashboard/templates/cards/pumping_last.html:24
+#: dashboard/templates/cards/pumping_recent.html:18
+#: dashboard/templates/cards/pumping_recent.html:52
+#: dashboard/templates/cards/sleep_last.html:24
+#: dashboard/templates/cards/sleep_naps_day.html:14
+#: dashboard/templates/cards/sleep_recent.html:18
+#: dashboard/templates/cards/sleep_recent.html:52
+#: dashboard/templates/cards/tummytime_day.html:10
+msgid "None"
+msgstr "Tidak Ada"
+
+#: core/templates/core/tummytime_confirm_delete.html:4
+msgid "Delete a Tummy Time Entry"
+msgstr "Hapus Entri Waktu Perut"
+
+#: core/templates/core/tummytime_form.html:5
+msgid "Update a Tummy Time Entry"
+msgstr "Perbarui Entri Waktu Perut"
+
+#: core/templates/core/tummytime_form.html:7
+#: core/templates/core/tummytime_form.html:26
+msgid "Add a Tummy Time Entry"
+msgstr "Tambah Entri Waktu Perut"
+
+#: core/templates/core/tummytime_list.html:14
+msgid "Add Tummy Time"
+msgstr "Tambahkan Waktu Tengkurap"
+
+#: core/templates/core/tummytime_list.html:84
+msgid "No tummy time entries found."
+msgstr "Tidak ada entri waktu perut yang ditemukan."
+
+#: core/templates/core/weight_confirm_delete.html:4
+msgid "Delete a Weight Entry"
+msgstr "Hapus Entri Berat Badan"
+
+#: core/templates/core/weight_form.html:7
+#: core/templates/core/weight_form.html:17
+#: core/templates/core/weight_form.html:26
+msgid "Add a Weight Entry"
+msgstr "Tambah Entri Berat Badan"
+
+#: core/templates/core/weight_list.html:14
+msgid "Add Weight"
+msgstr "Tambahkan Berat Badan"
+
+#: core/templates/core/weight_list.html:71
+msgid "No weight entries found."
+msgstr "Data berat tidak ditemukan."
+
+#: core/templates/core/widget_tag_editor.html:27
+msgid "Tag name"
+msgstr "Nama tag"
+
+#: core/templates/core/widget_tag_editor.html:38
+msgid "Recently used:"
+msgstr "Baru digunakan:"
+
+#: core/templates/core/widget_tag_editor.html:55
+msgctxt "Error modal"
+msgid "Error"
+msgstr "Kesalahan"
+
+#: core/templates/core/widget_tag_editor.html:59
+msgctxt "Error modal"
+msgid "An error ocurred."
+msgstr "Terjadi kesalahan."
+
+#: core/templates/core/widget_tag_editor.html:60
+msgctxt "Error modal"
+msgid "Invalid tag name."
+msgstr "Nama tag tidak valid."
+
+#: core/templates/core/widget_tag_editor.html:61
+msgctxt "Error modal"
+msgid "Failed to create tag."
+msgstr "Gagal membuat tag."
+
+#: core/templates/core/widget_tag_editor.html:62
+msgctxt "Error modal"
+msgid "Failed to obtain tag data."
+msgstr "Gagal mendapatkan data tag."
+
+#: core/templates/core/widget_tag_editor.html:67
+msgctxt "Error modal"
+msgid "Close"
+msgstr "Tutup"
+
+#: core/templates/forms/layouts/advanced.html:7
+msgid "Advanced Fields"
+msgstr "Kolom Lanjutan"
+
+#: core/templates/timeline/_timeline.html:41
+#, python-format
+msgid "%(since)s ago (%(time)s)"
+msgstr "%(since)s yang lalu (%(time)s)"
+
+#: core/templates/timeline/_timeline.html:47
+#, python-format
+msgid "Duration: %(duration)s"
+msgstr "Durasi: %(duration)s"
+
+#: core/templates/timeline/_timeline.html:56
+#, python-format
+msgid "%(since)s since previous"
+msgstr "%(since)s sejak sebelumnya"
+
+#: core/templates/timeline/_timeline.html:92
+msgid "No events"
+msgstr "Tidak ada aktivitas"
+
+#: core/templatetags/datetime.py:26
+msgid "Today"
+msgstr "Hari Ini"
+
+#: core/templatetags/duration.py:106
+#: dashboard/templates/cards/breastfeeding.html:36
+#: dashboard/templates/cards/diaperchange_types.html:40
+#, python-format
+msgid "%(days_ago)s days ago"
+msgstr "%(days_ago)s hari yang lalu"
+
+#: core/templatetags/duration.py:109
+#: dashboard/templates/cards/breastfeeding.html:32
+#: dashboard/templates/cards/diaperchange_types.html:36
+msgid "today"
+msgstr "hari ini"
+
+#: core/templatetags/duration.py:111
+#: dashboard/templates/cards/breastfeeding.html:34
+#: dashboard/templates/cards/diaperchange_types.html:38
+msgid "yesterday"
+msgstr "kemarin"
+
+#: core/timeline.py:85
+#, python-format
+msgid "%(child)s started tummy time!"
+msgstr "%(child)s memulai waktu tengkurap!"
+
+#: core/timeline.py:98
+#, python-format
+msgid "%(child)s finished tummy time."
+msgstr "%(child)s menyelesaikan waktu tengkurap."
+
+#: core/timeline.py:127
+#, python-format
+msgid "%(child)s fell asleep."
+msgstr "%(child)s tertidur."
+
+#: core/timeline.py:140
+#, python-format
+msgid "%(child)s woke up."
+msgstr "%(child)s bangun."
+
+#: core/timeline.py:186
+#, python-format
+msgid "%(child)s started feeding."
+msgstr "%(child)s memulai makan."
+
+#: core/timeline.py:197
+#, python-format
+msgid "%(child)s finished feeding."
+msgstr "%(child)s selesai makan."
+
+#: core/timeline.py:208
+#, python-format
+msgid "%(child)s had a feeding."
+msgstr "%(child)s telah diberi makan."
+
+#: core/timeline.py:230
+#, python-format
+msgid "%(child)s had a %(type)s diaper change."
+msgstr "Popok %(child)s diganti karena %(type)s."
+
+#: core/timeline.py:273
+#, python-format
+msgid "%(child)s took %(medication)s."
+msgstr "%(child)s telah minum %(medication)s."
+
+#: core/timeline.py:289
+#, python-format
+msgid "%(child)s's %(medication)s dose wore off."
+msgstr "Efek dosis %(medication)s pada %(child)s telah habis."
+
+#: core/timeline.py:334
+#, python-format
+msgid "%(child)s had a temperature measurement."
+msgstr "Suhu tubuh %(child)s telah diukur."
+
+#: core/utils.py:41
+#, python-format
+msgid "%(hours)s hour"
+msgid_plural "%(hours)s hours"
+msgstr[0] "%(hours)s jam"
+
+#: core/utils.py:45
+#, python-format
+msgid "%(minutes)s minute"
+msgid_plural "%(minutes)s minutes"
+msgstr[0] "%(minutes)s menit"
+
+#: core/utils.py:51
+#, python-format
+msgid "%(seconds)s second"
+msgid_plural "%(seconds)s seconds"
+msgstr[0] "%(seconds)s detik"
+
+#: core/views.py:52
+#, python-format
+msgid "%(model)s entry for %(child)s added!"
+msgstr "%(model)s untuk %(child)s telah ditambahkan!"
+
+#: core/views.py:54 core/views.py:361
+#, python-format
+msgid "%(model)s entry added!"
+msgstr "%(model)s telah ditambahkan!"
+
+#: core/views.py:82 core/views.py:369
+#, python-format
+msgid "%(model)s entry for %(child)s updated."
+msgstr "%(model)s untuk %(child)s telah diperbaharui."
+
+#: core/views.py:84
+#, python-format
+msgid "%(model)s entry updated."
+msgstr "%(model)s telah diperbaharui."
+
+#: core/views.py:90 core/views.py:165
+#, python-format
+msgid "%(model)s entry deleted."
+msgstr "Catatan %(model)s dihapus."
+
+#: core/views.py:134
+#, python-format
+msgid "%(first_name)s %(last_name)s added!"
+msgstr "%(first_name)s %(last_name)s ditambahkan!"
+
+#: core/views.py:481
+#, python-format
+msgid "%(model)s reading added!"
+msgstr "Hasil pengukuran %(model)s ditambahkan!"
+
+#: core/views.py:489
+#, python-format
+msgid "%(model)s reading for %(child)s updated."
+msgstr "Hasil pengukuran %(model)s untuk %(child)s diperbarui."
+
+#: dashboard/templates/cards/breastfeeding.html:4
+msgid "Breastfeeding"
+msgstr "Menyusui"
+
+#: dashboard/templates/cards/breastfeeding.html:10
+#: dashboard/templates/cards/diaperchange_types.html:10
+msgid "Past Week"
+msgstr "Minggu Lalu"
+
+#: dashboard/templates/cards/breastfeeding.html:18
+msgid "left"
+msgstr "kiri"
+
+#: dashboard/templates/cards/breastfeeding.html:24
+msgid "right"
+msgstr "kanan"
+
+#: dashboard/templates/cards/breastfeeding.html:39
+msgid "feedings in"
+msgstr "kali pemberian makan dalam"
+
+#: dashboard/templates/cards/diaperchange_last.html:4
+msgid "Last Diaper Change"
+msgstr "Penggantian popok terakhir"
+
+#: dashboard/templates/cards/diaperchange_types.html:20
+msgid "wet"
+msgstr "basah"
+
+#: dashboard/templates/cards/diaperchange_types.html:26
+msgid "solid"
+msgstr "padat"
+
+#: dashboard/templates/cards/diaperchange_types.html:43
+msgid "changes"
+msgstr "perubahan"
+
+#: dashboard/templates/cards/feeding_last.html:4
+msgid "Last Feeding"
+msgstr "Terakhir Diberi Makan"
+
+#: dashboard/templates/cards/feeding_last_method.html:4
+msgid "Last Feeding Method"
+msgstr "Waktu Makan Terakhir"
+
+#: dashboard/templates/cards/feeding_last_method.html:17
+msgid "most recent"
+msgstr "terbaru"
+
+#: dashboard/templates/cards/feeding_last_method.html:19
+#, python-format
+msgid "%(n)s feeding ago"
+msgid_plural "%(n)s feedings ago"
+msgstr[0] "%(n)s kali pemberian makan yang lalu"
+
+#: dashboard/templates/cards/feeding_recent.html:4
+msgid "Recent Feedings"
+msgstr "Riwayat Pemberian Makan Terbaru"
+
+#: dashboard/templates/cards/feeding_recent.html:23
+#, python-format
+msgid "%(counter)s feeding"
+msgid_plural "%(counter)s feedings"
+msgstr[0] "%(counter)s kali pemberian makan"
+
+#: dashboard/templates/cards/medication_last.html:4
+msgid "Last Medication"
+msgstr "Obat Terakhir"
+
+#: dashboard/templates/cards/medication_last.html:36
+msgid "Next dose ready"
+msgstr "Dosis berikutnya dapat diberikan"
+
+#: dashboard/templates/cards/medication_last.html:39
+#, python-format
+msgid "Next dose at %(next_time)s"
+msgstr "Dosis berikutnya pada pukul %(next_time)s"
+
+#: dashboard/templates/cards/notes_recent.html:4
+msgid "Recent Notes"
+msgstr "Catatan Terbaru"
+
+#: dashboard/templates/cards/notes_recent.html:8
+msgid "recent"
+msgstr "terbaru"
+
+#: dashboard/templates/cards/notes_recent.html:23
+msgid "No notes"
+msgstr "Tidak ada catatan"
+
+#: dashboard/templates/cards/pumping_last.html:4
+msgid "Last Pumping"
+msgstr "Pemompaan ASI Terakhir"
+
+#: dashboard/templates/cards/pumping_recent.html:4
+msgid "Recent Pumpings"
+msgstr "Pemompaan ASI Terbaru"
+
+#: dashboard/templates/cards/pumping_recent.html:23
+#, python-format
+msgid "%(counter)s pumping"
+msgid_plural "%(counter)s pumpings"
+msgstr[0] "%(counter)s kali pemompaan ASI"
+
+#: dashboard/templates/cards/sleep_last.html:4
+msgid "Last Sleep"
+msgstr "Tidur Terakhir"
+
+#: dashboard/templates/cards/sleep_naps_day.html:4
+msgid "Today's Naps"
+msgstr "Tidur Siang Hari Ini"
+
+#: dashboard/templates/cards/sleep_naps_day.html:8
+#, python-format
+msgid "%(count)s nap"
+msgid_plural "%(count)s naps"
+msgstr[0] "%(count)s kali tidur siang"
+
+#: dashboard/templates/cards/sleep_recent.html:4
+msgid "Recent Sleep"
+msgstr "Riwayat Tidur Terbaru"
+
+#: dashboard/templates/cards/sleep_recent.html:23
+#, python-format
+msgid "%(counter)s sleep"
+msgid_plural "%(counter)s sleeps"
+msgstr[0] "%(counter)s kali tidur"
+
+#: dashboard/templates/cards/statistics.html:6
+msgid "Statistics"
+msgstr "Statistik"
+
+#: dashboard/templates/cards/statistics.html:26
+msgid "Not enough data"
+msgstr "Tidak cukup data"
+
+#: dashboard/templates/cards/statistics.html:49
+msgid "No data yet"
+msgstr "Tidak ada data lagi"
+
+#: dashboard/templates/cards/timer_list.html:8
+#, python-format
+msgid "%(count)s timer"
+msgid_plural "%(count)s timers"
+msgstr[0] "%(count)s pengatur waktu"
+
+#: dashboard/templates/cards/timer_list.html:22
+#, python-format
+msgid "Started by %(user)s at %(start)s"
+msgstr "Dimulai oleh %(user)s pada %(start)s"
+
+#: dashboard/templates/cards/tummytime_day.html:4
+msgid "Today's Tummy Time"
+msgstr "Waktu Perut Hari Ini"
+
+#: dashboard/templates/cards/tummytime_day.html:17
+#, python-format
+msgid "%(duration)s at %(end)s"
+msgstr "%(duration)s pada %(end)s"
+
+#: dashboard/templates/cards/tummytime_last.html:4
+msgid "Last Tummy Time"
+msgstr "Waktu Perut Terakhir"
+
+#: dashboard/templates/cards/tummytime_last.html:15
+msgid "Never"
+msgstr "Tidak pernah"
+
+#: dashboard/templates/dashboard/child_button_group.html:4
+msgid "Child actions"
+msgstr "Tindakan Anak"
+
+#: dashboard/templates/dashboard/child_button_group.html:18
+#: reports/templates/reports/breadcrumb_common_chunk.html:5
+#: reports/templates/reports/report_list.html:4
+#: reports/templates/reports/report_list.html:9
+msgid "Reports"
+msgstr "Laporan"
+
+#: dashboard/templatetags/cards.py:524
+msgid "Average nap duration"
+msgstr "Durasi tidur siang rata-rata"
+
+#: dashboard/templatetags/cards.py:531
+msgid "Average naps per day"
+msgstr "Jumlah tidur siang rata-rata per hari"
+
+#: dashboard/templatetags/cards.py:541
+msgid "Average sleep duration"
+msgstr "Durasi tidur rata-rata"
+
+#: dashboard/templatetags/cards.py:548
+msgid "Average awake duration"
+msgstr "Rata-rata durasi terjaga"
+
+#: dashboard/templatetags/cards.py:558
+msgid "Weight change per week"
+msgstr "Perubahan berat badan per minggu"
+
+#: dashboard/templatetags/cards.py:568
+msgid "Height change per week"
+msgstr "Perubahan tinggi badan per minggu"
+
+#: dashboard/templatetags/cards.py:582
+msgid "Head circumference change per week"
+msgstr "Perubahan lingkar kepala per minggu"
+
+#: dashboard/templatetags/cards.py:592
+msgid "BMI change per week"
+msgstr "Perubahan IMT per minggu"
+
+#: dashboard/templatetags/cards.py:610
+msgid "Diaper change frequency (past 3 days)"
+msgstr "Frekuensi penggantian popok (3 hari terakhir)"
+
+#: dashboard/templatetags/cards.py:614
+msgid "Diaper change frequency (past 2 weeks)"
+msgstr "Frekuensi penggantian popok (2 minggu terakhir)"
+
+#: dashboard/templatetags/cards.py:618
+msgid "Diaper change frequency"
+msgstr "Frekuensi ganti popok"
+
+#: dashboard/templatetags/cards.py:657
+msgid "Feeding frequency (past 3 days)"
+msgstr "Frekuensi pemberian makan (3 hari terakhir)"
+
+#: dashboard/templatetags/cards.py:661
+msgid "Feeding frequency (past 2 weeks)"
+msgstr "Frekuensi pemberian makan (2 minggu terakhir)"
+
+#: dashboard/templatetags/cards.py:665
+msgid "Feeding frequency"
+msgstr "Frekuensi makan"
+
+#: reports/graphs/diaperchange_amounts.py:27
+msgid "Diaper change amount"
+msgstr "Jumlah perubahan popok"
+
+#: reports/graphs/diaperchange_amounts.py:36
+#: reports/templates/reports/report_list.html:21
+msgid "Diaper Change Amounts"
+msgstr "Jumlah Penggantian Popok"
+
+#: reports/graphs/diaperchange_amounts.py:39
+msgid "Change amount"
+msgstr "Jumlah perubahan"
+
+#: reports/graphs/diaperchange_intervals.py:66
+#: reports/graphs/diaperchange_types.py:41 reports/graphs/feeding_amounts.py:58
+msgid "Total"
+msgstr "Total"
+
+#: reports/graphs/diaperchange_intervals.py:76
+#: reports/templates/reports/diaperchange_intervals.html:4
+#: reports/templates/reports/diaperchange_intervals.html:9
+msgid "Diaper Change Intervals"
+msgstr "Interval Perubahan Popok"
+
+#: reports/graphs/diaperchange_intervals.py:82
+msgid "Interval (hours)"
+msgstr "Interval (jam)"
+
+#: reports/graphs/diaperchange_lifetimes.py:35
+#: reports/templates/reports/diaperchange_lifetimes.html:4
+#: reports/templates/reports/diaperchange_lifetimes.html:9
+#: reports/templates/reports/report_list.html:27
+msgid "Diaper Lifetimes"
+msgstr "Masa Hidup Popok"
+
+#: reports/graphs/diaperchange_lifetimes.py:36
+msgid "Time between changes (hours)"
+msgstr "Waktu antar penggantian (jam)"
+
+#: reports/graphs/diaperchange_types.py:48
+#: reports/templates/reports/diaperchange_types.html:4
+#: reports/templates/reports/diaperchange_types.html:9
+#: reports/templates/reports/report_list.html:23
+msgid "Diaper Change Types"
+msgstr "Jenis Perubahan Popok"
+
+#: reports/graphs/diaperchange_types.py:54
+msgid "Number of changes"
+msgstr "Jumlah penggantian"
+
+#: reports/graphs/feeding_amounts.py:69
+msgid "Total Feeding Amount by Type"
+msgstr "Total Jumlah Pemberian Makan Berdasarkan Jenis"
+
+#: reports/graphs/feeding_amounts.py:72
+msgid "Feeding amount"
+msgstr "Jumlah asupan"
+
+#: reports/graphs/feeding_duration.py:40
+msgid "Average duration"
+msgstr "Rata-rata durasi"
+
+#: reports/graphs/feeding_duration.py:48
+msgid "Total feedings"
+msgstr "Total pemberian makan"
+
+#: reports/graphs/feeding_duration.py:57
+#: reports/templates/reports/feeding_duration.html:4
+#: reports/templates/reports/feeding_duration.html:9
+msgid "Average Feeding Durations"
+msgstr "Rata-rata Durasi Pemberian Makan"
+
+#: reports/graphs/feeding_duration.py:63
+msgid "Average duration (minutes)"
+msgstr "Rata-rata durasi (menit)"
+
+#: reports/graphs/feeding_duration.py:65
+msgid "Number of feedings"
+msgstr "Jumlah pemberian makan"
+
+#: reports/graphs/feeding_intervals.py:32
+#: reports/graphs/medication_intervals.py:37
+msgid "Interval"
+msgstr "Interval"
+
+#: reports/graphs/feeding_intervals.py:41
+msgid "Feeding intervals"
+msgstr "Interval pemberian makan"
+
+#: reports/graphs/feeding_intervals.py:47
+msgid "Feeding interval (hours)"
+msgstr "Interval pemberian makan (jam)"
+
+#: reports/graphs/feeding_pattern.py:178
+#: reports/templates/reports/feeding_pattern.html:4
+#: reports/templates/reports/feeding_pattern.html:9
+#: reports/templates/reports/report_list.html:37
+msgid "Feeding Pattern"
+msgstr "Pola Pemberian Makan"
+
+#: reports/graphs/feeding_pattern.py:195 reports/graphs/sleep_pattern.py:182
+msgid "Time of day"
+msgstr "Waktu dalam sehari"
+
+#: reports/graphs/height_change.py:73 reports/graphs/weight_change.py:71
+msgid "P3"
+msgstr "P3"
+
+#: reports/graphs/height_change.py:79 reports/graphs/weight_change.py:77
+msgid "P15"
+msgstr "P15"
+
+#: reports/graphs/height_change.py:85 reports/graphs/weight_change.py:83
+msgid "P50"
+msgstr "P50"
+
+#: reports/graphs/height_change.py:91 reports/graphs/weight_change.py:89
+msgid "P85"
+msgstr "P85"
+
+#: reports/graphs/height_change.py:97 reports/graphs/weight_change.py:95
+msgid "P97"
+msgstr "P97"
+
+#: reports/graphs/height_change.py:111 reports/graphs/weight_change.py:109
+msgid "Percentiles plotted by corrected age"
+msgstr "Persentil ditampilkan berdasarkan usia koreksi"
+
+#: reports/graphs/medication_frequency.py:30
+msgid "Frequency"
+msgstr "Frekuensi"
+
+#: reports/graphs/medication_frequency.py:38
+msgid "Medication frequency"
+msgstr "Frekuensi pemberian obat"
+
+#: reports/graphs/medication_frequency.py:44
+msgid "Number of medications"
+msgstr "Jumlah obat"
+
+#: reports/graphs/medication_intervals.py:46
+msgid "Medication intervals"
+msgstr "Interval pemberian obat"
+
+#: reports/graphs/medication_intervals.py:52
+msgid "Medication interval (hours)"
+msgstr "Interval pemberian obat (jam)"
+
+#: reports/graphs/pumping_amounts.py:59
+msgid "Total Pumping Amount"
+msgstr "Total Volume ASI yang Dipompa"
+
+#: reports/graphs/pumping_amounts.py:62
+msgid "Pumping Amount"
+msgstr "Volume ASI yang Dipompa"
+
+#: reports/graphs/sleep_pattern.py:165
+#: reports/templates/reports/report_list.html:63
+#: reports/templates/reports/sleep_pattern.html:4
+#: reports/templates/reports/sleep_pattern.html:9
+msgid "Sleep Pattern"
+msgstr "Pola Tidur"
+
+#: reports/graphs/sleep_totals.py:48
+msgid "Total sleep"
+msgstr "Total waktu tidur"
+
+#: reports/graphs/sleep_totals.py:58
+#: reports/templates/reports/report_list.html:65
+#: reports/templates/reports/sleep_totals.html:4
+#: reports/templates/reports/sleep_totals.html:9
+msgid "Sleep Totals"
+msgstr "Total Tidur"
+
+#: reports/graphs/sleep_totals.py:64
+msgid "Hours of sleep"
+msgstr "Jumlah jam tidur"
+
+#: reports/graphs/tummytime_duration.py:34
+msgid "Total duration"
+msgstr "Total durasi"
+
+#: reports/graphs/tummytime_duration.py:41
+#: reports/graphs/tummytime_duration.py:60
+msgid "Number of sessions"
+msgstr "Jumlah sesi"
+
+#: reports/graphs/tummytime_duration.py:50
+#: reports/templates/reports/tummytime_duration.html:4
+#: reports/templates/reports/tummytime_duration.html:9
+msgid "Total Tummy Time Durations"
+msgstr "Durasi Waktu Perut Total"
+
+#: reports/graphs/tummytime_duration.py:58
+msgid "Total duration (minutes)"
+msgstr "Total durasi (menit)"
+
+#: reports/templates/reports/diaperchange_amounts.html:4
+#: reports/templates/reports/diaperchange_amounts.html:9
+msgid "Diaper Amounts"
+msgstr "Jumlah Popok"
+
+#: reports/templates/reports/feeding_amounts.html:4
+#: reports/templates/reports/feeding_amounts.html:9
+#: reports/templates/reports/report_list.html:31
+msgid "Feeding Amounts"
+msgstr "Jumlah Asupan"
+
+#: reports/templates/reports/feeding_intervals.html:4
+#: reports/templates/reports/feeding_intervals.html:9
+#: reports/templates/reports/report_list.html:35
+msgid "Feeding Intervals"
+msgstr "Interval Pemberian Makan"
+
+#: reports/templates/reports/medication_frequency.html:4
+#: reports/templates/reports/medication_frequency.html:9
+#: reports/templates/reports/report_list.html:53
+msgid "Medication Frequency"
+msgstr "Frekuensi Pemberian Obat"
+
+#: reports/templates/reports/medication_intervals.html:4
+#: reports/templates/reports/medication_intervals.html:9
+#: reports/templates/reports/report_list.html:55
+msgid "Medication Intervals"
+msgstr "Interval Pemberian Obat"
+
+#: reports/templates/reports/report_base.html:13
+msgid "There is not enough data to generate this report."
+msgstr "Data tidak cukup untuk membuat laporan ini."
+
+#: reports/templates/reports/report_list.html:17
+msgid "Body Mass Index (BMI)"
+msgstr "Indeks Massa Tubuh (IMT)"
+
+#: reports/templates/reports/report_list.html:25
+msgid "Diaper Intervals"
+msgstr "Interval Popok"
+
+#: reports/templates/reports/report_list.html:33
+msgid "Feeding Durations (Average)"
+msgstr "Durasi Makan (Rata-rata)"
+
+#: reports/templates/reports/report_list.html:47
+msgid "WHO Height Percentiles for Boys in cm"
+msgstr "Persentil Tinggi Badan Anak Laki-Laki Menurut WHO dalam cm"
+
+#: reports/templates/reports/report_list.html:49
+msgid "WHO Height Percentiles for Girls in cm"
+msgstr "Persentil Tinggi Badan Anak Perempuan Menurut WHO dalam cm"
+
+#: reports/templates/reports/report_list.html:59
+msgid "Pumping Amounts"
+msgstr "Volume ASI yang Dipompa"
+
+#: reports/templates/reports/report_list.html:73
+msgid "Tummy Time Durations (Sum)"
+msgstr "Durasi Waktu Perut (Jumlah)"
+
+#: reports/templates/reports/report_list.html:79
+msgid "WHO Weight Percentiles for Boys in kg"
+msgstr "Persentil Berat Badan WHO untuk Anak Laki-laki dalam kg"
+
+#: reports/templates/reports/report_list.html:81
+msgid "WHO Weight Percentiles for Girls in kg"
+msgstr "Persentil Berat Badan WHO untuk Anak Perempuan dalam kg"
+
+#: webhooks/models.py:32
+msgid "URL"
+msgstr "URL"
+
+#: webhooks/models.py:40
+msgid "Secret"
+msgstr "Kunci rahasia"
+
+#: webhooks/models.py:42
+msgid ""
+"Requests are signed with this value. Give it to the receiving application so "
+"it can check that a request came from here."
+msgstr ""
+"Nilai ini digunakan untuk menandatangani permintaan. Berikan nilai ini "
+"kepada aplikasi penerima agar dapat memverifikasi bahwa permintaan berasal "
+"dari sini."
+
+#: webhooks/models.py:49
+msgid "Last delivery"
+msgstr "Pengiriman terakhir"
+
+#: webhooks/models.py:54
+msgid "Webhook endpoint"
+msgstr "Titik akhir webhook"
+
+#: webhooks/models.py:55
+msgid "Webhook endpoints"
+msgstr "Titik akhir webhook"
+
+#: webhooks/models.py:83
+msgid "Event ID"
+msgstr "ID peristiwa"
+
+#: webhooks/models.py:85
+msgid ""
+"Sent with every attempt so the receiving application can discard a repeat. "
+"It is in the body too, and that copy is the one covered by the signature."
+msgstr ""
+"ID ini dikirim pada setiap percobaan agar aplikasi penerima dapat "
+"mengabaikan kiriman duplikat. ID ini juga disertakan dalam isi permintaan. "
+"Tanda tangan digital mencakup salinan ID dalam isi permintaan."
+
+#: webhooks/models.py:93
+msgid "The kind of change, e.g. \"feeding.created\"."
+msgstr "Jenis perubahan, misalnya \"feeding.created\"."
+
+#: webhooks/models.py:95
+msgid "Object ID"
+msgstr "ID objek"
+
+#: webhooks/models.py:97
+msgid "Attempts"
+msgstr "Jumlah percobaan"
+
+#: webhooks/models.py:103
+msgid "Next attempt"
+msgstr "Percobaan berikutnya"
+
+#: webhooks/models.py:105
+msgid ""
+"Empty once the attempts are used up: the event stays as a record and is not "
+"tried again."
+msgstr ""
+"Kolom ini kosong setelah batas percobaan tercapai. Peristiwa tetap disimpan "
+"sebagai catatan dan tidak akan dikirim ulang."
+
+#: webhooks/models.py:110
+msgid "Last error"
+msgstr "Kesalahan terakhir"
+
+#: webhooks/models.py:115
+msgid "Webhook event"
+msgstr "Peristiwa webhook"
+
+#: webhooks/models.py:116
+msgid "Webhook events"
+msgstr "Peristiwa webhook"

@@ -4,10 +4,30 @@ import datetime
 from django.test import TestCase
 from django.utils import timezone
 
-from core import utils
+from core import models, utils
 
 
 class UtilsTestCase(TestCase):
+    def test_annotate_previous_orders_ties_by_primary_key(self):
+        child = models.Child.objects.create(first_name="Alice", birth_date="2024-01-01")
+        now = timezone.now()
+
+        def change(time):
+            return models.DiaperChange.objects.create(
+                child=child, time=time, wet=True, solid=False
+            )
+
+        first = change(now)
+        second = change(now)
+        earlier = change(now - timezone.timedelta(hours=1))
+
+        with self.assertNumQueries(1):
+            changes = models.DiaperChange.objects.filter(time=now)
+            entries = list(utils.annotate_previous(changes, "time"))
+
+        self.assertEqual(entries, [second, first])
+        self.assertEqual([entry.previous_time for entry in entries], [earlier.time] * 2)
+
     def test_duration_string(self):
         duration = timezone.timedelta(hours=1, minutes=30, seconds=45)
         self.assertEqual(

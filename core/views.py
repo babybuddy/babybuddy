@@ -15,6 +15,7 @@ from django.views.generic.edit import CreateView, UpdateView, DeleteView, FormVi
 from babybuddy.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from babybuddy.views import BabyBuddyFilterView, BabyBuddyPaginatedView
 from core import filters, forms, models, timeline
+from core.utils import annotate_previous
 
 
 def _prepare_timeline_context_data(context, date, child=None, user=None):
@@ -26,6 +27,16 @@ def _prepare_timeline_context_data(context, date, child=None, user=None):
     if date.date() < timezone.localdate():
         context["date_next"] = date + timezone.timedelta(days=1)
     pass
+
+
+class PreviousEntryMixin:
+    time_field = "start"
+    previous_value_field = None
+
+    def get_queryset(self):
+        return annotate_previous(
+            super().get_queryset(), self.time_field, self.previous_value_field
+        )
 
 
 class CoreFormMixin:
@@ -169,12 +180,16 @@ class ChildDelete(CoreUpdateView):
 
 
 class DiaperChangeList(
-    PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView
+    PermissionRequiredMixin,
+    PreviousEntryMixin,
+    BabyBuddyPaginatedView,
+    BabyBuddyFilterView,
 ):
     model = models.DiaperChange
     template_name = "core/diaperchange_list.html"
     permission_required = ("core.view_diaperchange",)
     filterset_class = filters.DiaperChangeFilter
+    time_field = "time"
 
 
 class DiaperChangeAdd(CoreAddView):
@@ -197,11 +212,20 @@ class DiaperChangeDelete(CoreDeleteView):
     success_url = reverse_lazy("core:diaperchange-list")
 
 
-class FeedingList(PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView):
+class FeedingList(
+    PermissionRequiredMixin,
+    PreviousEntryMixin,
+    BabyBuddyPaginatedView,
+    BabyBuddyFilterView,
+):
     model = models.Feeding
     template_name = "core/feeding_list.html"
     permission_required = ("core.view_feeding",)
     filterset_class = filters.FeedingFilter
+
+    @property
+    def previous_value_field(self):
+        return "end" if self.model.settings.feeding_diff_end else self.time_field
 
 
 class FeedingAdd(CoreAddView):
@@ -346,7 +370,12 @@ class NoteDelete(CoreDeleteView):
     success_url = reverse_lazy("core:note-list")
 
 
-class PumpingList(PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView):
+class PumpingList(
+    PermissionRequiredMixin,
+    PreviousEntryMixin,
+    BabyBuddyPaginatedView,
+    BabyBuddyFilterView,
+):
     model = models.Pumping
     template_name = "core/pumping_list.html"
     permission_required = ("core.view_pumping",)
@@ -375,7 +404,12 @@ class PumpingDelete(CoreDeleteView):
     success_url = reverse_lazy("core:pumping-list")
 
 
-class SleepList(PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView):
+class SleepList(
+    PermissionRequiredMixin,
+    PreviousEntryMixin,
+    BabyBuddyPaginatedView,
+    BabyBuddyFilterView,
+):
     model = models.Sleep
     template_name = "core/sleep_list.html"
     permission_required = ("core.view_sleep",)
@@ -598,7 +632,10 @@ class TimerDelete(CoreDeleteView):
 
 
 class TummyTimeList(
-    PermissionRequiredMixin, BabyBuddyPaginatedView, BabyBuddyFilterView
+    PermissionRequiredMixin,
+    PreviousEntryMixin,
+    BabyBuddyPaginatedView,
+    BabyBuddyFilterView,
 ):
     model = models.TummyTime
     template_name = "core/tummytime_list.html"

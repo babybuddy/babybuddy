@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
+from collections import Counter
+from datetime import datetime
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.db import connection
 from django.test import TestCase
 from django.test import Client as HttpClient
+from django.test.html import parse_html
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
@@ -309,6 +313,120 @@ class ViewsTestCase(TestCase):
         self.assertEqual(page.status_code, 200)
         page = self.c.get("/weight/{}/delete/".format(entry.id))
         self.assertEqual(page.status_code, 200)
+
+
+class PreviousEntryTestCase(TestCase):
+    def setUp(self):
+        user = get_user_model().objects.create_user(
+            username="parent", is_superuser=True
+        )
+        user.settings.pagination_count = 10
+        user.settings.save()
+        self.client.force_login(user)
+        self.alice = models.Child.objects.create(
+            first_name="Alice", birth_date="2024-01-01"
+        )
+        self.bob = models.Child.objects.create(
+            first_name="Bob", birth_date="2024-01-01"
+        )
+        self.day = timezone.make_aware(datetime(2025, 1, 1))
+
+    def _feeding(self, child, hour, feeding_type="formula", minute=0):
+        start = self.day.replace(hour=hour, minute=minute)
+        return models.Feeding.objects.create(
+            child=child,
+            start=start,
+            end=start + timezone.timedelta(minutes=20),
+            type=feeding_type,
+            method="bottle",
+        )
+
+    def _previous_column(self, path, **params):
+        response = self.client.get(path, params)
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        head, body = parse_html(html[html.index("<thead>") : html.index("</table>")])
+        column = [cell[0] for cell in head[0]].index("Previous")
+        return ["".join(row[column].children).replace("\xa0", " ") for row in body]
+
+    def test_previous_is_for_the_same_child(self):
+        for child, hour in [(self.alice, 8), (self.bob, 9), (self.alice, 10)]:
+            feeding = self._feeding(child, hour)
+            period = {"child": child, "start": feeding.start, "end": feeding.end}
+            models.Sleep.objects.create(**period, nap=True)
+            models.Pumping.objects.create(**period, amount=60)
+            models.TummyTime.objects.create(**period)
+            models.DiaperChange.objects.create(
+                child=child, time=feeding.start, wet=True, solid=False
+            )
+
+        for path in ["/changes/", "/feedings/", "/pumping/", "/sleep/", "/tummy-time/"]:
+            with self.subTest(path=path):
+                self.assertEqual(self._previous_column(path), ["2 hours ago", "", ""])
+
+    def test_previous_can_be_on_the_next_page(self):
+        for hour in reversed(range(8, 19)):
+            self._feeding(self.alice, hour)
+
+        self.assertEqual(self._previous_column("/feedings/", page=2), [""])
+        self.assertEqual(
+            self._previous_column("/feedings/", page=1), ["1 hour ago"] * 10
+        )
+
+    def test_previous_includes_entries_hidden_by_filters(self):
+        self._feeding(self.alice, 8)
+        self._feeding(self.alice, 9, feeding_type="breast milk")
+        self._feeding(self.alice, 10)
+
+        self.assertEqual(
+            self._previous_column("/feedings/", type="formula"), ["1 hour ago", ""]
+        )
+
+    def test_previous_uses_a_strictly_earlier_timestamp(self):
+        for hour in [8, 10, 10]:
+            models.DiaperChange.objects.create(
+                child=self.alice,
+                time=self.day.replace(hour=hour),
+                wet=True,
+                solid=False,
+            )
+
+        self.assertEqual(
+            self._previous_column("/changes/"), ["2 hours ago", "2 hours ago", ""]
+        )
+
+    def test_previous_respects_feeding_end_setting(self):
+        for child, hour in [(self.alice, 8), (self.bob, 9), (self.alice, 10)]:
+            self._feeding(child, hour)
+        models.Feeding.settings.feeding_diff_end = True
+        self.assertEqual(
+            self._previous_column("/feedings/"), ["1 hour, 40 minutes ago", "", ""]
+        )
+
+    def test_previous_can_end_when_the_next_feeding_starts(self):
+        self._feeding(self.alice, 8)
+        self._feeding(self.alice, 8, minute=20)
+        models.Feeding.settings.feeding_diff_end = True
+        self.assertEqual(self._previous_column("/feedings/"), ["0 minutes ago", ""])
+
+    def test_previous_adds_no_queries_per_row(self):
+        # Child and tag lookups are a separate per-row cost, so count only
+        # the queries the Previous column could add.
+        def queries(rows):
+            models.Feeding.objects.all().delete()
+            for hour in range(rows):
+                self._feeding(self.alice, hour)
+            with CaptureQueriesContext(connection) as context:
+                previous = self._previous_column("/feedings/")
+            self.assertEqual(len(previous), rows)
+            return Counter(
+                table
+                for query in context.captured_queries
+                for table in ("core_feeding", "dbsettings_setting")
+                if f'"{table}"' in query["sql"]
+            )
+
+        self.assertEqual(queries(3), queries(10))
 
 
 CARE_ENTRY_PERMISSIONS = (

@@ -192,6 +192,7 @@ LOCALE_PATHS = [
 ]
 
 LANGUAGES = [
+    ("ar", _("Arabic")),
     ("pt-BR", _("Brazilian Portuguese")),
     ("ca", _("Catalan")),
     ("hr", _("Croatian")),
@@ -208,6 +209,7 @@ LANGUAGES = [
     ("de", _("German")),
     ("he", _("Hebrew")),
     ("hu", _("Hungarian")),
+    ("id", _("Indonesian")),
     ("it", _("Italian")),
     ("ko", _("Korean")),
     ("ja", _("Japanese")),
