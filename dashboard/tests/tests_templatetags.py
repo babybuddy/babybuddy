@@ -265,6 +265,25 @@ class TemplateTagsTestCase(TestCase):
         self.assertEqual(data["total"], timezone.timedelta(0, 7200))
         self.assertEqual(data["count"], 1)
 
+    def test_card_sleep_recent_paused(self):
+        end = timezone.localtime().replace(hour=1, minute=0, second=0, microsecond=0)
+        end -= timezone.timedelta(days=2)
+        child = models.Child.objects.create(
+            first_name="Paused", last_name="Child", birth_date=end.date()
+        )
+        # Four hours, three of them before midnight, with a one hour pause.
+        models.Sleep.objects.create(
+            child=child,
+            start=end - timezone.timedelta(hours=4),
+            end=end,
+            paused_duration=timezone.timedelta(hours=1),
+        )
+        data = cards.card_sleep_recent(self.context, child)
+        totals = [day["total"] for day in data["sleeps"] if day["count"]]
+        self.assertEqual(
+            totals, [timezone.timedelta(minutes=45), timezone.timedelta(minutes=135)]
+        )
+
     def test_card_statistics(self):
         data = cards.card_statistics(self.context, self.child)
         stats = [

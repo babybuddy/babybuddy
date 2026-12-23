@@ -36,7 +36,10 @@ def sleep_pattern(sleeps):
         end_time = timezone.localtime(sleep.end)
         start_date = start_time.date().isoformat()
         end_date = end_time.date().isoformat()
-        duration = sleep.duration
+        # Blocks cover the clock time from start to end, including pauses. The
+        # label leaves pauses out, except for entries split at midnight.
+        paused_duration = sleep.paused_duration
+        duration = sleep.duration + paused_duration
 
         # Check if the previous entry crossed midnight (see below).
         if adjustment:
@@ -64,6 +67,7 @@ def sleep_pattern(sleeps):
                 second=0,
             )
             duration = end_time - start_time
+            paused_duration = timedelta()
 
         if last_end_time:
             if last_end_time.date() < start_time.date():
@@ -91,7 +95,9 @@ def sleep_pattern(sleeps):
         days[start_date].append(
             {
                 "time": duration.seconds / 60,
-                "label": _format_asleep_label(duration, start_time, end_time),
+                "label": _format_asleep_label(
+                    duration - paused_duration, start_time, end_time
+                ),
             }
         )
 
@@ -104,7 +110,9 @@ def sleep_pattern(sleeps):
             yesterday = yesterday.date().isoformat()
             days[yesterday][len(days[yesterday]) - 1] = {
                 "time": duration.seconds / 60,
-                "label": _format_asleep_label(duration, start_time, end_time),
+                "label": _format_asleep_label(
+                    duration - paused_duration, start_time, end_time
+                ),
             }
 
         last_end_time = end_time

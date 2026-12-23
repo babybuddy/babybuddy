@@ -2,9 +2,11 @@ from django.db import migrations
 
 
 def delete_inactive_timers(apps, schema_editor):
-    from core import models
+    # Use the historical model, as the current one may have fields added by later
+    # migrations.
+    Timer = apps.get_model("core", "Timer")
 
-    for timer in models.Timer.objects.filter(active=False):
+    for timer in Timer.objects.filter(active=False):
         timer.delete()
 
 

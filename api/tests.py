@@ -68,6 +68,26 @@ class TestBase:
             self.assertEqual(obj.start, start)
             self.assertIsNotNone(obj.end)
 
+        def test_post_with_paused_timer(self):
+            if not self.timer_test_data:
+                return
+            now = timezone.now()
+            timer = models.Timer.objects.create(
+                user=get_user_model().objects.first(),
+                child=models.Child.objects.first(),
+                start=now - timezone.timedelta(minutes=30),
+                paused_at=now - timezone.timedelta(minutes=5),
+                paused_duration=timezone.timedelta(minutes=10),
+            )
+            data = {**self.timer_test_data, "timer": timer.id}
+            response = self.client.post(self.endpoint, data, format="json")
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+            self.assertEqual(response.data["paused_duration"], "00:10:00")
+            obj = self.model.objects.get(pk=response.data["id"])
+            self.assertEqual(obj.start, timer.start)
+            self.assertEqual(obj.end, timer.paused_at)
+            self.assertEqual(obj.duration, timezone.timedelta(minutes=15))
+
         def test_post_with_timer_with_child(self):
             if not self.timer_test_data:
                 return
@@ -553,6 +573,7 @@ class PumpingAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "start": "2017-11-17T15:03:00-05:00",
                 "end": "2017-11-17T15:22:00-05:00",
                 "duration": "00:19:00",
+                "paused_duration": "00:00:00",
                 "notes": "new device",
                 "tags": [],
             },
@@ -680,6 +701,7 @@ class FeedingAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "start": "2017-11-18T09:00:00-05:00",
                 "end": "2017-11-18T09:15:00-05:00",
                 "duration": "00:15:00",
+                "paused_duration": "00:00:00",
                 "type": "formula",
                 "method": "bottle",
                 "amount": 2.5,
@@ -987,6 +1009,7 @@ class SleepAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "start": "2017-11-19T03:00:00-05:00",
                 "end": "2017-11-19T04:30:00-05:00",
                 "duration": "01:30:00",
+                "paused_duration": "00:00:00",
                 "nap": True,
                 "notes": "lots of squirming",
                 "tags": [],
@@ -1192,6 +1215,40 @@ class TimerAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
         response = self.client.patch(f"{endpoint}restart/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
+    def test_pause_resume_timer(self):
+        endpoint = "{}{}/".format(self.endpoint, 1)
+        response = self.client.patch(f"{endpoint}pause/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        paused_at = response.data["paused_at"]
+        self.assertIsNotNone(paused_at)
+
+        # Pausing again keeps the first pause.
+        response = self.client.patch(f"{endpoint}pause/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["paused_at"], paused_at)
+
+        response = self.client.patch(f"{endpoint}resume/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIsNone(response.data["paused_at"])
+        self.assertNotEqual(response.data["paused_duration"], "00:00:00")
+
+    def test_pause_fields_are_read_only(self):
+        response = self.client.patch(
+            "{}{}/".format(self.endpoint, 1),
+            {"paused_at": timezone.now(), "paused_duration": "00:05:00"},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIsNone(response.data["paused_at"])
+        self.assertEqual(response.data["paused_duration"], "00:00:00")
+
+    def test_pause_requires_change_permission(self):
+        user = get_user_model().objects.create_user("viewer", password="viewer")
+        user.user_permissions.add(Permission.objects.get(codename="view_timer"))
+        self.client.force_authenticate(user)
+        for action in ("pause", "resume"):
+            response = self.client.patch(f"{self.endpoint}1/{action}/")
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
 
 class TummyTimeAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
     endpoint = reverse("api:tummytime-list")
@@ -1209,6 +1266,7 @@ class TummyTimeAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "start": "2017-11-18T15:30:00-05:00",
                 "end": "2017-11-18T15:30:45-05:00",
                 "duration": "00:00:45",
+                "paused_duration": "00:00:00",
                 "milestone": "",
                 "notes": None,
                 "tags": [],

@@ -6,7 +6,7 @@ import re
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.validators import RegexValidator
-from django.db import models
+from django.db import models, transaction
 from django.db.models.functions import Lower
 from django.urls import reverse
 from django.utils import formats, timezone
@@ -36,7 +36,7 @@ def validate_date(date, field_name):
 def validate_duration(model, max_duration=datetime.timedelta(hours=24)):
     """
     Basic sanity checks for models with a duration
-    :param model: a model instance with 'start' and 'end' attributes
+    :param model: a model instance with 'start', 'end' and 'paused_duration' attributes
     :param max_duration: maximum allowed duration between start and end time
     :return:
     """
@@ -50,6 +50,17 @@ def validate_duration(model, max_duration=datetime.timedelta(hours=24)):
             )
         if end - start > max_duration:
             raise ValidationError(_("Duration too long."), code="max_duration")
+        paused_duration = model.paused_duration or datetime.timedelta()
+        if paused_duration < datetime.timedelta():
+            raise ValidationError(
+                _("Paused duration can not be negative."),
+                code="paused_duration_negative",
+            )
+        if paused_duration > end - start:
+            raise ValidationError(
+                _("Paused duration can not be longer than the total time."),
+                code="paused_duration_too_long",
+            )
 
 
 def _format_dt(dt):
@@ -345,6 +356,9 @@ class Feeding(models.Model):
     duration = models.DurationField(
         editable=False, null=True, verbose_name=_("Duration")
     )
+    paused_duration = models.DurationField(
+        blank=True, default=datetime.timedelta, verbose_name=_("Paused duration")
+    )
     type = models.CharField(
         choices=[
             ("breast milk", _("Breast milk")),
@@ -387,7 +401,9 @@ class Feeding(models.Model):
 
     def save(self, *args, **kwargs):
         if self.start and self.end:
-            self.duration = timezone_aware_duration(self.start, self.end)
+            self.duration = (
+                timezone_aware_duration(self.start, self.end) - self.paused_duration
+            )
         super(Feeding, self).save(*args, **kwargs)
 
     def clean(self):
@@ -534,6 +550,9 @@ class Pumping(models.Model):
         null=True,
         verbose_name=_("Duration"),
     )
+    paused_duration = models.DurationField(
+        blank=True, default=datetime.timedelta, verbose_name=_("Paused duration")
+    )
     amount = models.FloatField(blank=False, null=False, verbose_name=_("Amount"))
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
@@ -552,7 +571,9 @@ class Pumping(models.Model):
 
     def save(self, *args, **kwargs):
         if self.start and self.end:
-            self.duration = timezone_aware_duration(self.start, self.end)
+            self.duration = (
+                timezone_aware_duration(self.start, self.end) - self.paused_duration
+            )
         super(Pumping, self).save(*args, **kwargs)
 
     def clean(self):
@@ -579,6 +600,9 @@ class Sleep(models.Model):
     duration = models.DurationField(
         editable=False, null=True, verbose_name=_("Duration")
     )
+    paused_duration = models.DurationField(
+        blank=True, default=datetime.timedelta, verbose_name=_("Paused duration")
+    )
     notes = models.TextField(blank=True, null=True, verbose_name=_("Notes"))
     tags = TaggableManager(blank=True, through=Tagged)
 
@@ -603,7 +627,9 @@ class Sleep(models.Model):
                 <= Sleep.settings.nap_start_max
             )
         if self.start and self.end:
-            self.duration = timezone_aware_duration(self.start, self.end)
+            self.duration = (
+                timezone_aware_duration(self.start, self.end) - self.paused_duration
+            )
         super(Sleep, self).save(*args, **kwargs)
 
     def clean(self):
@@ -662,6 +688,14 @@ class Timer(models.Model):
         default=timezone.now, blank=False, verbose_name=_("Start time")
     )
     active = models.BooleanField(default=True, editable=False, verbose_name=_("Active"))
+    paused_at = models.DateTimeField(
+        blank=True, editable=False, null=True, verbose_name=_("Paused at")
+    )
+    paused_duration = models.DurationField(
+        default=datetime.timedelta,
+        editable=False,
+        verbose_name=_("Paused duration"),
+    )
     user = models.ForeignKey(
         "auth.User",
         on_delete=models.CASCADE,
@@ -696,12 +730,51 @@ class Timer(models.Model):
             return self.user.get_full_name()
         return self.user.get_username()
 
+    @property
+    def is_paused(self):
+        return self.paused_at is not None
+
+    @property
+    def end(self):
+        """
+        Get the end time for an entry created from the timer now. Time after an
+        unfinished pause began is not part of the entry.
+        """
+        return self.paused_at or timezone.now()
+
     def duration(self):
-        return timezone.now() - self.start
+        """Get the time the timer has been running, not including pauses."""
+        return self.end - self.start - self.paused_duration
+
+    @transaction.atomic
+    def pause(self):
+        """Pause the timer. Does nothing if it is already paused."""
+        self._lock()
+        if not self.is_paused:
+            self.paused_at = timezone.now()
+            self.save()
+
+    @transaction.atomic
+    def resume(self):
+        """Resume the timer. Does nothing if it is not paused."""
+        self._lock()
+        if self.is_paused:
+            self.paused_duration += timezone.now() - self.paused_at
+            self.paused_at = None
+            self.save()
+
+    def _lock(self):
+        """
+        Lock the timer and load its stored values, so the same pause is not
+        counted twice when a timer is resumed from two devices at once.
+        """
+        self.refresh_from_db(from_queryset=Timer.objects.select_for_update())
 
     def restart(self):
         """Restart the timer."""
         self.start = timezone.now()
+        self.paused_at = None
+        self.paused_duration = datetime.timedelta()
         self.save()
 
     def stop(self):
@@ -721,6 +794,12 @@ class Timer(models.Model):
 
     def clean(self):
         validate_time(self.start, "start")
+        # Moving the start time can not leave less time than was paused.
+        if self.start and self.duration() < datetime.timedelta():
+            raise ValidationError(
+                {"start": _("Start time leaves less time than the timer was paused.")},
+                code="paused_duration_too_long",
+            )
 
 
 class TummyTime(models.Model):
@@ -743,6 +822,9 @@ class TummyTime(models.Model):
     duration = models.DurationField(
         editable=False, null=True, verbose_name=_("Duration")
     )
+    paused_duration = models.DurationField(
+        blank=True, default=datetime.timedelta, verbose_name=_("Paused duration")
+    )
     milestone = models.CharField(
         blank=True, max_length=255, verbose_name=_("Milestone")
     )
@@ -763,7 +845,9 @@ class TummyTime(models.Model):
 
     def save(self, *args, **kwargs):
         if self.start and self.end:
-            self.duration = timezone_aware_duration(self.start, self.end)
+            self.duration = (
+                timezone_aware_duration(self.start, self.end) - self.paused_duration
+            )
         super(TummyTime, self).save(*args, **kwargs)
 
     def clean(self):

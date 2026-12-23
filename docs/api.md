@@ -204,6 +204,17 @@ fields will ignore the `end` field value and replace it with the Timer's `end`
 value. The same applies for `start` and `child`. These fields are all **required**
 if the `timer` field is _not_ set.
 
+Time the timer was paused is saved in the `paused_duration` field of the new
+entry and is not part of its `duration`. If the timer is paused, the `end` value
+is the time that pause began.
+
+#### Pausing a timer
+
+Send a `PATCH` request without a body to `/api/timers/<id>/pause/` or
+`/api/timers/<id>/resume/`. Pausing a paused timer, or resuming a running one,
+does nothing. Both return the timer, where `paused_at` is `null` unless the timer
+is paused and `paused_duration` is the total length of earlier, finished pauses.
+
 #### Example `timer` field usage
 
 Create a new timer associated with a `child`:

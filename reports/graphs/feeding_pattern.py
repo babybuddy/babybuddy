@@ -42,7 +42,10 @@ def feeding_pattern(feedings):
         end_time = timezone.localtime(feeding.end)
         start_date = start_time.date().isoformat()
         end_date = end_time.date().isoformat()
-        duration = feeding.duration
+        # Blocks cover the clock time from start to end, including pauses. The
+        # label leaves pauses out, except for entries split at midnight.
+        paused_duration = feeding.paused_duration
+        duration = feeding.duration + paused_duration
 
         # Check if the previous entry crossed midnight (see below).
         if adjustment:
@@ -71,6 +74,7 @@ def feeding_pattern(feedings):
                 second=0,
             )
             duration = end_time - start_time
+            paused_duration = timedelta()
 
         if last_end_time:
             if last_end_time.date() < start_time.date():
@@ -102,7 +106,9 @@ def feeding_pattern(feedings):
         days[start_date].append(
             {
                 "time": duration.seconds / 60,
-                "label": _format_label(duration, start_time, end_time, feeding.method),
+                "label": _format_label(
+                    duration - paused_duration, start_time, end_time, feeding.method
+                ),
                 "method": feeding.method,
             }
         )
@@ -116,7 +122,9 @@ def feeding_pattern(feedings):
             yesterday = yesterday.date().isoformat()
             days[yesterday][len(days[yesterday]) - 1] = {
                 "time": duration.seconds / 60,
-                "label": _format_label(duration, start_time, end_time, feeding.method),
+                "label": _format_label(
+                    duration - paused_duration, start_time, end_time, feeding.method
+                ),
                 "method": feeding.method,
             }
 

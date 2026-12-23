@@ -5,7 +5,7 @@ from django.utils.translation import gettext as _
 import plotly.offline as plotly
 import plotly.graph_objs as go
 
-from core.utils import duration_parts
+from core.utils import duration_parts, paused_share
 
 from reports import utils
 
@@ -27,7 +27,7 @@ def sleep_totals(instances):
 
         # Account for dates crossing midnight.
         if start.date() != end.date():
-            totals[start.date()] += (
+            before = (
                 end.replace(
                     year=start.year,
                     month=start.month,
@@ -38,9 +38,11 @@ def sleep_totals(instances):
                 )
                 - start
             )
-            totals[end.date()] += end - start.replace(
+            after = end - start.replace(
                 year=end.year, month=end.month, day=end.day, hour=0, minute=0, second=0
             )
+            totals[start.date()] += before - paused_share(instance, before)
+            totals[end.date()] += after - paused_share(instance, after)
         else:
             totals[start.date()] += instance.duration
 

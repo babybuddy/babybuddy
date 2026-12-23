@@ -34,6 +34,9 @@
                         <th scope="row">{{ timer.start|datetime_short }}</th>
                         <td>
                             <a href="{% url 'core:timer-detail' timer.id %}">{{ timer }}</a>
+                            {% if timer.is_paused %}
+                                <span class="badge text-bg-warning">{% trans "Paused" %}</span>
+                            {% endif %}
                         </td>
                         {% if not unique_child %}
                             <td>

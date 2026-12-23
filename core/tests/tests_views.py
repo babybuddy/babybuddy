@@ -249,6 +249,17 @@ class ViewsTestCase(TestCase):
         page = self.c.post("/timers/{}/restart/".format(entry.id), follow=True)
         self.assertEqual(page.status_code, 200)
 
+        for action, paused in (("pause", True), ("resume", False)):
+            url = "/timers/{}/{}/".format(entry.id, action)
+            self.assertEqual(self.c.get(url).status_code, 405)
+            page = self.c.post(url, follow=True)
+            self.assertEqual(page.status_code, 200)
+            self.assertContains(
+                page, 'data-paused="{}"'.format("true" if paused else "false")
+            )
+            entry.refresh_from_db()
+            self.assertEqual(entry.is_paused, paused)
+
     def test_timer_add_quick_assigns_posted_child(self):
         child = models.Child.objects.first()
         models.Child.objects.create(

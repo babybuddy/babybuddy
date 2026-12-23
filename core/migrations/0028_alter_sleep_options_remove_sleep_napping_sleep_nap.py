@@ -5,10 +5,11 @@ from django.utils import timezone
 
 
 def set_sleep_nap_values(apps, schema_editor):
-    # The model must be imported to ensure its overridden `save` method is run.
+    # The settings only exist on the current model. Use the historical model for
+    # the entries, as the current one may have fields added by later migrations.
     from core.models import Sleep
 
-    for sleep in Sleep.objects.all():
+    for sleep in apps.get_model("core", "Sleep").objects.all():
         sleep.nap = (
             Sleep.settings.nap_start_min
             <= timezone.localtime(sleep.start).time()
