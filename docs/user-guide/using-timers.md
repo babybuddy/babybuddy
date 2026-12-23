@@ -9,6 +9,17 @@ button to delete the timer, a blue button to edit the timer and add a name or
 change the start time, an orange button to restart the timer and a yellow button
 to stop the timer.
 
+## Pausing a Timer
+
+Select Pause to stop counting for a while, for example when a feeding is
+interrupted, and Resume to continue. A timer can be paused as many times as
+needed, and it can be resumed from another device.
+
+An entry created from the timer keeps the actual start and end times, and its
+duration does not include the paused time. The total paused time can be changed
+under the advanced fields of the entry. If the timer is paused when the entry is
+created, the entry ends when that pause began.
+
 ## Editing a Timer
 
 <video style="max-width: 320px;" autoplay controls loop muted playsinline>

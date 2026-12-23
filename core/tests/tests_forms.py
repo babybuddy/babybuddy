@@ -160,6 +160,38 @@ class InitialValuesTestCase(FormsTestCaseBase):
         self.assertContains(page, 'id="id_timer"')
         self.assertContains(page, 'value="Timer Test"')
 
+    def test_paused_timer(self):
+        now = timezone.now().replace(microsecond=0)
+        timer = models.Timer.objects.create(
+            user=self.user,
+            child=self.child,
+            start=now - timezone.timedelta(minutes=30),
+            paused_at=now - timezone.timedelta(minutes=5),
+            paused_duration=timezone.timedelta(minutes=10, microseconds=5),
+        )
+        url = "/tummy-time/add/?timer={}".format(timer.id)
+        initial = self.c.get(url).context["form"].initial
+        self.assertEqual(initial["end"], timer.paused_at)
+        self.assertEqual(initial["paused_duration"], timezone.timedelta(minutes=10))
+
+        params = {
+            "child": self.child.id,
+            "start": timezone.localtime(initial["start"]).strftime("%Y-%m-%dT%H:%M:%S"),
+            "end": timezone.localtime(initial["end"]).strftime("%Y-%m-%dT%H:%M:%S"),
+            "paused_duration": "00:10:00",
+        }
+        page = self.c.post(url, params, follow=True)
+        self.assertEqual(page.status_code, 200)
+        entry = models.TummyTime.objects.latest("id")
+        self.assertEqual(entry.duration, timezone.timedelta(minutes=15))
+        self.assertFalse(models.Timer.objects.filter(pk=timer.pk).exists())
+
+        # Clearing the field removes the pause.
+        params["paused_duration"] = ""
+        self.c.post("/tummy-time/{}/".format(entry.id), params, follow=True)
+        entry.refresh_from_db()
+        self.assertEqual(entry.duration, timezone.timedelta(minutes=25))
+
     def test_timer_name_placed_after_child(self):
         timer = models.Timer.objects.create(
             user=self.user,

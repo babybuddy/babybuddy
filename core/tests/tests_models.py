@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import datetime
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
@@ -501,6 +502,47 @@ class TimerTestCase(TestCase):
             timer.duration().seconds, timezone.timedelta(minutes=30).seconds
         )
 
+    def test_timer_pause_resume(self):
+        start = timezone.now() - timezone.timedelta(minutes=30)
+        timer = models.Timer.objects.create(user=self.user, start=start)
+        minute = timezone.timedelta(minutes=1)
+
+        with patch("core.models.timezone.now", return_value=start + 10 * minute):
+            timer.pause()
+        with patch("core.models.timezone.now", return_value=start + 12 * minute):
+            timer.pause()
+            self.assertTrue(timer.is_paused)
+            self.assertEqual(timer.end, start + 10 * minute)
+            self.assertEqual(timer.duration(), 10 * minute)
+
+        # A copy loaded before the timer was resumed does not count it twice.
+        stale = models.Timer.objects.get(pk=timer.pk)
+        with patch("core.models.timezone.now", return_value=start + 15 * minute):
+            timer.resume()
+        with patch("core.models.timezone.now", return_value=start + 20 * minute):
+            stale.resume()
+            self.assertFalse(stale.is_paused)
+            self.assertEqual(stale.paused_duration, 5 * minute)
+            self.assertEqual(stale.end, start + 20 * minute)
+            self.assertEqual(stale.duration(), 15 * minute)
+
+        stale.pause()
+        stale.restart()
+        self.assertFalse(stale.is_paused)
+        self.assertEqual(stale.paused_duration, timezone.timedelta())
+
+    def test_timer_start_can_not_be_moved_past_pauses(self):
+        now = timezone.now()
+        timer = models.Timer.objects.create(
+            user=self.user,
+            start=now - timezone.timedelta(minutes=30),
+            paused_duration=timezone.timedelta(minutes=10),
+        )
+        timer.clean()
+        timer.start = now - timezone.timedelta(minutes=5)
+        with self.assertRaises(ValidationError):
+            timer.clean()
+
 
 class TummyTimeTestCase(TestCase):
     def setUp(self):
@@ -518,6 +560,23 @@ class TummyTimeTestCase(TestCase):
         self.assertEqual(tummy_time, models.TummyTime.objects.first())
         self.assertEqual(str(tummy_time), "Tummy Time")
         self.assertEqual(tummy_time.duration, tummy_time.end - tummy_time.start)
+
+    def test_tummytime_paused_duration(self):
+        end = timezone.localtime()
+        tummy_time = models.TummyTime(
+            child=self.child,
+            start=end - timezone.timedelta(minutes=30),
+            end=end,
+            paused_duration=timezone.timedelta(minutes=10),
+        )
+        tummy_time.clean()
+        tummy_time.save()
+        self.assertEqual(tummy_time.duration, timezone.timedelta(minutes=20))
+
+        for minutes in (-1, 31):
+            tummy_time.paused_duration = timezone.timedelta(minutes=minutes)
+            with self.assertRaises(ValidationError):
+                tummy_time.clean()
 
 
 class WeightTestCase(TestCase):

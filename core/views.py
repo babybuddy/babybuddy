@@ -5,6 +5,7 @@ from django.db.models import Count
 from django.db.models.functions import Lower
 from django.forms import Form, ValidationError
 from django.http import HttpResponseRedirect
+from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -623,6 +624,26 @@ class TimerRestart(PermissionRequiredMixin, RedirectView):
 
     def get_redirect_url(self, *args, **kwargs):
         return reverse("core:timer-detail", kwargs={"pk": kwargs["pk"]})
+
+
+class TimerPause(PermissionRequiredMixin, RedirectView):
+    http_method_names = ["post"]
+    permission_required = ("core.change_timer",)
+
+    def post(self, request, *args, **kwargs):
+        self.change_timer(get_object_or_404(models.Timer, pk=kwargs["pk"]))
+        return super().get(request, *args, **kwargs)
+
+    def change_timer(self, timer):
+        timer.pause()
+
+    def get_redirect_url(self, *args, **kwargs):
+        return reverse("core:timer-detail", kwargs={"pk": kwargs["pk"]})
+
+
+class TimerResume(TimerPause):
+    def change_timer(self, timer):
+        timer.resume()
 
 
 class TimerDelete(CoreDeleteView):

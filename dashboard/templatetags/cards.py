@@ -11,6 +11,7 @@ import collections
 
 from core import models
 from core.templatetags.misc import feeding_time_diff_base
+from core.utils import paused_share
 
 register = template.Library()
 
@@ -430,7 +431,7 @@ def card_sleep_recent(context, child, end_date=None):
         # (Assuming you have a unicorn sleeper. Congratulations)
         if start_idx == end_idx:  # if we're in the same day it's simple
             result = results[start_idx]
-            result["total"] += end - start
+            result["total"] += end - start - instance.paused_duration
             result["count"] += 1
         else:  # otherwise we need to split the time up
             midnight = end.replace(hour=0, minute=0, second=0)
@@ -438,13 +439,15 @@ def card_sleep_recent(context, child, end_date=None):
             if 0 <= start_idx < len(results):
                 result = results[start_idx]
                 # only the portion that is today
-                result["total"] += midnight - start
+                portion = midnight - start
+                result["total"] += portion - paused_share(instance, portion)
                 result["count"] += 1
 
             if 0 <= end_idx < len(results):
                 result = results[end_idx]
                 # only the portion that is tomorrow
-                result["total"] += end - midnight
+                portion = end - midnight
+                result["total"] += portion - paused_share(instance, portion)
                 result["count"] += 1
 
     return {

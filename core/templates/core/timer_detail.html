@@ -11,11 +11,15 @@
 {% block content %}
     <div class="p-5 mb-4 bg rounded-3 text-center">
         <div class="container-fluid py-1">
-            <h1 id="timer-status" class="display-1">
+            <h1 id="timer-status"
+                class="display-1"
+                data-paused="{{ object.is_paused|yesno:'true,false' }}">
                 <span class="timer-hours">{{ object.duration|hours }}</span>h
                 <span class="timer-minutes">{{ object.duration|minutes }}</span>m
                 <span class="timer-seconds">{{ object.duration|seconds }}</span>s
             </h1>
+            <p id="timer-paused-message"
+               class="lead{% if not object.is_paused %} d-none{% endif %}">{% trans "Paused" %}</p>
             <div id="timer-stopped-message"
                  class="alert alert-warning d-none"
                  role="alert">{% trans "This timer has already been stopped." %}</div>
@@ -27,6 +31,24 @@
                 {% endblocktrans %}
             </p>
             <div id="timer-entry-actions" class="d-grid gap-4 mb-4">
+                {% if perms.core.change_timer %}
+                    <form id="timer-pause"
+                          action="{% url 'core:timer-pause' timer.id %}"
+                          role="form"
+                          method="post"
+                          class="{% if object.is_paused %}d-none{% endif %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-lg btn-warning w-100">{% trans "Pause" %}</button>
+                    </form>
+                    <form id="timer-resume"
+                          action="{% url 'core:timer-resume' timer.id %}"
+                          role="form"
+                          method="post"
+                          class="{% if not object.is_paused %}d-none{% endif %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-lg btn-primary w-100">{% trans "Resume" %}</button>
+                    </form>
+                {% endif %}
                 {% if perms.core.add_feeding %}
                     <a class="btn btn-success btn-lg"
                        href="{% instance_add_url 'core:feeding-add' %}"

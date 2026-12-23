@@ -51,7 +51,15 @@ def set_initial_values(kwargs, form_type):
         try:
             timer = models.Timer.objects.get(id=timer_id)
             kwargs["initial"].update(
-                {"timer": timer, "start": timer.start, "end": timezone.now()}
+                {
+                    "timer": timer,
+                    "start": timer.start,
+                    "end": timer.end,
+                    # Whole seconds, like the other duration inputs.
+                    "paused_duration": timezone.timedelta(
+                        seconds=timer.paused_duration // timezone.timedelta(seconds=1)
+                    ),
+                }
             )
         except (Timer.DoesNotExist, ValueError, TypeError, OverflowError):
             pass
@@ -248,6 +256,13 @@ class HiddenTagWidget(TagWidgetMixin, forms.HiddenInput):
     """Hidden tag input that still renders tag names instead of object reprs."""
 
 
+class PausableModelForm(forms.ModelForm):
+    """Base for entries with a `paused_duration`, where empty means no pause."""
+
+    def clean_paused_duration(self):
+        return self.cleaned_data["paused_duration"] or timezone.timedelta()
+
+
 class TaggableModelForm(forms.ModelForm):
     tags = TagField(
         label=_("Tags"),
@@ -306,6 +321,8 @@ class BottleFeedingForm(CoreModelForm, TaggableModelForm):
         cleaned_data = super().clean()
         if "start" in cleaned_data:
             self.instance.end = cleaned_data["start"]
+        # A bottle feeding has no duration, so it can not have a pause either.
+        self.instance.paused_duration = timezone.timedelta()
         return cleaned_data
 
     def save(self, commit=True):
@@ -381,16 +398,26 @@ class DiaperChangeForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class FeedingForm(CoreModelForm, TaggableModelForm):
+class FeedingForm(CoreModelForm, PausableModelForm, TaggableModelForm):
     fieldsets = [
         {"fields": ["child", "start", "end", "type", "method"], "layout": "required"},
         {"fields": ["amount"]},
-        {"fields": ["notes", "tags"], "layout": "advanced"},
+        {"fields": ["paused_duration", "notes", "tags"], "layout": "advanced"},
     ]
 
     class Meta:
         model = models.Feeding
-        fields = ["child", "start", "end", "type", "method", "amount", "notes", "tags"]
+        fields = [
+            "child",
+            "start",
+            "end",
+            "type",
+            "method",
+            "amount",
+            "paused_duration",
+            "notes",
+            "tags",
+        ]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -496,16 +523,16 @@ class MedicationForm(CoreModelForm, TaggableModelForm):
         return None
 
 
-class PumpingForm(CoreModelForm, TaggableModelForm):
+class PumpingForm(CoreModelForm, PausableModelForm, TaggableModelForm):
     fieldsets = [
         {"fields": ["child", "start", "end"], "layout": "required"},
         {"fields": ["amount"]},
-        {"fields": ["notes", "tags"], "layout": "advanced"},
+        {"fields": ["paused_duration", "notes", "tags"], "layout": "advanced"},
     ]
 
     class Meta:
         model = models.Pumping
-        fields = ["child", "start", "end", "amount", "notes", "tags"]
+        fields = ["child", "start", "end", "amount", "paused_duration", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -526,18 +553,18 @@ class NoteForm(CoreModelForm, TaggableModelForm):
         }
 
 
-class SleepForm(CoreModelForm, TaggableModelForm):
+class SleepForm(CoreModelForm, PausableModelForm, TaggableModelForm):
     fieldsets = [
         {
             "fields": ["child", "start", "end", "nap"],
             "layout": "required",
         },
-        {"fields": ["notes", "tags"], "layout": "advanced"},
+        {"fields": ["paused_duration", "notes", "tags"], "layout": "advanced"},
     ]
 
     class Meta:
         model = models.Sleep
-        fields = ["child", "start", "end", "nap", "notes", "tags"]
+        fields = ["child", "start", "end", "nap", "paused_duration", "notes", "tags"]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),
@@ -609,16 +636,24 @@ class TimerForm(CoreModelForm):
         return instance
 
 
-class TummyTimeForm(CoreModelForm, TaggableModelForm):
+class TummyTimeForm(CoreModelForm, PausableModelForm, TaggableModelForm):
     fieldsets = [
         {"fields": ["child", "start", "end"], "layout": "required"},
         {"fields": ["milestone"]},
-        {"fields": ["notes", "tags"], "layout": "advanced"},
+        {"fields": ["paused_duration", "notes", "tags"], "layout": "advanced"},
     ]
 
     class Meta:
         model = models.TummyTime
-        fields = ["child", "start", "end", "milestone", "notes", "tags"]
+        fields = [
+            "child",
+            "start",
+            "end",
+            "milestone",
+            "paused_duration",
+            "notes",
+            "tags",
+        ]
         widgets = {
             "child": ChildRadioSelect,
             "start": DateTimeInput(),

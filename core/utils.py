@@ -87,6 +87,18 @@ def random_color():
     return COLORS[random.randrange(0, len(COLORS))]
 
 
+def paused_share(instance, portion):
+    """
+    Get the paused time belonging to a portion of an entry, e.g. the part before
+    midnight. Only the total is stored and not when each pause was, so pauses
+    are assumed to be spread evenly over the entry.
+    """
+    if not instance.paused_duration:
+        return datetime.timedelta()
+    total = timezone_aware_duration(instance.start, instance.end)
+    return instance.paused_duration * (portion / total)
+
+
 def timezone_aware_duration(
     start: timezone.datetime, end: timezone.datetime
 ) -> datetime.timedelta:

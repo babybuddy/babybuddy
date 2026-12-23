@@ -6413,9 +6413,71 @@ paths:
           description: ""
       tags:
         - api
+  /api/timers/{id}/pause/:
+    patch:
+      operationId: pauseTimer
+      description: ""
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: A unique integer value identifying this Timer.
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Timer"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/Timer"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Timer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Timer"
+          description: ""
+      tags:
+        - api
   /api/timers/{id}/restart/:
     patch:
       operationId: restartTimer
+      description: ""
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: A unique integer value identifying this Timer.
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Timer"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/Timer"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Timer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Timer"
+          description: ""
+      tags:
+        - api
+  /api/timers/{id}/resume/:
+    patch:
+      operationId: resumeTimer
       description: ""
       parameters:
         - name: id
@@ -6639,6 +6701,8 @@ components:
           type: string
           readOnly: true
           nullable: true
+        paused_duration:
+          type: string
         type:
           enum:
             - breast milk
@@ -6802,6 +6866,8 @@ components:
           type: string
           readOnly: true
           nullable: true
+        paused_duration:
+          type: string
         notes:
           type: string
           nullable: true
@@ -6843,6 +6909,8 @@ components:
           type: string
           readOnly: true
           nullable: true
+        paused_duration:
+          type: string
         nap:
           type: boolean
           nullable: true
@@ -6915,6 +6983,14 @@ components:
         duration:
           type: string
           readOnly: true
+        paused_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        paused_duration:
+          type: string
+          readOnly: true
         user:
           type: integer
           nullable: true
@@ -6945,6 +7021,8 @@ components:
           type: string
           readOnly: true
           nullable: true
+        paused_duration:
+          type: string
         milestone:
           type: string
           maxLength: 255

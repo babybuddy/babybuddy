@@ -91,7 +91,8 @@ class CoreModelWithDurationSerializer(CoreModelSerializer):
 
             # Overwrites values provided directly!
             attrs["start"] = timer.start
-            attrs["end"] = timezone.now()
+            attrs["end"] = timer.end
+            attrs["paused_duration"] = timer.paused_duration
 
         # The "child", "start", and "end" field should all be set at this
         # point. If one is not, model validation will fail because they are
@@ -174,6 +175,7 @@ class PumpingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
             "start",
             "end",
             "duration",
+            "paused_duration",
             "notes",
             "tags",
             "timer",
@@ -222,6 +224,7 @@ class FeedingSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
             "end",
             "timer",
             "duration",
+            "paused_duration",
             "type",
             "method",
             "amount",
@@ -276,6 +279,7 @@ class SleepSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
             "end",
             "timer",
             "duration",
+            "paused_duration",
             "nap",
             "notes",
             "tags",
@@ -316,7 +320,18 @@ class TimerSerializer(CoreModelSerializer):
 
     class Meta:
         model = models.Timer
-        fields = ("id", "child", "name", "start", "duration", "user")
+        fields = (
+            "id",
+            "child",
+            "name",
+            "start",
+            "duration",
+            "paused_at",
+            "paused_duration",
+            "user",
+        )
+        # Changed with the pause, resume and restart actions.
+        read_only_fields = ("paused_at", "paused_duration")
 
     def validate(self, attrs):
         attrs = super(TimerSerializer, self).validate(attrs)
@@ -367,6 +382,7 @@ class TummyTimeSerializer(CoreModelWithDurationSerializer, TaggableSerializer):
             "end",
             "timer",
             "duration",
+            "paused_duration",
             "milestone",
             "notes",
             "tags",

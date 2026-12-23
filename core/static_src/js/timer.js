@@ -37,7 +37,7 @@ BabyBuddy.Timer = (function ($) {
         return false;
       }
 
-      runIntervalId = setInterval(this.tick, 1000);
+      Timer.setPaused(timerElement.data("paused") === true);
       statusIntervalId = setInterval(Timer.checkStatus, STATUS_INTERVAL);
 
       // If the page just came in to view, update the timer data with the
@@ -65,6 +65,18 @@ BabyBuddy.Timer = (function ($) {
       if (!stopped && !document[hidden]) {
         Timer.update();
       }
+    },
+
+    // Show the paused state and only count while the timer is running. The
+    // timer may have been paused or resumed in another session.
+    setPaused: function (paused) {
+      clearInterval(runIntervalId);
+      if (!paused) {
+        runIntervalId = setInterval(Timer.tick, 1000);
+      }
+
+      $("#timer-paused-message, #timer-resume").toggleClass("d-none", !paused);
+      $("#timer-pause").toggleClass("d-none", paused);
     },
 
     tick: function () {
@@ -116,8 +128,6 @@ BabyBuddy.Timer = (function ($) {
       $.get("/api/timers/" + timerId + "/")
         .done(function (data) {
           if (!stopped && data && "duration" in data) {
-            clearInterval(runIntervalId);
-
             var duration = data.duration.split(/[\s:.]/);
 
             if (duration.length === 5) {
@@ -131,7 +141,7 @@ BabyBuddy.Timer = (function ($) {
             timerElement.find(".timer-seconds").text(parseInt(duration[2]));
 
             lastUpdate = new Date();
-            runIntervalId = setInterval(Timer.tick, 1000);
+            Timer.setPaused(Boolean(data.paused_at));
           }
         })
         .fail(function (xhr) {
