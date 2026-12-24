@@ -23,6 +23,8 @@
                         {% trans "Born" %} <span class="text-secondary">{{ object.birth_datetime }}</span>
                         <br />
                         {% trans "Age" %} <span class="text-secondary">{{ object.birth_datetime|child_age_string }}</span>
+                        <br />
+                        {% trans "Blood type" %} <span class="text-secondary">{{ object.get_blood_type_display }}</span>
                     </p>
                     {% include "dashboard/child_button_group.html" %}
                     </div>

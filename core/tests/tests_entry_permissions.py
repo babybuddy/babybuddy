@@ -413,6 +413,7 @@ class EntryPermissionsTestCase(TestCase):
             "first_name": "New",
             "last_name": "Child",
             "birth_date": "2020-01-01",
+            "blood_type": "unknown",
         }
         self.assertEqual(self.client.get("/children/add/").status_code, 200)
         self.assertEqual(

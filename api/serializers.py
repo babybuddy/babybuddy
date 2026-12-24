@@ -190,6 +190,7 @@ class ChildSerializer(serializers.HyperlinkedModelSerializer):
             "birth_date",
             "birth_time",
             "due_date",
+            "blood_type",
             "slug",
             "picture",
         )

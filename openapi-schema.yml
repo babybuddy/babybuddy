@@ -1400,6 +1400,22 @@ paths:
           description: birth_time
           schema:
             type: string
+        - name: blood_type
+          required: false
+          in: query
+          description: blood_type
+          schema:
+            type: string
+            enum:
+              - a+
+              - a-
+              - b+
+              - b-
+              - ab+
+              - ab-
+              - o+
+              - o-
+              - unknown
         - name: ordering
           required: false
           in: query
@@ -1507,6 +1523,22 @@ paths:
           description: birth_time
           schema:
             type: string
+        - name: blood_type
+          required: false
+          in: query
+          description: blood_type
+          schema:
+            type: string
+            enum:
+              - a+
+              - a-
+              - b+
+              - b-
+              - ab+
+              - ab-
+              - o+
+              - o-
+              - unknown
         - name: ordering
           required: false
           in: query
@@ -1568,6 +1600,22 @@ paths:
           description: birth_time
           schema:
             type: string
+        - name: blood_type
+          required: false
+          in: query
+          description: blood_type
+          schema:
+            type: string
+            enum:
+              - a+
+              - a-
+              - b+
+              - b-
+              - ab+
+              - ab-
+              - o+
+              - o-
+              - unknown
         - name: ordering
           required: false
           in: query
@@ -1640,6 +1688,22 @@ paths:
           description: birth_time
           schema:
             type: string
+        - name: blood_type
+          required: false
+          in: query
+          description: blood_type
+          schema:
+            type: string
+            enum:
+              - a+
+              - a-
+              - b+
+              - b-
+              - ab+
+              - ab-
+              - o+
+              - o-
+              - unknown
         - name: ordering
           required: false
           in: query
@@ -1712,6 +1776,22 @@ paths:
           description: birth_time
           schema:
             type: string
+        - name: blood_type
+          required: false
+          in: query
+          description: blood_type
+          schema:
+            type: string
+            enum:
+              - a+
+              - a-
+              - b+
+              - b-
+              - ab+
+              - ab-
+              - o+
+              - o-
+              - unknown
         - name: ordering
           required: false
           in: query
@@ -6601,6 +6681,18 @@ components:
             Estimated due date. When set and later than the birth date
             (i.e. the child was born preterm), growth percentiles are plotted against
             corrected age.
+        blood_type:
+          enum:
+            - a+
+            - a-
+            - b+
+            - b-
+            - ab+
+            - ab-
+            - o+
+            - o-
+            - unknown
+          type: string
         slug:
           type: string
           readOnly: true

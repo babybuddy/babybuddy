@@ -237,6 +237,7 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "first_name": "Child",
             "last_name": "Two",
             "birth_date": timezone.localdate(),
+            "blood_type": "a+",
         }
         page = self.c.post("/children/add/", params, follow=True)
         self.assertEqual(page.status_code, 200)
@@ -247,6 +248,7 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "first_name": "Child",
             "last_name": "Two",
             "birth_date": timezone.localdate(),
+            "blood_type": "a+",
             "picture": self.image_upload(),
         }
         with tempfile.TemporaryDirectory() as media_root, override_settings(
@@ -263,6 +265,7 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "first_name": "Child",
             "last_name": "Two",
             "birth_date": timezone.localdate(),
+            "blood_type": "a+",
             "picture": self.invalid_image_upload(),
         }
         with tempfile.TemporaryDirectory() as media_root, override_settings(
@@ -280,6 +283,7 @@ class ChildFormsTestCase(FormsTestCaseBase):
             "first_name": "Name",
             "last_name": "Changed",
             "birth_date": self.child.birth_date,
+            "blood_type": "o-",
         }
         page = self.c.post(
             "/children/{}/edit/".format(self.child.slug), params, follow=True
@@ -287,6 +291,7 @@ class ChildFormsTestCase(FormsTestCaseBase):
         self.assertEqual(page.status_code, 200)
         self.child.refresh_from_db()
         self.assertEqual(self.child.last_name, params["last_name"])
+        self.assertEqual(self.child.blood_type, params["blood_type"])
         self.assertContains(page, "Child entry updated")
 
     def test_delete(self):

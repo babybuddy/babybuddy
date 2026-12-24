@@ -199,6 +199,24 @@ class ChildTestCase(TestCase):
             timezone.make_aware(datetime.datetime.combine(birth_date, birth_time)),
         )
 
+    def test_child_blood_type_default(self):
+        # Blood type is required and defaults to "unknown".
+        child = models.Child.objects.create(
+            first_name="Unknown", last_name="Bloodtype", birth_date=timezone.localdate()
+        )
+        self.assertEqual(child.blood_type, "unknown")
+
+    def test_child_blood_type_stored(self):
+        blood_type = "a+"
+        child = models.Child.objects.create(
+            first_name="A",
+            last_name="Positive",
+            birth_date=timezone.localdate(),
+            blood_type=blood_type,
+        )
+        child.refresh_from_db()
+        self.assertEqual(child.blood_type, blood_type)
+
 
 class DiaperChangeTestCase(TestCase):
     def setUp(self):

@@ -26,6 +26,7 @@
                     <th>{% trans "First Name" %}</th>
                     <th>{% trans "Last Name" %}</th>
                     <th>{% trans "Birth Date" %}</th>
+                    <th>{% trans "Blood Type" %}</th>
                     <th class="text-center">{% trans "Actions" %}</th>
                 </tr>
             </thead>
@@ -47,6 +48,7 @@
                         </th>
                         <td>{{ child.last_name }}</td>
                         <td>{{ child.birth_datetime }}</td>
+                        <td>{{ child.get_blood_type_display }}</td>
                         <td class="text-center">
                             <div class="btn-group btn-group-sm"
                                  role="group"
@@ -68,7 +70,7 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <th colspan="5">{% trans "No children found." %}</th>
+                        <th colspan="6">{% trans "No children found." %}</th>
                     </tr>
                 {% endfor %}
             </tbody>
