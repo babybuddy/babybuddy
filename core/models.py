@@ -225,6 +225,23 @@ class Child(models.Model):
         blank=True, null=True, upload_to="child/picture/", verbose_name=_("Picture")
     )
 
+    blood_type = models.CharField(
+        blank=False,
+        default="unknown",
+        choices=[
+            ("a+", _("A+")),
+            ("a-", _("A-")),
+            ("b+", _("B+")),
+            ("b-", _("B-")),
+            ("ab+", _("AB+")),
+            ("ab-", _("AB-")),
+            ("o+", _("O+")),
+            ("o-", _("O-")),
+            ("unknown", _("Unknown")),
+        ],
+        verbose_name=_("Blood type"),
+    )
+
     objects = models.Manager()
 
     cache_key_count = "core.child.count"

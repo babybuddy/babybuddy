@@ -500,10 +500,34 @@ class ChildAPITestCase(TestBase.BabyBuddyAPITestCaseBase):
                 "birth_date": "2017-11-11",
                 "birth_time": None,
                 "due_date": None,
+                "blood_type": "unknown",
                 "slug": "fake-child",
                 "picture": None,
             },
         )
+
+    def test_get_filter_by_blood_type(self):
+        models.Child.objects.create(
+            first_name="A",
+            last_name="Positive",
+            birth_date="2017-11-12",
+            blood_type="a+",
+        )
+        models.Child.objects.create(
+            first_name="O",
+            last_name="Negative",
+            birth_date="2017-11-13",
+            blood_type="o-",
+        )
+        for blood_type, expected in (("a+", 1), ("o-", 1), ("unknown", 1)):
+            with self.subTest(blood_type=blood_type):
+                response = self.client.get(self.endpoint, {"blood_type": blood_type})
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data["count"], expected)
+                if expected:
+                    self.assertEqual(
+                        response.data["results"][0]["blood_type"], blood_type
+                    )
 
     def test_post(self):
         data = {

@@ -104,6 +104,7 @@ class ChildViewSet(viewsets.ModelViewSet):
         "slug",
         "birth_date",
         "birth_time",
+        "blood_type",
     )
     ordering_fields = ("birth_date", "birth_time", "first_name", "last_name", "slug")
     ordering = ["-birth_date", "-birth_time"]
