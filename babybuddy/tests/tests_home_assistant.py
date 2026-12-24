@@ -88,3 +88,31 @@ class HomeAssistantMiddlewareTestCase(TestCase):
             response.cookies,
             "Ingress HTML rewrite must preserve CSRF Set-Cookie",
         )
+
+    def test_ingress_path_with_unsafe_characters_is_ignored(self):
+        """
+        X-Ingress-Path is written into HTML attributes and URLs, so a value
+        containing characters outside a normal URL path must not be applied.
+        """
+        payload = '"><svg/onload=alert(1)>'
+        response = self.c.get(
+            "/login/",
+            headers={
+                "X-Hass-Source": "core.ingress",
+                "X-Ingress-Path": payload,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn(payload, response.content.decode())
+
+        self.c.login(**self.credentials)
+        response = self.c.get(
+            "/api/",
+            headers={
+                "Accept": "application/json",
+                "X-Hass-Source": "core.ingress",
+                "X-Ingress-Path": payload,
+            },
+        )
+        json_response = json.loads(response.content)
+        self.assertEqual(json_response["profile"], "http://testserver/api/profile")
