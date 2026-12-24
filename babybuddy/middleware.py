@@ -1,5 +1,6 @@
 import copy
 import logging
+import re
 from os import getenv
 from time import time
 from functools import wraps
@@ -111,6 +112,13 @@ class CustomRemoteUser(RemoteUserMiddleware):
         return super().process_request(request)
 
 
+# Characters allowed in an ingress path prefix. Anything outside this set
+# (quotes, angle brackets, whitespace, backslashes) is rejected so that the
+# value cannot break out of an HTML attribute or URL when it is written into
+# responses.
+INGRESS_PATH_RE = re.compile(r"/?[A-Za-z0-9._~/-]*")
+
+
 class HomeAssistant:
     """
     Django middleware that adds HomeAssistant specific properties and checks
@@ -157,6 +165,12 @@ class HomeAssistant:
             apply_x_ingress_path = False
         x_ingress_path = request.headers.get("X-Ingress-Path")
         if x_ingress_path is None:
+            apply_x_ingress_path = False
+        elif not INGRESS_PATH_RE.fullmatch(x_ingress_path):
+            logging.warning(
+                "HomeAssistant middleware: ignoring X-Ingress-Path header with "
+                "unexpected characters."
+            )
             apply_x_ingress_path = False
 
         if apply_x_ingress_path:
