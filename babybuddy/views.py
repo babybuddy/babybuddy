@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
 import json
 
+from urllib.parse import urlencode
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
-from django.contrib.auth.views import LogoutView as LogoutViewBase
+from django.contrib.auth.views import (
+    LoginView as LoginViewBase,
+    LogoutView as LogoutViewBase,
+)
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.exceptions import BadRequest
 from django.forms import Form
@@ -95,11 +101,55 @@ class BabyBuddyPaginatedView(View):
         return self.request.user.settings.pagination_count
 
 
+class LoginView(LoginViewBase):
+    def _has_error_messages(self, request):
+        storage = messages.get_messages(request)
+        has_errors = any(message.level >= messages.ERROR for message in storage)
+        storage.used = False
+        return has_errors
+
+    def get(self, request, *args, **kwargs):
+        if (
+            settings.OIDC_ENABLED
+            and settings.OIDC_DISABLE_LOCAL_LOGIN
+            and not request.user.is_authenticated
+            and not request.GET.get("oidc_error")
+            and not self._has_error_messages(request)
+        ):
+            init_url = reverse("oidc_authentication_init")
+            next_url = request.GET.get(self.redirect_field_name)
+            if next_url:
+                init_url = (
+                    f"{init_url}?{urlencode({self.redirect_field_name: next_url})}"
+                )
+            return redirect(init_url)
+        return super().get(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        if settings.OIDC_ENABLED and settings.OIDC_DISABLE_LOCAL_LOGIN:
+            return HttpResponseForbidden(_("Local login is disabled."))
+        return super().post(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["oidc_enabled"] = settings.OIDC_ENABLED
+        context["oidc_provider_name"] = settings.OIDC_PROVIDER_NAME
+        context["oidc_disable_local_login"] = (
+            settings.OIDC_ENABLED and settings.OIDC_DISABLE_LOCAL_LOGIN
+        )
+        return context
+
+
 @method_decorator(csrf_protect, name="dispatch")
 @method_decorator(never_cache, name="dispatch")
 @method_decorator(require_POST, name="dispatch")
 class LogoutView(LogoutViewBase):
-    pass
+    def get_default_redirect_url(self):
+        if settings.OIDC_ENABLED and settings.OIDC_OP_LOGOUT_ENDPOINT:
+            from babybuddy.oidc import build_oidc_logout_url
+
+            return build_oidc_logout_url(self.request)
+        return super().get_default_redirect_url()
 
 
 class UserList(StaffOnlyMixin, BabyBuddyFilterView):
