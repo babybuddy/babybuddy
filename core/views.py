@@ -534,6 +534,8 @@ class Timeline(LoginRequiredMixin, TemplateView):
 
     # Show the overall timeline or a child timeline if one Child instance.
     def get(self, request, *args, **kwargs):
+        if not request.user.has_perm("core.view_child"):
+            return self.handle_no_permission()
         children = models.Child.objects.count()
         if children == 1:
             return HttpResponseRedirect(

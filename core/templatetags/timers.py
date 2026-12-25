@@ -7,6 +7,15 @@ from core.models import Timer, Child
 register = template.Library()
 
 
+def _visible_children(perms):
+    """
+    The navigation is part of every page, also for users without any role.
+    """
+    if perms and perms["core"]["view_child"]:
+        return Child.objects.all()
+    return Child.objects.none()
+
+
 @register.inclusion_tag("core/timer_nav.html", takes_context=True)
 def timer_nav(context):
     """
@@ -15,9 +24,9 @@ def timer_nav(context):
     :returns: a dictionary with timers data.
     """
     request = context["request"] or None
-    timers = Timer.objects.filter()
-    children = Child.objects.all()
     perms = context["perms"] or None
+    timers = Timer.objects.filter()
+    children = _visible_children(perms)
     # The 'next' parameter is currently not used.
     return {
         "timers": timers,
@@ -29,8 +38,8 @@ def timer_nav(context):
 
 @register.inclusion_tag("core/quick_timer_nav.html", takes_context=True)
 def quick_timer_nav(context):
-    children = Child.objects.all()
     perms = context["perms"] or None
+    children = _visible_children(perms)
     return {"children": children, "perms": perms}
 
 
