@@ -213,6 +213,7 @@ OIDC_RP_SIGN_ALGO = (os.environ.get("OIDC_RP_SIGN_ALGO") or "RS256").strip()
 OIDC_RP_SCOPES = (os.environ.get("OIDC_RP_SCOPES") or "openid profile email").strip()
 OIDC_CREATE_USER = bool(strtobool(os.environ.get("OIDC_CREATE_USER") or "True"))
 OIDC_VERIFY_SSL = bool(strtobool(os.environ.get("OIDC_VERIFY_SSL") or "True"))
+OIDC_TIMEOUT = float(os.environ.get("OIDC_TIMEOUT") or 10)
 OIDC_TOKEN_USE_BASIC_AUTH = bool(
     strtobool(os.environ.get("OIDC_TOKEN_USE_BASIC_AUTH") or "True")
 )
@@ -229,7 +230,7 @@ OIDC_STAFF_GROUPS = parse_csv_list(os.environ.get("OIDC_STAFF_GROUPS"))
 OIDC_STANDARD_GROUPS = parse_csv_list(os.environ.get("OIDC_STANDARD_GROUPS"))
 OIDC_CAREGIVER_GROUPS = parse_csv_list(os.environ.get("OIDC_CAREGIVER_GROUPS"))
 OIDC_READ_ONLY_GROUPS = parse_csv_list(os.environ.get("OIDC_READ_ONLY_GROUPS"))
-LOGIN_REDIRECT_URL_FAILURE = "/login/"
+LOGIN_REDIRECT_URL_FAILURE = "babybuddy:login"
 
 if OIDC_ENABLED:
     validate_oidc_settings(

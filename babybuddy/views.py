@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import json
 
+from functools import wraps
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -101,6 +102,26 @@ class BabyBuddyPaginatedView(View):
         return self.request.user.settings.pagination_count
 
 
+def password_login(view):
+    """
+    Closes a password login view other than `LoginView` (Django admin, browsable
+    API) when local login is disabled.
+    """
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if settings.OIDC_ENABLED and settings.OIDC_DISABLE_LOCAL_LOGIN:
+            if request.method == "POST":
+                return HttpResponseForbidden(_("Local login is disabled."))
+            url = reverse("babybuddy:login")
+            if request.GET:
+                url = f"{url}?{request.GET.urlencode()}"
+            return redirect(url)
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
 class LoginView(LoginViewBase):
     def _has_error_messages(self, request):
         storage = messages.get_messages(request)
@@ -114,6 +135,7 @@ class LoginView(LoginViewBase):
             and settings.OIDC_DISABLE_LOCAL_LOGIN
             and not request.user.is_authenticated
             and not request.GET.get("oidc_error")
+            and not request.GET.get("logged_out")
             and not self._has_error_messages(request)
         ):
             init_url = reverse("oidc_authentication_init")
@@ -145,7 +167,7 @@ class LoginView(LoginViewBase):
 @method_decorator(require_POST, name="dispatch")
 class LogoutView(LogoutViewBase):
     def get_default_redirect_url(self):
-        if settings.OIDC_ENABLED and settings.OIDC_OP_LOGOUT_ENDPOINT:
+        if settings.OIDC_ENABLED:
             from babybuddy.oidc import build_oidc_logout_url
 
             return build_oidc_logout_url(self.request)

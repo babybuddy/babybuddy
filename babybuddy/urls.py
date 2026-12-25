@@ -48,6 +48,14 @@ app_patterns = [
 ]
 
 urlpatterns = [
+    # Must come before the includes that define the same paths.
+    path("admin/login/", views.password_login(admin.site.login)),
+    path(
+        "api/auth/login/",
+        views.password_login(
+            auth_views.LoginView.as_view(template_name="rest_framework/login.html")
+        ),
+    ),
     path("admin/", admin.site.urls),
     path("", include("api.urls", namespace="api")),
     path("", include((app_patterns, "babybuddy"), namespace="babybuddy")),

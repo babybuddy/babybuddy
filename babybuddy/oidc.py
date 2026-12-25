@@ -2,6 +2,7 @@
 import hashlib
 import logging
 import re
+from contextlib import contextmanager
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from django.conf import settings
@@ -14,14 +15,58 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+import jwt
 from mozilla_django_oidc.auth import OIDCAuthenticationBackend
 from mozilla_django_oidc.views import OIDCAuthenticationCallbackView
+from requests.exceptions import RequestException
 
 from babybuddy.models import OIDCIdentity, access_expired
 
 LOGGER = logging.getLogger(__name__)
 
 USERNAME_INVALID_CHARS_RE = re.compile(r"[^\w.@+-]+", re.ASCII)
+
+# Tolerated clock difference in seconds between Baby Buddy and the provider.
+JWT_LEEWAY = 60
+
+GROUP_MAPPING_SETTINGS = (
+    "OIDC_SUPERUSER_GROUPS",
+    "OIDC_STAFF_GROUPS",
+    "OIDC_STANDARD_GROUPS",
+    "OIDC_CAREGIVER_GROUPS",
+    "OIDC_READ_ONLY_GROUPS",
+)
+
+
+class OIDCLoginError(Exception):
+    """
+    An OIDC login that cannot be completed. It is handled by
+    `BabyBuddyOIDCCallbackView` and deliberately passes through
+    `django.contrib.auth.authenticate`: no password was guessed, so the attempt
+    must not count towards the django-axes lockout of the client's IP address.
+
+    :param user_message: Optional explanation to show on the login page.
+    """
+
+    def __init__(self, message, user_message=None):
+        super().__init__(message)
+        self.user_message = user_message
+
+
+@contextmanager
+def _provider_errors():
+    """
+    Turn connection failures and malformed or expired provider responses into
+    `OIDCLoginError`.
+    """
+    try:
+        yield
+    except (RequestException, jwt.PyJWTError, KeyError, ValueError) as exc:
+        raise OIDCLoginError(f"provider error: {exc!r}") from exc
+
+
+def group_mapping_configured():
+    return any(getattr(settings, name, None) for name in GROUP_MAPPING_SETTINGS)
 
 
 def build_oidc_logout_url(request):
@@ -31,7 +76,11 @@ def build_oidc_logout_url(request):
     """
     endpoint = getattr(settings, "OIDC_OP_LOGOUT_ENDPOINT", "")
     if not endpoint:
-        return resolve_url(settings.LOGOUT_REDIRECT_URL)
+        url = resolve_url(settings.LOGOUT_REDIRECT_URL)
+        if settings.OIDC_DISABLE_LOCAL_LOGIN:
+            # Keep the login page from starting a new OIDC login right away.
+            url += "?logged_out=1"
+        return url
 
     parts = urlsplit(endpoint)
     query_params = dict(parse_qsl(parts.query, keep_blank_values=True))
@@ -112,13 +161,7 @@ def sync_user_roles(user, claims):
     caregiver_groups = set(getattr(settings, "OIDC_CAREGIVER_GROUPS", []))
     read_only_groups = set(getattr(settings, "OIDC_READ_ONLY_GROUPS", []))
 
-    if not (
-        superuser_groups
-        or staff_groups
-        or standard_groups
-        or caregiver_groups
-        or read_only_groups
-    ):
+    if not group_mapping_configured():
         return
 
     user_groups = _extract_groups(claims)
@@ -199,6 +242,15 @@ class BabyBuddyOIDCCallbackView(OIDCAuthenticationCallbackView):
             )
         )
 
+    def get(self, request):
+        try:
+            return super().get(request)
+        except OIDCLoginError as exc:
+            LOGGER.warning("OIDC login failed: %s", exc)
+            if exc.user_message:
+                messages.error(request, exc.user_message)
+            return self.login_failure()
+
     def login_failure(self):
         storage = messages.get_messages(self.request)
         has_errors = any(message.level >= messages.ERROR for message in storage)
@@ -220,6 +272,38 @@ class BabyBuddyOIDCAuthenticationBackend(OIDCAuthenticationBackend):
 
     def describe_user_by_claims(self, claims):
         return f"issuer {claims.get('iss')!r} / subject {claims.get('sub')!r}"
+
+    def authenticate(self, request, **kwargs):
+        # Only the callback view passes a nonce. Without this check a password
+        # login with `code` and `state` in the URL would end up here as well.
+        if request is None or "nonce" not in kwargs:
+            return None
+        user = super().authenticate(request, **kwargs)
+        if user is None:
+            raise OIDCLoginError("no user could be authenticated")
+        return user
+
+    def get_user(self, user_id):
+        # The library skips the `is_active` check Django does for every request.
+        user = super().get_user(user_id)
+        return user if self.user_can_authenticate(user) else None
+
+    def _verify_jws(self, payload, key):
+        try:
+            return jwt.decode(
+                payload,
+                key,
+                algorithms=[self.OIDC_RP_SIGN_ALGO],
+                leeway=JWT_LEEWAY,
+                # Checked by `_validate_issuer_and_audience`.
+                options={"verify_aud": False},
+            )
+        except (jwt.DecodeError, jwt.InvalidAlgorithmError) as exc:
+            raise SuspiciousOperation("JWS token verification failed.") from exc
+
+    def get_token(self, payload):
+        with _provider_errors():
+            return super().get_token(payload)
 
     def _validate_issuer_and_audience(self, payload):
         issuer = payload.get("iss")
@@ -247,12 +331,14 @@ class BabyBuddyOIDCAuthenticationBackend(OIDCAuthenticationBackend):
     def verify_token(self, token, **kwargs):
         if not token:
             raise SuspiciousOperation("Missing ID token.")
-        payload = super().verify_token(token, **kwargs)
+        with _provider_errors():
+            payload = super().verify_token(token, **kwargs)
         self._validate_issuer_and_audience(payload)
         return payload
 
     def get_userinfo(self, access_token, id_token, payload):
-        user_info = super().get_userinfo(access_token, id_token, payload)
+        with _provider_errors():
+            user_info = super().get_userinfo(access_token, id_token, payload)
         if not isinstance(user_info, dict):
             raise SuspiciousOperation("Invalid userinfo response.")
 
@@ -370,14 +456,26 @@ class BabyBuddyOIDCAuthenticationBackend(OIDCAuthenticationBackend):
 
     def _check_user_allowed(self, user):
         if not user.is_active:
-            LOGGER.warning("OIDC login denied for inactive user %s.", user.username)
-            return False
+            raise OIDCLoginError(f"user {user.username} is inactive")
         if access_expired(user):
-            LOGGER.warning("OIDC login denied for expired user %s.", user.username)
-            if getattr(self, "request", None) is not None:
-                messages.error(self.request, _("Your access has expired."))
-            return False
-        return True
+            raise OIDCLoginError(
+                f"access of user {user.username} has expired",
+                _("Your access has expired."),
+            )
+
+    def _check_group_claim(self, claims):
+        """
+        Without the group claim it is unknown which role a user should have.
+        Refuse the login instead of taking away everybody's role, including the
+        administrator's, because of a missing scope. An empty list is valid.
+        """
+        claim_name = getattr(settings, "OIDC_GROUP_CLAIM", "groups") or "groups"
+        if group_mapping_configured() and claims.get(claim_name) is None:
+            raise OIDCLoginError(
+                f"group mapping is configured, but the provider did not send the "
+                f"{claim_name!r} claim; check OIDC_RP_SCOPES and the client's scopes",
+                _("The sign-in provider did not send any group information."),
+            )
 
     def create_user(self, claims):
         username = self.get_username(claims)
@@ -424,20 +522,19 @@ class BabyBuddyOIDCAuthenticationBackend(OIDCAuthenticationBackend):
 
         if not self.verify_claims(user_info):
             raise SuspiciousOperation("Claims verification failed")
+        self._check_group_claim(user_info)
 
         users = self.filter_users_by_claims(user_info)
         if len(users) == 1:
             user = users[0]
-            if not self._check_user_allowed(user):
-                return None
+            self._check_user_allowed(user)
             return self.update_user(user, user_info)
         if len(users) > 1:
             raise SuspiciousOperation("Multiple users returned")
         if self.get_settings("OIDC_CREATE_USER", True):
             return self.create_user(user_info)
 
-        LOGGER.debug(
-            "Login failed: No user with %s found, and OIDC_CREATE_USER is False",
-            self.describe_user_by_claims(user_info),
+        raise OIDCLoginError(
+            f"no user with {self.describe_user_by_claims(user_info)} found, and "
+            "OIDC_CREATE_USER is False"
         )
-        return None

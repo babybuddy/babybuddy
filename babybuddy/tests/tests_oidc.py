@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
 import jwt
+import requests
 from cryptography.hazmat.primitives.asymmetric import rsa
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -14,6 +15,7 @@ from django.contrib.messages import get_messages
 from django.core.exceptions import ImproperlyConfigured, SuspiciousOperation
 from django.core.management import call_command
 from django.test import Client as HttpClient, TestCase, override_settings
+from django.test.utils import override_script_prefix
 from django.urls import clear_url_caches, include, path, reverse
 from django.utils import timezone
 from rest_framework.authtoken.models import Token
@@ -21,7 +23,11 @@ from rest_framework.test import APITestCase
 
 import babybuddy.urls
 from babybuddy.models import OIDCIdentity
-from babybuddy.oidc import BabyBuddyOIDCAuthenticationBackend
+from babybuddy.oidc import (
+    BabyBuddyOIDCAuthenticationBackend,
+    BabyBuddyOIDCCallbackView,
+)
+from core.models import Child, Timer
 from babybuddy.settings.base import validate_oidc_settings
 
 # Dedicated URLconf with OIDC routes enabled for tests overriding OIDC_ENABLED=True.
@@ -686,12 +692,214 @@ class OIDCFlowTestCase(TestCase):
         self.assertNotContains(error_page, 'name="login"')
         self.assertNotContains(error_page, "Forgot your password?")
 
+        # Logging out does not start a new login right away.
+        self.client.force_login(
+            get_user_model().objects.create_user(username="leaving")
+        )
+        logout = self.client.post(reverse("babybuddy:logout"))
+        self.assertEqual(logout["Location"], "/login/?logged_out=1")
+        self.assertNotIn("_auth_user_id", self.client.session)
+        logged_out_page = self.client.get(logout["Location"])
+        self.assertEqual(logged_out_page.status_code, 200)
+        self.assertContains(logged_out_page, "Sign in with Authelia")
+
         # POST /login/ is rejected
         post_resp = self.client.post(
             reverse("babybuddy:login"),
             {"username": "admin", "password": "secret"},
         )
         self.assertEqual(post_resp.status_code, 403)
+
+    def test_password_login_views_follow_disable_local_login(self):
+        credentials = {"username": "localadmin", "password": "localpassword123"}
+        get_user_model().objects.create_superuser(**credentials)
+
+        for url in ("/admin/login/", "/api/auth/login/"):
+            with self.subTest(url=url, disabled=True):
+                client = HttpClient()
+                with override_settings(OIDC_DISABLE_LOCAL_LOGIN=True):
+                    page = client.get(url, {"next": "/admin/"})
+                    response = client.post(url, credentials)
+                self.assertRedirects(
+                    page,
+                    "/login/?next=%2Fadmin%2F",
+                    fetch_redirect_response=False,
+                )
+                self.assertEqual(response.status_code, 403)
+                self.assertNotIn("_auth_user_id", client.session)
+            with self.subTest(url=url, disabled=False):
+                client = HttpClient()
+                response = client.post(url, {**credentials, "next": "/welcome/"})
+                self.assertEqual(response.status_code, 302)
+                self.assertIn("_auth_user_id", client.session)
+
+    def assertLoginRefused(self, response):
+        self.assertRedirects(
+            response, "/login/?oidc_error=1", fetch_redirect_response=False
+        )
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_deactivated_user_loses_session(self):
+        _, _, _, state, nonce = self._start_oidc_login()
+        self._complete_oidc_callback(state, nonce, userinfo={"sub": "sub-123"})
+        self.assertEqual(self.client.get("/user/settings/").status_code, 200)
+
+        get_user_model().objects.filter(oidc_identity__subject="sub-123").update(
+            is_active=False
+        )
+        self.assertRedirects(
+            self.client.get("/user/settings/"),
+            "/login/?next=/user/settings/",
+            fetch_redirect_response=False,
+        )
+
+    def test_provider_failures_show_login_error(self):
+        callback = reverse("oidc_authentication_callback")
+        not_json = _mock_json_response({})
+        not_json.json.side_effect = requests.exceptions.JSONDecodeError("bad", "", 0)
+        cases = {
+            "unreachable": {"side_effect": requests.exceptions.ConnectionError()},
+            "timeout": {"side_effect": requests.exceptions.Timeout()},
+            "http error": {"return_value": _mock_json_response({}, status_code=401)},
+            "not json": {"return_value": not_json},
+        }
+        for name, behavior in cases.items():
+            with self.subTest(name):
+                _, _, _, state, _ = self._start_oidc_login()
+                with patch("mozilla_django_oidc.auth.requests.post", **behavior):
+                    response = self.client.get(callback, {"state": state, "code": "x"})
+                self.assertLoginRefused(response)
+                self.assertContains(
+                    self.client.get(response["Location"]),
+                    "Unable to sign in with Authelia.",
+                )
+
+    def test_clock_difference(self):
+        now = int(time.time())
+        for name, overrides, accepted in (
+            ("provider slightly ahead", {"iat": now + 30}, True),
+            ("just expired", {"iat": now - 330, "exp": now - 30}, True),
+            ("expired", {"iat": now - 900, "exp": now - 600}, False),
+            ("far in the future", {"iat": now + 600, "exp": now + 900}, False),
+        ):
+            with self.subTest(name):
+                self.client = HttpClient()
+                _, _, _, state, nonce = self._start_oidc_login()
+                response, _ = self._complete_oidc_callback(
+                    state,
+                    nonce,
+                    userinfo={"sub": "sub-123"},
+                    id_token_overrides=overrides,
+                )
+                if accepted:
+                    self.assertIn("_auth_user_id", self.client.session)
+                else:
+                    self.assertLoginRefused(response)
+
+    def test_invalid_signature_or_algorithm_rejected(self):
+        other_key, _ = _generate_rsa_keypair()
+        for name, key, algorithm in (
+            ("signature", other_key, "RS256"),
+            ("algorithm", "x" * 64, "HS256"),
+        ):
+            with self.subTest(name):
+                _, _, _, state, nonce = self._start_oidc_login()
+                token = jwt.encode(
+                    jwt.decode(
+                        self._build_id_token(nonce), options={"verify_signature": False}
+                    ),
+                    key,
+                    algorithm=algorithm,
+                    headers={"kid": "test-key-1"},
+                )
+                with patch.object(self, "_build_id_token", return_value=token):
+                    response, _ = self._complete_oidc_callback(
+                        state, nonce, userinfo={"sub": "sub-123"}
+                    )
+                self.assertEqual(response.status_code, 400)
+                self.assertNotIn("_auth_user_id", self.client.session)
+
+    @override_settings(AXES_ENABLED=True, OIDC_CREATE_USER=False)
+    def test_refused_oidc_logins_do_not_lock_out_password_login(self):
+        credentials = {"username": "localuser", "password": "localpassword123"}
+        get_user_model().objects.create_user(**credentials)
+        for _attempt in range(settings.AXES_FAILURE_LIMIT + 1):
+            _, _, _, state, nonce = self._start_oidc_login()
+            response, _ = self._complete_oidc_callback(
+                state, nonce, userinfo={"sub": "sub-123"}
+            )
+            self.assertLoginRefused(response)
+
+        response = self.client.post(reverse("babybuddy:login"), credentials)
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_password_login_never_reaches_the_provider(self):
+        with patch("mozilla_django_oidc.auth.requests.post") as mock_post:
+            response = self.client.post(
+                "/login/?code=x&state=y", {"username": "nobody", "password": "wrong"}
+            )
+        self.assertEqual(response.status_code, 200)
+        mock_post.assert_not_called()
+
+    @override_settings(OIDC_STAFF_GROUPS=["bb-staff"])
+    def test_missing_group_claim_refuses_login_and_keeps_role(self):
+        user = get_user_model().objects.create_superuser(username="boss")
+        OIDCIdentity.objects.create(
+            user=user, issuer=OIDC_TEST_ISSUER, subject="sub-123"
+        )
+        for claims in ({}, {"groups": None}):
+            with self.subTest(claims):
+                _, _, _, state, nonce = self._start_oidc_login()
+                response, _ = self._complete_oidc_callback(
+                    state, nonce, userinfo={"sub": "sub-123", **claims}
+                )
+                self.assertLoginRefused(response)
+                self.assertContains(
+                    self.client.get(response["Location"]),
+                    "did not send any group information",
+                )
+                user.refresh_from_db()
+                self.assertTrue(user.is_staff)
+                self.assertTrue(user.is_superuser)
+
+        # An empty list is an answer: the user is in no group.
+        _, _, _, state, nonce = self._start_oidc_login()
+        self._complete_oidc_callback(
+            state, nonce, userinfo={"sub": "sub-123", "groups": []}
+        )
+        user.refresh_from_db()
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+
+    def test_failure_url_includes_script_name(self):
+        with override_script_prefix("/babybuddy/"):
+            self.assertEqual(
+                BabyBuddyOIDCCallbackView().failure_url,
+                "/babybuddy/login/?oidc_error=1",
+            )
+
+    def test_new_user_without_role_sees_no_children(self):
+        for name in ("Firstkid", "Secondkid"):
+            child = Child.objects.create(
+                first_name=name, last_name="Hidden", birth_date=timezone.localdate()
+            )
+        _, _, _, state, nonce = self._start_oidc_login()
+        self._complete_oidc_callback(state, nonce, userinfo={"sub": "sub-123"})
+        user = get_user_model().objects.get(oidc_identity__subject="sub-123")
+        Timer.objects.create(user=user, child=child)
+
+        self.assertRedirects(self.client.get("/dashboard/"), "/welcome/")
+        for url, status in (
+            ("/welcome/", 200),
+            ("/user/settings/", 200),
+            ("/timeline/", 403),
+        ):
+            with self.subTest(url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, status)
+                for name in ("Firstkid", "Secondkid"):
+                    self.assertNotContains(response, name, status_code=status)
 
     def test_logout_post_only_and_optional_op_logout_redirect(self):
         user = get_user_model().objects.create_user(
