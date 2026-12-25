@@ -28,6 +28,7 @@ django-dbsettings = "~=1.0"
 django-import-export = "~=4.0"
 inflection = "*"
 django-axes = {extras = ["ipware"], version = "~=7.0"}
+mozilla-django-oidc = "~=5.0"
 
 [dev-packages]
 coveralls = "~=4.0"
