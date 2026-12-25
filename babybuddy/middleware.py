@@ -173,7 +173,9 @@ class HomeAssistant:
             if is_redirect_response:
                 split_url = urlsplit(response["Location"])
                 path_prefix = "/" + x_ingress_path.lstrip("/")
-                if not split_url.path.startswith(path_prefix):
+                # Redirects to another host, like an OIDC provider, are left alone.
+                is_local = split_url.netloc in ("", request.get_host())
+                if is_local and not split_url.path.startswith(path_prefix):
                     new_url = urlunsplit(
                         (
                             split_url.scheme,

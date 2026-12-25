@@ -14,6 +14,8 @@ class Dashboard(LoginRequiredMixin, TemplateView):
 
     # Show the overall dashboard or a child dashboard if one Child instance.
     def get(self, request, *args, **kwargs):
+        if not request.user.has_perm("core.view_child"):
+            return HttpResponseRedirect(reverse("babybuddy:welcome"))
         children = Child.objects.count()
         if children == 0:
             return HttpResponseRedirect(reverse("babybuddy:welcome"))

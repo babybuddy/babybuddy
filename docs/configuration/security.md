@@ -97,6 +97,23 @@ ensure the headers are not forwarded from sources other than your proxy.
 **See also**
 
 - [`PROXY_HEADER`](#proxy_header)
+- [OpenID Connect (OIDC)](oidc.md)
+
+## OIDC vs. Reverse Proxy Authentication
+
+Baby Buddy supports two external authentication methods:
+
+- **Reverse proxy authentication (`REVERSE_PROXY_AUTH`):** trusts an HTTP
+  header injected by your reverse proxy (`PROXY_HEADER`) to identify the user
+  on every request.
+- **OpenID Connect (`OIDC_ENABLED`):** uses standard OIDC authorization-code
+  login with an identity provider such as Authelia, linking users by
+  `(issuer, subject)` and supporting optional group-to-role mapping and logout
+  redirects. See [OpenID Connect (OIDC)](oidc.md).
+
+Avoid enabling both `REVERSE_PROXY_AUTH` and `OIDC_ENABLED` at the same time.
+If both are enabled, `CustomRemoteUser` middleware runs on every non-API
+request and the proxy header takes precedence over OIDC login.
 
 ## `SECRET_KEY`
 

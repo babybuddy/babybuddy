@@ -20,6 +20,7 @@ nav:
       - "configuration/database.md"
       - "configuration/email.md"
       - "configuration/homeassistant.md"
+      - "configuration/oidc.md"
       - "configuration/security.md"
       - "configuration/storage.md"
       - "configuration/webhooks.md"

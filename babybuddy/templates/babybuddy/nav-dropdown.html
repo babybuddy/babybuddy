@@ -32,7 +32,9 @@
                 </div>
             </div>
             <div class="d-lg-none d-md-none d-flex ms-auto p-0 me-2">
-                {% quick_timer_nav %}
+                {% if perms.core.add_timer %}
+                    {% quick_timer_nav %}
+                {% endif %}
                 <div class="dropdown show">
                     <a class="text-success"
                        href="#"
