@@ -168,6 +168,31 @@ class Settings(models.Model):
         return None
 
 
+class OIDCIdentity(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="oidc_identity",
+    )
+    issuer = models.CharField(max_length=255)
+    subject = models.CharField(max_length=255)
+    created = models.DateTimeField(auto_now_add=True)
+    last_login = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("OIDC Identity")
+        verbose_name_plural = _("OIDC Identities")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["issuer", "subject"],
+                name="unique_oidc_identity",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user} ({self.issuer} / {self.subject})"
+
+
 def access_expired(user):
     """
     Check if a user's access has expired.

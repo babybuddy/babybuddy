@@ -2,6 +2,7 @@ import json
 import os
 import dj_database_url
 
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv, find_dotenv
 
@@ -15,6 +16,29 @@ def strtobool(val):
         return 0
     else:
         raise ValueError("invalid truth value {!r}".format(val))
+
+
+def parse_csv_list(val):
+    return [item.strip() for item in (val or "").split(",") if item.strip()]
+
+
+OIDC_REQUIRED_SETTINGS = (
+    "OIDC_OP_AUTHORIZATION_ENDPOINT",
+    "OIDC_OP_TOKEN_ENDPOINT",
+    "OIDC_OP_USER_ENDPOINT",
+    "OIDC_OP_JWKS_ENDPOINT",
+    "OIDC_RP_CLIENT_ID",
+    "OIDC_RP_CLIENT_SECRET",
+)
+
+
+def validate_oidc_settings(config):
+    missing = [name for name in OIDC_REQUIRED_SETTINGS if not config.get(name)]
+    if missing:
+        raise ImproperlyConfigured(
+            "OIDC_ENABLED is True, but the following required OIDC environment "
+            "variables are missing: {}".format(", ".join(missing))
+        )
 
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
@@ -171,6 +195,55 @@ if REVERSE_PROXY_AUTH:
     # Must appear AFTER AuthenticationMiddleware.
     MIDDLEWARE.append("babybuddy.middleware.CustomRemoteUser")
     AUTHENTICATION_BACKENDS.append("django.contrib.auth.backends.RemoteUserBackend")
+
+# OpenID Connect (OIDC) authentication
+OIDC_ENABLED = bool(strtobool(os.environ.get("OIDC_ENABLED") or "False"))
+OIDC_PROVIDER_NAME = os.environ.get("OIDC_PROVIDER_NAME") or "Authelia"
+OIDC_OP_ISSUER = (os.environ.get("OIDC_OP_ISSUER") or "").strip()
+OIDC_OP_AUTHORIZATION_ENDPOINT = (
+    os.environ.get("OIDC_OP_AUTHORIZATION_ENDPOINT") or ""
+).strip()
+OIDC_OP_TOKEN_ENDPOINT = (os.environ.get("OIDC_OP_TOKEN_ENDPOINT") or "").strip()
+OIDC_OP_USER_ENDPOINT = (os.environ.get("OIDC_OP_USER_ENDPOINT") or "").strip()
+OIDC_OP_JWKS_ENDPOINT = (os.environ.get("OIDC_OP_JWKS_ENDPOINT") or "").strip()
+OIDC_OP_LOGOUT_ENDPOINT = (os.environ.get("OIDC_OP_LOGOUT_ENDPOINT") or "").strip()
+OIDC_RP_CLIENT_ID = (os.environ.get("OIDC_RP_CLIENT_ID") or "").strip()
+OIDC_RP_CLIENT_SECRET = os.environ.get("OIDC_RP_CLIENT_SECRET") or ""
+OIDC_RP_SIGN_ALGO = (os.environ.get("OIDC_RP_SIGN_ALGO") or "RS256").strip()
+OIDC_RP_SCOPES = (os.environ.get("OIDC_RP_SCOPES") or "openid profile email").strip()
+OIDC_CREATE_USER = bool(strtobool(os.environ.get("OIDC_CREATE_USER") or "True"))
+OIDC_VERIFY_SSL = bool(strtobool(os.environ.get("OIDC_VERIFY_SSL") or "True"))
+OIDC_TOKEN_USE_BASIC_AUTH = bool(
+    strtobool(os.environ.get("OIDC_TOKEN_USE_BASIC_AUTH") or "True")
+)
+OIDC_USE_PKCE = bool(strtobool(os.environ.get("OIDC_USE_PKCE") or "True"))
+OIDC_PKCE_CODE_CHALLENGE_METHOD = "S256"
+OIDC_CALLBACK_CLASS = "babybuddy.oidc.BabyBuddyOIDCCallbackView"
+OIDC_OP_LOGOUT_URL_METHOD = "babybuddy.oidc.build_oidc_logout_url"
+OIDC_DISABLE_LOCAL_LOGIN = bool(
+    strtobool(os.environ.get("OIDC_DISABLE_LOCAL_LOGIN") or "False")
+)
+OIDC_GROUP_CLAIM = (os.environ.get("OIDC_GROUP_CLAIM") or "groups").strip()
+OIDC_SUPERUSER_GROUPS = parse_csv_list(os.environ.get("OIDC_SUPERUSER_GROUPS"))
+OIDC_STAFF_GROUPS = parse_csv_list(os.environ.get("OIDC_STAFF_GROUPS"))
+OIDC_STANDARD_GROUPS = parse_csv_list(os.environ.get("OIDC_STANDARD_GROUPS"))
+OIDC_CAREGIVER_GROUPS = parse_csv_list(os.environ.get("OIDC_CAREGIVER_GROUPS"))
+OIDC_READ_ONLY_GROUPS = parse_csv_list(os.environ.get("OIDC_READ_ONLY_GROUPS"))
+LOGIN_REDIRECT_URL_FAILURE = "/login/"
+
+if OIDC_ENABLED:
+    validate_oidc_settings(
+        {
+            "OIDC_OP_AUTHORIZATION_ENDPOINT": OIDC_OP_AUTHORIZATION_ENDPOINT,
+            "OIDC_OP_TOKEN_ENDPOINT": OIDC_OP_TOKEN_ENDPOINT,
+            "OIDC_OP_USER_ENDPOINT": OIDC_OP_USER_ENDPOINT,
+            "OIDC_OP_JWKS_ENDPOINT": OIDC_OP_JWKS_ENDPOINT,
+            "OIDC_RP_CLIENT_ID": OIDC_RP_CLIENT_ID,
+            "OIDC_RP_CLIENT_SECRET": OIDC_RP_CLIENT_SECRET,
+        }
+    )
+    INSTALLED_APPS.append("mozilla_django_oidc")
+    AUTHENTICATION_BACKENDS.append("babybuddy.oidc.BabyBuddyOIDCAuthenticationBackend")
 
 
 # Timezone
