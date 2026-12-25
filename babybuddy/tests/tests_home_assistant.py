@@ -1,11 +1,15 @@
 import json
 
-from django.test import TestCase
+from django.http import HttpResponseRedirect
+from django.test import RequestFactory, TestCase
 from django.test import Client as HttpClient
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
+from django.urls import get_script_prefix, set_script_prefix
 
 from faker import Faker
+
+from babybuddy.middleware import HomeAssistant
 
 
 class HomeAssistantMiddlewareTestCase(TestCase):
@@ -67,6 +71,27 @@ class HomeAssistantMiddlewareTestCase(TestCase):
         self.assertEqual(
             json_response["profile"], "http://testserver/magic/sub/url/api/profile"
         )
+
+    def test_ingress_redirects(self):
+        """
+        Only redirects to Baby Buddy itself get the ingress path.
+        """
+        for location, expected in (
+            ("/welcome/", "/ingress/welcome/"),
+            ("http://testserver/welcome/", "http://testserver/ingress/welcome/"),
+            ("https://auth.example.com/login", "https://auth.example.com/login"),
+        ):
+            with self.subTest(location):
+                middleware = HomeAssistant(lambda _: HttpResponseRedirect(location))
+                request = RequestFactory().get(
+                    "/",
+                    headers={
+                        "X-Hass-Source": "core.ingress",
+                        "X-Ingress-Path": "/ingress",
+                    },
+                )
+                self.addCleanup(set_script_prefix, get_script_prefix())
+                self.assertEqual(middleware(request)["Location"], expected)
 
     def test_ingress_html_preserves_response_cookies(self):
         """
