@@ -12,31 +12,32 @@ and other standard OIDC providers.
 
 ## Environment Variables
 
-| Variable                         | Default                | Required when enabled | Description                                                                                                                 |
-| -------------------------------- | ---------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `OIDC_ENABLED`                   | `False`                | Yes                   | Enables OIDC authentication and mounts `/oidc/` routes.                                                                     |
-| `OIDC_PROVIDER_NAME`             | `Authelia`             | No                    | Label shown on the login page button (`Sign in with <provider>`).                                                           |
-| `OIDC_OP_AUTHORIZATION_ENDPOINT` | _(empty)_              | Yes                   | Provider authorization endpoint from `.well-known/openid-configuration`.                                                    |
-| `OIDC_OP_TOKEN_ENDPOINT`         | _(empty)_              | Yes                   | Provider token endpoint from `.well-known/openid-configuration`.                                                            |
-| `OIDC_OP_USER_ENDPOINT`          | _(empty)_              | Yes                   | Provider userinfo endpoint from `.well-known/openid-configuration`.                                                         |
-| `OIDC_OP_JWKS_ENDPOINT`          | _(empty)_              | Yes                   | Provider JWKS endpoint from `.well-known/openid-configuration`.                                                             |
-| `OIDC_OP_ISSUER`                 | _(empty)_              | No                    | Expected `iss` claim in the ID token. Recommended to set explicitly; if omitted, `iss` is read from the verified ID token.  |
-| `OIDC_RP_CLIENT_ID`              | _(empty)_              | Yes                   | Client ID registered with the OIDC provider.                                                                                |
-| `OIDC_RP_CLIENT_SECRET`          | _(empty)_              | Yes                   | Client secret registered with the OIDC provider.                                                                            |
-| `OIDC_RP_SIGN_ALGO`              | `RS256`                | No                    | ID token signing algorithm (e.g., `RS256`).                                                                                 |
-| `OIDC_RP_SCOPES`                 | `openid profile email` | No                    | Space-separated OIDC scopes. Add `groups` when using group-to-role mapping.                                                 |
-| `OIDC_CREATE_USER`               | `True`                 | No                    | Automatically create a Baby Buddy user on first OIDC login.                                                                 |
-| `OIDC_VERIFY_SSL`                | `True`                 | No                    | Verify TLS certificates when talking to the OIDC provider. Keep `True` in production.                                       |
-| `OIDC_TOKEN_USE_BASIC_AUTH`      | `True`                 | No                    | Send client credentials via HTTP Basic Auth (`client_secret_basic`). Set to `False` for `client_secret_post`.               |
-| `OIDC_USE_PKCE`                  | `True`                 | No                    | Use PKCE (`S256`) during the authorization code flow.                                                                       |
-| `OIDC_DISABLE_LOCAL_LOGIN`       | `False`                | No                    | Hide the local username/password form and password reset link, redirect `/login/` to OIDC, and reject local password POSTs. |
-| `OIDC_OP_LOGOUT_ENDPOINT`        | _(empty)_              | No                    | Optional provider `end_session_endpoint` to redirect to after local Baby Buddy logout.                                      |
-| `OIDC_GROUP_CLAIM`               | `groups`               | No                    | Claim name containing the user's groups.                                                                                    |
-| `OIDC_SUPERUSER_GROUPS`          | _(empty)_              | No                    | Comma-separated provider groups granted full admin access (`is_staff=True`, `is_superuser=True`).                           |
-| `OIDC_STAFF_GROUPS`              | _(empty)_              | No                    | Comma-separated provider groups granted Staff access (`is_staff=True`, `is_superuser=True`).                                |
-| `OIDC_STANDARD_GROUPS`           | _(empty)_              | No                    | Comma-separated provider groups granted Standard Baby Buddy access (`is_staff=False`, `is_superuser=True`).                 |
-| `OIDC_CAREGIVER_GROUPS`          | _(empty)_              | No                    | Comma-separated provider groups assigned to Baby Buddy's `caregiver` group.                                                 |
-| `OIDC_READ_ONLY_GROUPS`          | _(empty)_              | No                    | Comma-separated provider groups assigned to Baby Buddy's `read_only` group.                                                 |
+| Variable                         | Default                | Required when enabled | Description                                                                                                                                                                   |
+| -------------------------------- | ---------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `OIDC_ENABLED`                   | `False`                | Yes                   | Enables OIDC authentication and mounts `/oidc/` routes.                                                                                                                       |
+| `OIDC_PROVIDER_NAME`             | `Authelia`             | No                    | Label shown on the login page button (`Sign in with <provider>`).                                                                                                             |
+| `OIDC_OP_AUTHORIZATION_ENDPOINT` | _(empty)_              | Yes                   | Provider authorization endpoint from `.well-known/openid-configuration`.                                                                                                      |
+| `OIDC_OP_TOKEN_ENDPOINT`         | _(empty)_              | Yes                   | Provider token endpoint from `.well-known/openid-configuration`.                                                                                                              |
+| `OIDC_OP_USER_ENDPOINT`          | _(empty)_              | Yes                   | Provider userinfo endpoint from `.well-known/openid-configuration`.                                                                                                           |
+| `OIDC_OP_JWKS_ENDPOINT`          | _(empty)_              | Yes                   | Provider JWKS endpoint from `.well-known/openid-configuration`.                                                                                                               |
+| `OIDC_OP_ISSUER`                 | _(empty)_              | No                    | Expected `iss` claim in the ID token. Recommended to set explicitly; if omitted, `iss` is read from the verified ID token.                                                    |
+| `OIDC_RP_CLIENT_ID`              | _(empty)_              | Yes                   | Client ID registered with the OIDC provider.                                                                                                                                  |
+| `OIDC_RP_CLIENT_SECRET`          | _(empty)_              | Yes                   | Client secret registered with the OIDC provider.                                                                                                                              |
+| `OIDC_RP_SIGN_ALGO`              | `RS256`                | No                    | ID token signing algorithm (e.g., `RS256`).                                                                                                                                   |
+| `OIDC_RP_SCOPES`                 | `openid profile email` | No                    | Space-separated OIDC scopes. Add `groups` when using group-to-role mapping.                                                                                                   |
+| `OIDC_CREATE_USER`               | `True`                 | No                    | Automatically create a Baby Buddy user on first OIDC login.                                                                                                                   |
+| `OIDC_VERIFY_SSL`                | `True`                 | No                    | Verify TLS certificates when talking to the OIDC provider. Keep `True` in production.                                                                                         |
+| `OIDC_TIMEOUT`                   | `10`                   | No                    | Seconds to wait for a response from the OIDC provider.                                                                                                                        |
+| `OIDC_TOKEN_USE_BASIC_AUTH`      | `True`                 | No                    | Send client credentials via HTTP Basic Auth (`client_secret_basic`). Set to `False` for `client_secret_post`.                                                                 |
+| `OIDC_USE_PKCE`                  | `True`                 | No                    | Use PKCE (`S256`) during the authorization code flow.                                                                                                                         |
+| `OIDC_DISABLE_LOCAL_LOGIN`       | `False`                | No                    | Hide the local username/password form and password reset link, redirect `/login/` to OIDC, and reject password logins, including those of Django Admin and the browsable API. |
+| `OIDC_OP_LOGOUT_ENDPOINT`        | _(empty)_              | No                    | Optional provider `end_session_endpoint` to redirect to after local Baby Buddy logout.                                                                                        |
+| `OIDC_GROUP_CLAIM`               | `groups`               | No                    | Claim name containing the user's groups.                                                                                                                                      |
+| `OIDC_SUPERUSER_GROUPS`          | _(empty)_              | No                    | Comma-separated provider groups granted full admin access (`is_staff=True`, `is_superuser=True`).                                                                             |
+| `OIDC_STAFF_GROUPS`              | _(empty)_              | No                    | Comma-separated provider groups granted Staff access (`is_staff=True`, `is_superuser=True`).                                                                                  |
+| `OIDC_STANDARD_GROUPS`           | _(empty)_              | No                    | Comma-separated provider groups granted Standard Baby Buddy access (`is_staff=False`, `is_superuser=True`).                                                                   |
+| `OIDC_CAREGIVER_GROUPS`          | _(empty)_              | No                    | Comma-separated provider groups assigned to Baby Buddy's `caregiver` group.                                                                                                   |
+| `OIDC_READ_ONLY_GROUPS`          | _(empty)_              | No                    | Comma-separated provider groups assigned to Baby Buddy's `read_only` group.                                                                                                   |
 
 When `OIDC_ENABLED=True`, missing required variables cause Baby Buddy to fail
 fast at startup with an `ImproperlyConfigured` error.
@@ -54,15 +55,13 @@ identity_providers:
     clients:
       - client_id: babybuddy
         client_name: Baby Buddy
-        client_secret: "<hashed-or-configured-secret>"
+        client_secret: "<hash-of-the-client-secret>"
         public: false
         authorization_policy: two_factor
         require_pkce: true
         pkce_challenge_method: S256
         redirect_uris:
           - https://babybuddy.example.com/oidc/callback/
-        post_logout_redirect_uris:
-          - https://babybuddy.example.com/login/
         scopes:
           - openid
           - profile
@@ -75,6 +74,20 @@ identity_providers:
         token_endpoint_auth_method: client_secret_basic
 ```
 
+Authelia stores a hash of the client secret, while `OIDC_RP_CLIENT_SECRET` in
+Baby Buddy holds the secret itself. Generate both with:
+
+```shell
+authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72 --random.charset rfc3986
+```
+
+!!! warning "Authelia has no OIDC logout"
+
+    Authelia (4.39) does not support RP-Initiated Logout. Leave
+    `OIDC_OP_LOGOUT_ENDPOINT` empty and do not add `post_logout_redirect_uris`
+    to the client: Authelia rejects its whole configuration when it contains an
+    unknown key.
+
 ### Baby Buddy Environment
 
 ```env
@@ -85,7 +98,6 @@ OIDC_OP_AUTHORIZATION_ENDPOINT=https://auth.example.com/api/oidc/authorization
 OIDC_OP_TOKEN_ENDPOINT=https://auth.example.com/api/oidc/token
 OIDC_OP_USER_ENDPOINT=https://auth.example.com/api/oidc/userinfo
 OIDC_OP_JWKS_ENDPOINT=https://auth.example.com/jwks.json
-OIDC_OP_LOGOUT_ENDPOINT=https://auth.example.com/api/oidc/end-session
 OIDC_RP_CLIENT_ID=babybuddy
 OIDC_RP_CLIENT_SECRET=<client-secret>
 OIDC_RP_SIGN_ALGO=RS256
@@ -115,6 +127,10 @@ When running behind a reverse proxy, make sure `ALLOWED_HOSTS`,
 `CSRF_TRUSTED_ORIGINS`, and `SECURE_PROXY_SSL_HEADER=True` are configured so
 Django builds `https://` redirect URIs accurately.
 
+OIDC login is not supported through Home Assistant ingress, because the ingress
+path is not a fixed URL that can be registered as a redirect URI. Open Baby
+Buddy on its own URL to sign in with OIDC.
+
 ## Identity Linking and Claim Mapping
 
 Baby Buddy links OIDC users via the `OIDCIdentity` model keyed on
@@ -135,6 +151,17 @@ Baby Buddy links OIDC users via the `OIDCIdentity` model keyed on
   - Account status checks still apply: users with `is_active=False` or an
     expired `access_expires` timestamp are denied login.
 
+### Linking an existing account
+
+The first OIDC login of someone who already has a local account creates a second
+account, for example `alice-2`. To use the existing account instead:
+
+1. Sign in once with OIDC, then sign in locally as an administrator.
+2. In Django Admin, open the new entry under **OIDC Identities** and change
+   **User** to the existing account.
+3. Only then delete the second account. Deleting it first also deletes the
+   identity.
+
 ## Role and Group Mapping
 
 ### Default (No Group Mapping Configured)
@@ -146,6 +173,9 @@ When none of the `OIDC_*_GROUPS` variables are set:
 - A Baby Buddy staff administrator assigns the desired role (Standard,
   Caregiver, Read-only, or Staff) in Baby Buddy.
 - Existing roles and group memberships are not modified on subsequent logins.
+
+Users without privileges only see the welcome page and their own settings. They
+do not see any children or entries.
 
 ### Optional Group Mapping
 
@@ -169,6 +199,11 @@ following precedence (matching Baby Buddy's mutually exclusive role rules):
     synchronized from the OIDC claim on every login. Any unrelated custom
     groups or individual permissions are left untouched.
 
+If the provider does not send the group claim at all, the login is refused and
+existing roles stay as they are. This prevents a missing `groups` scope from
+removing every administrator. An empty list of groups is valid and results in no
+privileges.
+
 ## Coexistence with Local Login and API Tokens
 
 - **Local login** continues to work alongside the SSO button unless
@@ -188,6 +223,10 @@ following precedence (matching Baby Buddy's mutually exclusive role rules):
 - If `OIDC_OP_LOGOUT_ENDPOINT` is configured, Baby Buddy redirects the browser
   to that endpoint after local logout, passing `client_id` and
   `post_logout_redirect_uri` (pointing back to Baby Buddy's login page).
+
+- With `OIDC_DISABLE_LOCAL_LOGIN=True` and no logout endpoint, logging out shows
+  the login page without starting a new OIDC login. As long as the session at the
+  provider is active, signing in again may not ask for a password.
 
 ## Security Recommendations
 
@@ -209,6 +248,12 @@ following precedence (matching Baby Buddy's mutually exclusive role rules):
 - **Issuer or audience validation error:** Confirm `OIDC_OP_ISSUER` matches the
   `issuer` value in your provider's `.well-known/openid-configuration` (check
   for trailing slashes) and `OIDC_RP_CLIENT_ID` matches the token's `aud` claim.
+- **"Unable to sign in" on the login page:** The Baby Buddy log contains the
+  reason, prefixed with `OIDC login failed`. Failed OIDC logins do not count
+  towards the lockout for failed password logins.
+- **"The sign-in provider did not send any group information.":** Group mapping
+  is configured, but the group claim is missing. Add `groups` to
+  `OIDC_RP_SCOPES` and to the scopes of the client.
 - **JWKS or TLS error:** Confirm the Baby Buddy container/host can reach
   `OIDC_OP_JWKS_ENDPOINT` over HTTPS and trusts the provider's CA certificate.
   Only set `OIDC_VERIFY_SSL=False` for local development.
