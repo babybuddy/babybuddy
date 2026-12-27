@@ -107,7 +107,7 @@ msgstr "Lege dashboardkaarten verbergen"
 
 #: babybuddy/models.py:75
 msgid "Hide data older than"
-msgstr "Gegevens ouder dan verbergen"
+msgstr "Verberg gegevens ouder dan"
 
 #: babybuddy/models.py:77
 msgid "This setting controls which data will be shown in the dashboard."
@@ -730,7 +730,7 @@ msgstr "Authenticatiemethoden"
 #: babybuddy/templates/babybuddy/user_add_device.html:16
 #: babybuddy/templates/babybuddy/user_settings_form.html:80 core/models.py:949
 msgid "Key"
-msgstr "Key"
+msgstr "Sleutel"
 
 #: babybuddy/templates/babybuddy/user_add_device.html:23
 #: babybuddy/templates/babybuddy/user_settings_form.html:85
@@ -835,7 +835,7 @@ msgstr "Gebruiker aanmaken"
 #: core/templates/core/tummytime_form.html:15
 #: core/templates/core/weight_form.html:15
 msgid "Update"
-msgstr "Update"
+msgstr "Bijwerken"
 
 #: babybuddy/templates/babybuddy/user_form.html:26
 msgid "User locked."
@@ -1058,7 +1058,7 @@ msgstr "De wachtwoorden komen niet overeen."
 
 #: babybuddy/templates/registration/password_reset_confirm.html:12
 msgid "Please try again."
-msgstr "Probeer nogmaals."
+msgstr "Probeer het nog eens."
 
 #: babybuddy/templates/registration/password_reset_confirm.html:17
 msgid "Enter your new password in each field below."
@@ -2221,14 +2221,14 @@ msgstr "De dosis %(medication)s van %(child)s is uitgewerkt."
 #: core/timeline.py:334
 #, python-format
 msgid "%(child)s had a temperature measurement."
-msgstr "%(child)s kreeg een temperatuurmeting."
+msgstr "De temperatuur van %(child)s is gemeten."
 
 #: core/utils.py:59
 #, python-format
 msgid "%(hours)s hour"
 msgid_plural "%(hours)s hours"
 msgstr[0] "%(hours)s uur"
-msgstr[1] "%(hours)s uren"
+msgstr[1] "%(hours)s uur"
 
 #: core/utils.py:63
 #, python-format
