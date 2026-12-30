@@ -58,18 +58,29 @@ class UserTimezoneMiddleware:
     Sets the timezone based on a user specific setting. This middleware must run after
     `django.contrib.auth.middleware.AuthenticationMiddleware` because it uses the
     request.user object.
+
+    If the user has not chosen a timezone, the browser's timezone is used. It is
+    reported in a cookie set by `babybuddy/timezone_cookie.html`. Without a usable
+    cookie (e.g. API clients) the default timezone applies.
     """
+
+    COOKIE_NAME = "browser_timezone"
 
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
         user = request.user
-        if hasattr(user, "settings") and user.settings.timezone:
-            try:
-                timezone.activate(user.settings.timezone)
-            except ValueError:
-                pass
+        # The active timezone is thread-local, so clear any previous request's.
+        timezone.deactivate()
+        if hasattr(user, "settings"):
+            name = user.settings.timezone or request.COOKIES.get(self.COOKIE_NAME)
+            if name:
+                try:
+                    timezone.activate(name)
+                except (ValueError, KeyError, OSError):
+                    # Unknown or malformed name: keep the default timezone.
+                    pass
         return self.get_response(request)
 
 

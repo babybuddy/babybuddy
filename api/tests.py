@@ -1329,7 +1329,7 @@ class TestProfileAPITestCase(APITestCase):
             response.data
             | {
                 "language": "en-US",
-                "timezone": "UTC",
+                "timezone": "",
             },
         )
         self.assertEqual(
