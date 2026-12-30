@@ -1,0 +1,21 @@
+{% comment %}
+Reports the browser's time zone to UserTimezoneMiddleware. If it changed and the
+user's setting is automatic, this page was rendered in the wrong time zone, so
+reload it before any form can be submitted with misinterpreted times.
+{% endcomment %}
+<script>
+    (function() {
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const cookie = `browser_timezone=${timezone}`;
+        const isSet = () => document.cookie.split("; ").includes(cookie);
+        if (!timezone || isSet()) {
+            return;
+        }
+        document.cookie = `${cookie}; path=/; max-age=31536000; SameSite=Lax`;
+        const automatic = {{ user.is_authenticated|yesno:"true,false" }} && {{ user.settings.timezone|yesno:"false,true" }};
+        // Checking the cookie again avoids a reload loop if cookies are blocked.
+        if (automatic && isSet()) {
+            window.location.replace(window.location.pathname + window.location.search);
+        }
+    })();
+</script>

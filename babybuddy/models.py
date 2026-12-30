@@ -14,6 +14,17 @@ from django.utils.translation import ngettext_lazy
 from rest_framework.authtoken.models import Token
 
 
+def timezone_choices():
+    """
+    A blank value means "use the time zone reported by the browser". This is a
+    callable so that tz database updates do not require a new migration.
+    """
+    return [
+        ("", _("Automatic (use browser time zone)")),
+        *((name, name) for name in sorted(zoneinfo.available_timezones())),
+    ]
+
+
 class Settings(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     dashboard_refresh_rate = models.DurationField(
@@ -110,10 +121,9 @@ class Settings(models.Model):
         verbose_name=_("Language"),
     )
     timezone = models.CharField(
-        choices=sorted(
-            tuple(zip(zoneinfo.available_timezones(), zoneinfo.available_timezones()))
-        ),
-        default=timezone.get_default_timezone_name(),
+        blank=True,
+        choices=timezone_choices,
+        default="",
         max_length=100,
         verbose_name=_("Timezone"),
     )
